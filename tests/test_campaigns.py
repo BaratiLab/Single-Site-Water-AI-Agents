@@ -60,7 +60,17 @@ def test_benchmark_is_seven_repetition_interleaved_schedule():
     assert first == list(reversed(second))
     assert all(job["conditional_on_equivalence"] for job in jobs if job["model"] == "optimized-alias")
     assert all(job["equivalence_reference"] == "frozen-c34" for job in jobs if job["model"] == "optimized-alias")
+    assert all(job["conditional_on_implementation"] for job in jobs if job["model"] == "optimized-alias")
+    assert all(not job["conditional_on_implementation"] for job in jobs if job["model"] != "optimized-alias")
     assert all(not job["thermo_output"] and not job["trajectory_output"] for job in jobs)
+    assert all(job["timestep_fs"] == 1.0 and job["warmup_steps"] == 3000 and job["measured_steps"] == 10000 for job in jobs)
+    assert all(job["execution"]["integration"]["preparation"]["ensemble"] == "nvt" for job in jobs)
+    assert all(job["execution"]["integration"]["measurement"]["ensemble"] == "nve" for job in jobs)
+    assert all(job["model_execution"]["pair_style"] == "sw" for job in jobs if job["model"] == "native-mw")
+    assert all(job["model_execution"]["pair_style"] == "cg/joint" for job in jobs if job["model"] == "frozen-c34")
+    paired = [job for job in jobs if job["sites"] == 512 and job["repetition"] == 3]
+    assert {job["initial_configuration"]["velocity_seed"] for job in paired} == {927422}
+    assert {job["initial_configuration"]["coordinate_source_sha256"] for job in paired} == {"b81053ebf22244febe05d9a57cc8b358eff4cc362d8a1668d3bc99e274d51cc5"}
     feasibility = [
         job for job in convergence_plan(load("convergence-v2.json"))
         if job["stage"] == "feasibility" and job["ensemble"] == "nvt"

@@ -211,33 +211,64 @@ def benchmark_plan(config: dict) -> list[dict]:
     models = config["models"] + config.get("conditional_models", [])
     gate = config.get("large_size_gate", {})
     gated_sites = set(gate.get("sites", []))
+    version = config.get("protocol_version", 1)
     for sites in config["sites"]:
         for repetition in range(config["repetitions"]):
             order = models if repetition % 2 == 0 else list(reversed(models))
             for model in order:
                 initial = config.get("initial_configuration", {})
                 gated = sites in gated_sites
+                if version < 2:
+                    item = {
+                        "protocol": config["name"], "model": model, "sites": sites,
+                        "repetition": repetition,
+                        "conditional_on_equivalence": model in config.get("conditional_models", []),
+                        "threads": config["threads"], "warmup_steps": config["warmup_steps"],
+                        "measured_steps": config["measured_steps"],
+                        "thermo_output": config["thermo_output"]
+                    }
+                    item["id"] = "bench-" + _id(item)
+                    schedule.append(item)
+                    continue
+                execution = config["execution"]
+                integration = execution["integration"]
+                output = execution["output"]
+                seed = initial["velocity_seed_base"] + initial["velocity_seed_stride"] * repetition
                 item = {
                     "protocol": config["name"],
                     "model": model,
+                    "model_execution": config["model_execution"][model],
                     "sites": sites,
                     "repetition": repetition,
+                    "model_order_position": order.index(model),
                     "conditional_on_equivalence": model in config.get("conditional_models", []),
                     "equivalence_reference": config.get("equivalence_reference", {}).get(model),
+                    "conditional_on_implementation": config["model_execution"][model]["implementation_status"] != "ready",
                     "conditional_on_feasibility": gated,
                     "requires": list(gate.get("requires_job_ids", [])) if gated else [],
                     "required_dependency_status": gate.get("required_status") if gated else None,
                     "initial_configuration": {
-                        "source": initial.get("source"),
-                        "replication_factors": initial.get("replication_factors", {}).get(str(sites)),
-                        "shared_snapshot": initial.get("snapshot_shared_across_models_and_repetitions", False)
+                        "coordinate_source": initial["coordinate_source"],
+                        "coordinate_source_sha256": initial["coordinate_source_sha256"],
+                        "replication_factors": initial["replication_factors"][str(sites)],
+                        "reload_before_each_slot": initial["reload_before_each_slot"],
+                        "coordinate_policy": initial["coordinate_policy"],
+                        "velocity_distribution": initial["velocity_distribution"],
+                        "velocity_temperature_K": initial["velocity_temperature_K"],
+                        "remove_linear_momentum": initial["remove_linear_momentum"],
+                        "remove_angular_momentum": initial["remove_angular_momentum"],
+                        "velocity_seed": seed,
+                        "velocity_policy": initial["velocity_policy"]
                     },
-                    "threads": config["threads"],
+                    "execution": execution,
+                    "validity": config["validity"],
+                    "threads": execution["lammps"]["threads"],
                     "physical_core_affinity_required": config.get("physical_core_affinity_required", True),
-                    "warmup_steps": config["warmup_steps"],
-                    "measured_steps": config["measured_steps"],
-                    "thermo_output": config["thermo_output"],
-                    "trajectory_output": config.get("trajectory_output", False),
+                    "timestep_fs": integration["timestep_fs"],
+                    "warmup_steps": integration["preparation"]["steps"],
+                    "measured_steps": integration["measurement"]["steps"],
+                    "thermo_output": output["periodic_thermo"],
+                    "trajectory_output": output["trajectory"],
                     "record": config.get("record", [])
                 }
                 item["id"] = "bench-" + _id(item)

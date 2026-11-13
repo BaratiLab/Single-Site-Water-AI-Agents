@@ -24,9 +24,13 @@ them within the 2 ns ceiling; they must never be silently passed.
 
 The benchmark plan alternates model order across seven repetitions. An
 optimized alias is conditional and may enter timing only after energy, force,
-and virial equivalence. Bind one physical core, disable trajectory/thermo
+and virial equivalence and after its implementation status becomes `ready`.
+Each timing slot reloads the common coordinates, pairs its velocity seed across
+models, performs an untimed 3 ps NVT preparation at 298.15 K, then measures one
+uninterrupted 10 ps NVE call. Bind one physical core, disable trajectory/thermo
 output during measured steps, and record affinity, frequency, system load,
-neighbor statistics, memory, loop time, atom-steps/s, and ns/day. Every
+neighbor statistics, peak RSS, LAMMPS memory, loop time, atom-steps/s, and
+ns/day. Every
 32,768-site timing slot additionally requires the concrete frozen-c34 NVT
 feasibility job recorded in the convergence plan. Its `complete` status must be
 read from the run store; the presence of its planned job ID is not sufficient.

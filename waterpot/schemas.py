@@ -75,17 +75,54 @@ def validate_protocol(config: dict, expected_kind: str | None = None) -> dict:
         if feasibility.get("maximum_wall_seconds", 0) <= 0 or feasibility.get("maximum_memory_gib", 0) <= 0:
             raise ValueError("feasibility checks require positive wall-time and memory limits")
     elif kind == "benchmark":
-        required = {"sites", "initial_configuration", "repetitions", "interleaved", "threads", "warmup_steps", "measured_steps", "thermo_output", "equivalence_required"}
-        if config.get("protocol_version", 1) >= 2:
-            required.add("large_size_gate")
+        version = config.get("protocol_version", 1)
+        required = {"sites", "repetitions", "interleaved", "equivalence_required"}
+        if version >= 2:
+            required |= {"initial_configuration", "model_execution", "execution", "validity", "large_size_gate", "record"}
+        else:
+            required |= {"threads", "warmup_steps", "measured_steps", "thermo_output"}
         missing = required - config.keys()
         if missing:
             raise ValueError(f"benchmark protocol missing fields: {sorted(missing)}")
-        if config["threads"] != 1 or not config["interleaved"] or config["repetitions"] < 7:
+        threads = config["execution"]["lammps"]["threads"] if version >= 2 else config["threads"]
+        if threads != 1 or not config["interleaved"] or config["repetitions"] < 7:
             raise ValueError("matched benchmark requires one thread and at least seven interleaved repetitions")
-        if config.get("thermo_output") or config.get("trajectory_output", False):
+        if version < 2 and (config.get("thermo_output") or config.get("trajectory_output", False)):
             raise ValueError("benchmark output must be disabled during measured steps")
-        if config.get("protocol_version", 1) >= 2:
+        if version >= 2:
+            model_names = config["models"] + config.get("conditional_models", [])
+            if set(config["model_execution"]) != set(model_names):
+                raise ValueError("every benchmark model requires exactly one execution mapping")
+            if any(config["model_execution"][name].get("implementation_status") != "ready" for name in config["models"]):
+                raise ValueError("required benchmark models must have ready implementations")
+            initial = config["initial_configuration"]
+            if not SHA256.fullmatch(initial.get("coordinate_source_sha256", "")):
+                raise ValueError("benchmark coordinate source requires a SHA-256")
+            for sites in config["sites"]:
+                factors = initial["replication_factors"].get(str(sites))
+                if not factors or initial["source_sites"] * factors[0] * factors[1] * factors[2] != sites:
+                    raise ValueError(f"benchmark replication factors do not produce {sites} sites")
+            if initial.get("velocity_policy") != "same-seed-across-models-within-repetition":
+                raise ValueError("benchmark velocities must be paired across models")
+            execution = config["execution"]
+            lammps = execution["lammps"]
+            if lammps.get("ranks") != 1 or lammps.get("mpi") or lammps.get("openmp"):
+                raise ValueError("benchmark LAMMPS execution must be serial")
+            integration = execution["integration"]
+            preparation = integration["preparation"]
+            measurement = integration["measurement"]
+            if integration.get("timestep_fs", 0) <= 0:
+                raise ValueError("benchmark timestep must be positive")
+            if preparation.get("ensemble") != "nvt" or preparation.get("timed") or preparation.get("steps", 0) <= 0:
+                raise ValueError("benchmark preparation must be untimed NVT")
+            if measurement.get("ensemble") != "nve" or not measurement.get("timed") or measurement.get("steps", 0) <= 0:
+                raise ValueError("benchmark measurement must be timed NVE")
+            output = execution["output"]
+            if output.get("periodic_thermo") or output.get("trajectory") or output.get("restart"):
+                raise ValueError("benchmark output must be disabled during measured steps")
+            timing = execution["timing"]
+            if not timing.get("time_only_measured_run") or not timing.get("record_lammps_loop_time") or not timing.get("record_external_wall_time"):
+                raise ValueError("benchmark must record matched measured-run wall and loop times")
             gate = config["large_size_gate"]
             if not set(gate.get("sites", [])).issubset(set(config["sites"])):
                 raise ValueError("benchmark gate sites must be benchmark sizes")

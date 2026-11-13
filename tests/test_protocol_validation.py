@@ -53,8 +53,22 @@ def test_convergence_rejects_unbounded_feasibility_check():
 
 def test_benchmark_rejects_measured_output():
     config = protocol("benchmark-v2.json")
-    config["thermo_output"] = True
+    config["execution"]["output"]["periodic_thermo"] = True
     with pytest.raises(ValueError, match="output"):
+        validate_protocol(config, "benchmark")
+
+
+def test_benchmark_rejects_ambiguous_timed_ensemble():
+    config = protocol("benchmark-v2.json")
+    config["execution"]["integration"]["measurement"]["ensemble"] = "nvt"
+    with pytest.raises(ValueError, match="timed NVE"):
+        validate_protocol(config, "benchmark")
+
+
+def test_benchmark_rejects_unpaired_velocities():
+    config = protocol("benchmark-v2.json")
+    config["initial_configuration"]["velocity_policy"] = "independent-model-seeds"
+    with pytest.raises(ValueError, match="paired across models"):
         validate_protocol(config, "benchmark")
 
 
