@@ -1,0 +1,11 @@
+{
+  "Campaign-source-and-audit.zip": {
+    "outputs/cg_water/round6_engine/MECHANICS.json": "95308f2272bce7454a67d3785fc807da140461724256876ffdb35c1998eceefc",
+    "outputs/cg_water/round6_engine/FINALIST_MECHANICS_ADJUDICATION.json": "cda37cfdc68918afd45d55f828d2bb73941851ff93f04c74de0b4e1a25383903",
+    "outputs/cg_water/round6_engine/finalist_c34_NVE_TRACE.npz": "278c3e72aadc6fed94beae162cf627e4202b3f000570a98d05173a355b2134c4",
+    "outputs/cg_water/round6_engine/finalist_c34_MECHANICS.json": "b5d19c9b3e65099418a7aaa85e3ed4bd8481277db7cf66f91ac6920897ceb0a3",
+    "outputs/cg_water/round6_validation/eos/REPORT.json": "ea966ccd8b1aff3284efea1e757c0cab867395db06920ee7dee0cf87f41eb0c2",
+    "outputs/cg_water/round6_validation/ambient/REPORT.json": "4697037735c7c827e51496929c993f4604ce3b0dce9cdf807869229edd046283",
+    "outputs/cg_water/round6_benchmark/RESULTS.json": "ef0e90e06f4e6898a8593caad6400178c3b4b8ba234cb00a8b5bf59d1b8a0bae"
+  }
+}

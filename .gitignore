@@ -1,0 +1,13 @@
+build/
+dist/
+*.egg-info/
+*.so
+*.dylib
+__pycache__/
+.pytest_cache/
+.coverage
+.waterpot/
+artifacts/
+runs/
+restored/
+Campaign-data-*.zip
