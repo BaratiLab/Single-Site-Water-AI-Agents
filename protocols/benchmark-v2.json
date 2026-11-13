@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "protocol_version": 2,
+  "kind": "benchmark",
+  "name": "baseline-v0-one-core-v2",
+  "models": ["native-mw", "frozen-c34"],
+  "conditional_models": ["optimized-alias"],
+  "equivalence_reference": {
+    "optimized-alias": "frozen-c34"
+  },
+  "sites": [512, 4096, 32768],
+  "repetitions": 7,
+  "interleaved": true,
+  "threads": 1,
+  "physical_core_affinity_required": true,
+  "timestep_fs": 1.0,
+  "warmup_steps": 2000,
+  "measured_steps": 10000,
+  "thermo_output": false,
+  "trajectory_output": false,
+  "same_starting_configuration": true,
+  "initial_configuration": {
+    "source": "frozen_start512.data",
+    "source_sites": 512,
+    "replication_factors": {
+      "512": [1, 1, 1],
+      "4096": [2, 2, 2],
+      "32768": [4, 4, 4]
+    },
+    "per_size_snapshot_required": true,
+    "snapshot_shared_across_models_and_repetitions": true
+  },
+  "equivalence_required": ["energy", "force", "virial"],
+  "equivalence_tolerances": {
+    "energy_absolute_kJ_mol": 1e-10,
+    "force_max_absolute_kJ_mol_A": 1e-8,
+    "virial_max_absolute_kJ_mol": 1e-6
+  },
+  "record": [
+    "cpu_affinity",
+    "cpu_frequency",
+    "build_flags",
+    "system_load",
+    "wall_time",
+    "loop_time",
+    "atom_steps_per_second",
+    "ns_per_day",
+    "memory",
+    "neighbor_builds",
+    "dangerous_neighbor_builds"
+  ]
+}

@@ -121,11 +121,11 @@ def main(argv: list[str] | None = None) -> int:
         emit(result, args.output)
         return result["status"] != "passed"
     if args.group == "audit" and args.command in {"eos", "convergence"}:
-        default = root / "protocols" / ("eos-v1.json" if args.command == "eos" else "convergence-v1.json")
+        default = root / "protocols" / ("eos-v2.json" if args.command == "eos" else "convergence-v2.json")
         emit(plan_result(args.config or default, args.command), args.output)
         return 0
     if args.group == "benchmark":
-        emit(plan_result(args.config or root / "protocols/benchmark-v1.json", "benchmark"), args.output)
+        emit(plan_result(args.config or root / "protocols/benchmark-v2.json", "benchmark"), args.output)
         return 0
     if args.group == "analyze":
         store = Store(args.store or root / ".waterpot")

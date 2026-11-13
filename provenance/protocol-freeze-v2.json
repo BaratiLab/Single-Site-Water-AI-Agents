@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "freeze": "baseline-v0-stage0-v2",
+  "parent_commit": "0febdd94e0c20bfa9a79c479a9a9b731b514e5bc",
+  "protocols": {
+    "protocols/eos-v2.json": {
+      "sha256": "7e8331009fb87cff9deab811b74e3e553f201cd0c7f7c25578b244cebb6e32e1",
+      "job_count": 29,
+      "expanded_plan_sha256": "659659b9f46b60a396dae05bdf8b70f002aa6f1494f54250c94e8b7cdec4daea"
+    },
+    "protocols/convergence-v2.json": {
+      "sha256": "3d6844d95eb27a9db9fe8ac1474183b7a8dcd04a2acca86b4c7a0d3dc9f74baa",
+      "job_count": 68,
+      "expanded_plan_sha256": "8bc12d437deda7a5f61750b466e6922522d8fdbec2da1bf89933773784a9e22d"
+    },
+    "protocols/benchmark-v2.json": {
+      "sha256": "5d27e995ce895efcb2f021701e4e1bf4b6043a297c29b8d1a1f42458edc9db49",
+      "job_count": 63,
+      "expanded_plan_sha256": "58356d8fbd29a9ca637299e477c245dd746e4ad8f997a39937a214650dc0c390"
+    }
+  },
+  "execution_status": "not-run"
+}

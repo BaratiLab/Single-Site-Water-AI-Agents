@@ -30,5 +30,5 @@ finite-size-converged target, c34 should be retained as a historical result and
 the optimization baseline rejected in favor of native mW or another qualified
 model.
 
-The committed protocol files are executable run plans. No unperformed result
+The committed v2 protocol files are executable run plans. No unperformed result
 is represented here as measured evidence.

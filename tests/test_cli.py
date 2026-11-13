@@ -8,6 +8,9 @@ def test_cli_plans_and_report(tmp_path):
     eos = tmp_path / "eos.json"
     assert main(["audit", "eos", "--output", str(eos)]) == 0
     assert json.loads(eos.read_text())["job_count"] == 29
+    convergence = tmp_path / "convergence.json"
+    assert main(["audit", "convergence", "--output", str(convergence)]) == 0
+    assert json.loads(convergence.read_text())["job_count"] == 68
     benchmark = tmp_path / "benchmark.json"
     assert main(["benchmark", "cpu", "--output", str(benchmark)]) == 0
     assert json.loads(benchmark.read_text())["job_count"] == 63

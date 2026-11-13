@@ -5,14 +5,15 @@ python -m pip install -e .
 waterpot env doctor
 waterpot release verify
 waterpot audit mechanics
-waterpot audit eos protocols/eos-v1.json --output runs/eos-plan.json
-waterpot audit convergence protocols/convergence-v1.json --output runs/convergence-plan.json
-waterpot benchmark cpu protocols/benchmark-v1.json --output runs/benchmark-plan.json
+waterpot audit eos protocols/eos-v2.json --output runs/eos-plan.json
+waterpot audit convergence protocols/convergence-v2.json --output runs/convergence-plan.json
+waterpot benchmark cpu protocols/benchmark-v2.json --output runs/benchmark-plan.json
 waterpot analyze RUN_ID
 waterpot report baseline-v0
 ```
 
-Campaign commands currently produce deterministic, content-identifiable run
+The v2 protocols are the production definitions; v1 is retained only as audit
+history. Campaign commands currently produce deterministic, content-identifiable run
 plans. Simulation execution is deliberately separate: production work must use
 the pinned serial shared LAMMPS build and the Linux plugin, record the complete
 environment report, preflight expected output against the artifact cap, and
