@@ -44,10 +44,24 @@ def test_convergence_rejects_incorrect_replication_factor():
         validate_protocol(config, "convergence")
 
 
+def test_convergence_rejects_unbounded_feasibility_check():
+    config = protocol("convergence-v2.json")
+    config["feasibility"]["maximum_wall_seconds"] = 0
+    with pytest.raises(ValueError, match="wall-time and memory"):
+        validate_protocol(config, "convergence")
+
+
 def test_benchmark_rejects_measured_output():
     config = protocol("benchmark-v2.json")
     config["thermo_output"] = True
     with pytest.raises(ValueError, match="output"):
+        validate_protocol(config, "benchmark")
+
+
+def test_benchmark_rejects_nonconcrete_large_size_gate():
+    config = protocol("benchmark-v2.json")
+    config["large_size_gate"]["requires_job_ids"] = []
+    with pytest.raises(ValueError, match="concrete convergence"):
         validate_protocol(config, "benchmark")
 
 

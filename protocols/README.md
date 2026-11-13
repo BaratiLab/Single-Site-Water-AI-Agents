@@ -13,7 +13,9 @@ not identify the requested 295.15 K RDF or thermal expansion calculation.
 
 Plans are deterministic: identical protocol content yields identical job IDs,
 ordering, seeds, and dependencies. Physically identical convergence requests
-are deduplicated and carry multiple analysis purposes.
+are deduplicated and carry multiple analysis purposes. The 32,768-site
+benchmark slots explicitly require the frozen-c34 NVT feasibility job; changing
+that job therefore requires refreezing the benchmark dependency and hashes.
 
 No protocol file is evidence that a simulation ran. Execution status belongs
 in the provenance database and content-addressed artifact store.

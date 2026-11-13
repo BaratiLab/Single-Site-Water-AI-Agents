@@ -29,6 +29,8 @@ def test_convergence_includes_required_matrix_and_optional_large_size():
     production = [job for job in jobs if job["stage"] == "production"]
     assert len(feasibility) == 2
     assert len(production) == 66
+    assert all(job["maximum_wall_seconds"] == 1800 for job in feasibility)
+    assert all(job["maximum_memory_gib"] == 16.0 for job in feasibility)
     assert {job["sites"] for job in jobs} == {512, 4096, 32768}
     assert all(job["conditional"] and job["requires"] for job in production if job["sites"] == 32768)
     assert {job["timestep_fs"] for job in production} == {0.5, 1.0, 2.0}
@@ -50,7 +52,8 @@ def test_convergence_has_identifiable_response_and_rdf_conditions():
 
 
 def test_benchmark_is_seven_repetition_interleaved_schedule():
-    jobs = benchmark_plan(load("benchmark-v2.json"))
+    benchmark = load("benchmark-v2.json")
+    jobs = benchmark_plan(benchmark)
     assert len(jobs) == 3 * 7 * 3
     first = [job["model"] for job in jobs if job["sites"] == 512 and job["repetition"] == 0]
     second = [job["model"] for job in jobs if job["sites"] == 512 and job["repetition"] == 1]
@@ -58,3 +61,12 @@ def test_benchmark_is_seven_repetition_interleaved_schedule():
     assert all(job["conditional_on_equivalence"] for job in jobs if job["model"] == "optimized-alias")
     assert all(job["equivalence_reference"] == "frozen-c34" for job in jobs if job["model"] == "optimized-alias")
     assert all(not job["thermo_output"] and not job["trajectory_output"] for job in jobs)
+    feasibility = [
+        job for job in convergence_plan(load("convergence-v2.json"))
+        if job["stage"] == "feasibility" and job["ensemble"] == "nvt"
+    ]
+    assert len(feasibility) == 1
+    required = [feasibility[0]["id"]]
+    assert benchmark["large_size_gate"]["requires_job_ids"] == required
+    assert all(job["conditional_on_feasibility"] and job["requires"] == required for job in jobs if job["sites"] == 32768)
+    assert all(not job["conditional_on_feasibility"] and not job["requires"] for job in jobs if job["sites"] != 32768)

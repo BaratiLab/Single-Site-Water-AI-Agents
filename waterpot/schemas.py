@@ -71,8 +71,13 @@ def validate_protocol(config: dict, expected_kind: str | None = None) -> dict:
             raise ValueError("RDF protocol must cover 512 and 4096 sites at 295.15 K")
         if config["production_ps"] > config["maximum_production_ps"] or config["extension_chunk_ps"] <= 0:
             raise ValueError("invalid convergence production or extension duration")
+        feasibility = config["feasibility"]
+        if feasibility.get("maximum_wall_seconds", 0) <= 0 or feasibility.get("maximum_memory_gib", 0) <= 0:
+            raise ValueError("feasibility checks require positive wall-time and memory limits")
     elif kind == "benchmark":
         required = {"sites", "initial_configuration", "repetitions", "interleaved", "threads", "warmup_steps", "measured_steps", "thermo_output", "equivalence_required"}
+        if config.get("protocol_version", 1) >= 2:
+            required.add("large_size_gate")
         missing = required - config.keys()
         if missing:
             raise ValueError(f"benchmark protocol missing fields: {sorted(missing)}")
@@ -80,4 +85,13 @@ def validate_protocol(config: dict, expected_kind: str | None = None) -> dict:
             raise ValueError("matched benchmark requires one thread and at least seven interleaved repetitions")
         if config.get("thermo_output") or config.get("trajectory_output", False):
             raise ValueError("benchmark output must be disabled during measured steps")
+        if config.get("protocol_version", 1) >= 2:
+            gate = config["large_size_gate"]
+            if not set(gate.get("sites", [])).issubset(set(config["sites"])):
+                raise ValueError("benchmark gate sites must be benchmark sizes")
+            if gate.get("required_status") != "complete":
+                raise ValueError("benchmark feasibility dependency must complete")
+            dependency_ids = gate.get("requires_job_ids", [])
+            if not dependency_ids or any(not re.fullmatch(r"conv-feas-[0-9a-f]{16}", job_id) for job_id in dependency_ids):
+                raise ValueError("benchmark gate requires concrete convergence feasibility job IDs")
     return config

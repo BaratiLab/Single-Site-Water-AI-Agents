@@ -9,6 +9,14 @@
     "optimized-alias": "frozen-c34"
   },
   "sites": [512, 4096, 32768],
+  "large_size_gate": {
+    "sites": [32768],
+    "source_protocol": "baseline-v0-convergence-v2",
+    "required_ensemble": "nvt",
+    "required_model": "frozen-c34",
+    "required_status": "complete",
+    "requires_job_ids": ["conv-feas-94da0846fd3a95aa"]
+  },
   "repetitions": 7,
   "interleaved": true,
   "threads": 1,

@@ -42,11 +42,13 @@ Native mW and frozen c34 account for 42 required timing slots. The 21 optimized
 alias slots are conditional on equivalence to frozen c34, with explicit energy,
 force, and virial tolerances. One physical core, disabled measured-step output,
 identical starting configurations, and complete host/build/neighbor recording
-are mandatory.
+are mandatory. All 21 slots at 32,768 sites also depend on successful completion
+of the frozen-c34 NVT feasibility job. NVT is the relevant gate because the
+benchmark uses a fixed starting cell; c34 is the limiting serial implementation.
 
 ## Gate to Stage 1
 
 Stage 1 may implement rendering and execution only against v2 protocols. The
 runner must preserve job IDs, honor dependencies, distinguish feasibility from
-production, enforce the 25 GiB cap, and never interpret a planned job as a
-completed run.
+production, enforce feasibility wall-time and memory limits, enforce the 25 GiB
+cap, and never interpret a planned job as a completed run.

@@ -171,7 +171,10 @@ def convergence_plan(config: dict) -> list[dict]:
                 "timestep_fs": reference["timestep_fs"],
                 "thermostat_damping_fs": reference["thermostat_damping_fs"],
                 "barostat_damping_fs": reference["barostat_damping_fs"] if ensemble == "npt" else None,
-                "steps": config["feasibility"]["steps"], "replica": 0,
+                "steps": config["feasibility"]["steps"],
+                "maximum_wall_seconds": config["feasibility"]["maximum_wall_seconds"],
+                "maximum_memory_gib": config["feasibility"]["maximum_memory_gib"],
+                "replica": 0,
                 "seed": config["seed_base"] + len(jobs), "conditional": False
             }
             job["id"] = "conv-feas-" + _id(job)
@@ -206,12 +209,37 @@ def convergence_plan(config: dict) -> list[dict]:
 def benchmark_plan(config: dict) -> list[dict]:
     schedule = []
     models = config["models"] + config.get("conditional_models", [])
+    gate = config.get("large_size_gate", {})
+    gated_sites = set(gate.get("sites", []))
     for sites in config["sites"]:
         for repetition in range(config["repetitions"]):
             order = models if repetition % 2 == 0 else list(reversed(models))
             for model in order:
                 initial = config.get("initial_configuration", {})
-                item = {"protocol": config["name"], "model": model, "sites": sites, "repetition": repetition, "conditional_on_equivalence": model in config.get("conditional_models", []), "equivalence_reference": config.get("equivalence_reference", {}).get(model), "initial_configuration": {"source": initial.get("source"), "replication_factors": initial.get("replication_factors", {}).get(str(sites)), "shared_snapshot": initial.get("snapshot_shared_across_models_and_repetitions", False)}, "threads": config["threads"], "physical_core_affinity_required": config.get("physical_core_affinity_required", True), "warmup_steps": config["warmup_steps"], "measured_steps": config["measured_steps"], "thermo_output": config["thermo_output"], "trajectory_output": config.get("trajectory_output", False), "record": config.get("record", [])}
+                gated = sites in gated_sites
+                item = {
+                    "protocol": config["name"],
+                    "model": model,
+                    "sites": sites,
+                    "repetition": repetition,
+                    "conditional_on_equivalence": model in config.get("conditional_models", []),
+                    "equivalence_reference": config.get("equivalence_reference", {}).get(model),
+                    "conditional_on_feasibility": gated,
+                    "requires": list(gate.get("requires_job_ids", [])) if gated else [],
+                    "required_dependency_status": gate.get("required_status") if gated else None,
+                    "initial_configuration": {
+                        "source": initial.get("source"),
+                        "replication_factors": initial.get("replication_factors", {}).get(str(sites)),
+                        "shared_snapshot": initial.get("snapshot_shared_across_models_and_repetitions", False)
+                    },
+                    "threads": config["threads"],
+                    "physical_core_affinity_required": config.get("physical_core_affinity_required", True),
+                    "warmup_steps": config["warmup_steps"],
+                    "measured_steps": config["measured_steps"],
+                    "thermo_output": config["thermo_output"],
+                    "trajectory_output": config.get("trajectory_output", False),
+                    "record": config.get("record", [])
+                }
                 item["id"] = "bench-" + _id(item)
                 schedule.append(item)
     return schedule
