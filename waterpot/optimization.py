@@ -228,6 +228,10 @@ class OptimizationRegistry:
           candidate_id TEXT NOT NULL REFERENCES candidates(id), role TEXT NOT NULL,
           sha256 TEXT NOT NULL, bytes INTEGER NOT NULL, path TEXT NOT NULL,
           created_at TEXT NOT NULL, PRIMARY KEY(candidate_id,role));
+        CREATE TABLE IF NOT EXISTS evaluation_artifacts(
+          evaluation_id TEXT NOT NULL REFERENCES evaluations(id), role TEXT NOT NULL,
+          sha256 TEXT NOT NULL, bytes INTEGER NOT NULL, path TEXT NOT NULL,
+          created_at TEXT NOT NULL, PRIMARY KEY(evaluation_id,role));
         """)
         return db
 
@@ -273,6 +277,32 @@ class OptimizationRegistry:
             return [dict(row) for row in db.execute(
                 "SELECT role,sha256,bytes,path,created_at FROM candidate_artifacts WHERE candidate_id=? ORDER BY role",
                 (identifier,))]
+
+    def record_evaluation_artifact(self, evaluation_id: str, role: str,
+                                   artifact: Mapping[str, object]) -> None:
+        if role not in {"tier-0-evidence"}:
+            raise ValueError("unknown evaluation artifact role")
+        digest, size, path = artifact.get("sha256"), artifact.get("bytes"), artifact.get("path")
+        if not isinstance(digest, str) or len(digest) != 64 or not isinstance(size, int) or size < 0 or not isinstance(path, str):
+            raise ValueError("invalid evaluation artifact record")
+        with self.connect() as db:
+            if db.execute("SELECT 1 FROM evaluations WHERE id=?", (evaluation_id,)).fetchone() is None:
+                raise KeyError(evaluation_id)
+            existing = db.execute(
+                "SELECT sha256,bytes,path FROM evaluation_artifacts WHERE evaluation_id=? AND role=?",
+                (evaluation_id, role)).fetchone()
+            if existing and tuple(existing) != (digest, size, path):
+                raise RuntimeError("evaluation artifact roles are immutable")
+            db.execute("INSERT OR IGNORE INTO evaluation_artifacts VALUES (?,?,?,?,?,?)",
+                       (evaluation_id, role, digest, size, path, _now()))
+
+    def evaluation_artifacts(self, evaluation_id: str) -> list[dict]:
+        with self.connect() as db:
+            if db.execute("SELECT 1 FROM evaluations WHERE id=?", (evaluation_id,)).fetchone() is None:
+                raise KeyError(evaluation_id)
+            return [dict(row) for row in db.execute(
+                "SELECT role,sha256,bytes,path,created_at FROM evaluation_artifacts WHERE evaluation_id=? ORDER BY role",
+                (evaluation_id,))]
 
     def status(self, identifier: str) -> str:
         with self.connect() as db:

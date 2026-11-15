@@ -64,7 +64,7 @@ def persist_candidate_artifacts(candidate: Mapping[str, object], baseline_model:
                  "execution-profile": profile_artifact}
     for role, artifact in artifacts.items():
         registry.record_candidate_artifact(identifier, role, artifact)
-    return {"candidate_id": identifier, "execution_profile": profile,
+    return {"candidate_id": identifier, "model": materialized["model"], "execution_profile": profile,
             "artifacts": artifacts, "reused": all(item["reused"] for item in artifacts.values())}
 
 
