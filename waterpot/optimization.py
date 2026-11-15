@@ -224,6 +224,10 @@ class OptimizationRegistry:
         CREATE TABLE IF NOT EXISTS finalists(
           candidate_id TEXT PRIMARY KEY REFERENCES candidates(id), frozen_at TEXT NOT NULL,
           blind_opened_at TEXT);
+        CREATE TABLE IF NOT EXISTS candidate_artifacts(
+          candidate_id TEXT NOT NULL REFERENCES candidates(id), role TEXT NOT NULL,
+          sha256 TEXT NOT NULL, bytes INTEGER NOT NULL, path TEXT NOT NULL,
+          created_at TEXT NOT NULL, PRIMARY KEY(candidate_id,role));
         """)
         return db
 
@@ -246,6 +250,29 @@ class OptimizationRegistry:
         if row is None:
             raise KeyError(identifier)
         return json.loads(row[0])
+
+    def record_candidate_artifact(self, identifier: str, role: str, artifact: Mapping[str, object]) -> None:
+        self.candidate(identifier)
+        if role not in {"model-json", "parameter-file", "execution-profile"}:
+            raise ValueError("unknown candidate artifact role")
+        digest, size, path = artifact.get("sha256"), artifact.get("bytes"), artifact.get("path")
+        if not isinstance(digest, str) or len(digest) != 64 or not isinstance(size, int) or size < 0 or not isinstance(path, str):
+            raise ValueError("invalid candidate artifact record")
+        with self.connect() as db:
+            existing = db.execute(
+                "SELECT sha256,bytes,path FROM candidate_artifacts WHERE candidate_id=? AND role=?",
+                (identifier, role)).fetchone()
+            if existing and tuple(existing) != (digest, size, path):
+                raise RuntimeError("candidate artifact roles are immutable")
+            db.execute("INSERT OR IGNORE INTO candidate_artifacts VALUES (?,?,?,?,?,?)",
+                       (identifier, role, digest, size, path, _now()))
+
+    def candidate_artifacts(self, identifier: str) -> list[dict]:
+        self.candidate(identifier)
+        with self.connect() as db:
+            return [dict(row) for row in db.execute(
+                "SELECT role,sha256,bytes,path,created_at FROM candidate_artifacts WHERE candidate_id=? ORDER BY role",
+                (identifier,))]
 
     def status(self, identifier: str) -> str:
         with self.connect() as db:
