@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .campaigns import benchmark_plan, convergence_plan, eos_plan, load
 from .environment import doctor
+from .optimization import OptimizationRegistry, campaign_plan, content_hash, validate_barrier_report
 from .release import verify, verify_archive_members
 from .store import DEFAULT_CAP_BYTES, Store
 
@@ -103,6 +104,34 @@ def parser() -> argparse.ArgumentParser:
     add = store_sub.add_parser("add")
     add.add_argument("path", type=Path)
     add.add_argument("--store", type=Path)
+
+
+    optimize = sub.add_parser("optimize")
+    optimize_sub = optimize.add_subparsers(dest="command", required=True)
+    optimize_plan = optimize_sub.add_parser("plan")
+    optimize_plan.add_argument("--output")
+    optimize_plan.add_argument("--store", type=Path)
+    optimize_run = optimize_sub.add_parser("run")
+    optimize_run.add_argument("--phase", required=True,
+                              choices=["sensitivity", "coefficients", "symbolic", "development", "blind"])
+    optimize_run.add_argument("--store", type=Path)
+    optimize_review = optimize_sub.add_parser("review")
+    optimize_review.add_argument("checkpoint")
+    optimize_review.add_argument("--store", type=Path)
+    optimize_unlock = optimize_sub.add_parser("unlock-symbolic")
+    optimize_unlock.add_argument("report", type=Path)
+    optimize_unlock.add_argument("--sha256", required=True)
+    optimize_unlock.add_argument("--store", type=Path)
+    optimize_freeze = optimize_sub.add_parser("freeze-finalist")
+    optimize_freeze.add_argument("candidate")
+    optimize_freeze.add_argument("--sha256")
+    optimize_freeze.add_argument("--store", type=Path)
+    optimize_blind = optimize_sub.add_parser("open-blind")
+    optimize_blind.add_argument("approval")
+    optimize_blind.add_argument("--store", type=Path)
+    optimize_report = optimize_sub.add_parser("report")
+    optimize_report.add_argument("--output")
+    optimize_report.add_argument("--store", type=Path)
     return p
 
 
@@ -142,6 +171,66 @@ def main(argv: list[str] | None = None) -> int:
         else:
             emit(store.add_artifact(args.path))
         return 0
+    if args.group == "optimize":
+        registry = OptimizationRegistry(args.store or root / ".waterpot")
+        if args.command == "plan":
+            result = campaign_plan()
+            # Initialize the registry so a planned campaign can be resumed in place.
+            registry.connect().close()
+            emit(result, args.output)
+            return 0
+        if args.command == "run":
+            if args.phase == "symbolic" and registry.approval("symbolic-unlock") is None:
+                emit({"status": "blocked", "phase": args.phase,
+                      "reason": "symbolic-unlock approval is required"})
+                return 2
+            if args.phase == "blind" and registry.approval("blind-open") is None:
+                emit({"status": "blocked", "phase": args.phase,
+                      "reason": "blind-open approval is required"})
+                return 2
+            emit({"status": "controller-ready", "phase": args.phase,
+                  "execution": "evaluator-queue-only", "report": registry.report()})
+            return 0
+        if args.command == "review":
+            # Reviews expose content IDs only; raw blind data and shell/MD authority
+            # are intentionally absent from the request.
+            request = {
+                "task_kind": "tier_b_checkpoint_review", "checkpoint_id": args.checkpoint,
+                "roles": ["thermodynamics-analyst", "structural-analyst", "numerical-safety-critic"],
+                "required_output_schema": {
+                    "findings": [], "hypotheses": [], "falsifying_tests": [],
+                    "recommended_action": "continue|refine|audit|stop", "evidence_ids": []},
+                "prohibitions": ["no target or tolerance changes", "no blind data",
+                                  "no promotion authority", "no simulation authority"],
+            }
+            request["request_sha256"] = content_hash(request)
+            emit({"status": "review-requested", "request": request})
+            return 0
+        if args.command == "unlock-symbolic":
+            if not args.report.is_file():
+                raise ValueError("coefficient-barrier report does not exist")
+            actual = __import__("hashlib").sha256(args.report.read_bytes()).hexdigest()
+            if actual != args.sha256:
+                raise ValueError("coefficient-barrier report SHA-256 does not match --sha256")
+            barrier = validate_barrier_report(json.loads(args.report.read_text()))
+            registry.approve("symbolic-unlock", actual,
+                             {"report": str(args.report.resolve()), "barrier": barrier})
+            emit({"status": "approved", "gate": "symbolic-unlock", "evidence_sha256": actual})
+            return 0
+        if args.command == "freeze-finalist":
+            evidence = args.sha256 or args.candidate
+            registry.freeze_finalist(args.candidate, evidence)
+            emit({"status": "frozen", "candidate_id": args.candidate,
+                  "evidence_sha256": evidence})
+            return 0
+        if args.command == "open-blind":
+            finalist = registry.open_blind(args.approval)
+            emit({"status": "opened", "candidate_id": finalist,
+                  "approval_sha256": args.approval, "retuning": "prohibited"})
+            return 0
+        if args.command == "report":
+            emit(registry.report(), args.output)
+            return 0
     if args.group == "report":
         report_path = root / "reports/baseline-v0.md"
         if args.output:
