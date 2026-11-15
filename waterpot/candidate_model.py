@@ -1,0 +1,159 @@
+"""Deterministic c35 candidate materialization for the existing cg/joint plugin."""
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import math
+from pathlib import Path
+from typing import Callable, Mapping
+
+from .optimization import canonical_candidate, canonical_json
+
+
+ROOT = Path(__file__).resolve().parents[1]
+MODE_SPEC_PATH = ROOT / "protocols/c35-radial-modes-v1.json"
+RADIAL_NAMES = ("radial_core", "radial_first_shell", "radial_shell_balance", "radial_tail")
+
+
+def load_mode_spec(path: Path = MODE_SPEC_PATH) -> dict:
+    spec = json.loads(Path(path).read_text())
+    if spec.get("kind") != "c35-radial-mode-specification" or spec.get("basis") != "piecewise-cubic-smoothstep":
+        raise ValueError("unsupported radial-mode specification")
+    if set(spec.get("modes", {})) != set(RADIAL_NAMES):
+        raise ValueError("radial-mode specification has the wrong mode set")
+    return spec
+
+
+def _smooth_lobe(knots: list[float], lobe: Mapping[str, object]) -> Callable[[float], tuple[float, float]]:
+    left, peak, right = (knots[int(lobe[key])] for key in ("left_knot", "peak_knot", "right_knot"))
+    sign = float(lobe["sign"])
+    if not left < peak < right or abs(sign) != 1.0:
+        raise ValueError("radial lobe requires ordered knots and sign +/-1")
+
+    def value_derivative(radius: float) -> tuple[float, float]:
+        if radius <= left or radius >= right:
+            return 0.0, 0.0
+        if radius <= peak:
+            width, t = peak - left, (radius - left) / (peak - left)
+            return sign * (3 * t * t - 2 * t * t * t), sign * (6 * t - 6 * t * t) / width
+        width, t = right - peak, (right - radius) / (right - peak)
+        return sign * (3 * t * t - 2 * t * t * t), -sign * (6 * t - 6 * t * t) / width
+
+    return value_derivative
+
+
+def radial_mode_functions(knots: list[float], spec: Mapping[str, object] | None = None) -> dict[str, Callable[[float], tuple[float, float]]]:
+    spec = dict(spec or load_mode_spec())
+    result = {}
+    for name in RADIAL_NAMES:
+        lobes = [_smooth_lobe(knots, item) for item in spec["modes"][name]["lobes"]]
+
+        def combined(radius: float, lobes=lobes) -> tuple[float, float]:
+            values = [function(radius) for function in lobes]
+            return sum(item[0] for item in values), sum(item[1] for item in values)
+
+        result[name] = combined
+    return result
+
+
+def _hermite_coefficients(left: float, right: float, y0: float, d0: float,
+                          y1: float, d1: float) -> list[float]:
+    """Descending cubic coefficients in z=r-left."""
+    width = right - left
+    cubic = (2 * y0 - 2 * y1 + width * (d0 + d1)) / width**3
+    quadratic = (-3 * y0 + 3 * y1 - width * (2 * d0 + d1)) / width**2
+    return [cubic, quadratic, d0, y0]
+
+
+def radial_mode_coefficients(knots: list[float], spec: Mapping[str, object] | None = None) -> dict[str, list[list[float]]]:
+    functions = radial_mode_functions(knots, spec)
+    result = {}
+    for name, function in functions.items():
+        segments = []
+        for left, right in zip(knots, knots[1:]):
+            y0, d0 = function(left)
+            y1, d1 = function(right)
+            segments.append(_hermite_coefficients(left, right, y0, d0, y1, d1))
+        result[name] = segments
+    return result
+
+
+def _baseline_segments(model: Mapping[str, object]) -> list[list[float]]:
+    columns = model["pair_coefficients_descending"]
+    if len(columns) != 4 or len({len(column) for column in columns}) != 1:
+        raise ValueError("baseline radial coefficients must have four equal columns")
+    return [[float(columns[degree][segment]) for degree in range(4)] for segment in range(len(columns[0]))]
+
+
+def materialize_candidate(candidate: Mapping[str, object], baseline: Mapping[str, object],
+                          *, mode_spec: Mapping[str, object] | None = None) -> dict:
+    """Create model JSON and plugin parameter bytes without writing mutable files."""
+    validated = canonical_candidate(candidate, phase=str(candidate.get("phase", "coefficients")))
+    values = validated["coefficients"]
+    model = copy.deepcopy(dict(baseline))
+    knots = [float(value) for value in model["pair_knots_A"]]
+    segments = _baseline_segments(model)
+    resolved_spec = dict(mode_spec or load_mode_spec())
+    corrections = radial_mode_coefficients(knots, resolved_spec)
+    for name in RADIAL_NAMES:
+        amplitude = float(values.get(name, 0.0))
+        for segment, delta in zip(segments, corrections[name]):
+            for degree in range(4):
+                segment[degree] += amplitude * delta[degree]
+    model["pair_coefficients_descending"] = [
+        [segments[segment][degree] for segment in range(len(segments))] for degree in range(4)
+    ]
+
+    embedding = model["embedding"]
+    undercoordination = model["undercoordination"]
+    angular_poly = model["angular_polynomial"]
+    for name in ("K1", "K2", "h4", "n0", "rd"):
+        if name in values:
+            embedding[name] = float(values[name])
+    if "A4" in values:
+        undercoordination["A4"] = float(values["A4"])
+    if "l0" in values:
+        angular_poly["l0"] = float(values["l0"])
+    angular_scale = float(values.get("angular_scale", 1.0))
+    q_factor = angular_scale ** 0.25
+    model["angular_weight"]["coefficients_ascending"] = [
+        float(value) * q_factor for value in model["angular_weight"]["coefficients_ascending"]
+    ]
+    model["c35_materialization"] = {
+        "candidate_id": hashlib.sha256(canonical_json(validated)).hexdigest(),
+        "mode_spec": resolved_spec.get("name"),
+        "mode_spec_sha256": hashlib.sha256(canonical_json(resolved_spec)).hexdigest(),
+        "radial_amplitudes_kJ_mol": {name: float(values.get(name, 0.0)) for name in RADIAL_NAMES},
+        "angular_scale": angular_scale,
+    }
+    model_bytes = canonical_json(model) + b"\n"
+    parameter_bytes = serialize_parameter_file(model)
+    return {
+        "candidate_id": model["c35_materialization"]["candidate_id"],
+        "model": model, "model_bytes": model_bytes, "parameter_bytes": parameter_bytes,
+        "model_sha256": hashlib.sha256(model_bytes).hexdigest(),
+        "parameter_sha256": hashlib.sha256(parameter_bytes).hexdigest(),
+    }
+
+
+def _numbers(values) -> str:
+    return " ".join(format(float(value), ".17g") for value in values)
+
+
+def serialize_parameter_file(model: Mapping[str, object]) -> bytes:
+    """Serialize exactly the token grammar consumed by cg_moment.cpp::coeff."""
+    knots = model["pair_knots_A"]
+    segments = _baseline_segments(model)
+    embedding, under = model["embedding"], model["undercoordination"]
+    coord, angular = model["angular_coordination"], model["angular_polynomial"]
+    q = model["angular_weight"]["coefficients_ascending"]
+    lines = [
+        f"{len(knots)} {format(float(model['lambda_kJ_mol']), '.17g')} {format(float(model['angular_cutoff_A']), '.17g')}",
+        _numbers(knots), _numbers(value for segment in segments for value in segment),
+        _numbers([embedding["K2"], embedding["K1"], embedding["n0"], embedding["rd"]]),
+        _numbers([under["A3"], under["A4"], under["nstar"], coord["b"], coord["nref"]]),
+        f"{len(q) - 1} {_numbers(q)}",
+        f"1 {_numbers([angular['l0'], angular['l1'], angular['l2'], angular['nref'], embedding['h3'], embedding['h4']])}",
+    ]
+    return ("\n".join(lines) + "\n").encode()
