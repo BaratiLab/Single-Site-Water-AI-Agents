@@ -3,7 +3,8 @@ from pathlib import Path
 
 from waterpot.numerical_optimizer import OptimizerCampaign
 from waterpot.optimization import OptimizationRegistry, SearchController, TIER_0_CHECKS
-from waterpot.optimizer_supervisor import InitialPopulationSupervisor
+from waterpot.optimizer_supervisor import (DifferentialEvolutionGenerationSupervisor,
+                                           InitialPopulationSupervisor)
 from waterpot.store import Store
 
 from test_numerical_optimizer import campaign_setup
@@ -70,3 +71,20 @@ def test_phase_filtered_claim_does_not_take_sensitivity_work(tmp_path):
     with registry.connect() as db:
         assert db.execute("SELECT status FROM evaluations WHERE candidate_id=? AND tier='0'",
                           (sensitivity,)).fetchone()[0] == "queued"
+
+
+def test_generation_supervisor_stops_before_next_generation(tmp_path):
+    registry, _, _, campaign = campaign_setup(tmp_path)
+    store = Store(tmp_path / "store")
+    common = {"root": Path(__file__).parents[1], "campaign_id": campaign.id,
+              "baseline": {}, "maximum_workers": 4, "worker_factory": MockWorker}
+    InitialPopulationSupervisor(registry, store, **common).run(maximum_cycles=100)
+    result = DifferentialEvolutionGenerationSupervisor(
+        registry, store, target_generation=1, **common).run(maximum_cycles=100)
+    assert result["status"] == "de-generation-1-complete"
+    state = campaign.state()
+    assert all(search["generation"] == 1 and search["trials"] is None
+               for search in state["searches"])
+    assert len(state["generation_history"]) == 3
+    assert not any(item["context"].get("generation") == 2
+                   for search in state["searches"] for item in search["population"])

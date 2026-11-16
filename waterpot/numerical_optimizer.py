@@ -252,7 +252,8 @@ def create_optimizer_state(freeze: Mapping[str, object], *,
     return state
 
 
-def _advance_de(state: dict, protocol: Mapping[str, object]) -> None:
+def _advance_de(state: dict, protocol: Mapping[str, object], *,
+                maximum_generation: int | None = None) -> None:
     de = protocol["differential_evolution"]
     for search in state["searches"]:
         for entry in search["population"]:
@@ -263,6 +264,8 @@ def _advance_de(state: dict, protocol: Mapping[str, object]) -> None:
             continue
         if search["trials"] is None:
             if not all(item["status"] == "complete" for item in search["population"]):
+                continue
+            if maximum_generation is not None and search["generation"] >= maximum_generation:
                 continue
             if search["generation"] >= de["maximum_generations"]:
                 search["complete"] = True
@@ -379,12 +382,13 @@ def _advance_nm(state: dict, protocol: Mapping[str, object]) -> None:
         nm["stage"], nm["pending"], nm["reflection_entry"] = "simplex", [], None
 
 
-def advance_optimizer(state: dict, *, protocol: Mapping[str, object] | None = None) -> None:
+def advance_optimizer(state: dict, *, protocol: Mapping[str, object] | None = None,
+                      maximum_de_generation: int | None = None) -> None:
     p = dict(protocol or load_optimizer_protocol())
     while True:
         before = canonical_json(state)
         if state["phase"] == "de":
-            _advance_de(state, p)
+            _advance_de(state, p, maximum_generation=maximum_de_generation)
         elif state["phase"] == "nelder-mead":
             _advance_nm(state, p)
         if canonical_json(state) == before or state["phase"] == "complete":
@@ -392,11 +396,12 @@ def advance_optimizer(state: dict, *, protocol: Mapping[str, object] | None = No
 
 
 def ask_optimizer(state: dict, maximum: int = 4, *,
-                  protocol: Mapping[str, object] | None = None) -> list[dict]:
+                  protocol: Mapping[str, object] | None = None,
+                  maximum_de_generation: int | None = None) -> list[dict]:
     p = dict(protocol or load_optimizer_protocol())
     if maximum < 1 or maximum > p["execution"]["maximum_concurrent_candidates"]:
         raise ValueError("optimizer ask exceeds frozen concurrency")
-    advance_optimizer(state, protocol=p)
+    advance_optimizer(state, protocol=p, maximum_de_generation=maximum_de_generation)
     outstanding = sum(entry["status"] == "asked" for entry in _all_entries(state))
     available = max(0, maximum - outstanding)
     proposals = []
@@ -758,7 +763,10 @@ class OptimizerCampaign:
         state["promoted_generations"].sort()
         return promoted
 
-    def step(self, controller: SearchController, *, stop_after_initial_population: bool = False) -> dict:
+    def step(self, controller: SearchController, *, stop_after_initial_population: bool = False,
+             stop_after_de_generation: int | None = None) -> dict:
+        if stop_after_de_generation is not None and stop_after_de_generation < 1:
+            raise ValueError("DE generation checkpoint must be positive")
         self.reconcile_baseline_bindings()
         row, state = self._row(), self.state()
         if row["status"] != "active":
@@ -780,7 +788,7 @@ class OptimizerCampaign:
                 return {"campaign_id": self.id, "status": "initial-population-complete",
                         "phase": state["phase"], "submitted": [],
                         "completed_tokens": completed, "promotions": [], "outstanding": 0}
-        advance_optimizer(state)
+        advance_optimizer(state, maximum_de_generation=stop_after_de_generation)
         promotions = self._promote_ready_generations(state, controller)
         sentinel = self._sentinel_gate(state, controller)
         if sentinel and sentinel["status"] == "audit-required":
@@ -793,7 +801,22 @@ class OptimizerCampaign:
                            {"tokens": completed, "promotions": promotions})
             return {"campaign_id": self.id, "status": "waiting-sentinel", "phase": state["phase"],
                     "submitted": [], "sentinel": sentinel}
-        proposals = ask_optimizer(state, load_optimizer_protocol()["execution"]["maximum_concurrent_candidates"])
+        generation_checkpoint = (stop_after_de_generation is not None
+                                 and all(search["generation"] >= stop_after_de_generation
+                                         and search["trials"] is None
+                                         for search in state["searches"]))
+        if generation_checkpoint:
+            if content_hash(state) != before:
+                self._save(state, "active", "de-generation-complete",
+                           {"generation": stop_after_de_generation,
+                            "completed_tokens": completed, "promotions": promotions})
+            return {"campaign_id": self.id,
+                    "status": f"de-generation-{stop_after_de_generation}-complete",
+                    "phase": state["phase"], "submitted": [],
+                    "completed_tokens": completed, "promotions": promotions, "outstanding": 0}
+        proposals = ask_optimizer(
+            state, load_optimizer_protocol()["execution"]["maximum_concurrent_candidates"],
+            maximum_de_generation=stop_after_de_generation)
         submitted = []
         for proposal in proposals:
             generation = int(proposal["context"].get("generation", 0))

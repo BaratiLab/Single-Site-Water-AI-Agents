@@ -91,3 +91,34 @@ class InitialPopulationSupervisor:
                 return self._run_locked(maximum_cycles)
             finally:
                 fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+
+
+class DifferentialEvolutionGenerationSupervisor(InitialPopulationSupervisor):
+    """Run through one requested DE generation and stop before the next."""
+    def __init__(self, *args, target_generation: int, **kwargs):
+        if target_generation < 1:
+            raise ValueError("target_generation must be positive")
+        super().__init__(*args, **kwargs)
+        self.target_generation = target_generation
+
+    def _run_locked(self, maximum_cycles: int) -> dict:
+        campaign = OptimizerCampaign(self.registry, self.campaign_id)
+        checkpoint = f"de-generation-{self.target_generation}-complete"
+        for cycle in range(1, maximum_cycles + 1):
+            if self.store.usage_bytes() > self.store.cap_bytes:
+                raise RuntimeError("artifact cap exceeded before supervisor cycle")
+            transition = campaign.step(
+                self.controller, stop_after_de_generation=self.target_generation)
+            if transition["status"] == checkpoint:
+                return {"status": checkpoint, "cycles": cycle,
+                        "campaign_id": self.campaign_id, "progress": self.progress(),
+                        "promotions": transition.get("promotions", [])}
+            if transition["status"] in {"audit-required", "complete"}:
+                return {"status": transition["status"], "cycles": cycle,
+                        "campaign_id": self.campaign_id, "transition": transition,
+                        "progress": self.progress()}
+            tier_0 = self._drain_one_wave("0", cycle)
+            tier_a = self._drain_one_wave("A", cycle)
+            if not transition.get("submitted") and not tier_0 and not tier_a:
+                raise RuntimeError("supervisor made no progress before the DE generation checkpoint")
+        raise RuntimeError("supervisor maximum cycle count reached")

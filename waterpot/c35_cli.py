@@ -10,7 +10,8 @@ from .optimization import OptimizationRegistry, SearchController
 from .optimization_launch import (OptimizationEvaluatorWorker, calibrate_c34_tier_a,
                                   calibrated_baseline, end_to_end_mock_dry_run,
                                   launch_preflight)
-from .optimizer_supervisor import InitialPopulationSupervisor
+from .optimizer_supervisor import (DifferentialEvolutionGenerationSupervisor,
+                                   InitialPopulationSupervisor)
 from .sensitivity_workflow import SensitivityCoefficientWorkflow
 from .store import Store, sha256_file
 
@@ -55,7 +56,9 @@ def parser() -> argparse.ArgumentParser:
     sensitivity_continue.add_argument("--output", type=Path)
     supervise = sub.add_parser("optimizer-supervise")
     supervise.add_argument("campaign")
-    supervise.add_argument("--until", choices=["initial-population"], default="initial-population")
+    supervise.add_argument("--until", choices=["initial-population", "de-generation"],
+                           default="initial-population")
+    supervise.add_argument("--generation", type=int)
     supervise.add_argument("--max-workers", type=int, default=4)
     supervise.add_argument("--maximum-cycles", type=int, default=1000)
     supervise.add_argument("--output", type=Path)
@@ -125,12 +128,21 @@ def main(argv: list[str] | None = None) -> int:
         if baseline is None:
             _emit({"status": "blocked", "reason": "run calibrate-c34 first"}, args.output)
             return 2
-        supervisor = InitialPopulationSupervisor(
-            registry, store, root=root, campaign_id=args.campaign,
-            baseline=baseline, maximum_workers=args.max_workers)
+        common = {"root": root, "campaign_id": args.campaign,
+                  "baseline": baseline, "maximum_workers": args.max_workers}
+        if args.until == "de-generation":
+            if args.generation is None:
+                _emit({"status": "blocked", "reason": "--generation is required"}, args.output)
+                return 2
+            supervisor = DifferentialEvolutionGenerationSupervisor(
+                registry, store, target_generation=args.generation, **common)
+        else:
+            supervisor = InitialPopulationSupervisor(registry, store, **common)
         result = supervisor.run(maximum_cycles=args.maximum_cycles)
         _emit(result, args.output)
-        return result["status"] != "initial-population-complete"
+        expected = ("initial-population-complete" if args.until == "initial-population"
+                    else f"de-generation-{args.generation}-complete")
+        return result["status"] != expected
     baseline = calibrated_baseline(registry)
     _emit({"status": "initialized", "controller": registry.report(),
            "c34_tier_a_baseline": baseline is not None,
