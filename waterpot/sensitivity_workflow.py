@@ -12,7 +12,7 @@ from typing import Mapping
 import numpy as np
 
 from .eos import fit
-from .numerical_optimizer import (OptimizerCampaign, freeze_sensitivity,
+from .numerical_optimizer import (OptimizerCampaign, PROPERTY_KEYS, freeze_sensitivity,
                                   sensitivity_design)
 from .optimization import (OptimizationRegistry, SearchController, canonical_json,
                            content_hash, verify_signed_metric)
@@ -24,6 +24,9 @@ from .tier_a import (LammpsTierARunner, _isolated_energy, _structure, _summarize
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL_PATH = ROOT / "protocols/c35-sensitivity-v1.json"
 GAS_CONSTANT_KJ_MOL_K = 0.008314462618
+ACCURACY_GATE_FAILURES = {"central_pressure_abs_error_bar",
+                          "pressure_screen_relative_to_c34",
+                          "cohesion_relative_error", "rdf_rmse"}
 
 
 def load_sensitivity_protocol(path: Path = PROTOCOL_PATH) -> dict:
@@ -147,6 +150,44 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+def _usable_sensitivity_record(status: str, signed: Mapping[str, object]) -> tuple[bool, list[str]]:
+    """Separate candidate eligibility from safe use as derivative evidence."""
+    if status not in {"passed", "rejected"}:
+        return False, [f"terminal-status:{status}"]
+    metrics = signed.get("metrics", {})
+    values = metrics.get("values", {})
+    failures = metrics.get("failures", [])
+    if not isinstance(values, Mapping) or not isinstance(failures, list):
+        return False, ["malformed-tier-a-record"]
+    reasons = []
+    if status == "rejected" and (not failures or any(item not in ACCURACY_GATE_FAILURES for item in failures)):
+        reasons.append("non-accuracy-tier-a-rejection")
+    if status == "passed" and failures:
+        reasons.append("passed-record-has-gate-failures")
+    safety_values = (("nve_range_kj_mol_bead", values.get("nve_range_kj_mol_bead"), "max", 0.002),
+                     ("minimum_pair_distance_A", values.get("minimum_pair_distance_A"), "min", 1.5),
+                     ("temperature_K", values.get("temperature_K"), "range", (100.0, 700.0)))
+    for name, value, rule, limit in safety_values:
+        if not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+            reasons.append(f"{name}:missing-or-nonfinite")
+        elif rule == "max" and float(value) > limit:
+            reasons.append(name)
+        elif rule == "min" and float(value) < limit:
+            reasons.append(name)
+        elif rule == "range" and not limit[0] <= float(value) <= limit[1]:
+            reasons.append(name)
+    if values.get("safety_failure") is not False:
+        reasons.append("safety_failure")
+    if values.get("dangerous_neighbor_build") is not False:
+        reasons.append("dangerous_neighbor_build")
+    sensitivity = metrics.get("supplemental", {}).get("sensitivity", {})
+    if (not isinstance(sensitivity, Mapping) or set(sensitivity) != set(PROPERTY_KEYS)
+            or not all(isinstance(value, (int, float)) and math.isfinite(float(value))
+                       for value in sensitivity.values())):
+        reasons.append("incomplete-or-nonfinite-sensitivity-vector")
+    return not reasons, reasons
+
+
 class SensitivityCoefficientWorkflow:
     """One durable workflow connecting sensitivity to a paused or automatic coefficient campaign."""
     def __init__(self, registry: OptimizationRegistry, workflow_id: str):
@@ -230,7 +271,7 @@ class SensitivityCoefficientWorkflow:
             if row["status"] == "sensitivity-complete-paused":
                 result["requires_explicit_continue"] = True
             return result
-        measurements, waiting, failures = {}, [], []
+        measurements, waiting, failures, evidence_records = {}, [], [], []
         with self.registry.connect() as db:
             for item in manifest["items"]:
                 tier_0 = db.execute(
@@ -249,13 +290,18 @@ class SensitivityCoefficientWorkflow:
                 if evaluation is None or evaluation["status"] == "queued":
                     waiting.append(item["candidate_id"])
                     continue
-                if evaluation["status"] != "passed":
+                if not evaluation["record_json"]:
                     failures.append({"candidate_id": item["candidate_id"],
-                                     "tier": "A", "status": evaluation["status"]})
+                                     "tier": "A", "status": "missing-record"})
                     continue
                 signed = json.loads(evaluation["record_json"])
                 if not verify_signed_metric(signed):
                     failures.append({"candidate_id": item["candidate_id"], "status": "invalid-signature"})
+                    continue
+                usable, reasons = _usable_sensitivity_record(evaluation["status"], signed)
+                if not usable:
+                    failures.append({"candidate_id": item["candidate_id"], "tier": "A",
+                                     "status": evaluation["status"], "reasons": reasons})
                     continue
                 supplemental = signed.get("metrics", {}).get("supplemental", {})
                 design = supplemental.get("design", {})
@@ -265,12 +311,19 @@ class SensitivityCoefficientWorkflow:
                 measurements.setdefault(item["direction"], {"delta": item["delta"]})[item["sign"]] = {
                     "match_id": item["match_id"], "seeds_sha256": item["seeds_sha256"],
                     "metrics": supplemental.get("sensitivity", {})}
+                evidence_records.append({"candidate_id": item["candidate_id"],
+                                         "evaluation_status": evaluation["status"],
+                                         "gate_failures": signed["metrics"]["failures"]})
         if failures:
             self._set_status("audit-required", "sensitivity-failure", {"failures": failures})
             return {"workflow_id": self.id, "status": "audit-required", "failures": failures}
         if waiting:
             return {"workflow_id": self.id, "status": "sensitivity-running", "waiting": len(waiting)}
         freeze = freeze_sensitivity(measurements)
+        freeze["candidate_evidence"] = sorted(evidence_records, key=lambda item: item["candidate_id"])
+        freeze.pop("freeze_sha256")
+        freeze["freeze_sha256"] = content_hash(freeze)
+        accuracy_rejections = sum(item["evaluation_status"] == "rejected" for item in evidence_records)
         status = "sensitivity-complete-paused" if row["handoff"] == "pause" else "sensitivity-complete"
         with self.registry.connect() as db:
             db.execute("UPDATE optimization_workflows SET freeze_json=?,status=?,updated_at=? WHERE id=?",
@@ -278,10 +331,12 @@ class SensitivityCoefficientWorkflow:
             db.execute("INSERT INTO optimization_workflow_events(workflow_id,kind,payload_json,created_at) "
                        "VALUES (?,?,?,?)", (self.id, "sensitivity-frozen",
                                             canonical_json({"freeze_sha256": freeze["freeze_sha256"],
-                                                            "active_directions": freeze["active_directions"]}).decode(), _now()))
+                                                            "active_directions": freeze["active_directions"],
+                                                            "accuracy_rejections": accuracy_rejections}).decode(), _now()))
         if row["handoff"] == "continue":
             return self.continue_coefficients()
         return {"workflow_id": self.id, "status": status, "freeze": freeze,
+                "accuracy_rejections_used": accuracy_rejections,
                 "requires_explicit_continue": True}
 
     def _set_status(self, status: str, kind: str, payload: Mapping[str, object]) -> None:

@@ -37,7 +37,7 @@ def setup_registry(tmp_path):
     return registry, controller, sentinel_id
 
 
-def complete_sensitivity(registry, controller, workflow):
+def complete_sensitivity(registry, controller, workflow, metric_overrides=None):
     manifest = workflow.manifest()
     for direction_index, item in enumerate(manifest["items"]):
         with registry.connect() as db:
@@ -53,7 +53,9 @@ def complete_sensitivity(registry, controller, workflow):
         values = {name: sign * item["delta"] * (direction_index // 2 + property_index + 1)
                   for property_index, name in enumerate(PROPERTY_KEYS)}
         design = {key: item[key] for key in ("direction", "sign", "delta", "match_id", "seeds_sha256")}
-        controller.record_tier_a(tier_a["id"], tier_a_metrics(), used_ps=155,
+        metrics = tier_a_metrics()
+        metrics.update(metric_overrides or {})
+        controller.record_tier_a(tier_a["id"], metrics, used_ps=155,
                                  evaluator="mock-sensitivity",
                                  supplemental={"sensitivity": values, "design": design})
 
@@ -158,6 +160,37 @@ def test_tier_0_rejection_stops_instead_of_waiting_forever(tmp_path):
     assert result["status"] == "audit-required"
     assert result["failures"] == [{"candidate_id": first["candidate_id"],
                                    "tier": "0", "status": "rejected"}]
+
+
+def test_accuracy_rejected_candidates_remain_rejected_but_freeze_evidence(tmp_path):
+    registry, controller, sentinel_id = setup_registry(tmp_path)
+    workflow = SensitivityCoefficientWorkflow.create(
+        registry, controller, configuration_sha256="f" * 64,
+        sentinel_candidate_id=sentinel_id, sentinel_reference=tier_a_metrics(), handoff="pause")
+    complete_sensitivity(registry, controller, workflow,
+                         {"central_pressure_abs_error_bar": 100.0})
+    result = workflow.advance()
+    assert result["status"] == "sensitivity-complete-paused"
+    assert result["accuracy_rejections_used"] == 24
+    assert all(item["evaluation_status"] == "rejected"
+               for item in result["freeze"]["candidate_evidence"])
+    with registry.connect() as db:
+        rejected = db.execute(
+            "SELECT COUNT(*) FROM evaluations WHERE tier='A' AND phase='sensitivity' AND status='rejected'"
+        ).fetchone()[0]
+    assert rejected == 24
+
+
+def test_safety_rejected_candidate_blocks_sensitivity_freeze(tmp_path):
+    registry, controller, sentinel_id = setup_registry(tmp_path)
+    workflow = SensitivityCoefficientWorkflow.create(
+        registry, controller, configuration_sha256="a" * 64,
+        sentinel_candidate_id=sentinel_id, sentinel_reference=tier_a_metrics(), handoff="pause")
+    complete_sensitivity(registry, controller, workflow, {"safety_failure": True})
+    result = workflow.advance()
+    assert result["status"] == "audit-required"
+    assert result["failures"][0]["reasons"] == ["non-accuracy-tier-a-rejection", "safety_failure"]
+    assert workflow.report()["freeze"] is None
 
 
 def test_continue_mode_automatically_creates_coefficient_campaign(tmp_path):
