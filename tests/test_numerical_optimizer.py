@@ -166,14 +166,16 @@ def test_de_then_nelder_mead_finds_known_synthetic_optimum():
 
 
 def test_durable_campaign_submits_only_four_and_resumes_without_duplicates(tmp_path):
-    registry, controller, _, campaign = campaign_setup(tmp_path)
+    registry, controller, sentinel_id, campaign = campaign_setup(tmp_path)
     first = campaign.step(controller)
     assert len(first["submitted"]) == 4 and first["outstanding"] == 4
+    assert [item["candidate_id"] for item in first["submitted"][:3]] == [sentinel_id] * 3
     resumed = OptimizerCampaign(registry, campaign.id)
     second = resumed.step(controller)
-    assert second["submitted"] == [] and second["outstanding"] == 4
+    assert len(second["completed_tokens"]) == 3
+    assert len(second["submitted"]) == 3 and second["outstanding"] == 4
     with registry.connect() as db:
-        assert db.execute("SELECT COUNT(*) FROM optimizer_bindings WHERE campaign_id=?", (campaign.id,)).fetchone()[0] == 4
+        assert db.execute("SELECT COUNT(*) FROM optimizer_bindings WHERE campaign_id=?", (campaign.id,)).fetchone()[0] == 7
         assert db.execute("SELECT COUNT(*) FROM optimizer_events WHERE campaign_id=?", (campaign.id,)).fetchone()[0] >= 2
 
 
@@ -186,10 +188,40 @@ def test_campaign_consumes_signed_rejection_and_refills_worker_slot(tmp_path):
         tier0 = db.execute("SELECT id FROM evaluations WHERE candidate_id=? AND tier='0'", (rejected_id,)).fetchone()[0]
     controller.record_tier_0(tier0, {}, evaluator="synthetic-rejection")
     result = campaign.step(controller)
-    # The same baseline vector occupies one slot in each independent search and is evaluated once.
-    assert len(result["completed_tokens"]) == 3
-    assert len(result["submitted"]) == 3
+    # Three baseline tokens reuse the sentinel and the fourth consumes the signed rejection.
+    assert len(result["completed_tokens"]) == 4
+    assert len(result["submitted"]) == 4
     assert result["outstanding"] == 4
+
+
+def test_reconcile_old_baseline_binding_cancels_duplicate_queue_without_deleting_history(tmp_path):
+    registry, controller, sentinel_id, campaign = campaign_setup(tmp_path)
+    submitted = campaign.step(controller)["submitted"]
+    baseline_tokens = [item["token"] for item in submitted if item["candidate_id"] == sentinel_id]
+    state = campaign.state()
+    baseline_entry = next(entry for entry in state["searches"][0]["population"]
+                          if campaign._is_baseline_entry(state, entry))
+    duplicate_id, _ = controller.submit_candidate(proposal_candidate(state, baseline_entry), generation=0)
+    with registry.connect() as db:
+        tier_0 = db.execute("SELECT id FROM evaluations WHERE candidate_id=? AND tier='0'",
+                            (duplicate_id,)).fetchone()[0]
+    controller.record_tier_0(tier_0, {name: True for name in TIER_0_CHECKS})
+    with registry.connect() as db:
+        for token in baseline_tokens:
+            db.execute("UPDATE optimizer_bindings SET candidate_id=? WHERE campaign_id=? AND token=?",
+                       (duplicate_id, campaign.id, token))
+    repaired = campaign.reconcile_baseline_bindings()
+    assert repaired["repaired_bindings"] == 3
+    assert len(repaired["cancelled_evaluations"]) == 1
+    with registry.connect() as db:
+        assert {row[0] for row in db.execute(
+            "SELECT candidate_id FROM optimizer_bindings WHERE campaign_id=? AND token IN (?,?,?)",
+            (campaign.id, *baseline_tokens))} == {sentinel_id}
+        assert db.execute("SELECT status FROM evaluations WHERE candidate_id=? AND tier='A'",
+                          (duplicate_id,)).fetchone()[0] == "cancelled"
+        assert db.execute("SELECT status FROM evaluations WHERE candidate_id=? AND tier='0'",
+                          (duplicate_id,)).fetchone()[0] == "passed"
+    assert campaign.reconcile_baseline_bindings()["repaired_bindings"] == 0
 
 
 def test_generation_five_blocks_on_fresh_c34_sentinel(tmp_path):

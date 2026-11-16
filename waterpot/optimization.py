@@ -48,6 +48,7 @@ GLOBAL_MD_CAP_PS = 5_000_000.0
 TASK_CAP = 100
 ALLOWED_AST_OPS = {"add", "sub", "mul", "div", "pow", "neg", "exp"}
 TERMINAL = {"passed", "failed", "inconclusive", "rejected"}
+FINAL_EVALUATION_STATUSES = TERMINAL | {"cancelled"}
 TIER_0_CHECKS = {
     "schema_units_bounds", "invariance", "content_identity", "force_finite_difference",
     "six_component_virial", "cutoff_continuity", "pair_scan", "cluster_scan",
@@ -366,6 +367,35 @@ class OptimizationRegistry:
                 raise RuntimeError("evaluation claim belongs to another worker")
             db.execute("DELETE FROM evaluation_claims WHERE evaluation_id=?", (evaluation_id,))
 
+    def cancel_queued_evaluation(self, evaluation_id: str, *, reason: str,
+                                 evaluator: str = "c35-controller") -> dict:
+        """Cancel unclaimed duplicate work while retaining a signed audit record."""
+        if not reason or not evaluator:
+            raise ValueError("evaluation cancellation requires a reason and evaluator")
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute(
+                "SELECT candidate_id,tier,status,record_json FROM evaluations WHERE id=?",
+                (evaluation_id,)).fetchone()
+            if row is None:
+                raise KeyError(evaluation_id)
+            if row[2] == "cancelled":
+                return json.loads(row[3])
+            if row[2] != "queued":
+                raise RuntimeError("only queued evaluations may be cancelled")
+            if db.execute("SELECT 1 FROM evaluation_claims WHERE evaluation_id=?", (evaluation_id,)).fetchone():
+                raise RuntimeError("claimed evaluations may not be cancelled")
+            record = {"schema_version": 1, "kind": "metric", "evaluation_id": evaluation_id,
+                      "candidate_id": row[0], "tier": row[1], "status": "cancelled",
+                      "metrics": {"reason": reason}, "used_ps": 0.0, "evaluator": evaluator}
+            signed = {**record, "signature": content_hash(record)}
+            db.execute("UPDATE evaluations SET status='cancelled',used_ps=0,record_json=?,signature=? WHERE id=?",
+                       (canonical_json(signed).decode(), signed["signature"], evaluation_id))
+            db.execute("INSERT INTO candidate_events(candidate_id,status,evidence_id,details_json,created_at) "
+                       "VALUES (?,?,?,?,?)", (row[0], f"tier-{row[1]}-cancelled", evaluation_id,
+                                               canonical_json({"reason": reason}).decode(), _now()))
+        return signed
+
     def status(self, identifier: str) -> str:
         with self.connect() as db:
             row = db.execute("SELECT status FROM candidate_events WHERE candidate_id=? ORDER BY sequence DESC LIMIT 1", (identifier,)).fetchone()
@@ -446,7 +476,7 @@ class OptimizationRegistry:
             row = db.execute("SELECT candidate_id,tier,reserved_ps,status FROM evaluations WHERE id=?", (evaluation_id,)).fetchone()
             if row is None:
                 raise KeyError(evaluation_id)
-            if row[3] in TERMINAL:
+            if row[3] in FINAL_EVALUATION_STATUSES:
                 return json.loads(db.execute("SELECT record_json FROM evaluations WHERE id=?", (evaluation_id,)).fetchone()[0])
             if not _finite_number(used_ps) or used_ps < 0 or used_ps > row[2]:
                 raise ValueError("used MD time must be covered by the reservation")

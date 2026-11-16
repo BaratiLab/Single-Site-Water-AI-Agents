@@ -212,12 +212,22 @@ def end_to_end_mock_dry_run(*, root: Path, work_root: Path) -> dict:
                                         sentinel_reference=reference)
     first = campaign.step(controller)
     resumed = OptimizerCampaign(registry, campaign.id).step(controller)
-    no_duplicate_resume = not resumed["submitted"] and resumed["outstanding"] == first["outstanding"]
+    first_tokens = {item["token"] for item in first["submitted"]}
+    resumed_tokens = {item["token"] for item in resumed["submitted"]}
+    with registry.connect() as db:
+        binding_count = db.execute(
+            "SELECT COUNT(*) FROM optimizer_bindings WHERE campaign_id=?", (campaign.id,)).fetchone()[0]
+    no_duplicate_resume = (first_tokens.isdisjoint(resumed_tokens)
+                           and resumed["outstanding"] == first["outstanding"]
+                           and binding_count == len(first_tokens | resumed_tokens))
     promoted = 0
-    pending = list(first["submitted"])
+    pending = list(first["submitted"]) + list(resumed["submitted"])
     for _ in range(300):
-        for submitted in pending:
-            candidate_id = submitted["candidate_id"]
+        candidate_ids = {submitted["candidate_id"] for submitted in pending}
+        with registry.connect() as db:
+            candidate_ids.update(row[0] for row in db.execute(
+                "SELECT DISTINCT candidate_id FROM evaluations WHERE status='queued' AND tier IN ('0','A')"))
+        for candidate_id in sorted(candidate_ids):
             candidate = registry.candidate(candidate_id)
             if not registry.candidate_artifacts(candidate_id):
                 persist_candidate_artifacts(candidate, json.loads((root / "frozen-c34.json").read_text()),

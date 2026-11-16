@@ -603,6 +603,52 @@ class OptimizerCampaign:
             return {row["token"]: row["candidate_id"] for row in db.execute(
                 "SELECT token,candidate_id FROM optimizer_bindings WHERE campaign_id=?", (self.id,))}
 
+    @staticmethod
+    def _is_baseline_entry(state: Mapping[str, object], entry: Mapping[str, object]) -> bool:
+        baseline = baseline_coefficients()
+        return len(entry["vector"]) == len(state["active_directions"]) and all(
+            math.isclose(float(value), baseline[name], rel_tol=0, abs_tol=1e-14)
+            for name, value in zip(state["active_directions"], entry["vector"]))
+
+    def reconcile_baseline_bindings(self) -> dict:
+        """Repair older campaigns that materialized the c34 baseline under a new candidate ID."""
+        row, state = self._row(), self.state()
+        entries = {entry["token"]: entry for entry in _all_entries(state)}
+        bindings = self._bindings()
+        baseline_tokens = {token for token, entry in entries.items()
+                           if self._is_baseline_entry(state, entry)}
+        mismatches = {token: candidate_id for token, candidate_id in bindings.items()
+                      if token in baseline_tokens and candidate_id != row["sentinel_candidate_id"]}
+        if not mismatches:
+            return {"campaign_id": self.id, "repaired_bindings": 0,
+                    "cancelled_evaluations": [], "duplicate_candidates": []}
+        duplicate_candidates = sorted(set(mismatches.values()))
+        for candidate_id in duplicate_candidates:
+            other_tokens = [token for token, bound_id in bindings.items()
+                            if bound_id == candidate_id and token not in baseline_tokens]
+            if other_tokens:
+                raise RuntimeError("baseline duplicate is also bound to a non-baseline optimizer entry")
+        cancelled = []
+        with self.registry.connect() as db:
+            queued = [item[0] for candidate_id in duplicate_candidates for item in db.execute(
+                "SELECT id FROM evaluations WHERE candidate_id=? AND status='queued' ORDER BY tier",
+                (candidate_id,))]
+        for evaluation_id in queued:
+            self.registry.cancel_queued_evaluation(
+                evaluation_id, reason=f"physical baseline reused as sentinel {row['sentinel_candidate_id']}",
+                evaluator="c35-optimizer-baseline-reconciliation")
+            cancelled.append(evaluation_id)
+        with self.registry.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            for token in sorted(mismatches):
+                db.execute("UPDATE optimizer_bindings SET candidate_id=? WHERE campaign_id=? AND token=?",
+                           (row["sentinel_candidate_id"], self.id, token))
+        payload = {"repaired_bindings": len(mismatches), "cancelled_evaluations": cancelled,
+                   "duplicate_candidates": duplicate_candidates,
+                   "sentinel_candidate_id": row["sentinel_candidate_id"]}
+        self._save(state, row["status"], "baseline-bindings-reconciled", payload)
+        return {"campaign_id": self.id, **payload}
+
     def _terminal_candidate_result(self, candidate_id: str) -> tuple[str, str, dict] | None:
         with self.registry.connect() as db:
             tier_a = db.execute(
@@ -713,6 +759,7 @@ class OptimizerCampaign:
         return promoted
 
     def step(self, controller: SearchController) -> dict:
+        self.reconcile_baseline_bindings()
         row, state = self._row(), self.state()
         if row["status"] != "active":
             return {"campaign_id": self.id, "status": row["status"], "phase": state["phase"], "submitted": []}
@@ -734,9 +781,12 @@ class OptimizerCampaign:
         proposals = ask_optimizer(state, load_optimizer_protocol()["execution"]["maximum_concurrent_candidates"])
         submitted = []
         for proposal in proposals:
-            candidate = proposal_candidate(state, proposal)
             generation = int(proposal["context"].get("generation", 0))
-            candidate_id, reused = controller.submit_candidate(candidate, generation=generation)
+            if self._is_baseline_entry(state, proposal):
+                candidate_id, reused = row["sentinel_candidate_id"], True
+            else:
+                candidate = proposal_candidate(state, proposal)
+                candidate_id, reused = controller.submit_candidate(candidate, generation=generation)
             with self.registry.connect() as db:
                 db.execute("INSERT OR IGNORE INTO optimizer_bindings VALUES (?,?,?,?)",
                            (self.id, proposal["token"], candidate_id, _now()))
