@@ -232,6 +232,10 @@ class OptimizationRegistry:
           evaluation_id TEXT NOT NULL REFERENCES evaluations(id), role TEXT NOT NULL,
           sha256 TEXT NOT NULL, bytes INTEGER NOT NULL, path TEXT NOT NULL,
           created_at TEXT NOT NULL, PRIMARY KEY(evaluation_id,role));
+        CREATE TABLE IF NOT EXISTS evaluation_extensions(
+          evaluation_id TEXT NOT NULL REFERENCES evaluations(id), request_sha256 TEXT NOT NULL,
+          additional_ps REAL NOT NULL, created_at TEXT NOT NULL,
+          PRIMARY KEY(evaluation_id,request_sha256));
         """)
         return db
 
@@ -280,7 +284,7 @@ class OptimizationRegistry:
 
     def record_evaluation_artifact(self, evaluation_id: str, role: str,
                                    artifact: Mapping[str, object]) -> None:
-        if role not in {"tier-0-evidence", "tier-a-evidence", "tier-a-baseline"}:
+        if role not in {"tier-0-evidence", "tier-a-evidence", "tier-a-baseline", "tier-b-evidence"}:
             raise ValueError("unknown evaluation artifact role")
         digest, size, path = artifact.get("sha256"), artifact.get("bytes"), artifact.get("path")
         if not isinstance(digest, str) or len(digest) != 64 or not isinstance(size, int) or size < 0 or not isinstance(path, str):
@@ -336,6 +340,44 @@ class OptimizationRegistry:
             db.execute("INSERT INTO evaluations VALUES (?,?,?,?,?,?,?,NULL,NULL,NULL,?)",
                        (evaluation_id, identifier, tier, "queued", phase, generation, float(requested_ps), _now()))
         return evaluation_id, False
+
+    def extend_evaluation_reservation(self, evaluation_id: str, additional_ps: float,
+                                      request_sha256: str) -> tuple[float, bool]:
+        """Atomically reserve MD for an adaptive extension before it is launched."""
+        if not _finite_number(additional_ps) or float(additional_ps) <= 0:
+            raise ValueError("adaptive extension must reserve positive finite MD time")
+        if (not isinstance(request_sha256, str) or len(request_sha256) != 64
+                or any(character not in "0123456789abcdef" for character in request_sha256)):
+            raise ValueError("adaptive extension request requires a SHA-256 identity")
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute(
+                "SELECT tier,phase,reserved_ps,status FROM evaluations WHERE id=?", (evaluation_id,)).fetchone()
+            if row is None:
+                raise KeyError(evaluation_id)
+            if row[0] != "B" or row[3] != "queued":
+                raise RuntimeError("only a queued Tier B evaluation may be extended")
+            existing = db.execute(
+                "SELECT additional_ps FROM evaluation_extensions WHERE evaluation_id=? AND request_sha256=?",
+                (evaluation_id, request_sha256)).fetchone()
+            if existing is not None:
+                if float(existing[0]) != float(additional_ps):
+                    raise RuntimeError("adaptive extension identity cannot be reused with a different budget")
+                return float(row[2]), True
+            used_phase = db.execute(
+                "SELECT COALESCE(SUM(COALESCE(used_ps,reserved_ps)),0) FROM evaluations "
+                "WHERE phase=? AND status!='cancelled'", (row[1],)).fetchone()[0]
+            used_all = db.execute(
+                "SELECT COALESCE(SUM(COALESCE(used_ps,reserved_ps)),0) FROM evaluations "
+                "WHERE status!='cancelled'").fetchone()[0]
+            if (used_phase + float(additional_ps) > PHASE_CAP_PS[row[1]]
+                    or used_all + float(additional_ps) > GLOBAL_MD_CAP_PS):
+                raise RuntimeError("MD budget would be exceeded")
+            total = float(row[2]) + float(additional_ps)
+            db.execute("UPDATE evaluations SET reserved_ps=? WHERE id=?", (total, evaluation_id))
+            db.execute("INSERT INTO evaluation_extensions VALUES (?,?,?,?)",
+                       (evaluation_id, request_sha256, float(additional_ps), _now()))
+        return total, False
 
     def complete_evaluation(self, evaluation_id: str, status: str, metrics: Mapping[str, object],
                             *, used_ps: float, evaluator: str) -> dict:
@@ -445,6 +487,7 @@ class EvaluationReservation:
 class SearchController:
     """The sole scheduling facade used by optimizers and evaluator workers."""
     TIER_A_PS = 95.0  # three (10+20 ps) states and one 5 ps NVE check
+    TIER_B_INITIAL_PS = 11_700.0  # 39 replicas x (100 ps equilibration + 200 ps production)
 
     def __init__(self, registry: OptimizationRegistry):
         self.registry = registry
@@ -482,7 +525,8 @@ class SearchController:
             {"values": metrics, "failures": failures}, used_ps=used_ps, evaluator=evaluator)
 
     def promote_generation(self, generation: int, rankings: Sequence[Mapping[str, object]], *,
-                           phase: str = "coefficients", tier_b_reservation_ps: float = 5400.0) -> list[EvaluationReservation]:
+                           phase: str = "coefficients",
+                           tier_b_reservation_ps: float | None = None) -> list[EvaluationReservation]:
         """Promote only candidates with a signed, passing Tier A record."""
         eligible: list[Mapping[str, object]] = []
         with self.registry.connect() as db:
@@ -493,25 +537,35 @@ class SearchController:
                 if row and row[0] == "passed":
                     eligible.append(item)
         chosen = choose_tier_b(eligible)
+        reservation = self.TIER_B_INITIAL_PS if tier_b_reservation_ps is None else float(tier_b_reservation_ps)
         reservations: list[EvaluationReservation] = []
         for identifier in chosen:
             evaluation_id, reused = self.registry.reserve_evaluation(
-                identifier, "B", phase, tier_b_reservation_ps, generation=generation)
+                identifier, "B", phase, reservation, generation=generation)
             reservations.append(EvaluationReservation(evaluation_id, identifier, "B", reused))
             if not reused:
                 self.registry.transition(identifier, "tier-B-promoted", evidence_id=evaluation_id,
                                          details={"generation": generation})
         return reservations
 
+    def reserve_tier_b_extension(self, evaluation_id: str, additional_ps: float,
+                                 request_sha256: str) -> tuple[float, bool]:
+        return self.registry.extend_evaluation_reservation(evaluation_id, additional_ps, request_sha256)
+
     def record_tier_b(self, evaluation_id: str, properties_passed: bool,
                       precision_metrics: Mapping[str, Mapping[str, object]], *, used_ps: float,
-                      evaluator: str) -> dict:
+                      evaluator: str, safety_failure: bool = False,
+                      inconclusive: bool = False) -> dict:
         precise, failures = tier_b_precision(precision_metrics)
-        status = "passed" if properties_passed and precise else ("inconclusive" if not precise else "rejected")
+        status = ("rejected" if safety_failure else
+                  ("inconclusive" if inconclusive else
+                   ("passed" if properties_passed and precise else ("inconclusive" if not precise else "rejected"))))
         return self.registry.complete_evaluation(
             evaluation_id, status,
             {"properties_passed": bool(properties_passed), "precision": precision_metrics,
-             "precision_failures": failures}, used_ps=used_ps, evaluator=evaluator)
+             "precision_failures": failures, "safety_failure": bool(safety_failure),
+             "inconclusive": bool(inconclusive)},
+            used_ps=used_ps, evaluator=evaluator)
 
     def development_due(self) -> bool:
         with self.registry.connect() as db:
