@@ -6,11 +6,12 @@ import json
 import sys
 from pathlib import Path
 
-from .optimization import OptimizationRegistry
+from .optimization import OptimizationRegistry, SearchController
 from .optimization_launch import (OptimizationEvaluatorWorker, calibrate_c34_tier_a,
                                   calibrated_baseline, end_to_end_mock_dry_run,
                                   launch_preflight)
-from .store import Store
+from .sensitivity_workflow import SensitivityCoefficientWorkflow
+from .store import Store, sha256_file
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,6 +43,15 @@ def parser() -> argparse.ArgumentParser:
     worker.add_argument("--tier", choices=["0", "A"], required=True)
     worker.add_argument("--worker-id", required=True)
     worker.add_argument("--output", type=Path)
+    sensitivity_start = sub.add_parser("sensitivity-start")
+    sensitivity_start.add_argument("--handoff", choices=["pause", "continue"], default="pause")
+    sensitivity_start.add_argument("--output", type=Path)
+    sensitivity_step = sub.add_parser("sensitivity-step")
+    sensitivity_step.add_argument("workflow")
+    sensitivity_step.add_argument("--output", type=Path)
+    sensitivity_continue = sub.add_parser("sensitivity-continue")
+    sensitivity_continue.add_argument("workflow")
+    sensitivity_continue.add_argument("--output", type=Path)
     sub.add_parser("status")
     return result
 
@@ -72,6 +82,36 @@ def main(argv: list[str] | None = None) -> int:
                                              worker_id=args.worker_id, baseline=baseline)
         result = worker.run_next(args.tier)
         _emit(result or {"status": "idle", "tier": args.tier}, args.output)
+        return 0
+    if args.command == "sensitivity-start":
+        baseline = calibrated_baseline(registry)
+        if baseline is None:
+            _emit({"status": "blocked", "reason": "run calibrate-c34 first"}, args.output)
+            return 2
+        with registry.connect() as db:
+            row = db.execute(
+                "SELECT record_json FROM evaluations WHERE candidate_id=? AND tier='A' AND generation=0 "
+                "AND status='passed' ORDER BY created_at LIMIT 1", (baseline["candidate_id"],)).fetchone()
+        if row is None:
+            _emit({"status": "blocked", "reason": "signed c34 Tier A reference is missing"}, args.output)
+            return 2
+        reference = json.loads(row[0])["metrics"]["values"]
+        workflow = SensitivityCoefficientWorkflow.create(
+            registry, SearchController(registry),
+            configuration_sha256=sha256_file(root / "frozen_start512.data"),
+            sentinel_candidate_id=baseline["candidate_id"], sentinel_reference=reference,
+            handoff=args.handoff)
+        _emit(workflow.report(), args.output)
+        return 0
+    if args.command == "sensitivity-step":
+        workflow = SensitivityCoefficientWorkflow(registry, args.workflow)
+        result = workflow.advance()
+        _emit({"transition": result, "report": workflow.report()}, args.output)
+        return result.get("status") == "audit-required"
+    if args.command == "sensitivity-continue":
+        workflow = SensitivityCoefficientWorkflow(registry, args.workflow)
+        result = workflow.continue_coefficients()
+        _emit(result, args.output)
         return 0
     baseline = calibrated_baseline(registry)
     _emit({"status": "initialized", "controller": registry.report(),

@@ -21,6 +21,7 @@ from .tier0 import load_tier0_protocol
 from .tier_a import (evaluate_tier_a, load_tier_a_protocol, run_tier_a,
                      tier_a_baseline, _physics_model_hash)
 from .tier_b import load_tier_b_protocol, run_tier_b
+from .sensitivity_workflow import load_sensitivity_protocol, run_sensitivity
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,6 +66,23 @@ class OptimizationEvaluatorWorker:
             if tier == "0":
                 return run_tier0(self.controller, claim["id"], candidate, model, profile, artifacts,
                                  root=self.root, store=self.store)
+            if claim["phase"] == "sensitivity":
+                design = None
+                with self.registry.connect() as db:
+                    manifests = [json.loads(row[0]) for row in db.execute(
+                        "SELECT manifest_json FROM optimization_workflows")]
+                for manifest in manifests:
+                    matches = [item for item in manifest["items"]
+                               if item["candidate_id"] == claim["candidate_id"]]
+                    if matches:
+                        design = {key: matches[0][key] for key in
+                                  ("direction", "sign", "delta", "match_id",
+                                   "configuration_sha256", "seeds_sha256")}
+                        break
+                if design is None:
+                    raise RuntimeError("sensitivity evaluation is not attached to a workflow manifest")
+                return run_sensitivity(self.controller, claim["id"], model, profile, self.baseline,
+                                       root=self.root, store=self.store, design_record=design)
             return run_tier_a(self.controller, claim["id"], model, profile, self.baseline,
                               root=self.root, store=self.store)
         finally:
@@ -249,7 +267,8 @@ def launch_preflight(*, root: Path, registry: OptimizationRegistry, store: Store
     protocol_checks = {}
     for name, loader in (("radial-modes", load_mode_spec), ("tier-0", load_tier0_protocol),
                          ("tier-a", load_tier_a_protocol), ("tier-b", load_tier_b_protocol),
-                         ("optimizer", load_optimizer_protocol)):
+                         ("optimizer", load_optimizer_protocol),
+                         ("sensitivity", load_sensitivity_protocol)):
         try:
             loader()
             protocol_checks[name] = True

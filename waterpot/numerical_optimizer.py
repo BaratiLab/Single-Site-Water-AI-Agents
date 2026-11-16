@@ -557,8 +557,9 @@ class OptimizerCampaign:
             if name not in resolved or not math.isclose(float(value), resolved[name], rel_tol=0, abs_tol=1e-14):
                 raise ValueError("optimizer sentinel is not the exact c34 coefficient vector")
         required = set(p["sentinel_drift_limits"])
-        if set(sentinel_reference) != required:
+        if not required.issubset(sentinel_reference):
             raise ValueError("optimizer sentinel reference does not match the frozen metric set")
+        sentinel_reference = {name: sentinel_reference[name] for name in sorted(required)}
         state = create_optimizer_state(freeze, protocol=p)
         identifier = content_hash({"freeze": freeze["freeze_sha256"], "protocol": content_hash(p),
                                    "sentinel": sentinel_candidate_id,

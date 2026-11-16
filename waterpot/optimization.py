@@ -254,6 +254,14 @@ class OptimizationRegistry:
         CREATE TABLE IF NOT EXISTS evaluation_claims(
           evaluation_id TEXT PRIMARY KEY REFERENCES evaluations(id), worker_id TEXT NOT NULL,
           claimed_at TEXT NOT NULL, expires_at TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS optimization_workflows(
+          id TEXT PRIMARY KEY, handoff TEXT NOT NULL, status TEXT NOT NULL,
+          manifest_json TEXT NOT NULL, freeze_json TEXT, optimizer_campaign_id TEXT,
+          created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS optimization_workflow_events(
+          sequence INTEGER PRIMARY KEY AUTOINCREMENT,
+          workflow_id TEXT NOT NULL REFERENCES optimization_workflows(id), kind TEXT NOT NULL,
+          payload_json TEXT NOT NULL, created_at TEXT NOT NULL);
         """)
         return db
 
@@ -302,7 +310,8 @@ class OptimizationRegistry:
 
     def record_evaluation_artifact(self, evaluation_id: str, role: str,
                                    artifact: Mapping[str, object]) -> None:
-        if role not in {"tier-0-evidence", "tier-a-evidence", "tier-a-baseline", "tier-b-evidence"}:
+        if role not in {"tier-0-evidence", "tier-a-evidence", "tier-a-baseline", "tier-b-evidence",
+                        "sensitivity-evidence", "sensitivity-freeze"}:
             raise ValueError("unknown evaluation artifact role")
         digest, size, path = artifact.get("sha256"), artifact.get("bytes"), artifact.get("path")
         if not isinstance(digest, str) or len(digest) != 64 or not isinstance(size, int) or size < 0 or not isinstance(path, str):
@@ -536,6 +545,7 @@ class EvaluationReservation:
 class SearchController:
     """The sole scheduling facade used by optimizers and evaluator workers."""
     TIER_A_PS = 95.0  # three (10+20 ps) states and one 5 ps NVE check
+    SENSITIVITY_PS = 155.0  # Tier A superset with two matched thermal states
     TIER_B_INITIAL_PS = 11_700.0  # 39 replicas x (100 ps equilibration + 200 ps production)
 
     def __init__(self, registry: OptimizationRegistry):
@@ -563,15 +573,17 @@ class SearchController:
                 row = db.execute("SELECT candidate_id,phase,generation FROM evaluations WHERE id=?", (evaluation_id,)).fetchone()
             if row is None:
                 raise KeyError(evaluation_id)
-            self.registry.reserve_evaluation(row[0], "A", row[1], self.TIER_A_PS, generation=row[2])
+            reservation = self.SENSITIVITY_PS if row[1] == "sensitivity" else self.TIER_A_PS
+            self.registry.reserve_evaluation(row[0], "A", row[1], reservation, generation=row[2])
         return result
 
     def record_tier_a(self, evaluation_id: str, metrics: Mapping[str, object], *, used_ps: float,
-                      evaluator: str) -> dict:
+                      evaluator: str, supplemental: Mapping[str, object] | None = None) -> dict:
         passed, failures = tier_a_gate(metrics)
         return self.registry.complete_evaluation(
             evaluation_id, "passed" if passed else "rejected",
-            {"values": metrics, "failures": failures}, used_ps=used_ps, evaluator=evaluator)
+            {"values": metrics, "failures": failures, "supplemental": dict(supplemental or {})},
+            used_ps=used_ps, evaluator=evaluator)
 
     def promote_generation(self, generation: int, rankings: Sequence[Mapping[str, object]], *,
                            phase: str = "coefficients",
