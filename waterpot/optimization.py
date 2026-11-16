@@ -251,6 +251,9 @@ class OptimizationRegistry:
         CREATE TABLE IF NOT EXISTS optimizer_events(
           sequence INTEGER PRIMARY KEY AUTOINCREMENT, campaign_id TEXT NOT NULL REFERENCES optimizer_campaigns(id),
           kind TEXT NOT NULL, state_sha256 TEXT NOT NULL, payload_json TEXT NOT NULL, created_at TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS evaluation_claims(
+          evaluation_id TEXT PRIMARY KEY REFERENCES evaluations(id), worker_id TEXT NOT NULL,
+          claimed_at TEXT NOT NULL, expires_at TEXT NOT NULL);
         """)
         return db
 
@@ -322,6 +325,37 @@ class OptimizationRegistry:
             return [dict(row) for row in db.execute(
                 "SELECT role,sha256,bytes,path,created_at FROM evaluation_artifacts WHERE evaluation_id=? ORDER BY role",
                 (evaluation_id,))]
+
+    def claim_evaluation(self, tier: str, worker_id: str, *, lease_seconds: int = 900) -> dict | None:
+        """Claim one queued evaluation with an expiring lease and a global four-worker cap."""
+        if tier not in {"0", "A", "B"} or not worker_id or lease_seconds < 1:
+            raise ValueError("invalid evaluator claim")
+        now = datetime.now(timezone.utc)
+        expires = now.timestamp() + lease_seconds
+        expires_at = datetime.fromtimestamp(expires, timezone.utc).isoformat()
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            db.execute("DELETE FROM evaluation_claims WHERE expires_at<=?", (now.isoformat(),))
+            if db.execute("SELECT COUNT(*) FROM evaluation_claims").fetchone()[0] >= 4:
+                return None
+            row = db.execute(
+                "SELECT e.id,e.candidate_id,e.tier,e.phase,e.generation,e.reserved_ps "
+                "FROM evaluations e LEFT JOIN evaluation_claims c ON c.evaluation_id=e.id "
+                "WHERE e.tier=? AND e.status='queued' AND c.evaluation_id IS NULL "
+                "ORDER BY e.created_at,e.id LIMIT 1", (tier,)).fetchone()
+            if row is None:
+                return None
+            db.execute("INSERT INTO evaluation_claims VALUES (?,?,?,?)",
+                       (row["id"], worker_id, now.isoformat(), expires_at))
+        return dict(row)
+
+    def release_evaluation_claim(self, evaluation_id: str, worker_id: str) -> None:
+        with self.connect() as db:
+            row = db.execute("SELECT worker_id FROM evaluation_claims WHERE evaluation_id=?",
+                             (evaluation_id,)).fetchone()
+            if row is not None and row[0] != worker_id:
+                raise RuntimeError("evaluation claim belongs to another worker")
+            db.execute("DELETE FROM evaluation_claims WHERE evaluation_id=?", (evaluation_id,))
 
     def status(self, identifier: str) -> str:
         with self.connect() as db:
@@ -804,18 +838,22 @@ def select_sensitivity_directions(jacobian: Mapping[str, Sequence[float]], *, ma
     for family in ("radial", "coordination", "angular"):
         available = [n for n in names if n in FAMILIES[family] and sum(x*x for x in vectors[n]) > negligible_norm]
         if available:
-            required.append(min(available, key=lambda n: (-residual(n)[0], n)))
-    for name in required + names:
-        if len(selected) >= min(maximum, len(names)):
-            break
-        choices = [n for n in names if n not in selected]
-        if name in required and name in choices:
-            choice = name
-        else:
-            choice = min(choices, key=lambda n: (-residual(n)[0], n))
+            required.append(min(available, key=lambda n: (-sum(x*x for x in vectors[n]), n)))
+    for choice in required:
+        if choice in selected or len(selected) >= maximum:
+            continue
         gain, vector = residual(choice)
         selected.append(choice)
         if gain > negligible_norm:
             scale = math.sqrt(gain)
             basis.append([x / scale for x in vector])
+    while len(selected) < min(maximum, len(names)):
+        choices = [name for name in names if name not in selected]
+        choice = min(choices, key=lambda name: (-residual(name)[0], name))
+        gain, vector = residual(choice)
+        if gain <= negligible_norm:
+            break
+        selected.append(choice)
+        scale = math.sqrt(gain)
+        basis.append([x / scale for x in vector])
     return selected

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "kind": "execution-profile",
+  "name": "c34-serial-python-v1",
+  "backend": "lammps-python-library",
+  "lammps": {
+    "source_tag": "stable_22Jul2025_update3",
+    "source_commit": "9f06a79b033159c606ca880ee63f0ec82b37dc3a",
+    "version": "22 Jul 2025 - Update 3",
+    "shared_library": true,
+    "mpi": false,
+    "openmp": false,
+    "threads": 1
+  },
+  "system": {
+    "units": "real",
+    "atom_style": "atomic",
+    "boundary": ["p", "p", "p"],
+    "orthogonal_cell_required": true,
+    "mass_g_mol": 18.01528,
+    "atom_map": "array",
+    "atom_sort": false
+  },
+  "model": {
+    "name": "frozen-c34",
+    "pair_style": "cg/joint",
+    "pair_coeff": ["*", "*", "frozen_model.params"],
+    "parameter_file": "frozen_model.params",
+    "parameter_sha256": "0cb50d1276ed4212c3d8e04acf2a2e905c9ec49375db82a97461f48d7de24b0d",
+    "model_file": "frozen-c34.json",
+    "model_sha256": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+    "plugin": "build/cg_joint_rebuilt.so",
+    "plugin_source": "cg_moment.cpp",
+    "plugin_source_sha256": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734"
+  },
+  "neighbor": {
+    "skin_A": 1.0,
+    "style": "bin",
+    "every": 1,
+    "delay": 0,
+    "check": true
+  },
+  "output": {
+    "thermo_interval_steps": 100,
+    "coordinate_interval_steps": 1000,
+    "coordinate_scope": ["rdf", "finite-size-structural"],
+    "trajectory_policy": "content-addressed-chunks",
+    "checkpoint_interval_steps": 25000
+  },
+  "adaptive": {
+    "initial_production_ps": 200.0,
+    "extension_chunk_ps": 200.0,
+    "maximum_production_ps": 2000.0,
+    "minimum_effective_samples": 100,
+    "replica_compatibility_z": 3.0,
+    "eos_pressure_absolute_se_bar": 15.0
+  },
+  "limits": {
+    "artifact_cap_bytes": 26843545600,
+    "scientific_workers": 4,
+    "feasibility_wall_seconds": 1800,
+    "feasibility_address_space_bytes": 17179869184
+  }
+}
