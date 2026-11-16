@@ -236,6 +236,21 @@ class OptimizationRegistry:
           evaluation_id TEXT NOT NULL REFERENCES evaluations(id), request_sha256 TEXT NOT NULL,
           additional_ps REAL NOT NULL, created_at TEXT NOT NULL,
           PRIMARY KEY(evaluation_id,request_sha256));
+        CREATE TABLE IF NOT EXISTS optimizer_campaigns(
+          id TEXT PRIMARY KEY, freeze_sha256 TEXT NOT NULL, protocol_sha256 TEXT NOT NULL,
+          sentinel_candidate_id TEXT NOT NULL REFERENCES candidates(id), sentinel_reference_json TEXT NOT NULL,
+          state_json TEXT NOT NULL, status TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS optimizer_bindings(
+          campaign_id TEXT NOT NULL REFERENCES optimizer_campaigns(id), token TEXT NOT NULL,
+          candidate_id TEXT NOT NULL REFERENCES candidates(id), created_at TEXT NOT NULL,
+          PRIMARY KEY(campaign_id,token));
+        CREATE TABLE IF NOT EXISTS optimizer_sentinels(
+          campaign_id TEXT NOT NULL REFERENCES optimizer_campaigns(id), generation INTEGER NOT NULL,
+          evaluation_id TEXT NOT NULL REFERENCES evaluations(id), status TEXT NOT NULL,
+          record_json TEXT, created_at TEXT NOT NULL, PRIMARY KEY(campaign_id,generation));
+        CREATE TABLE IF NOT EXISTS optimizer_events(
+          sequence INTEGER PRIMARY KEY AUTOINCREMENT, campaign_id TEXT NOT NULL REFERENCES optimizer_campaigns(id),
+          kind TEXT NOT NULL, state_sha256 TEXT NOT NULL, payload_json TEXT NOT NULL, created_at TEXT NOT NULL);
         """)
         return db
 
@@ -532,8 +547,9 @@ class SearchController:
         with self.registry.connect() as db:
             for item in rankings:
                 row = db.execute(
-                    "SELECT status FROM evaluations WHERE candidate_id=? AND tier='A' AND generation=?",
-                    (str(item["id"]), generation)).fetchone()
+                    "SELECT status FROM evaluations WHERE candidate_id=? AND tier='A' "
+                    "AND status='passed' ORDER BY created_at LIMIT 1",
+                    (str(item["id"]),)).fetchone()
                 if row and row[0] == "passed":
                     eligible.append(item)
         chosen = choose_tier_b(eligible)
@@ -551,6 +567,23 @@ class SearchController:
     def reserve_tier_b_extension(self, evaluation_id: str, additional_ps: float,
                                  request_sha256: str) -> tuple[float, bool]:
         return self.registry.extend_evaluation_reservation(evaluation_id, additional_ps, request_sha256)
+
+    def schedule_tier_a_sentinel(self, candidate_id: str, generation: int,
+                                 *, phase: str = "coefficients") -> EvaluationReservation:
+        if generation <= 0 or generation % 5:
+            raise ValueError("c34 sentinel generation must be a positive multiple of five")
+        with self.registry.connect() as db:
+            safe = db.execute(
+                "SELECT 1 FROM evaluations WHERE candidate_id=? AND tier='0' AND status='passed' LIMIT 1",
+                (candidate_id,)).fetchone()
+        if safe is None:
+            raise RuntimeError("c34 sentinel requires prior passing Tier 0 evidence")
+        evaluation_id, reused = self.registry.reserve_evaluation(
+            candidate_id, "A", phase, self.TIER_A_PS, generation=generation)
+        if not reused:
+            self.registry.transition(candidate_id, "tier-A-sentinel-queued", evidence_id=evaluation_id,
+                                     details={"generation": generation})
+        return EvaluationReservation(evaluation_id, candidate_id, "A", reused)
 
     def record_tier_b(self, evaluation_id: str, properties_passed: bool,
                       precision_metrics: Mapping[str, Mapping[str, object]], *, used_ps: float,
