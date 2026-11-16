@@ -758,13 +758,28 @@ class OptimizerCampaign:
         state["promoted_generations"].sort()
         return promoted
 
-    def step(self, controller: SearchController) -> dict:
+    def step(self, controller: SearchController, *, stop_after_initial_population: bool = False) -> dict:
         self.reconcile_baseline_bindings()
         row, state = self._row(), self.state()
         if row["status"] != "active":
             return {"campaign_id": self.id, "status": row["status"], "phase": state["phase"], "submitted": []}
         before = content_hash(state)
         completed = self._sync(state)
+        if stop_after_initial_population:
+            for search in state["searches"]:
+                for entry in search["population"]:
+                    _hydrate(entry, state["cache"])
+            initial_complete = all(
+                search["generation"] == 0 and search["trials"] is None
+                and all(entry["status"] == "complete" for entry in search["population"])
+                for search in state["searches"])
+            if initial_complete:
+                if content_hash(state) != before:
+                    self._save(state, "active", "initial-population-complete",
+                               {"completed_tokens": completed})
+                return {"campaign_id": self.id, "status": "initial-population-complete",
+                        "phase": state["phase"], "submitted": [],
+                        "completed_tokens": completed, "promotions": [], "outstanding": 0}
         advance_optimizer(state)
         promotions = self._promote_ready_generations(state, controller)
         sentinel = self._sentinel_gate(state, controller)

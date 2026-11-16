@@ -51,10 +51,10 @@ class OptimizationEvaluatorWorker:
         self.baseline_model = json.loads((self.root / "frozen-c34.json").read_text())
         self.baseline_profile = json.loads((self.root / "protocols/execution-c34-v1.json").read_text())
 
-    def run_next(self, tier: str) -> dict | None:
+    def run_next(self, tier: str, *, phase: str | None = None) -> dict | None:
         if tier not in {"0", "A"}:
             raise ValueError("this worker executes only Tier 0 and Tier A")
-        claim = self.registry.claim_evaluation(tier, self.worker_id)
+        claim = self.registry.claim_evaluation(tier, self.worker_id, phase=phase)
         if claim is None:
             return None
         try:

@@ -336,9 +336,11 @@ class OptimizationRegistry:
                 "SELECT role,sha256,bytes,path,created_at FROM evaluation_artifacts WHERE evaluation_id=? ORDER BY role",
                 (evaluation_id,))]
 
-    def claim_evaluation(self, tier: str, worker_id: str, *, lease_seconds: int = 900) -> dict | None:
+    def claim_evaluation(self, tier: str, worker_id: str, *, lease_seconds: int = 900,
+                         phase: str | None = None) -> dict | None:
         """Claim one queued evaluation with an expiring lease and a global four-worker cap."""
-        if tier not in {"0", "A", "B"} or not worker_id or lease_seconds < 1:
+        if (tier not in {"0", "A", "B"} or not worker_id or lease_seconds < 1
+                or (phase is not None and phase not in PHASE_CAP_PS)):
             raise ValueError("invalid evaluator claim")
         now = datetime.now(timezone.utc)
         expires = now.timestamp() + lease_seconds
@@ -348,11 +350,13 @@ class OptimizationRegistry:
             db.execute("DELETE FROM evaluation_claims WHERE expires_at<=?", (now.isoformat(),))
             if db.execute("SELECT COUNT(*) FROM evaluation_claims").fetchone()[0] >= 4:
                 return None
+            phase_clause = " AND e.phase=?" if phase is not None else ""
+            parameters = (tier, phase) if phase is not None else (tier,)
             row = db.execute(
                 "SELECT e.id,e.candidate_id,e.tier,e.phase,e.generation,e.reserved_ps "
                 "FROM evaluations e LEFT JOIN evaluation_claims c ON c.evaluation_id=e.id "
-                "WHERE e.tier=? AND e.status='queued' AND c.evaluation_id IS NULL "
-                "ORDER BY e.created_at,e.id LIMIT 1", (tier,)).fetchone()
+                "WHERE e.tier=? AND e.status='queued' AND c.evaluation_id IS NULL"
+                + phase_clause + " ORDER BY e.created_at,e.id LIMIT 1", parameters).fetchone()
             if row is None:
                 return None
             db.execute("INSERT INTO evaluation_claims VALUES (?,?,?,?)",
