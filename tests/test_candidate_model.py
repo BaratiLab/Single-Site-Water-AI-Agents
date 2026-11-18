@@ -28,6 +28,15 @@ def proposal(coefficients):
             "hypothesis": "materialization test", "bounds": bounds}
 
 
+def symbolic_proposal(symbolic_form, coefficients=None):
+    coefficients = coefficients or {"amplitude": 0.25}
+    return {
+        "parent_id": "c34", "coefficients": coefficients,
+        "symbolic_form": symbolic_form, "hypothesis": "symbolic materialization test",
+        "bounds": {name: [-1.0, 1.0] for name in coefficients},
+    }
+
+
 def polynomial(coefficients, z):
     return ((coefficients[0] * z + coefficients[1]) * z + coefficients[2]) * z + coefficients[3]
 
@@ -128,3 +137,80 @@ def test_parameter_tokens_match_plugin_shape():
     assert len(data[4].split()) == 5
     assert int(data[5].split()[0]) + 1 == len(data[5].split()) - 1
     assert len(data[6].split()) == 7
+
+
+def test_symbolic_materialization_contains_hashed_reference_execution_metadata():
+    candidate = symbolic_proposal({
+        "op": "add", "args": ["baseline", {"op": "mul", "args": ["amplitude", "r"]}],
+    })
+    first = materialize_candidate(candidate, BASELINE)
+    second = materialize_candidate(candidate, BASELINE)
+    execution = first["model"]["c35_materialization"]["symbolic_execution"]
+    assert execution["scope"] == "radial"
+    assert execution["aggregation_contract"]["sum"] == "unique-pairs"
+    assert execution["correction_ast"] == {"op": "mul", "args": ["amplitude", "r"]}
+    assert execution["parameters"] == ["amplitude"]
+    assert execution["reference_backend"] == "waterpot-symbolic-reference-v1"
+    assert execution["md_backend_ready"] is True
+    assert execution["md_backend"] == "cg-joint-symbolic-v1"
+    assert execution["bytecode_version"] == 1
+    assert execution["bytecode"]
+    assert execution["domain_validation"]["samples"] == 513
+    assert execution["ast_sha256"] == hashlib.sha256(canonical_json(execution["ast"])).hexdigest()
+    assert first["model_sha256"] == second["model_sha256"]
+    parameter_lines = first["parameter_bytes"].decode().splitlines()
+    assert parameter_lines[7].split()[:2] == ["1", "1"]
+
+
+def test_symbolic_materialization_rejects_an_unsupported_mixed_scope():
+    candidate = symbolic_proposal({
+        "op": "add", "args": ["baseline", {
+            "op": "mul", "args": ["amplitude", "r", "coordination"]}],
+    })
+    with pytest.raises(ValueError, match="mixed symbolic scope"):
+        materialize_candidate(candidate, BASELINE)
+
+
+def test_symbolic_materialization_rejects_unused_new_coefficients():
+    candidate = symbolic_proposal(
+        {"op": "add", "args": ["baseline", "r"]},
+        coefficients={"unused": 0.25},
+    )
+    with pytest.raises(ValueError, match="unused symbolic coefficients"):
+        materialize_candidate(candidate, BASELINE)
+
+
+def test_symbolic_materialization_rejects_domain_overflow():
+    candidate = symbolic_proposal({
+        "op": "add", "args": ["baseline", {"op": "exp", "args": [
+            {"op": "mul", "args": ["amplitude", "r"]}]}]},
+        coefficients={"amplitude": 1000.0},
+    )
+    candidate["bounds"]["amplitude"] = [0.0, 1000.0]
+    with pytest.raises(ValueError, match="overflow|exceeds"):
+        materialize_candidate(candidate, BASELINE)
+
+
+def test_coordination_symbolic_form_uses_scope_two_md_bytecode():
+    candidate = symbolic_proposal({
+        "op": "add", "args": ["baseline", {
+            "op": "mul", "args": ["amplitude", "coordination"]}],
+    })
+    result = materialize_candidate(candidate, BASELINE)
+    execution = result["model"]["c35_materialization"]["symbolic_execution"]
+    assert execution["scope"] == "coordination"
+    assert execution["md_backend_ready"] is True
+    assert result["parameter_bytes"].decode().splitlines()[7].split()[:2] == ["1", "2"]
+
+
+def test_angular_symbolic_form_uses_scope_three_md_bytecode():
+    candidate = symbolic_proposal({
+        "op": "add", "args": ["baseline", {
+            "op": "mul", "args": ["amplitude", "coordination", "cos_theta"]}],
+    })
+    result = materialize_candidate(candidate, BASELINE)
+    execution = result["model"]["c35_materialization"]["symbolic_execution"]
+    assert execution["scope"] == "angular"
+    assert execution["md_backend_ready"] is True
+    assert execution["aggregation_contract"]["term_weight"] == "w(r_ij) * w(r_ik)"
+    assert result["parameter_bytes"].decode().splitlines()[7].split()[:2] == ["1", "3"]

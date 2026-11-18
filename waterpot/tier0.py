@@ -14,6 +14,7 @@ from typing import Mapping, Sequence
 
 from .optimization import OptimizationRegistry, SearchController, TIER_0_CHECKS, canonical_json, content_hash
 from .store import Store, sha256_file
+from .symbolic_execution import MAXIMUM_AST_NODES, compile_symbolic_form
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -163,7 +164,7 @@ def _transform(positions, matrix, translation=(0.0, 0.0, 0.0)):
     return result
 
 
-def _identity_artifacts(candidate_id: str, model: Mapping[str, object], profile: Mapping[str, object],
+def _identity_artifacts(candidate_id: str, model: Mapping[str, object], profile: Mapping[str, object], root: Path,
                         artifacts: Mapping[str, Mapping[str, object]]) -> tuple[bool, dict]:
     details = {}
     for role in ("model-json", "parameter-file", "execution-profile"):
@@ -173,6 +174,15 @@ def _identity_artifacts(candidate_id: str, model: Mapping[str, object], profile:
     details["candidate_id"] = model.get("c35_materialization", {}).get("candidate_id") == candidate_id == profile.get("candidate_id")
     details["profile_model_hash"] = profile.get("model", {}).get("model_sha256") == artifacts.get("model-json", {}).get("sha256")
     details["profile_parameter_hash"] = profile.get("model", {}).get("parameter_sha256") == artifacts.get("parameter-file", {}).get("sha256")
+    profile_model = profile.get("model", {})
+    for role, path_key, hash_key in (
+            ("plugin", "plugin", "plugin_sha256"),
+            ("plugin_source", "plugin_source", "plugin_source_sha256")):
+        if profile_model.get("symbolic_backend") and hash_key in profile_model:
+            path = Path(profile_model.get(path_key, ""))
+            if not path.is_absolute():
+                path = Path(root) / path
+            details[role] = path.is_file() and sha256_file(path) == profile_model[hash_key]
     try:
         stored_model = json.loads(Path(artifacts["model-json"]["path"]).read_text())
         stored_profile = json.loads(Path(artifacts["execution-profile"]["path"]).read_text())
@@ -274,9 +284,18 @@ def evaluate_tier0(candidate_id: str, candidate: Mapping[str, object], model: Ma
     protocol = dict(protocol or load_tier0_protocol())
     checks = {name: False for name in TIER_0_CHECKS}
     diagnostics = {}
-    checks["schema_units_bounds"] = (model.get("units") == protocol["units"] and candidate.get("symbolic_form") == "c34" and
+    symbolic_form = candidate.get("symbolic_form")
+    symbolic_execution = model.get("c35_materialization", {}).get("symbolic_execution")
+    symbolic_schema_ok = symbolic_form == "c34"
+    if isinstance(symbolic_form, dict) and isinstance(symbolic_execution, dict):
+        symbolic_schema_ok = (
+            symbolic_execution.get("scope") in {"radial", "coordination", "angular"}
+            and symbolic_execution.get("md_backend_ready") is True
+            and symbolic_execution.get("ast") == symbolic_form
+            and symbolic_execution.get("bytecode_version") == 1)
+    checks["schema_units_bounds"] = (model.get("units") == protocol["units"] and symbolic_schema_ok and
                                      model.get("c35_materialization", {}).get("candidate_id") == candidate_id)
-    identity, diagnostics["content_identity"] = _identity_artifacts(candidate_id, model, profile, artifacts)
+    identity, diagnostics["content_identity"] = _identity_artifacts(candidate_id, model, profile, root, artifacts)
     checks["content_identity"] = identity
     embedding, under, angular = model["embedding"], model["undercoordination"], model["angular_polynomial"]
     bounded = (embedding["h4"] >= 0 and (embedding["K2"] >= 0 or embedding["h4"] > 0)
@@ -289,12 +308,21 @@ def evaluate_tier0(candidate_id: str, candidate: Mapping[str, object], model: Ma
     complexity = protocol["complexity"]
     checks["operation_limit"] = (len(model["pair_knots_A"]) <= complexity["maximum_pair_knots"] and
                                   len(model["angular_weight"]["coefficients_ascending"]) - 1 <= complexity["maximum_angular_degree"] and
-                                  model.get("c35_materialization", {}).get("mode_spec") == "c35-radial-modes-v1")
+                                  model.get("c35_materialization", {}).get("mode_spec") == "c35-radial-modes-v1" and
+                                  (symbolic_execution is None or
+                                   symbolic_execution.get("node_count", MAXIMUM_AST_NODES + 1) <= MAXIMUM_AST_NODES))
     pair_cutoff = float(model["pair_knots_A"][-1])
     checks["cutoff_limit"] = (pair_cutoff <= complexity["maximum_pair_cutoff_A"] and
                                0 < model["angular_cutoff_A"] <= pair_cutoff and 0 < embedding["rd"] <= pair_cutoff)
     cutoff_left = math.nextafter(pair_cutoff, -math.inf)
     energy_cutoff, force_cutoff = _radial(model, cutoff_left)
+    if symbolic_execution is not None and symbolic_execution.get("scope") == "radial":
+        compiled = compile_symbolic_form(symbolic_form, parameters=set(candidate["coefficients"]))
+        correction = compiled.evaluate_correction(
+            r=cutoff_left, coordination=0.0, cos_theta=0.0,
+            coefficients=candidate["coefficients"])
+        energy_cutoff += correction.value
+        force_cutoff += correction.derivative("r")
     angular_cutoff = float(model["angular_cutoff_A"])
     s = max(0.0, 1 - angular_cutoff**2 / angular_cutoff**2)
     angular_weight, angular_derivative = s**3, 0.0

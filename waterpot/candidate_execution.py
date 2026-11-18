@@ -11,6 +11,10 @@ from .optimization import OptimizationRegistry, canonical_json, content_hash
 from .store import Store, sha256_file
 
 
+SYMBOLIC_PLUGIN = Path("build/cg_joint_symbolic_v1.so")
+SYMBOLIC_PLUGIN_SOURCE = Path("cg_symbolic.cpp")
+
+
 def _execution_path(path: Path, root: Path) -> str:
     path, root = Path(path).resolve(), Path(root).resolve()
     try:
@@ -35,6 +39,17 @@ def candidate_execution_profile(candidate_id: str, materialized: Mapping[str, ob
     model["parameter_file"] = _execution_path(Path(parameter_artifact["path"]), root)
     model["parameter_sha256"] = parameter_artifact["sha256"]
     model["pair_coeff"] = ["*", "*", model["parameter_file"]]
+    symbolic = materialized["model"]["c35_materialization"].get("symbolic_execution")
+    if symbolic is not None:
+        plugin_path = root / SYMBOLIC_PLUGIN
+        source_path = root / SYMBOLIC_PLUGIN_SOURCE
+        model["plugin"] = _execution_path(plugin_path, root)
+        model["plugin_sha256"] = sha256_file(plugin_path)
+        model["plugin_source"] = _execution_path(source_path, root)
+        model["plugin_source_sha256"] = sha256_file(source_path)
+        model["pair_style"] = "cg/joint/symbolic"
+        model["symbolic_backend"] = symbolic["md_backend"]
+        model["symbolic_bytecode_version"] = symbolic["bytecode_version"]
     profile["sha256"] = content_hash(profile)
     return profile
 
@@ -44,6 +59,15 @@ def persist_candidate_artifacts(candidate: Mapping[str, object], baseline_model:
                                 store: Store, registry: OptimizationRegistry) -> dict:
     """Materialize and persist an already-registered candidate idempotently."""
     materialized = materialize_candidate(candidate, baseline_model)
+    symbolic = materialized["model"]["c35_materialization"].get("symbolic_execution")
+    if symbolic is not None and not symbolic["md_backend_ready"]:
+        raise RuntimeError(
+            "symbolic candidate has only the reference backend; refusing to persist a baseline MD parameter file")
+    if symbolic is not None:
+        missing = [str(path) for path in (root / SYMBOLIC_PLUGIN, root / SYMBOLIC_PLUGIN_SOURCE)
+                   if not path.is_file()]
+        if missing:
+            raise RuntimeError(f"symbolic MD backend is not built: {missing}")
     identifier = materialized["candidate_id"]
     registry.candidate(identifier)
     store.root.mkdir(parents=True, exist_ok=True)

@@ -8,7 +8,10 @@ import math
 from pathlib import Path
 from typing import Callable, Mapping
 
-from .optimization import canonical_candidate, canonical_json
+from .optimization import (COEFFICIENT_BOUNDS, FORBIDDEN_COEFFICIENTS,
+                           canonical_candidate, canonical_json)
+from .symbolic_execution import (BYTECODE_VERSION, compile_symbolic_form,
+                                 validate_symbolic_domain)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -89,7 +92,8 @@ def _baseline_segments(model: Mapping[str, object]) -> list[list[float]]:
 def materialize_candidate(candidate: Mapping[str, object], baseline: Mapping[str, object],
                           *, mode_spec: Mapping[str, object] | None = None) -> dict:
     """Create model JSON and plugin parameter bytes without writing mutable files."""
-    validated = canonical_candidate(candidate, phase=str(candidate.get("phase", "coefficients")))
+    phase = "symbolic" if isinstance(candidate.get("symbolic_form"), dict) else "coefficients"
+    validated = canonical_candidate(candidate, phase=phase)
     values = validated["coefficients"]
     model = copy.deepcopy(dict(baseline))
     knots = [float(value) for value in model["pair_knots_A"]]
@@ -113,8 +117,15 @@ def materialize_candidate(candidate: Mapping[str, object], baseline: Mapping[str
             embedding[name] = float(values[name])
     if "A4" in values:
         undercoordination["A4"] = float(values["A4"])
+    if "A3" in values:
+        undercoordination["A3"] = float(values["A3"])
     if "l0" in values:
         angular_poly["l0"] = float(values["l0"])
+    for name in ("l1", "l2"):
+        if name in values:
+            angular_poly[name] = float(values[name])
+    if "h3" in values:
+        embedding["h3"] = float(values["h3"])
     angular_scale = float(values.get("angular_scale", 1.0))
     q_factor = angular_scale ** 0.25
     model["angular_weight"]["coefficients_ascending"] = [
@@ -127,6 +138,34 @@ def materialize_candidate(candidate: Mapping[str, object], baseline: Mapping[str
         "radial_amplitudes_kJ_mol": {name: float(values.get(name, 0.0)) for name in RADIAL_NAMES},
         "angular_scale": angular_scale,
     }
+    if phase == "symbolic":
+        compiled = compile_symbolic_form(validated["symbolic_form"], parameters=set(values))
+        new_parameters = set(values) - set(COEFFICIENT_BOUNDS) - FORBIDDEN_COEFFICIENTS
+        unused = new_parameters - set(compiled.parameters)
+        if unused:
+            raise ValueError(f"unused symbolic coefficients: {sorted(unused)}")
+        symbolic_ast_bytes = canonical_json(compiled.ast)
+        bytecode = compiled.bytecode(values)
+        domain_validation = validate_symbolic_domain(
+            compiled, values, pair_cutoff=float(knots[-1]))
+        model["c35_materialization"]["symbolic_execution"] = {
+            "schema_version": 1,
+            "ast": compiled.ast,
+            "ast_sha256": hashlib.sha256(symbolic_ast_bytes).hexdigest(),
+            "scope": compiled.scope,
+            "aggregation_contract": compiled.contract(),
+            "correction_ast": compiled.correction_ast,
+            "parameters": list(compiled.parameters),
+            "node_count": compiled.node_count,
+            "maximum_depth": compiled.maximum_depth,
+            "reference_backend": "waterpot-symbolic-reference-v1",
+            "bytecode_version": BYTECODE_VERSION,
+            "bytecode": [[opcode, operand] for opcode, operand in bytecode],
+            "bytecode_sha256": hashlib.sha256(canonical_json(bytecode)).hexdigest(),
+            "domain_validation": domain_validation,
+            "md_backend": "cg-joint-symbolic-v1",
+            "md_backend_ready": True,
+        }
     model_bytes = canonical_json(model) + b"\n"
     parameter_bytes = serialize_parameter_file(model)
     return {
@@ -156,4 +195,12 @@ def serialize_parameter_file(model: Mapping[str, object]) -> bytes:
         f"{len(q) - 1} {_numbers(q)}",
         f"1 {_numbers([angular['l0'], angular['l1'], angular['l2'], angular['nref'], embedding['h3'], embedding['h4']])}",
     ]
+    symbolic = model.get("c35_materialization", {}).get("symbolic_execution")
+    if symbolic is not None:
+        if not symbolic.get("md_backend_ready") or symbolic.get("scope") not in {"radial", "coordination", "angular"}:
+            raise ValueError("symbolic form does not have an MD serialization backend")
+        scope_code = {"radial": 1, "coordination": 2, "angular": 3}[symbolic["scope"]]
+        bytecode = symbolic["bytecode"]
+        lines.append(f"{int(symbolic['bytecode_version'])} {scope_code} {len(bytecode)}")
+        lines.extend(f"{int(opcode)} {format(float(operand), '.17g')}" for opcode, operand in bytecode)
     return ("\n".join(lines) + "\n").encode()

@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from waterpot.candidate_execution import persist_candidate_artifacts
+from waterpot.optimization_launch import OptimizationEvaluatorWorker
 from waterpot.optimization import OptimizationRegistry, SearchController, TIER_0_CHECKS
 from waterpot.store import Store
 from waterpot.tier0 import evaluate_tier0, load_tier0_protocol, run_tier0
@@ -93,3 +94,103 @@ def test_tier0_rejects_stability_and_identity_failures(tmp_path):
                               persisted["execution_profile"], broken_artifacts, root=ROOT)
     assert evidence["status"] == "rejected"
     assert {"content_identity", "lower_bounded_embedding", "cutoff_continuity"}.issubset(evidence["failure_classes"])
+
+
+@pytest.mark.skipif(not executable_environment() or not (ROOT / "build/cg_joint_symbolic_v1.so").is_file(),
+                    reason="symbolic LAMMPS candidate runtime is unavailable")
+def test_cutoff_safe_radial_symbolic_candidate_passes_full_tier0(tmp_path):
+    candidate = {
+        "parent_id": "c34", "coefficients": {"amplitude": 0.05},
+        "symbolic_form": {"op": "add", "args": ["baseline", {
+            "op": "mul", "args": ["amplitude", {"op": "pow", "args": [
+                {"op": "sub", "args": [6.0, "r"]}, 2.0]}]}]},
+        "hypothesis": "Tier 0 radial symbolic integration test",
+        "bounds": {"amplitude": [-0.1, 0.1]},
+    }
+    baseline = json.loads((ROOT / "frozen-c34.json").read_text())
+    profile = json.loads((ROOT / "protocols/execution-c34-v1.json").read_text())
+    store = Store(tmp_path / "store")
+    registry = OptimizationRegistry(tmp_path / "optimization")
+    identifier, _ = registry.register_candidate(candidate, phase="symbolic")
+    persisted = persist_candidate_artifacts(
+        candidate, baseline, profile, root=ROOT, store=store, registry=registry)
+    evidence = evaluate_tier0(identifier, registry.candidate(identifier), persisted["model"],
+                              persisted["execution_profile"], persisted["artifacts"], root=ROOT)
+    assert evidence["status"] == "passed", evidence["failure_classes"]
+    assert abs(evidence["diagnostics"]["cutoff"]["radial_energy_kj_mol"]) < 1e-20
+    assert evidence["diagnostics"]["mechanics"]["force_max_abs_error_kj_mol_A"] < 1e-6
+
+
+@pytest.mark.skipif(not executable_environment() or not (ROOT / "build/cg_joint_symbolic_v1.so").is_file(),
+                    reason="symbolic LAMMPS candidate runtime is unavailable")
+def test_coordination_symbolic_candidate_passes_full_tier0(tmp_path):
+    candidate = {
+        "parent_id": "c34", "coefficients": {"amplitude": 0.02},
+        "symbolic_form": {"op": "add", "args": ["baseline", {
+            "op": "mul", "args": ["amplitude", "coordination"]}]},
+        "hypothesis": "Tier 0 coordination symbolic integration test",
+        "bounds": {"amplitude": [-0.1, 0.1]},
+    }
+    baseline = json.loads((ROOT / "frozen-c34.json").read_text())
+    profile = json.loads((ROOT / "protocols/execution-c34-v1.json").read_text())
+    store = Store(tmp_path / "store")
+    registry = OptimizationRegistry(tmp_path / "optimization")
+    identifier, _ = registry.register_candidate(candidate, phase="symbolic")
+    persisted = persist_candidate_artifacts(
+        candidate, baseline, profile, root=ROOT, store=store, registry=registry)
+    evidence = evaluate_tier0(identifier, registry.candidate(identifier), persisted["model"],
+                              persisted["execution_profile"], persisted["artifacts"], root=ROOT)
+    assert evidence["status"] == "passed", evidence["failure_classes"]
+    assert evidence["diagnostics"]["mechanics"]["force_max_abs_error_kj_mol_A"] < 1e-6
+    assert evidence["diagnostics"]["mechanics"]["virial_max_abs_error_kj_mol"] < 1e-3
+
+
+@pytest.mark.skipif(not executable_environment() or not (ROOT / "build/cg_joint_symbolic_v1.so").is_file(),
+                    reason="symbolic LAMMPS candidate runtime is unavailable")
+def test_angular_symbolic_candidate_passes_full_tier0(tmp_path):
+    candidate = {
+        "parent_id": "c34", "coefficients": {"amplitude": 0.02},
+        "symbolic_form": {"op": "add", "args": ["baseline", {
+            "op": "mul", "args": ["amplitude", "coordination", "cos_theta"]}]},
+        "hypothesis": "Tier 0 angular symbolic integration test",
+        "bounds": {"amplitude": [-0.1, 0.1]},
+    }
+    baseline = json.loads((ROOT / "frozen-c34.json").read_text())
+    profile = json.loads((ROOT / "protocols/execution-c34-v1.json").read_text())
+    store = Store(tmp_path / "store")
+    registry = OptimizationRegistry(tmp_path / "optimization")
+    identifier, _ = registry.register_candidate(candidate, phase="symbolic")
+    persisted = persist_candidate_artifacts(
+        candidate, baseline, profile, root=ROOT, store=store, registry=registry)
+    evidence = evaluate_tier0(identifier, registry.candidate(identifier), persisted["model"],
+                              persisted["execution_profile"], persisted["artifacts"], root=ROOT)
+    assert evidence["status"] == "passed", evidence["failure_classes"]
+    assert evidence["diagnostics"]["mechanics"]["force_max_abs_error_kj_mol_A"] < 1e-6
+    assert evidence["diagnostics"]["mechanics"]["virial_max_abs_error_kj_mol"] < 1e-3
+
+
+@pytest.mark.skipif(not executable_environment() or not (ROOT / "build/cg_joint_symbolic_v1.so").is_file(),
+                    reason="symbolic LAMMPS candidate runtime is unavailable")
+def test_symbolic_candidate_runs_end_to_end_through_controller_worker(tmp_path):
+    candidate = {
+        "parent_id": "c34", "coefficients": {"amplitude": 0.01},
+        "symbolic_form": {"op": "add", "args": ["baseline", {
+            "op": "mul", "args": ["amplitude", "coordination", "cos_theta"]}]},
+        "hypothesis": "symbolic controller-to-evaluator dry run",
+        "bounds": {"amplitude": [-0.1, 0.1]},
+    }
+    registry = OptimizationRegistry(tmp_path / "optimization")
+    registry.approve("symbolic-unlock", "a" * 64, {"test_only": True})
+    controller = SearchController(registry)
+    identifier, reused = controller.submit_candidate(candidate, phase="symbolic")
+    assert reused is False
+    worker = OptimizationEvaluatorWorker(
+        registry, Store(tmp_path / "store"), root=ROOT,
+        worker_id="symbolic-dry-run", baseline={})
+    result = worker.run_next("0", phase="symbolic")
+    assert result["evidence"]["status"] == "passed"
+    with registry.connect() as db:
+        queued = db.execute(
+            "SELECT status,phase FROM evaluations WHERE candidate_id=? AND tier='A'",
+            (identifier,)).fetchone()
+    assert tuple(queued) == ("queued", "symbolic")

@@ -28,7 +28,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BASELINE_PROFILE = ROOT / "protocols/execution-c34-v1.json"
 
 
-def _load_candidate_artifacts(registry: OptimizationRegistry, candidate_id: str) -> tuple[dict, dict, dict]:
+def _load_candidate_artifacts(registry: OptimizationRegistry, candidate_id: str,
+                              root: Path) -> tuple[dict, dict, dict]:
     artifacts = {item["role"]: item for item in registry.candidate_artifacts(candidate_id)}
     required = {"model-json", "parameter-file", "execution-profile"}
     if set(artifacts) != required:
@@ -38,6 +39,15 @@ def _load_candidate_artifacts(registry: OptimizationRegistry, candidate_id: str)
             raise RuntimeError("candidate execution artifact is missing or corrupt")
     model = json.loads(Path(artifacts["model-json"]["path"]).read_text())
     profile = json.loads(Path(artifacts["execution-profile"]["path"]).read_text())
+    profile_model = profile.get("model", {})
+    for path_key, hash_key in (("plugin", "plugin_sha256"),
+                               ("plugin_source", "plugin_source_sha256")):
+        if profile_model.get("symbolic_backend") and hash_key in profile_model:
+            path = Path(profile_model.get(path_key, ""))
+            if not path.is_absolute():
+                path = Path(root) / path
+            if not path.is_file() or sha256_file(path) != profile_model[hash_key]:
+                raise RuntimeError(f"candidate execution {path_key} is missing or corrupt")
     return model, profile, artifacts
 
 
@@ -62,7 +72,8 @@ class OptimizationEvaluatorWorker:
             if len(self.registry.candidate_artifacts(claim["candidate_id"])) < 3:
                 persist_candidate_artifacts(candidate, self.baseline_model, self.baseline_profile,
                                             root=self.root, store=self.store, registry=self.registry)
-            model, profile, artifacts = _load_candidate_artifacts(self.registry, claim["candidate_id"])
+            model, profile, artifacts = _load_candidate_artifacts(
+                self.registry, claim["candidate_id"], self.root)
             if tier == "0":
                 return run_tier0(self.controller, claim["id"], candidate, model, profile, artifacts,
                                  root=self.root, store=self.store)
