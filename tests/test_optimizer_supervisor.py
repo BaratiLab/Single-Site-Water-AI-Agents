@@ -4,7 +4,7 @@ from pathlib import Path
 from waterpot.numerical_optimizer import OptimizerCampaign
 from waterpot.optimization import OptimizationRegistry, SearchController, TIER_0_CHECKS
 from waterpot.optimizer_supervisor import (DifferentialEvolutionGenerationSupervisor,
-                                           InitialPopulationSupervisor)
+                                           InitialPopulationSupervisor, NelderMeadSupervisor)
 from waterpot.store import Store
 
 from test_numerical_optimizer import campaign_setup
@@ -88,3 +88,20 @@ def test_generation_supervisor_stops_before_next_generation(tmp_path):
     assert len(state["generation_history"]) == 3
     assert not any(item["context"].get("generation") == 2
                    for search in state["searches"] for item in search["population"])
+
+
+def test_nelder_mead_supervisor_reaches_deterministic_completion(tmp_path):
+    registry, _, _, campaign = campaign_setup(tmp_path)
+    store = Store(tmp_path / "store")
+    common = {"root": Path(__file__).parents[1], "campaign_id": campaign.id,
+              "baseline": {}, "maximum_workers": 4, "worker_factory": MockWorker}
+    InitialPopulationSupervisor(registry, store, **common).run(maximum_cycles=100)
+    row, state = campaign._row(), campaign.state()
+    for search in state["searches"]:
+        search["generation"], search["complete"], search["trials"] = 10, True, None
+    state["phase"] = "de"
+    campaign._save(state, row["status"], "test-fast-forward", {})
+    result = NelderMeadSupervisor(registry, store, **common).run(maximum_cycles=1000)
+    assert result["status"] == "nelder-mead-complete"
+    assert result["result"]["fitness"] < 1_000_000
+    assert campaign.state()["phase"] == "complete"

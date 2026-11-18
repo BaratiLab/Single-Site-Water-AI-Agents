@@ -11,7 +11,7 @@ from .optimization_launch import (OptimizationEvaluatorWorker, calibrate_c34_tie
                                   calibrated_baseline, end_to_end_mock_dry_run,
                                   launch_preflight)
 from .optimizer_supervisor import (DifferentialEvolutionGenerationSupervisor,
-                                   InitialPopulationSupervisor)
+                                   InitialPopulationSupervisor, NelderMeadSupervisor)
 from .sensitivity_workflow import SensitivityCoefficientWorkflow
 from .store import Store, sha256_file
 
@@ -56,7 +56,7 @@ def parser() -> argparse.ArgumentParser:
     sensitivity_continue.add_argument("--output", type=Path)
     supervise = sub.add_parser("optimizer-supervise")
     supervise.add_argument("campaign")
-    supervise.add_argument("--until", choices=["initial-population", "de-generation"],
+    supervise.add_argument("--until", choices=["initial-population", "de-generation", "nelder-mead"],
                            default="initial-population")
     supervise.add_argument("--generation", type=int)
     supervise.add_argument("--max-workers", type=int, default=4)
@@ -136,11 +136,14 @@ def main(argv: list[str] | None = None) -> int:
                 return 2
             supervisor = DifferentialEvolutionGenerationSupervisor(
                 registry, store, target_generation=args.generation, **common)
+        elif args.until == "nelder-mead":
+            supervisor = NelderMeadSupervisor(registry, store, **common)
         else:
             supervisor = InitialPopulationSupervisor(registry, store, **common)
         result = supervisor.run(maximum_cycles=args.maximum_cycles)
         _emit(result, args.output)
         expected = ("initial-population-complete" if args.until == "initial-population"
+                    else "nelder-mead-complete" if args.until == "nelder-mead"
                     else f"de-generation-{args.generation}-complete")
         return result["status"] != expected
     baseline = calibrated_baseline(registry)

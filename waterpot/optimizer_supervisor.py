@@ -35,7 +35,18 @@ class InitialPopulationSupervisor:
                 "SELECT tier,status,COUNT(*) AS count,"
                 "SUM(reserved_ps) AS reserved_ps,SUM(COALESCE(used_ps,0)) AS used_ps "
                 "FROM evaluations WHERE phase='coefficients' GROUP BY tier,status ORDER BY tier,status")]
+        nm = state.get("nelder_mead")
+        nm_progress = None
+        if nm is not None:
+            entries = nm.get("simplex", []) + nm.get("pending", [])
+            nm_progress = {
+                "iteration": nm["iteration"], "stage": nm["stage"],
+                "planned": sum(item["status"] == "planned" for item in entries),
+                "asked": sum(item["status"] == "asked" for item in entries),
+                "complete": sum(item["status"] == "complete" for item in entries),
+            }
         return {"population_total": len(population), "population": counts,
+                "nelder_mead": nm_progress,
                 "completed_evaluations": state["completed_evaluations"],
                 "evaluations": evaluations, "artifact_usage_bytes": self.store.usage_bytes()}
 
@@ -121,4 +132,28 @@ class DifferentialEvolutionGenerationSupervisor(InitialPopulationSupervisor):
             tier_a = self._drain_one_wave("A", cycle)
             if not transition.get("submitted") and not tier_0 and not tier_a:
                 raise RuntimeError("supervisor made no progress before the DE generation checkpoint")
+        raise RuntimeError("supervisor maximum cycle count reached")
+
+
+class NelderMeadSupervisor(InitialPopulationSupervisor):
+    """Run the frozen local refinement until its deterministic stopping rule."""
+    def _run_locked(self, maximum_cycles: int) -> dict:
+        campaign = OptimizerCampaign(self.registry, self.campaign_id)
+        for cycle in range(1, maximum_cycles + 1):
+            if self.store.usage_bytes() > self.store.cap_bytes:
+                raise RuntimeError("artifact cap exceeded before supervisor cycle")
+            transition = campaign.step(self.controller)
+            if transition["status"] == "complete":
+                state = campaign.state()
+                return {"status": "nelder-mead-complete", "cycles": cycle,
+                        "campaign_id": self.campaign_id,
+                        "result": state.get("result"), "progress": self.progress()}
+            if transition["status"] == "audit-required":
+                return {"status": "audit-required", "cycles": cycle,
+                        "campaign_id": self.campaign_id, "transition": transition,
+                        "progress": self.progress()}
+            tier_0 = self._drain_one_wave("0", cycle)
+            tier_a = self._drain_one_wave("A", cycle)
+            if not transition.get("submitted") and not tier_0 and not tier_a:
+                raise RuntimeError("supervisor made no progress before Nelder-Mead completion")
         raise RuntimeError("supervisor maximum cycle count reached")
