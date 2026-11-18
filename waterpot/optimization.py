@@ -312,6 +312,7 @@ class OptimizationRegistry:
     def record_evaluation_artifact(self, evaluation_id: str, role: str,
                                    artifact: Mapping[str, object]) -> None:
         if role not in {"tier-0-evidence", "tier-a-evidence", "tier-a-baseline", "tier-b-evidence",
+                        "tier-b-supervisor-report",
                         "sensitivity-evidence", "sensitivity-freeze"}:
             raise ValueError("unknown evaluation artifact role")
         digest, size, path = artifact.get("sha256"), artifact.get("bytes"), artifact.get("path")

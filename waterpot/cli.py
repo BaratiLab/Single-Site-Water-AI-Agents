@@ -11,6 +11,7 @@ from .environment import doctor
 from .optimization import OptimizationRegistry, campaign_plan, content_hash, validate_barrier_report
 from .release import verify, verify_archive_members
 from .store import DEFAULT_CAP_BYTES, Store
+from .tier_b_supervisor import TierBAdaptiveSupervisor, finalize_tier_b_outcome
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -132,7 +133,22 @@ def parser() -> argparse.ArgumentParser:
     optimize_report = optimize_sub.add_parser("report")
     optimize_report.add_argument("--output")
     optimize_report.add_argument("--store", type=Path)
+    optimize_tier_b = optimize_sub.add_parser("tier-b")
+    optimize_tier_b.add_argument("evaluation_id")
+    optimize_tier_b.add_argument("--confirm-candidate", required=True)
+    optimize_tier_b.add_argument("--confirm-plan-sha")
+    optimize_tier_b.add_argument("--prepare-only", action="store_true")
+    optimize_tier_b.add_argument("--maximum-workers", type=int, choices=range(1, 5), default=4)
+    optimize_tier_b.add_argument("--maximum-cycles", type=int, default=250)
+    optimize_tier_b.add_argument("--store", type=Path)
+    optimize_tier_b.add_argument("--artifacts", type=Path)
+    optimize_tier_b.add_argument("--output")
     return p
+
+
+def _optimization_artifact_root(registry: OptimizationRegistry) -> Path:
+    parent = registry.path.parent
+    return (parent.parent / "artifacts") if parent.name == "optimization" else (parent / "artifacts")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -173,6 +189,45 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.group == "optimize":
         registry = OptimizationRegistry(args.store or root / ".waterpot")
+        if args.command == "tier-b":
+            with registry.connect() as db:
+                row = db.execute(
+                    "SELECT candidate_id,tier,status,record_json FROM evaluations WHERE id=?",
+                    (args.evaluation_id,)).fetchone()
+            if row is None or row[1] != "B":
+                emit({"status": "blocked", "reason": "unknown Tier B evaluation",
+                      "evaluation_id": args.evaluation_id}, args.output)
+                return 2
+            if row[0] != args.confirm_candidate:
+                emit({"status": "blocked", "reason": "candidate confirmation mismatch",
+                      "evaluation_id": args.evaluation_id, "expected_candidate_id": row[0]}, args.output)
+                return 2
+            if row[2] != "queued":
+                emit({"status": "reused-terminal", "evaluation_id": args.evaluation_id,
+                      "candidate_id": row[0], "signed_metric": json.loads(row[3])}, args.output)
+                return 0
+            artifact_store = Store(args.artifacts or _optimization_artifact_root(registry))
+            supervisor = TierBAdaptiveSupervisor(
+                registry, artifact_store, root=root, evaluation_id=args.evaluation_id,
+                maximum_workers=args.maximum_workers)
+            if args.prepare_only:
+                emit({"status": "prepared", "evaluation_id": args.evaluation_id,
+                      "candidate_id": row[0], "plan_sha256": supervisor.plan["plan_sha256"],
+                      "preparation": supervisor.prepare()}, args.output)
+                return 0
+            if args.confirm_plan_sha != supervisor.plan["plan_sha256"]:
+                emit({"status": "blocked", "reason": "initial plan confirmation is required",
+                      "evaluation_id": args.evaluation_id,
+                      "expected_plan_sha256": supervisor.plan["plan_sha256"]}, args.output)
+                return 2
+            outcome = supervisor.run(maximum_cycles=args.maximum_cycles)
+            if outcome["status"] in {"adaptive-complete", "adaptive-rejected",
+                                     "adaptive-inconclusive", "adaptive-failed"}:
+                result = finalize_tier_b_outcome(supervisor, outcome)
+                emit(result, args.output)
+                return 0
+            emit(outcome, args.output)
+            return 2
         if args.command == "plan":
             result = campaign_plan()
             # Initialize the registry so a planned campaign can be resumed in place.

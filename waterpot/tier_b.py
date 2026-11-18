@@ -181,7 +181,9 @@ def assess_tier_b(jobs: Sequence[Mapping[str, object]], results: Mapping[str, Ma
             else:
                 extension = min(p["extension_ps"], p["maximum_production_ps"] - production)
                 actions.extend({"job_id": job["id"], "group_id": group_id, "action": "extend",
-                                "production_ps": extension, "reserve_ps": extension}
+                                "production_ps": extension, "reserve_ps": extension,
+                                "from_production_ps": production,
+                                "target_production_ps": production + extension}
                                for job in group)
     if any(reason.endswith(":safety") or "replica-length-mismatch" in reason for reason in failures):
         disposition = "rejected"

@@ -50,10 +50,15 @@ def correlated_estimate(values: Iterable[float]) -> Estimate:
     mean = sum(x) / n
     if n == 1:
         return Estimate(mean, float("nan"), 0.5, 1.0, 1)
-    acf = autocorrelation(x)
-    # Initial-positive-sequence truncation; tau is in sample intervals.
+    mean = sum(x) / n
+    centered = [value - mean for value in x]
+    population_variance = sum(value * value for value in centered) / n
+    # Initial-positive-sequence truncation, evaluated lazily so long adaptive
+    # trajectories do not allocate or calculate unused O(n^2) lags.
     positive = []
-    for rho in acf[1:]:
+    for lag in range(1, n // 2 + 1):
+        rho = (sum(centered[i] * centered[i + lag] for i in range(n - lag)) /
+               ((n - lag) * population_variance)) if population_variance else 0.0
         if rho <= 0:
             break
         positive.append(rho)

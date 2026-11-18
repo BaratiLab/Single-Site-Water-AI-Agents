@@ -45,3 +45,12 @@ def test_schema_rejects_bad_hash_and_status():
         validate_record({"schema_version": 1, "kind": "artifact", "id": "x", "sha256": "bad"})
     with pytest.raises(ValueError):
         validate_record({"schema_version": 1, "kind": "run", "id": "x", "status": "magic"})
+
+
+def test_store_reserves_filesystem_headroom(tmp_path, monkeypatch):
+    store = Store(tmp_path / "store", cap_bytes=10_000, filesystem_headroom_bytes=1_000)
+    monkeypatch.setattr("waterpot.store.shutil.disk_usage",
+                        lambda path: type("Usage", (), {"free": 1_500})())
+    store.preflight(500)
+    with pytest.raises(RuntimeError, match="filesystem headroom"):
+        store.preflight(501)
