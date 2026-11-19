@@ -153,13 +153,20 @@ def test_symbolic_materialization_contains_hashed_reference_execution_metadata()
     assert execution["reference_backend"] == "waterpot-symbolic-reference-v1"
     assert execution["md_backend_ready"] is True
     assert execution["md_backend"] == "cg-joint-symbolic-v1"
-    assert execution["bytecode_version"] == 1
+    assert execution["bytecode_version"] == 2
+    assert execution["runtime_guard"] == {
+        "fail_closed": True,
+        "maximum_coordination": None,
+        "minimum_effective_angular_stiffness_kJ_mol": None,
+        "coordination_guard": False,
+        "effective_angular_stiffness_guard": False,
+    }
     assert execution["bytecode"]
     assert execution["domain_validation"]["samples"] == 513
     assert execution["ast_sha256"] == hashlib.sha256(canonical_json(execution["ast"])).hexdigest()
     assert first["model_sha256"] == second["model_sha256"]
     parameter_lines = first["parameter_bytes"].decode().splitlines()
-    assert parameter_lines[7].split()[:2] == ["1", "1"]
+    assert parameter_lines[7].split()[:4] == ["2", "1", str(len(execution["bytecode"])), "0"]
 
 
 def test_symbolic_materialization_rejects_an_unsupported_mixed_scope():
@@ -200,7 +207,11 @@ def test_coordination_symbolic_form_uses_scope_two_md_bytecode():
     execution = result["model"]["c35_materialization"]["symbolic_execution"]
     assert execution["scope"] == "coordination"
     assert execution["md_backend_ready"] is True
-    assert result["parameter_bytes"].decode().splitlines()[7].split()[:2] == ["1", "2"]
+    execution = result["model"]["c35_materialization"]["symbolic_execution"]
+    assert execution["runtime_guard"]["maximum_coordination"] == 16.0
+    assert execution["runtime_guard"]["effective_angular_stiffness_guard"] is False
+    assert result["parameter_bytes"].decode().splitlines()[7].split()[:4] == [
+        "2", "2", str(len(execution["bytecode"])), "1"]
 
 
 def test_angular_symbolic_form_uses_scope_three_md_bytecode():
@@ -213,4 +224,8 @@ def test_angular_symbolic_form_uses_scope_three_md_bytecode():
     assert execution["scope"] == "angular"
     assert execution["md_backend_ready"] is True
     assert execution["aggregation_contract"]["term_weight"] == "w(r_ij) * w(r_ik)"
-    assert result["parameter_bytes"].decode().splitlines()[7].split()[:2] == ["1", "3"]
+    execution = result["model"]["c35_materialization"]["symbolic_execution"]
+    assert execution["runtime_guard"]["maximum_coordination"] == 16.0
+    assert execution["runtime_guard"]["minimum_effective_angular_stiffness_kJ_mol"] is None
+    assert result["parameter_bytes"].decode().splitlines()[7].split()[:4] == [
+        "2", "3", str(len(execution["bytecode"])), "1"]

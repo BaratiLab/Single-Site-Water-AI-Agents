@@ -8,6 +8,7 @@ import pytest
 from waterpot.optimization import content_hash
 from waterpot.store import Store
 from waterpot.tier_b_execution import (load_tier_b_execution_protocol,
+                                       _validate_result,
                                        register_tier_b_execution_plan,
                                        run_tier_b_job,
                                        tier_b_execution_plan)
@@ -75,6 +76,28 @@ def test_execution_refuses_an_implementation_changed_after_planning(tmp_path, mo
         run_tier_b_job(
             store, run_id, ROOT, core=_core(), backend_factory=FakeBackend,
             preflight=_no_preflight, environment_provider=lambda root: {"test": True})
+
+
+def test_result_validation_fails_closed_without_symbolic_runtime_evidence(tmp_path):
+    guard = {
+        "coordination_guard": True,
+        "maximum_coordination": 16.0,
+        "effective_angular_stiffness_guard": True,
+        "minimum_effective_angular_stiffness_kJ_mol": 0.0,
+    }
+    job = {"execution_profile": {"model": {"symbolic_runtime_guard": guard}}}
+    details = {"finite_state": True, "dangerous_neighbor_builds": 0}
+    assert _validate_result(job, details, tmp_path) == "missing-symbolic-runtime-diagnostics"
+    details["symbolic_runtime"] = {
+        "guard_passed": True, "maximum_coordination": 16.1,
+        "minimum_effective_angular_stiffness_kJ_mol": 500.0,
+    }
+    assert _validate_result(job, details, tmp_path) == "symbolic-coordination-domain-exceeded"
+    details["symbolic_runtime"].update({
+        "maximum_coordination": 4.0,
+        "minimum_effective_angular_stiffness_kJ_mol": -0.1,
+    })
+    assert _validate_result(job, details, tmp_path) == "symbolic-stiffness-floor-crossed"
 
 
 class FakeBackend:

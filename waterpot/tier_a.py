@@ -16,6 +16,7 @@ import numpy as np
 from .optimization import SearchController, canonical_json, content_hash, tier_a_gate
 from .store import Store
 from .tier0 import _load_lammps
+from .runtime import symbolic_runtime_diagnostics
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -207,6 +208,7 @@ class LammpsTierARunner:
                     "pressure_samples_bar": pressures, "potential_samples_kJ_mol": potential,
                     "frames_A": frames, "boxes_A": boxes, "nve_total_energy_kJ_mol": nve,
                     "dangerous_neighbor_builds": dangerous,
+                    "symbolic_runtime": symbolic_runtime_diagnostics(lmp, model),
                     "integrated_ps": integrated_steps * float(protocol["timestep_fs"]) / 1000}
         except Exception as exc:
             used = integrated_steps * float(protocol["timestep_fs"]) / 1000
@@ -232,6 +234,11 @@ def _summarize(candidate_id: str, model: Mapping[str, object], states: list[dict
     all_boxes = [box for state in states for box in state["boxes_A"]]
     nve = np.asarray(central["nve_total_energy_kJ_mol"], dtype=float)
     finite_arrays = [pressures, temperatures, [potential, cohesion], nve.tolist()]
+    symbolic_states = [state.get("symbolic_runtime") for state in states]
+    symbolic_expected = any(state is not None for state in symbolic_states)
+    symbolic_minima = [item["minimum_effective_angular_stiffness_kJ_mol"]
+                       for item in symbolic_states if item is not None
+                       and item["minimum_effective_angular_stiffness_kJ_mol"] is not None]
     safety = (not all(math.isfinite(float(value)) for values in finite_arrays for value in values)
               or any(not 100 <= float(value) <= 700 for value in temperatures))
     ratio = 1.0 if baseline_run else math.nan
@@ -256,7 +263,15 @@ def _summarize(candidate_id: str, model: Mapping[str, object], states: list[dict
             "diagnostics": {"mean_pressure_bar": pressures, "pressure_targets_bar": targets.tolist(),
                             "pressure_screen_rmse_bar": pressure_rmse, "cohesion_proxy_kJ_mol": cohesion,
                             "coordination": structure["coordination"], "rdf_frames": structure["rdf_frames"],
-                            "dangerous_neighbor_builds": [state["dangerous_neighbor_builds"] for state in states]},
+                            "dangerous_neighbor_builds": [state["dangerous_neighbor_builds"] for state in states],
+                            "symbolic_runtime": ({
+                                "maximum_coordination": max(
+                                    item["maximum_coordination"] for item in symbolic_states if item is not None),
+                                "minimum_effective_angular_stiffness_kJ_mol": (
+                                    min(symbolic_minima) if symbolic_minima else None),
+                                "states": symbolic_states,
+                                "guard_passed": True,
+                            } if symbolic_expected else None)},
             "integrated_ps": float(sum(state["integrated_ps"] for state in states))}
 
 

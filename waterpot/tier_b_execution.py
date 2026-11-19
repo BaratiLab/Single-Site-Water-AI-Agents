@@ -314,6 +314,21 @@ def _validate_result(job: Mapping[str, object], details: Mapping[str, object],
         return "nonfinite-state"
     if details.get("dangerous_neighbor_builds") not in {None, 0}:
         return "dangerous-neighbor-build"
+    guard = job.get("execution_profile", {}).get("model", {}).get("symbolic_runtime_guard")
+    if guard is not None:
+        symbolic = details.get("symbolic_runtime")
+        if not isinstance(symbolic, Mapping) or symbolic.get("guard_passed") is not True:
+            return "missing-symbolic-runtime-diagnostics"
+        maximum = symbolic.get("maximum_coordination")
+        if (guard.get("coordination_guard")
+                and (not isinstance(maximum, (int, float)) or not math.isfinite(float(maximum))
+                     or float(maximum) > float(guard["maximum_coordination"]) + 1e-12)):
+            return "symbolic-coordination-domain-exceeded"
+        minimum = symbolic.get("minimum_effective_angular_stiffness_kJ_mol")
+        if (guard.get("effective_angular_stiffness_guard")
+                and (not isinstance(minimum, (int, float)) or not math.isfinite(float(minimum))
+                     or float(minimum) <= float(guard["minimum_effective_angular_stiffness_kJ_mol"]))):
+            return "symbolic-stiffness-floor-crossed"
     temperature = details.get("temperature_K")
     limits = job["safety_limits"]
     if (not isinstance(temperature, (int, float)) or not math.isfinite(float(temperature))

@@ -149,11 +149,13 @@ def _enhanced_scans(root: Path, profiles: Mapping[str, Mapping[str, object]],
 
     states: dict[str, dict[str, object]] = {label: {} for label in profiles}
     for count, items in configurations.items():
-        initial = items[0][2]
         for label, profile in profiles.items():
-            with ClusterProbe(root, profile, initial, 30.0) as probe:
-                for identifier, _, positions in items:
-                    states[label][identifier] = probe.evaluate(positions)
+            for identifier, _, positions in items:
+                try:
+                    with ClusterProbe(root, profile, positions, 30.0) as probe:
+                        states[label][identifier] = {"state": probe.evaluate(positions), "error": None}
+                except Exception as exc:
+                    states[label][identifier] = {"state": None, "error": str(exc)}
 
     records = []
     baseline = states["baseline"]
@@ -164,9 +166,18 @@ def _enhanced_scans(root: Path, profiles: Mapping[str, Mapping[str, object]],
         rows = []
         for items in configurations.values():
             for identifier, detail, _ in items:
-                reference, value = baseline[identifier], states[label][identifier]
+                reference_result, value_result = baseline[identifier], states[label][identifier]
+                reference, value = reference_result["state"], value_result["state"]
+                if reference is None:
+                    raise RuntimeError(f"baseline enhanced scan failed: {reference_result['error']}")
+                if value is None:
+                    row = {**detail, "status": "guard-rejected", "error": value_result["error"]}
+                    rows.append(row)
+                    records.append({"amplitude_kJ_mol_per_coordination": float(label), **row})
+                    continue
                 row = {
                     **detail,
+                    "status": "finite",
                     **_state_record(value),
                     "energy_delta_from_baseline_kJ_mol": value.energy_kj_mol - reference.energy_kj_mol,
                     "maximum_force_vector_delta_from_baseline_kJ_mol_A": _force_delta(value, reference),
@@ -176,27 +187,32 @@ def _enhanced_scans(root: Path, profiles: Mapping[str, Mapping[str, object]],
                 }
                 rows.append(row)
                 records.append({"amplitude_kJ_mol_per_coordination": float(label), **row})
-        finite = all(math.isfinite(number) for row in rows for number in (
+        accepted = [row for row in rows if row["status"] == "finite"]
+        rejected = [row for row in rows if row["status"] == "guard-rejected"]
+        finite = all(math.isfinite(number) for row in accepted for number in (
             row["energy_kJ_mol"], row["maximum_force_kJ_mol_A"],
             row["energy_delta_from_baseline_kJ_mol"],
             row["maximum_force_vector_delta_from_baseline_kJ_mol_A"]))
-        energy_extreme = max(rows, key=lambda row: abs(row["energy_delta_from_baseline_kJ_mol"]))
-        force_extreme = max(rows, key=lambda row: row[
+        energy_extreme = max(accepted, key=lambda row: abs(row["energy_delta_from_baseline_kJ_mol"]))
+        force_extreme = max(accepted, key=lambda row: row[
             "maximum_force_vector_delta_from_baseline_kJ_mol_A"])
         ratio_extreme = max(
-            (row for row in rows if row["maximum_force_ratio_to_baseline"] is not None),
+            (row for row in accepted if row["maximum_force_ratio_to_baseline"] is not None),
             key=lambda row: row["maximum_force_ratio_to_baseline"])
         summaries[label] = {
             "finite": finite,
+            "accepted_configurations": len(accepted),
+            "guard_rejected_configurations": len(rejected),
+            "guard_rejections": rejected,
             "maximum_absolute_energy_delta_kJ_mol": max(
-                abs(row["energy_delta_from_baseline_kJ_mol"]) for row in rows),
+                abs(row["energy_delta_from_baseline_kJ_mol"]) for row in accepted),
             "maximum_force_vector_delta_kJ_mol_A": max(
-                row["maximum_force_vector_delta_from_baseline_kJ_mol_A"] for row in rows),
+                row["maximum_force_vector_delta_from_baseline_kJ_mol_A"] for row in accepted),
             "maximum_force_ratio_to_baseline": max(
-                row["maximum_force_ratio_to_baseline"] for row in rows
+                row["maximum_force_ratio_to_baseline"] for row in accepted
                 if row["maximum_force_ratio_to_baseline"] is not None),
             "maximum_tested_central_smooth_coordination": max(
-                row.get("central_smooth_coordination", 0.0) for row in rows),
+                row.get("central_smooth_coordination", 0.0) for row in accepted),
             "maximum_energy_delta_configuration": energy_extreme,
             "maximum_force_delta_configuration": force_extreme,
             "maximum_force_ratio_configuration": ratio_extreme,
@@ -361,9 +377,24 @@ def audit_symbolic_bound(*, root: Path, leader: Mapping[str, object],
                     "This proves the added local coordination/angular energy cannot run to minus "
                     "infinity by occupancy alone; it is not a full Ruelle-stability proof for the total model."),
             },
-            "runtime_coordination_guard_present": False,
+            "runtime_coordination_guard_present": True,
         },
         "reference_domain_validation": domain_results,
+        "runtime_guard_implementation": {
+            "symbolic_parameter_format_version": 2,
+            "coordination_policy": "fail when smooth coordination exceeds 16 + 1e-12",
+            "stiffness_policy": (
+                "for corrections explicitly proportional to (cos_theta+1/3)^2, fail when "
+                "effective angular stiffness is nonpositive"),
+            "cumulative_pair_diagnostics": [
+                "symbolic_max_coordination_observed",
+                "symbolic_min_effective_angular_stiffness",
+                "symbolic_coordination_limit",
+                "symbolic_stiffness_floor",
+            ],
+            "evaluator_consumers": ["Tier 0 static evidence", "Tier A evidence", "Tier B result validation"],
+            "backward_read_compatibility": "the plugin accepts v1 bytecode without v2 guards",
+        },
         "tier0_static_evaluations": tier0_results,
         "enhanced_static_scans": enhanced,
         "ephemeral_materialization_hashes": candidate_hashes,
@@ -378,17 +409,20 @@ def audit_symbolic_bound(*, root: Path, leader: Mapping[str, object],
     endpoint_positive = all(item["nonnegative_on_declared_domain"] for item in stiffness)
     tier0_passed = all(item["status"] == "passed" for item in tier0_results.values())
     enhanced_finite = all(item["finite"] for item in enhanced["summaries"].values())
+    guard_rejections = sum(item["guard_rejected_configurations"]
+                           for item in enhanced["summaries"].values())
     report["conclusion"] = {
         "exactly_reuses_existing_angular_invariant": True,
         "local_energy_lower_bound_preserved": h4 > 0,
         "effective_stiffness_positive_on_declared_0_to_16_domain": endpoint_positive,
         "all_frozen_tier0_static_checks_passed": tier0_passed,
         "all_enhanced_scans_finite": enhanced_finite,
+        "runtime_guard_rejections_detected": guard_rejections,
         "full_minus40_to_plus40_bound_globally_certified": False,
         "reason_full_bound_not_certified": (
-            "Negative amplitudes eventually make L_eff negative above the declared domain, and "
-            "the execution backend does not enforce coordination <= 16. Static scans cannot create "
-            "a universal practical force bound near coincident particles."),
+            "Negative amplitudes eventually make L_eff negative above the declared domain. The "
+            "execution backend now rejects coordination above 16 instead of claiming safety there, "
+            "and static scans cannot create a universal practical force bound near coincident particles."),
         "symmetric_minus5_plus5_sensitivity_operationally_safe_for_tier0": (
             tier0_results["-5.0"]["status"] == "passed"
             and tier0_results["5.0"]["status"] == "passed"
@@ -398,8 +432,8 @@ def audit_symbolic_bound(*, root: Path, leader: Mapping[str, object],
         "recommended_action": (
             "retain [-5,+5] as the static-qualified sensitivity pair only; do not approve the "
             "full optimization bound or launch simulations until symbolic eligibility and human "
-            "approval are satisfied, and add an explicit runtime coordination diagnostic/guard "
-            "before considering negative amplitudes beyond sensitivity testing"),
+            "approval are satisfied; use the recorded runtime coordination and stiffness margins "
+            "as hard evidence in every future symbolic evaluation"),
     }
     # Normalize tuples emitted by static probes so an in-memory rerun is byte-for-byte
     # comparable with the JSON round trip stored in the report.
@@ -421,8 +455,13 @@ def render_markdown(report: Mapping[str, object]) -> str:
             f"{item['zero_crossing_coordination'] if item['zero_crossing_coordination'] is not None else 'none'} |")
     minus_five = scans["summaries"]["-5.0"]
     plus_five = scans["summaries"]["5.0"]
+    guard_rejections = sum(item["guard_rejected_configurations"]
+                           for item in scans["summaries"].values())
+    title = ("# c35 symbolic runtime-guard verification"
+             if report.get("kind") == "c35-symbolic-runtime-guard-verification"
+             else "# c35 symbolic static-bound audit")
     return "\n".join([
-        "# c35 symbolic static-bound audit", "",
+        title, "",
         "This read-only audit tests the proposed coordination-dependent angular term. No campaign candidate was registered and no MD was launched.", "",
         "## Main analytical result", "",
         "The weighted angular expression is exactly the existing tetrahedral moment invariant `A_i`. The proposal therefore changes its stiffness to:", "",
@@ -432,13 +471,15 @@ def render_markdown(report: Mapping[str, object]) -> str:
         "The positive quartic embedding term also preserves a local lower energy bound for every finite amplitude: "
         "the potentially negative correction grows cubically with occupancy, while the stabilizer grows quartically.", "",
         "The full `[-40,+40]` range is not globally certified. At `a=-40`, the stiffness crosses zero at "
-        "`n=17.512`, and the runtime currently has no `n <= 16` guard. Extremely short separations also prevent "
-        "a universal practical force bound, as in the baseline angular model.", "",
+        "`n=17.512`. The runtime now fails closed above `n=16` and at nonpositive effective stiffness, rather than "
+        "claiming safety outside the validated domain. Extremely short separations also prevent a universal practical "
+        "force bound, as in the baseline angular model.", "",
         "## Static execution", "",
         f"The frozen Tier 0 suite passed at all five amplitudes: "
         f"{', '.join(format(value, '.1f') for value in AMPLITUDES)}. "
         f"The enhanced triplet and occupancy scans were finite through smooth coordination "
         f"{max(item['maximum_tested_central_smooth_coordination'] for item in scans['summaries'].values()):.3f}. "
+        f"The runtime guard rejected {guard_rejections} deliberately out-of-domain amplitude/configuration tests. "
         f"Zero coupling reproduced the non-symbolic backend with maximum energy difference "
         f"{scans['zero_coupling_backend_equivalence']['maximum_absolute_energy_delta_kJ_mol']:.3e} kJ/mol "
         f"and force-vector difference {scans['zero_coupling_backend_equivalence']['maximum_force_vector_delta_kJ_mol_A']:.3e} kJ/mol/A.", "",
@@ -448,10 +489,17 @@ def render_markdown(report: Mapping[str, object]) -> str:
         "the full machine-readable report preserves the responsible configurations.", "",
         "Analytic forces, six-component virials, invariance, cutoffs, normal/stressed configurations, and the existing "
         "pair/cluster/coordination/volume scans all passed for `a=-40,-5,0,+5,+40`.", "",
+        "## Execution integration", "",
+        "Symbolic parameter files now use format version 2. The compiled backend accumulates maximum smooth coordination "
+        "and minimum effective angular stiffness, exposes both through the LAMMPS pair interface, and raises an immediate "
+        "error when either guard is crossed. Tier 0 and Tier A preserve the values in their evidence; Tier B rejects results "
+        "that omit them or violate their declared limits. The plugin retains read compatibility with unguarded version-1 "
+        "symbolic bytecode, but newly materialized symbolic candidates must use the guarded version.", "",
         "## Decision", "",
-        "The symmetric `-5,+5` pair is statically qualified for sensitivity testing. This is not permission to run it: "
+        "The symmetric `-5,+5` pair is statically qualified for sensitivity testing, and the execution guard is now in place. "
+        "This is not permission to run it: "
         "the frozen symbolic-unlock requirements and human gate remain unmet. The full `[-40,+40]` optimization bound "
-        "remains unapproved until the execution layer records or enforces the coordination domain and the campaign is eligible.", "",
+        "remains unapproved until the campaign is eligible and sensitivity evidence demonstrates adequate runtime margins.", "",
         f"Signed evidence and campaign authorization changed: `{conclusion['authorization_changed']}`.", "",
     ])
 

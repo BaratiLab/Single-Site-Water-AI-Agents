@@ -13,6 +13,7 @@ import time
 import math
 from functools import lru_cache
 from pathlib import Path
+from typing import Mapping
 
 from .commands import render_benchmark_phases, render_ensemble, render_setup
 from .profile import atmosphere_to_bar
@@ -109,6 +110,44 @@ def _source_spec(job: dict) -> tuple[str, list[int], str | None]:
     if not path:
         raise PreflightError("job has no coordinate source")
     return path, factors, expected
+
+
+def symbolic_runtime_diagnostics(lmp, model: Mapping[str, object]) -> dict | None:
+    """Extract fail-closed symbolic-domain diagnostics from a v2 pair backend."""
+    guard = model.get("symbolic_runtime_guard")
+    if guard is None:
+        return None
+    if model.get("symbolic_bytecode_version") != 2 or guard.get("fail_closed") is not True:
+        raise RuntimeError("symbolic execution profile lacks the v2 fail-closed runtime guard")
+    names = {
+        "maximum_coordination": "symbolic_max_coordination_observed",
+        "minimum_effective_angular_stiffness_kJ_mol": "symbolic_min_effective_angular_stiffness",
+        "coordination_limit": "symbolic_coordination_limit",
+        "stiffness_floor_kJ_mol": "symbolic_stiffness_floor",
+    }
+    values = {key: lmp.extract_pair(name) for key, name in names.items()}
+    required = ["maximum_coordination", "coordination_limit"]
+    if guard.get("effective_angular_stiffness_guard"):
+        required += ["minimum_effective_angular_stiffness_kJ_mol", "stiffness_floor_kJ_mol"]
+    if any(values[name] is None or not math.isfinite(float(values[name])) for name in required):
+        raise RuntimeError("symbolic pair backend did not expose finite runtime diagnostics")
+    maximum = float(values["maximum_coordination"])
+    limit = float(values["coordination_limit"])
+    minimum = values["minimum_effective_angular_stiffness_kJ_mol"]
+    floor = values["stiffness_floor_kJ_mol"]
+    if guard.get("coordination_guard") and maximum > limit + 1e-12:
+        raise RuntimeError("symbolic coordination domain exceeded without a backend failure")
+    if guard.get("effective_angular_stiffness_guard") and float(minimum) <= float(floor):
+        raise RuntimeError("symbolic stiffness floor crossed without a backend failure")
+    return {
+        "maximum_coordination": maximum,
+        "coordination_limit": limit,
+        "minimum_effective_angular_stiffness_kJ_mol": (
+            None if minimum is None or not math.isfinite(float(minimum)) else float(minimum)),
+        "stiffness_floor_kJ_mol": (
+            None if floor is None or not math.isfinite(float(floor)) else float(floor)),
+        "guard_passed": True,
+    }
 
 
 def estimated_artifact_bytes(job: dict) -> int:
@@ -219,7 +258,9 @@ class LammpsBackend:
                     "pressure_bar": atmosphere_to_bar(pressure_atm), "temperature_K": temperature,
                     "finite_state": all(math.isfinite(value) for value in (energy, pressure_atm, temperature)),
                     "neighbor_builds": int(neighbor_builds[-1]) if neighbor_builds else None,
-                    "dangerous_neighbor_builds": int(dangerous[-1]) if dangerous else None}
+                    "dangerous_neighbor_builds": int(dangerous[-1]) if dangerous else None,
+                    "symbolic_runtime": symbolic_runtime_diagnostics(
+                        self.lmp, job.get("model_execution") or job["execution_profile"]["model"])}
         ensemble = job.get("ensemble", "nvt")
         steps = int(job.get("steps") or job.get("production_ps", 200.0) * 1000 / job.get("timestep_fs", 1.0))
         thermo_interval = int(job.get("thermo_interval_steps", 100))
@@ -275,6 +316,8 @@ class LammpsBackend:
                 "finite_state": all(math.isfinite(value) for value in (pressure_atm, temperature, potential_energy)),
                 "neighbor_builds": int(neighbor_builds[-1]) if neighbor_builds else None,
                 "dangerous_neighbor_builds": int(dangerous[-1]) if dangerous else None,
+                "symbolic_runtime": symbolic_runtime_diagnostics(
+                    self.lmp, job.get("model_execution") or job["execution_profile"]["model"]),
                 "checkpoint": str(checkpoint_path)}
 
     def close(self) -> None:

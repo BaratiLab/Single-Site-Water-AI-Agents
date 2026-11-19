@@ -89,6 +89,32 @@ def test_matched_metrics_pass_and_missing_baseline_fails_closed(monkeypatch):
     assert rejected["metrics"]["safety_failure"] is True
 
 
+def test_symbolic_runtime_margins_are_aggregated(monkeypatch):
+    p, m = load_tier_a_protocol(), model()
+    monkeypatch.setattr(tier_a_module, "_structure",
+                        lambda *args: {"rdf_rmse": .1, "coordination": 4.1, "rdf_frames": 1})
+    monkeypatch.setattr(tier_a_module, "_minimum_distances", lambda *args: 2.3)
+
+    class SymbolicRunner(FakeRunner):
+        def __call__(self, profile, density, protocol, *, central):
+            state = super().__call__(profile, density, protocol, central=central)
+            index = list(self.p["densities_g_cm3"]).index(density)
+            state["symbolic_runtime"] = {
+                "maximum_coordination": 3.0 + index,
+                "minimum_effective_angular_stiffness_kJ_mol": 590.0 - index,
+                "guard_passed": True,
+            }
+            return state
+
+    evidence = evaluate_tier_a(
+        "candidate", m, {}, root=ROOT, baseline=baseline_record(p), protocol=p,
+        runner=SymbolicRunner(p, m))
+    runtime = evidence["diagnostics"]["symbolic_runtime"]
+    assert runtime["maximum_coordination"] == 5.0
+    assert runtime["minimum_effective_angular_stiffness_kJ_mol"] == 588.0
+    assert runtime["guard_passed"] is True
+
+
 def test_runtime_failure_is_rejected_without_spending_unrun_md():
     p, m = load_tier_a_protocol(), model()
     evidence = evaluate_tier_a("candidate", m, {}, root=ROOT, baseline={},

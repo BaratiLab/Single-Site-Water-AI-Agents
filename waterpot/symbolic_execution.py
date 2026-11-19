@@ -18,7 +18,7 @@ MAXIMUM_AST_NODES = 64
 MAXIMUM_AST_DEPTH = 12
 MINIMUM_DIVISOR = 1e-14
 MAXIMUM_ABSOLUTE_VALUE = 1e8
-BYTECODE_VERSION = 1
+BYTECODE_VERSION = 2
 BYTECODE_OPS = {
     "constant": 0, "r": 1, "coordination": 2, "cos_theta": 3,
     "add": 10, "sub": 11, "mul": 12, "div": 13, "pow": 14,

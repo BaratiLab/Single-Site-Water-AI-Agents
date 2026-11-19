@@ -19,6 +19,17 @@ MODE_SPEC_PATH = ROOT / "protocols/c35-radial-modes-v1.json"
 RADIAL_NAMES = ("radial_core", "radial_first_shell", "radial_shell_balance", "radial_tail")
 
 
+def _has_tetrahedral_square_factor(node: object) -> bool:
+    """Return true when an angular correction is explicitly proportional to (cos+1/3)^2."""
+    target = {"op": "pow", "args": [
+        {"op": "add", "args": ["cos_theta", 1.0 / 3.0]}, 2,
+    ]}
+    if node == target:
+        return True
+    return (isinstance(node, dict) and node.get("op") == "mul"
+            and any(child == target for child in node.get("args", [])))
+
+
 def load_mode_spec(path: Path = MODE_SPEC_PATH) -> dict:
     spec = json.loads(Path(path).read_text())
     if spec.get("kind") != "c35-radial-mode-specification" or spec.get("basis") != "piecewise-cubic-smoothstep":
@@ -148,6 +159,17 @@ def materialize_candidate(candidate: Mapping[str, object], baseline: Mapping[str
         bytecode = compiled.bytecode(values)
         domain_validation = validate_symbolic_domain(
             compiled, values, pair_cutoff=float(knots[-1]))
+        coordination_guard = compiled.scope in {"coordination", "angular"}
+        stiffness_guard = (compiled.scope == "angular"
+                           and _has_tetrahedral_square_factor(compiled.correction_ast))
+        runtime_guard = {
+            "fail_closed": True,
+            "maximum_coordination": (float(domain_validation["domain"]["coordination"][1])
+                                     if coordination_guard else None),
+            "minimum_effective_angular_stiffness_kJ_mol": (0.0 if stiffness_guard else None),
+            "coordination_guard": coordination_guard,
+            "effective_angular_stiffness_guard": stiffness_guard,
+        }
         model["c35_materialization"]["symbolic_execution"] = {
             "schema_version": 1,
             "ast": compiled.ast,
@@ -163,6 +185,7 @@ def materialize_candidate(candidate: Mapping[str, object], baseline: Mapping[str
             "bytecode": [[opcode, operand] for opcode, operand in bytecode],
             "bytecode_sha256": hashlib.sha256(canonical_json(bytecode)).hexdigest(),
             "domain_validation": domain_validation,
+            "runtime_guard": runtime_guard,
             "md_backend": "cg-joint-symbolic-v1",
             "md_backend_ready": True,
         }
@@ -201,6 +224,15 @@ def serialize_parameter_file(model: Mapping[str, object]) -> bytes:
             raise ValueError("symbolic form does not have an MD serialization backend")
         scope_code = {"radial": 1, "coordination": 2, "angular": 3}[symbolic["scope"]]
         bytecode = symbolic["bytecode"]
-        lines.append(f"{int(symbolic['bytecode_version'])} {scope_code} {len(bytecode)}")
+        guard = symbolic.get("runtime_guard", {})
+        flags = (int(bool(guard.get("coordination_guard")))
+                 | (2 * int(bool(guard.get("effective_angular_stiffness_guard")))))
+        maximum_coordination = guard.get("maximum_coordination")
+        minimum_stiffness = guard.get("minimum_effective_angular_stiffness_kJ_mol")
+        lines.append(_numbers([
+            int(symbolic["bytecode_version"]), scope_code, len(bytecode), flags,
+            0.0 if maximum_coordination is None else maximum_coordination,
+            0.0 if minimum_stiffness is None else minimum_stiffness,
+        ]))
         lines.extend(f"{int(opcode)} {format(float(operand), '.17g')}" for opcode, operand in bytecode)
     return ("\n".join(lines) + "\n").encode()

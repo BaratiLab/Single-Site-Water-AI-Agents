@@ -14,7 +14,8 @@ from typing import Mapping, Sequence
 
 from .optimization import OptimizationRegistry, SearchController, TIER_0_CHECKS, canonical_json, content_hash
 from .store import Store, sha256_file
-from .symbolic_execution import MAXIMUM_AST_NODES, compile_symbolic_form
+from .symbolic_execution import BYTECODE_VERSION, MAXIMUM_AST_NODES, compile_symbolic_form
+from .runtime import symbolic_runtime_diagnostics
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -62,6 +63,7 @@ class ClusterProbe:
         module = _load_lammps(self.root)
         self.lmp = module.lammps(cmdargs=["-log", "none", "-screen", "none"])
         model, system, neighbor = profile["model"], profile["system"], profile["neighbor"]
+        self.model = model
         commands = [
             f"units {system['units']}", f"atom_style {system['atom_style']}", "boundary p p p",
             "atom_modify map array sort 0 0.0", f"region probe block 0 {box_A} 0 {box_A} 0 {box_A}",
@@ -94,6 +96,9 @@ class ClusterProbe:
 
     def close(self) -> None:
         self.lmp.close()
+
+    def symbolic_diagnostics(self) -> dict | None:
+        return symbolic_runtime_diagnostics(self.lmp, self.model)
 
     def __enter__(self):
         return self
@@ -128,7 +133,8 @@ def _evaluate_data(root: Path, profile: Mapping[str, object], data_path: Path, s
         return {"finite": all(math.isfinite(value) for value in values), "energy_kj_mol": values[0],
                 "maximum_force_kj_mol_A": max(abs(value) for value in force_values),
                 "net_force_kj_mol_A": math.sqrt(sum(sum(force_values[axis::3]) ** 2 for axis in range(3))),
-                "pressure_tensor_bar": pressure}
+                "pressure_tensor_bar": pressure,
+                "symbolic_runtime": symbolic_runtime_diagnostics(lmp, model)}
     finally:
         lmp.close()
 
@@ -235,10 +241,12 @@ def _mechanics(root: Path, profile: Mapping[str, object], protocol: Mapping[str,
                 return _transform(positions, matrix)
             numeric = -(probe.evaluate(strained(1)).energy_kj_mol - probe.evaluate(strained(-1)).energy_kj_mol) / (2 * strain)
             virial_errors.append(abs(numeric - analytic))
+        symbolic_runtime = probe.symbolic_diagnostics()
     return {"invariance_max_energy_error_kj_mol": invariance_error,
             "force_max_abs_error_kj_mol_A": max(force_errors),
             "virial_max_abs_error_kj_mol": max(virial_errors),
-            "net_force_kj_mol_A": math.sqrt(sum(sum(force[axis] for force in base.forces_kj_mol_A) ** 2 for axis in range(3)))}
+            "net_force_kj_mol_A": math.sqrt(sum(sum(force[axis] for force in base.forces_kj_mol_A) ** 2 for axis in range(3))),
+            "symbolic_runtime": symbolic_runtime}
 
 
 def _scan_states(root: Path, profile: Mapping[str, object], protocol: Mapping[str, object]) -> dict:
@@ -292,7 +300,8 @@ def evaluate_tier0(candidate_id: str, candidate: Mapping[str, object], model: Ma
             symbolic_execution.get("scope") in {"radial", "coordination", "angular"}
             and symbolic_execution.get("md_backend_ready") is True
             and symbolic_execution.get("ast") == symbolic_form
-            and symbolic_execution.get("bytecode_version") == 1)
+            and symbolic_execution.get("bytecode_version") == BYTECODE_VERSION
+            and symbolic_execution.get("runtime_guard", {}).get("fail_closed") is True)
     checks["schema_units_bounds"] = (model.get("units") == protocol["units"] and symbolic_schema_ok and
                                      model.get("c35_materialization", {}).get("candidate_id") == candidate_id)
     identity, diagnostics["content_identity"] = _identity_artifacts(candidate_id, model, profile, root, artifacts)

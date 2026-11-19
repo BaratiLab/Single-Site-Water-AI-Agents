@@ -50,6 +50,7 @@ def candidate_execution_profile(candidate_id: str, materialized: Mapping[str, ob
         model["pair_style"] = "cg/joint/symbolic"
         model["symbolic_backend"] = symbolic["md_backend"]
         model["symbolic_bytecode_version"] = symbolic["bytecode_version"]
+        model["symbolic_runtime_guard"] = copy.deepcopy(symbolic["runtime_guard"])
     profile["sha256"] = content_hash(profile)
     return profile
 
