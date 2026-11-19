@@ -1,0 +1,222 @@
+{
+  "evaluations": [
+    {
+      "adaptive_disposition": "complete",
+      "adaptive_failures": [],
+      "candidate_id": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac",
+      "counterfactual_evidence_sha256": "548f5391e8a8732e8aa286e5917943953e1f97d9126604f5f6f4c576442d75ad",
+      "counterfactual_status": "inconclusive",
+      "evaluation_id": "786c9e00912738370b5cdc5a77334bb5b3f2ff91dbc364765624dc20a2d91f0f",
+      "integrated_ps_reused": 68100.0,
+      "original_record_json_sha256": "ddb89efa874f8af1ac89b93260346f7efa0eee84a5a2d2749c681000a4142a1b",
+      "original_signature": "50a24634a22a8d3171a72dfc1f0dd9a9f28bc2b935ec72896e6900c4b4e5cae5",
+      "original_signed_status": "inconclusive",
+      "original_used_ps": 68100.0,
+      "precision_failures": [
+        "expansion:uncertainty"
+      ],
+      "properties": {
+        "ambient_density": {
+          "half_width": 0.0011807431992822668,
+          "mean": 0.9974135388042976,
+          "standard_error": 0.0006024199996338096
+        },
+        "cohesion": {
+          "half_width": 0.009367686050473282,
+          "mean": 44.396591653000065,
+          "standard_error": 0.004779431658404736
+        },
+        "compressibility": {
+          "half_width": 6.345349437988486e-07,
+          "mean": 4.687943687941887e-05,
+          "standard_error": 3.2374231826471866e-07
+        },
+        "expansion": {
+          "half_width": 2.4108555392238002e-05,
+          "mean": 0.00017528584161544242,
+          "standard_error": 1.2300283363386736e-05
+        },
+        "pressure": {
+          "half_width": 4.077745873925037,
+          "mean": 0.5764414710680361,
+          "standard_error": 2.080482588737264
+        },
+        "pressure_temperature_slope": {
+          "half_width": 0.504521901998697,
+          "mean": 3.7390773713068395,
+          "standard_error": 0.25740913367280455
+        },
+        "rdf_rmse": {
+          "half_width": 0.0009759921149682216,
+          "mean": 0.1264503421536931,
+          "standard_error": 0.0004979551606980723
+        }
+      },
+      "property_failures": [
+        "expansion"
+      ],
+      "supervisor_artifact_sha256": "de438007c08ed7c77451b618cb440caee00a746ba7f2309403e4397fb2f9d202",
+      "tier_b_evidence_artifact_sha256": "a21d505c2fee567392145debb7a566dd86de7cc28b2e9e26ec201561156a1100"
+    },
+    {
+      "adaptive_disposition": "complete",
+      "adaptive_failures": [],
+      "candidate_id": "9f17706bacfc8b179ddc9ce676655a6b0d014ddc6ad89fb11a982dd739046c48",
+      "counterfactual_evidence_sha256": "5ae8a0b2781516b6398454a2e953b7180716643cd3c4a37e6528ad1d5cca1c57",
+      "counterfactual_status": "inconclusive",
+      "evaluation_id": "0eed4e87a60db3c625b23ba495f781d3bb4c3d303277f7ab2e8ff3ef54b2109e",
+      "integrated_ps_reused": 69300.0,
+      "original_record_json_sha256": "2c6efa6994b29797437c717656f725006f8a7555f4d02a6d3a636a75e6749df6",
+      "original_signature": "c331d5e2e9d6ed2eba2970cc34db7cfa39790d64add2ab58073aec539786da07",
+      "original_signed_status": "inconclusive",
+      "original_used_ps": 69300.0,
+      "precision_failures": [
+        "expansion:uncertainty"
+      ],
+      "properties": {
+        "ambient_density": {
+          "half_width": 0.0014137010803952114,
+          "mean": 0.9956235962524951,
+          "standard_error": 0.0007212760614261283
+        },
+        "cohesion": {
+          "half_width": 0.00896983402694656,
+          "mean": 44.040013137260075,
+          "standard_error": 0.004576445932115592
+        },
+        "compressibility": {
+          "half_width": 5.923892984370171e-07,
+          "mean": 4.760254829841241e-05,
+          "standard_error": 3.0223943797806996e-07
+        },
+        "expansion": {
+          "half_width": 2.0820101417643127e-05,
+          "mean": 0.00021909589484813305,
+          "standard_error": 1.062250072328731e-05
+        },
+        "pressure": {
+          "half_width": 3.796559280289006,
+          "mean": 50.69804401665958,
+          "standard_error": 1.9370200409637786
+        },
+        "pressure_temperature_slope": {
+          "half_width": 0.43412754507756474,
+          "mean": 4.602608530002586,
+          "standard_error": 0.22149364544773711
+        },
+        "rdf_rmse": {
+          "half_width": 0.0009811467919819332,
+          "mean": 0.12786449441956324,
+          "standard_error": 0.000500585097949966
+        }
+      },
+      "property_failures": [
+        "pressure",
+        "expansion"
+      ],
+      "supervisor_artifact_sha256": "391d506021d342f60ba6e277c61c04ea7ffd86eff39e837bec1ee4e34b35ad42",
+      "tier_b_evidence_artifact_sha256": "dafb76227438cb5c84f998d324e8dd712b0a4faf906fd82f1201293f47822e02"
+    },
+    {
+      "adaptive_disposition": "complete",
+      "adaptive_failures": [],
+      "candidate_id": "f5a1c03c6ccf461785bea54b452b169bcffc240158aca98aab6cd9ba556d256f",
+      "counterfactual_evidence_sha256": "a43c57f065e1482f6365c2f5db1d59918f3b54f4760cc2a568ef70b9e865a8f8",
+      "counterfactual_status": "inconclusive",
+      "evaluation_id": "67306bcaaadb3de14276286ee0a5babdfb103893544b7775a79e18f2cc3ac082",
+      "integrated_ps_reused": 68700.0,
+      "original_record_json_sha256": "2d6c81f7fab72b6ace0813b1a75281d9893f6e82063b7e63b6514f2eb1ee7981",
+      "original_signature": "2402a7026dcdffae43d3b032032f2fe4ab76aa50effc1eb138b24c1b376643bd",
+      "original_signed_status": "inconclusive",
+      "original_used_ps": 68700.0,
+      "precision_failures": [
+        "expansion:uncertainty"
+      ],
+      "properties": {
+        "ambient_density": {
+          "half_width": 0.0009970807419213414,
+          "mean": 0.9954805102891667,
+          "standard_error": 0.0005087146642455823
+        },
+        "cohesion": {
+          "half_width": 0.009466525190981767,
+          "mean": 44.0408948887524,
+          "standard_error": 0.0048298597913172285
+        },
+        "compressibility": {
+          "half_width": 6.468177274046613e-07,
+          "mean": 4.813602101481739e-05,
+          "standard_error": 3.30009044594215e-07
+        },
+        "expansion": {
+          "half_width": 2.399051443780854e-05,
+          "mean": 0.0001929179662381527,
+          "standard_error": 1.224005838663701e-05
+        },
+        "pressure": {
+          "half_width": 3.887029744347291,
+          "mean": 52.4234597982537,
+          "standard_error": 1.9831784409935158
+        },
+        "pressure_temperature_slope": {
+          "half_width": 0.5067663527788273,
+          "mean": 4.00776720158835,
+          "standard_error": 0.2585542616218507
+        },
+        "rdf_rmse": {
+          "half_width": 0.0016263589552472605,
+          "mean": 0.12636084759604294,
+          "standard_error": 0.0008297749771669697
+        }
+      },
+      "property_failures": [
+        "pressure",
+        "expansion"
+      ],
+      "supervisor_artifact_sha256": "2fed86074f9289b948f7ff6bc1c73a8b2bb2c734e43e1ccc88e52820bd17111e",
+      "tier_b_evidence_artifact_sha256": "c8e74a3a8743048e8855ed9aace72eafab58e95574b318bc51fa8a6bc2dd4b31"
+    }
+  ],
+  "generated_at": "2026-11-19T15:18:35.711088-05:00",
+  "implementation": {
+    "evaluator": "c35-tier-b-v2",
+    "optimization_source_sha256": "a2af134e2d68a05a278ec10e092d8b3e9f443e36a27f2cd700273af457450033",
+    "rescore_script_sha256": "270d0bebe319af258d5a512fb300472f22cf2d4b46a29e0f89bdc405b55d7f2d",
+    "tier_b_source_sha256": "a5d0bd5740d652c97220e5b4cec139c103addae24986f80f37afc0d96d07d772"
+  },
+  "kind": "c35-tier-b-v2-counterfactual-rescore",
+  "method": {
+    "md_run": false,
+    "only_semantic_change": "Pressure precision uses the explicit SE limit without a generic half-width gate.",
+    "registry_opened_read_only": true,
+    "rescore_protocol": "c35-tier-b-v2",
+    "signed_evaluations_modified": false,
+    "simulation_schedule_changed": false,
+    "source_job_protocol": "c35-tier-b-v1"
+  },
+  "protocol": {
+    "activation_requires_explicit_approval": true,
+    "canonical_sha256": "cbdee34a7bc03996c9e86ba2fe7d9c2449c58b4ec7b23ff0d48816dce905339a",
+    "finalist_pressure_standard_error_bar": 10.0,
+    "name": "c35-tier-b-v2",
+    "path": "protocols/c35-tier-b-v2.json",
+    "pressure_precision_policy": "standard-error-only",
+    "pressure_standard_error_bar": 15.0,
+    "raw_file_sha256": "cb4b49d3965074681cb3179c07a10592be478cced5ad2c3779ab3bdab294bd38",
+    "status": "proposed"
+  },
+  "report_sha256": "79e9d99f5f40093ad0d958b982ff3f0807dc64a34c108a83541d5f05b74da27f",
+  "result": {
+    "adaptive_complete_count": 3,
+    "conclusion": "The v2 correction removes the pressure-precision blockade for all three evaluations. All remain counterfactually inconclusive because aggregate thermal-expansion precision fails; accuracy failures are reported but do not become terminal rejections while precision is inconclusive.",
+    "counterfactual_status_counts": {
+      "inconclusive": 3
+    },
+    "symbolic_unlock_effect": "None by itself. Counterfactual records are diagnostic and do not replace signed v1 outcomes or alter the registry's eligible Tier B count."
+  },
+  "schema_version": 1,
+  "source_audit": {
+    "path": "reports/c35-tier-b-pressure-precision-audit-v1.json",
+    "report_sha256": "0ede6a803b2d03ffe44a729d11e47a724f2114042bbe4cca89a8c3f856073557"
+  }
+}

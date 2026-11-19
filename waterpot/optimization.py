@@ -669,8 +669,9 @@ class SearchController:
     def record_tier_b(self, evaluation_id: str, properties_passed: bool,
                       precision_metrics: Mapping[str, Mapping[str, object]], *, used_ps: float,
                       evaluator: str, safety_failure: bool = False,
-                      inconclusive: bool = False) -> dict:
-        precise, failures = tier_b_precision(precision_metrics)
+                      inconclusive: bool = False, pressure_half_width: bool = True) -> dict:
+        precise, failures = tier_b_precision(
+            precision_metrics, pressure_half_width=pressure_half_width)
         status = ("rejected" if safety_failure else
                   ("inconclusive" if inconclusive else
                    ("passed" if properties_passed and precise else ("inconclusive" if not precise else "rejected"))))
@@ -752,7 +753,8 @@ def tier_0_gate(checks: Mapping[str, object]) -> tuple[bool, list[str]]:
     return not failures, failures
 
 
-def tier_b_precision(metrics: Mapping[str, Mapping[str, object]]) -> tuple[bool, list[str]]:
+def tier_b_precision(metrics: Mapping[str, Mapping[str, object]], *,
+                     pressure_half_width: bool = True) -> tuple[bool, list[str]]:
     """Apply the frozen precision rules independently from property pass/fail gates."""
     failures: list[str] = []
     for name in sorted(metrics):
@@ -763,7 +765,9 @@ def tier_b_precision(metrics: Mapping[str, Mapping[str, object]]) -> tuple[bool,
             failures.append(f"{name}:ess")
         if not _finite_number(z) or float(z) > 3:
             failures.append(f"{name}:replica-compatibility")
-        if not _finite_number(half_width) or not _finite_number(tolerance) or float(half_width) > float(tolerance) / 2:
+        apply_half_width = pressure_half_width or item.get("kind") != "pressure"
+        if apply_half_width and (not _finite_number(half_width) or not _finite_number(tolerance)
+                                 or float(half_width) > float(tolerance) / 2):
             failures.append(f"{name}:uncertainty")
         if item.get("kind") == "pressure":
             target = 10.0 if item.get("finalist") else 15.0

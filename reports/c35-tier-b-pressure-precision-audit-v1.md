@@ -8,7 +8,7 @@ standard error <= 15 bar. None satisfies the additional implemented limit of
 The canonical JSON record is
 `reports/c35-tier-b-pressure-precision-audit-v1.json`. Its canonical SHA-256,
 computed with the `report_sha256` field omitted, is
-`bae3b0d3b915025921fd98a7bff09846f51a34662b9c1ebc479c83df9af3a1fe`.
+`0ede6a803b2d03ffe44a729d11e47a724f2114042bbe4cca89a8c3f856073557`.
 
 ## Source comparison
 
@@ -17,12 +17,13 @@ computed with the `report_sha256` field omitted, is
 | Frozen specification | Pressure within +/-50 bar with sufficient precision; absolute deviation plus uncertainty margin must fit inside the tolerance | Does not uniquely define a fixed precision half-width |
 | Frozen protocol | Pressure SE <= 15 bar; confidence multiplier 1.96; pressure scalar tolerance 30 bar; mandatory pressure tolerance 50 bar | Contains overlapping 15-bar SE, 30-bar scalar, and 50-bar accuracy values without defining their relationship |
 | Adaptive evaluator | Half-width <= scalar tolerance / 2 and pressure SE <= 15 bar | Requires half-width <= 15 bar and therefore SE <= 7.653 bar |
-| Aggregate evaluator | The same generic half-width and pressure-SE checks | Repeats the overconstraint after aggregation |
+| Aggregate evaluator | Generic half-width <= half the mandatory 50-bar tolerance and pressure SE <= 15 bar | Applies a 25-bar aggregate half-width limit in addition to the SE limit |
 
 If the generic half-tolerance convention was intended to derive from the
 mandatory 50-bar pressure tolerance, it would produce a 25-bar half-width.
-That is a plausible correction, but the frozen prose does not uniquely mandate
-it. A literal acceptance-margin rule instead gives a state-dependent bound:
+That is a plausible correction to the adaptive rule (and is already the
+aggregate rule), but the frozen prose does not uniquely mandate it. A literal
+acceptance-margin rule instead gives a state-dependent bound:
 `half_width <= 50 - abs(mean - target)`.
 
 ## Immutable evaluation evidence

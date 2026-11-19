@@ -18,18 +18,32 @@ from .store import Store
 
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL_PATH = ROOT / "protocols/c35-tier-b-v1.json"
+PROTOCOL_V2_PATH = ROOT / "protocols/c35-tier-b-v2.json"
 
 
 def load_tier_b_protocol(path: Path = PROTOCOL_PATH) -> dict:
     protocol = json.loads(Path(path).read_text())
-    if protocol.get("kind") != "c35-tier-b-protocol" or protocol.get("name") != "c35-tier-b-v1":
+    name = protocol.get("name")
+    if protocol.get("kind") != "c35-tier-b-protocol" or name not in {"c35-tier-b-v1", "c35-tier-b-v2"}:
         raise ValueError("unsupported Tier B protocol")
     if not (protocol["replicas"] == 3 and protocol["central_replicas"] == 5
             and protocol["extension_ps"] == 200.0 and protocol["maximum_production_ps"] == 2000.0):
         raise ValueError("Tier B replication or adaptive schedule is not frozen")
     if protocol["maximum_production_ps"] % protocol["extension_ps"]:
         raise ValueError("Tier B maximum must be divisible by its extension chunk")
+    precision = protocol["precision"]
+    if name == "c35-tier-b-v2":
+        if (protocol.get("supersedes") != "c35-tier-b-v1"
+                or protocol.get("status") != "proposed"
+                or protocol.get("activation_requires_explicit_approval") is not True
+                or precision.get("pressure_precision_policy") != "standard-error-only"
+                or "pressure" in precision["scalar_tolerances"]):
+            raise ValueError("Tier B v2 pressure precision policy is invalid")
     return protocol
+
+
+def _pressure_half_width_applies(protocol: Mapping[str, object]) -> bool:
+    return protocol["precision"].get("pressure_precision_policy") != "standard-error-only"
 
 
 def _job(candidate_id: str, protocol: Mapping[str, object], group_id: str, group_index: int,
@@ -166,8 +180,9 @@ def assess_tier_b(jobs: Sequence[Mapping[str, object]], results: Mapping[str, Ma
                 group_reasons.append(f"{observable}:ess")
             if _replica_z(estimates) > precision["replica_compatibility_z"]:
                 group_reasons.append(f"{observable}:replica-compatibility")
-            tolerance = precision["scalar_tolerances"][observable]
-            if any(item["half_width"] > tolerance / 2 for item in estimates):
+            tolerance = precision["scalar_tolerances"].get(observable)
+            if (tolerance is not None
+                    and any(item["half_width"] > tolerance / 2 for item in estimates)):
                 group_reasons.append(f"{observable}:uncertainty")
             if observable == "pressure":
                 limit = (precision["finalist_pressure_standard_error_bar"] if finalist
@@ -326,7 +341,8 @@ def evaluate_tier_b(candidate_id: str, jobs: Sequence[Mapping[str, object]],
                 "properties": {}, "precision": {}, "property_failures": []}
     if adaptive["disposition"] == "complete":
         properties, precision, failures = _aggregate(jobs, results, p)
-        precise, precision_failures = tier_b_precision(precision)
+        precise, precision_failures = tier_b_precision(
+            precision, pressure_half_width=_pressure_half_width_applies(p))
         evidence.update({"properties": properties, "precision": precision,
                          "property_failures": failures, "precision_failures": precision_failures,
                          "status": "passed" if not failures and precise else ("inconclusive" if not precise else "rejected")})
@@ -341,7 +357,8 @@ def evaluate_tier_b(candidate_id: str, jobs: Sequence[Mapping[str, object]],
 def run_tier_b(controller: SearchController, evaluation_id: str, candidate_id: str,
                jobs: Sequence[Mapping[str, object]], results: Mapping[str, Mapping[str, object]], *,
                store: Store, protocol: Mapping[str, object] | None = None, finalist: bool = False) -> dict:
-    evidence = evaluate_tier_b(candidate_id, jobs, results, protocol=protocol, finalist=finalist)
+    p = dict(protocol or load_tier_b_protocol())
+    evidence = evaluate_tier_b(candidate_id, jobs, results, protocol=p, finalist=finalist)
     if evidence["status"] == "waiting":
         raise RuntimeError("Tier B evaluation requires the reported adaptive continuation")
     store.root.mkdir(parents=True, exist_ok=True)
@@ -355,6 +372,7 @@ def run_tier_b(controller: SearchController, evaluation_id: str, candidate_id: s
         for reason in evidence["adaptive"]["failures"])
     signed = controller.record_tier_b(
         evaluation_id, evidence["status"] == "passed", evidence["precision"],
-        used_ps=evidence["integrated_ps"], evaluator="c35-tier-b-v1", safety_failure=safety_failure,
-        inconclusive=evidence["status"] == "inconclusive")
+        used_ps=evidence["integrated_ps"], evaluator=p["name"], safety_failure=safety_failure,
+        inconclusive=evidence["status"] == "inconclusive",
+        pressure_half_width=_pressure_half_width_applies(p))
     return {"evidence": evidence, "artifact": artifact, "signed_metric": signed}

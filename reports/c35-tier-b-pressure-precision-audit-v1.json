@@ -1,7 +1,7 @@
 {
   "conclusion": {
     "classification": "confirmed-pressure-precision-contradiction",
-    "implementation_effect": "For non-finalist pressure, the evaluator requires both standard_error <= 15 bar and 1.96 * standard_error <= 15 bar. The second condition dominates and is equivalent to standard_error <= 7.653061224489796 bar.",
+    "implementation_effect": "In the adaptive per-replica path, non-finalist pressure requires both standard_error <= 15 bar and 1.96 * standard_error <= 15 bar. The second condition dominates and is equivalent to standard_error <= 7.653061224489796 bar. The aggregate path instead derives a 25-bar half-width limit from the mandatory 50-bar pressure tolerance.",
     "key_finding_verified": true,
     "scope": "This is a read-only audit. It does not rescore, replace, or modify any signed evaluation.",
     "specification_interpretation": "The frozen prose requires pressure within +/-50 bar with sufficient precision and requires absolute deviation plus a prespecified uncertainty margin to remain within the allowed tolerance. It does not uniquely prescribe a fixed 15-bar or 25-bar half-width. If the evaluator's generic half-tolerance convention is intended to use the mandatory pressure tolerance, the corresponding half-width is 25 bar, not 15 bar. A direct reading of the acceptance-margin rule would instead make the admissible half-width depend on the estimated pressure error: half_width <= 50 - abs(mean - target).",
@@ -19,13 +19,16 @@
       "path": "waterpot/optimization.py",
       "pressure_half_width_rule": "half_width > tolerance / 2",
       "pressure_standard_error_rule": "standard_error > (10 if finalist else 15)",
+      "pressure_tolerance_source": "The aggregate metric uses the mandatory 50-bar pressure tolerance, so its generic half-width limit is 25 bar.",
       "relevant_lines": [755, 756, 761, 766, 767, 768, 769, 770, 771],
       "source_sha256": "338e1a017db6cfce5aba75d24743ab45a6ca20ca1790bc1ac528748df82a395f"
     },
     "derived_nonfinalist_pressure_limits_bar": {
-      "dominant_effective_standard_error": 7.653061224489796,
+      "adaptive_dominant_effective_standard_error": 7.653061224489796,
+      "adaptive_generic_half_width": 15.0,
+      "aggregate_dominant_effective_standard_error": 12.755102040816327,
+      "aggregate_generic_half_width": 25.0,
       "explicit_standard_error": 15.0,
-      "generic_half_width": 15.0,
       "plausible_half_mandatory_tolerance_half_width": 25.0
     }
   },
@@ -115,7 +118,7 @@
     "requires_explicit_permission": true,
     "step_2_started": false
   },
-  "report_sha256": "bae3b0d3b915025921fd98a7bff09846f51a34662b9c1ebc479c83df9af3a1fe",
+  "report_sha256": "0ede6a803b2d03ffe44a729d11e47a724f2114042bbe4cca89a8c3f856073557",
   "schema_version": 1,
   "source_commit": "079554f81bc3ce3aaff63c388c250dad551ea8ba",
   "totals": {

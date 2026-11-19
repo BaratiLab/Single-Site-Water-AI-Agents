@@ -5,7 +5,7 @@ import pytest
 
 from waterpot.optimization import OptimizationRegistry, SearchController, TIER_0_CHECKS
 from waterpot.store import Store
-from waterpot.tier_b import (assess_tier_b, evaluate_tier_b, load_tier_b_protocol,
+from waterpot.tier_b import (PROTOCOL_V2_PATH, assess_tier_b, evaluate_tier_b, load_tier_b_protocol,
                              reserve_tier_b_continuation, run_tier_b,
                              tier_b_initial_reservation_ps, tier_b_jobs)
 
@@ -94,6 +94,37 @@ def test_adaptive_actions_extend_every_replica_in_a_failing_group():
     for job in group:
         results[job["id"]]["production_ps"] = 2000
     assert assess_tier_b(jobs, results)["disposition"] == "inconclusive"
+
+
+def test_v2_pressure_precision_uses_only_the_explicit_standard_error_limit():
+    v1 = load_tier_b_protocol()
+    v2 = load_tier_b_protocol(PROTOCOL_V2_PATH)
+    jobs = tier_b_jobs("candidate", v1)
+    results = complete_results(jobs)
+    eos = next(job for job in jobs if job["purpose"] == "eos")
+    group = [job for job in jobs if job["group_id"] == eos["group_id"]]
+    for job in group:
+        results[job["id"]]["observables"]["pressure"].update(
+            {"standard_error": 10.0, "half_width": 19.6})
+    assert assess_tier_b(jobs, results, protocol=v1)["disposition"] == "extend"
+    assert assess_tier_b(jobs, results, protocol=v2)["disposition"] == "complete"
+    for job in group:
+        results[job["id"]]["observables"]["pressure"].update(
+            {"standard_error": 16.0, "half_width": 31.36})
+    decision = assess_tier_b(jobs, results, protocol=v2)
+    assert decision["disposition"] == "extend"
+    assert all(reason.endswith("pressure:standard-error") for reason in decision["failures"])
+
+
+def test_v2_changes_no_simulation_design_fields():
+    v1 = load_tier_b_protocol()
+    v2 = load_tier_b_protocol(PROTOCOL_V2_PATH)
+    metadata = {"name", "status", "supersedes", "change_reason",
+                "activation_requires_explicit_approval", "precision"}
+    assert {key: value for key, value in v1.items() if key not in metadata} == {
+        key: value for key, value in v2.items() if key not in metadata}
+    assert v2["status"] == "proposed"
+    assert v2["activation_requires_explicit_approval"] is True
 
 
 def test_missing_jobs_request_initial_budget_and_safety_rejects():
