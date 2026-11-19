@@ -1,0 +1,44 @@
+{
+  "artifact_records": 2255,
+  "cohesion_target_kJ_mol": 43.98748,
+  "features": [
+    "radial_shell_balance",
+    "rd",
+    "l0",
+    "radial_tail",
+    "K2",
+    "radial_core",
+    "radial_first_shell",
+    "angular_scale"
+  ],
+  "fully_passing_rows": 3,
+  "groups": {
+    "generation-0": 335,
+    "generation-1": 192,
+    "generation-10": 192,
+    "generation-2": 192,
+    "generation-3": 191,
+    "generation-4": 192,
+    "generation-5": 192,
+    "generation-6": 191,
+    "generation-7": 192,
+    "generation-8": 191,
+    "generation-9": 192,
+    "repeated-sentinel": 1
+  },
+  "kind": "c35-tier-a-signed-surrogate-dataset",
+  "pressure_scale_bar": 75.0,
+  "pressure_screen_baseline_rmse_bar": 37.907364478481796,
+  "rows": 2253,
+  "schema_version": 1,
+  "sha256": "8583790052fe0ab69d1cd2d4042fb37735a67da5d28f70805be757caff447ab0",
+  "targets": [
+    "pressure_residual_low_scaled",
+    "pressure_residual_central_scaled",
+    "pressure_residual_high_scaled",
+    "cohesion_signed_relative_scaled",
+    "rdf_log_gate_ratio",
+    "nve_log_gate_ratio",
+    "minimum_distance_log_gate_ratio"
+  ]
+}

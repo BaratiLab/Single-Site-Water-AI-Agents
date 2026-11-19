@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from surrogate.dataset import TARGETS, inverse_target, load_dataset, transform_target
+from surrogate.dataset_v2 import TARGETS_V2, gate_ratios
 from surrogate.error_analysis import _rank
 from surrogate.model import ensemble_prediction, forest_from_config
 
@@ -86,3 +87,15 @@ def test_forest_predictions_are_deterministic():
 
 def test_constant_prediction_has_no_rank_information():
     assert _rank(np.asarray([1.0, 2.0, 3.0]), np.ones(3)) == 0.0
+
+
+def test_signed_targets_reconstruct_frozen_gate_ratios():
+    targets = np.zeros((1, len(TARGETS_V2)))
+    targets[0, 0] = 0.2
+    targets[0, 1] = -0.4
+    targets[0, 2] = 0.6
+    targets[0, 3] = -0.5
+    targets[0, 4:] = np.log([0.8, 0.7, 0.6])
+    ratios = gate_ratios(targets)[0]
+    expected_screen = np.sqrt(np.mean(np.square([15.0, -30.0, 45.0]))) / (37.907364478481796 * 1.25)
+    assert np.allclose(ratios, [0.4, expected_screen, 0.5, 0.8, 0.7, 0.6])

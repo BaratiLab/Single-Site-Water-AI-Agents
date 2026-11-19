@@ -57,3 +57,12 @@ python -m surrogate.predict coefficients.json --allow-rejected-diagnostic
 The explicit flag permits inspection of the rejected model; it does not
 authorize candidate advice. The prediction command cannot add the vector to the
 campaign.
+
+## Signed-response v2 experiment
+
+`python -m surrogate.v2_run` reconstructs signed pressure residuals at all
+three Tier A densities and a signed cohesion residual from the immutable
+evidence artifacts. Nested generation-group validation independently selects
+Extra Trees, histogram gradient boosting, nearest-neighbor, or quadratic ridge
+for each property. Its artifact is always marked unauthorized because v1's test
+results were already exposed; only a future prospective batch can validate v2.
