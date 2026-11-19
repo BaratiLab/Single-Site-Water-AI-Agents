@@ -1,0 +1,133 @@
+{
+  "conclusion": {
+    "classification": "confirmed-pressure-precision-contradiction",
+    "implementation_effect": "For non-finalist pressure, the evaluator requires both standard_error <= 15 bar and 1.96 * standard_error <= 15 bar. The second condition dominates and is equivalent to standard_error <= 7.653061224489796 bar.",
+    "key_finding_verified": true,
+    "scope": "This is a read-only audit. It does not rescore, replace, or modify any signed evaluation.",
+    "specification_interpretation": "The frozen prose requires pressure within +/-50 bar with sufficient precision and requires absolute deviation plus a prespecified uncertainty margin to remain within the allowed tolerance. It does not uniquely prescribe a fixed 15-bar or 25-bar half-width. If the evaluator's generic half-tolerance convention is intended to use the mandatory pressure tolerance, the corresponding half-width is 25 bar, not 15 bar. A direct reading of the acceptance-margin rule would instead make the admissible half-width depend on the estimated pressure error: half_width <= 50 - abs(mean - target).",
+    "versioning_requirement": "Any correction or counterfactual rescore must use a new versioned protocol/evaluator and preserve all three existing signed records unchanged."
+  },
+  "evaluator_implementation": {
+    "adaptive_path": {
+      "path": "waterpot/tier_b.py",
+      "pressure_half_width_rule": "item['half_width'] > precision['scalar_tolerances']['pressure'] / 2",
+      "pressure_standard_error_rule": "item['standard_error'] > precision['pressure_standard_error_bar']",
+      "relevant_lines": [169, 170, 172, 173, 174, 175, 176],
+      "source_sha256": "bec09c31583ef5a77a7aabe9636dcba21501819804bb96f968ccab88956a48a4"
+    },
+    "aggregate_path": {
+      "path": "waterpot/optimization.py",
+      "pressure_half_width_rule": "half_width > tolerance / 2",
+      "pressure_standard_error_rule": "standard_error > (10 if finalist else 15)",
+      "relevant_lines": [755, 756, 761, 766, 767, 768, 769, 770, 771],
+      "source_sha256": "338e1a017db6cfce5aba75d24743ab45a6ca20ca1790bc1ac528748df82a395f"
+    },
+    "derived_nonfinalist_pressure_limits_bar": {
+      "dominant_effective_standard_error": 7.653061224489796,
+      "explicit_standard_error": 15.0,
+      "generic_half_width": 15.0,
+      "plausible_half_mandatory_tolerance_half_width": 25.0
+    }
+  },
+  "frozen_specification": {
+    "acceptance_rule": "For every mandatory property, the absolute deviation plus a prespecified uncertainty margin must remain within the allowed tolerance.",
+    "path": "Single_Site_Water_Potential_Project_Description.md",
+    "pressure_rule": "Pressure at fixed reference density: within +/-50 bar with sufficient precision.",
+    "raw_file_sha256": "b5794f521bb856f2d66149ebcd6ef1ae29abe08f2ac11f5f7950e67aab359792",
+    "relevant_lines": [202, 207]
+  },
+  "generated_at": "2026-11-19T15:06:59-05:00",
+  "immutable_evaluations": [
+    {
+      "adaptive_failure_count": 9,
+      "adaptive_failure_set": "all nine EOS state groups; pressure:uncertainty only",
+      "all_eos_replicas_at_2000_ps": true,
+      "candidate_id": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac",
+      "eos_pressure_replicas": 27,
+      "evaluation_id": "786c9e00912738370b5cdc5a77334bb5b3f2ff91dbc364765624dc20a2d91f0f",
+      "half_width_bar_range": [16.523382512706878, 21.047783465836645],
+      "half_width_le_15_count": 0,
+      "half_width_le_25_count": 27,
+      "record_json_sha256": "ddb89efa874f8af1ac89b93260346f7efa0eee84a5a2d2749c681000a4142a1b",
+      "signature": "50a24634a22a8d3171a72dfc1f0dd9a9f28bc2b935ec72896e6900c4b4e5cae5",
+      "signature_verified": true,
+      "signed_status": "inconclusive",
+      "standard_error_bar_range": [8.430297200360652, 10.738665033590125],
+      "standard_error_le_15_count": 27,
+      "supervisor_artifact_sha256": "de438007c08ed7c77451b618cb440caee00a746ba7f2309403e4397fb2f9d202",
+      "tier_b_evidence_artifact_sha256": "a21d505c2fee567392145debb7a566dd86de7cc28b2e9e26ec201561156a1100",
+      "used_ps": 68100.0
+    },
+    {
+      "adaptive_failure_count": 9,
+      "adaptive_failure_set": "all nine EOS state groups; pressure:uncertainty only",
+      "all_eos_replicas_at_2000_ps": true,
+      "candidate_id": "9f17706bacfc8b179ddc9ce676655a6b0d014ddc6ad89fb11a982dd739046c48",
+      "eos_pressure_replicas": 27,
+      "evaluation_id": "0eed4e87a60db3c625b23ba495f781d3bb4c3d303277f7ab2e8ff3ef54b2109e",
+      "half_width_bar_range": [16.413600169613026, 19.97352268507886],
+      "half_width_le_15_count": 0,
+      "half_width_le_25_count": 27,
+      "record_json_sha256": "2c6efa6994b29797437c717656f725006f8a7555f4d02a6d3a636a75e6749df6",
+      "signature": "c331d5e2e9d6ed2eba2970cc34db7cfa39790d64add2ab58073aec539786da07",
+      "signature_verified": true,
+      "signed_status": "inconclusive",
+      "standard_error_bar_range": [8.374285800822973, 10.190572798509622],
+      "standard_error_le_15_count": 27,
+      "supervisor_artifact_sha256": "391d506021d342f60ba6e277c61c04ea7ffd86eff39e837bec1ee4e34b35ad42",
+      "tier_b_evidence_artifact_sha256": "dafb76227438cb5c84f998d324e8dd712b0a4faf906fd82f1201293f47822e02",
+      "used_ps": 69300.0
+    },
+    {
+      "adaptive_failure_count": 9,
+      "adaptive_failure_set": "all nine EOS state groups; pressure:uncertainty only",
+      "all_eos_replicas_at_2000_ps": true,
+      "candidate_id": "f5a1c03c6ccf461785bea54b452b169bcffc240158aca98aab6cd9ba556d256f",
+      "eos_pressure_replicas": 27,
+      "evaluation_id": "67306bcaaadb3de14276286ee0a5babdfb103893544b7775a79e18f2cc3ac082",
+      "half_width_bar_range": [16.32296364036586, 21.355210883336067],
+      "half_width_le_15_count": 0,
+      "half_width_le_25_count": 27,
+      "record_json_sha256": "2d6c81f7fab72b6ace0813b1a75281d9893f6e82063b7e63b6514f2eb1ee7981",
+      "signature": "2402a7026dcdffae43d3b032032f2fe4ab76aa50effc1eb138b24c1b376643bd",
+      "signature_verified": true,
+      "signed_status": "inconclusive",
+      "standard_error_bar_range": [8.328042673656052, 10.895515756804116],
+      "standard_error_le_15_count": 27,
+      "supervisor_artifact_sha256": "2fed86074f9289b948f7ff6bc1c73a8b2bb2c734e43e1ccc88e52820bd17111e",
+      "tier_b_evidence_artifact_sha256": "c8e74a3a8743048e8855ed9aace72eafab58e95574b318bc51fa8a6bc2dd4b31",
+      "used_ps": 68700.0
+    }
+  ],
+  "kind": "c35-tier-b-pressure-precision-audit",
+  "protocol": {
+    "canonical_sha256": "f2bb9ca1d4e253903c260f92b569f5a72025bd647578d4524cacc926cb7448be",
+    "confidence_multiplier": 1.96,
+    "mandatory_pressure_absolute_tolerance_bar": 50.0,
+    "name": "c35-tier-b-v1",
+    "path": "protocols/c35-tier-b-v1.json",
+    "pressure_scalar_tolerance_bar": 30.0,
+    "pressure_standard_error_bar": 15.0,
+    "raw_file_sha256": "ca38393bce1b4b938656b2bdf08b483a13ad6c836344ef127b2b83128b0f201a"
+  },
+  "recommendation_for_step_2": {
+    "action": "Prepare a versioned correction that makes pressure precision semantics explicit and removes the accidental double constraint; then counterfactually rescore from immutable artifacts without changing signed v1 records.",
+    "requires_explicit_permission": true,
+    "step_2_started": false
+  },
+  "report_sha256": "bae3b0d3b915025921fd98a7bff09846f51a34662b9c1ebc479c83df9af3a1fe",
+  "schema_version": 1,
+  "source_commit": "079554f81bc3ce3aaff63c388c250dad551ea8ba",
+  "totals": {
+    "evaluations": 3,
+    "eos_pressure_replicas": 81,
+    "half_width_le_15_count": 0,
+    "half_width_le_25_count": 81,
+    "standard_error_le_15_count": 81
+  },
+  "work_constraints": {
+    "existing_signed_evaluations_modified": false,
+    "md_run": false,
+    "unrelated_dirty_worktree_modified": false
+  }
+}
