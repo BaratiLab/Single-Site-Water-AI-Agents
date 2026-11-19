@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "kind": "c35-npt-expansion-audit",
+  "status": "diagnostic-only",
+  "candidate_id": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac",
+  "evaluation_id": "786c9e00912738370b5cdc5a77334bb5b3f2ff91dbc364765624dc20a2d91f0f",
+  "source_reconciliation_sha256": "71bb9418f7c35266d30ad06ce1ffdd9745d494445906dd6f37f7a82e9ce0907a",
+  "method": {
+    "state_mean": "arithmetic mean of three independent replica means",
+    "state_within_standard_error": "sqrt(sum(replica_standard_error^2))/3",
+    "state_between_standard_error": "sample_standard_deviation(replica_means)/sqrt(3)",
+    "state_standard_error": "max(within_standard_error, between_standard_error)",
+    "expansion": "(density_288.15K - density_308.15K) / (20 K * density_298.15K)",
+    "uncertainty": "first-order independent-state propagation through the expansion expression",
+    "confidence_multiplier": 1.96,
+    "cross_state_covariance_assumption": "zero because the NPT states use independent trajectories and seeds"
+  },
+  "replica_inputs": [
+    {
+      "temperature_K": 288.15,
+      "replica": 0,
+      "production_ps": 1200.0,
+      "run_id": "a008d1e00f7c36fe5a1c2b10c21f637a9f744f72bf23df318aeb9d7a1ea59d52",
+      "analysis_sha256": "3b5b63e8667f1518df2d191c1c090bab4022db4e0631ff9d4815b005bee23600",
+      "density_mean_g_cm3": 0.9986498363066464,
+      "density_standard_error_g_cm3": 0.0006254322120869992,
+      "effective_sample_size": 238.05666838738364
+    },
+    {
+      "temperature_K": 288.15,
+      "replica": 1,
+      "production_ps": 1200.0,
+      "run_id": "7f493e1fe75582a165faed13ef0492c5150c0147f61c1d65029925d2ffa99565",
+      "analysis_sha256": "fa4f00e1008f09aa8bf2ec4f644fba2cbfff984962612f07d2e1c354482a54b0",
+      "density_mean_g_cm3": 0.9991678294365481,
+      "density_standard_error_g_cm3": 0.0007123001347485295,
+      "effective_sample_size": 176.88381298857163
+    },
+    {
+      "temperature_K": 288.15,
+      "replica": 2,
+      "production_ps": 1200.0,
+      "run_id": "5cc135a5b50ff211adfa13fe6522e8016d4164f0cfec1f05afbd4a23907055c2",
+      "analysis_sha256": "61977022dd306618249f92b8add114b78b9d41370a5121d669464d05af28eea8",
+      "density_mean_g_cm3": 0.9987828066688467,
+      "density_standard_error_g_cm3": 0.0006768189636863209,
+      "effective_sample_size": 196.09926804207382
+    },
+    {
+      "temperature_K": 298.15,
+      "replica": 0,
+      "production_ps": 800.0,
+      "run_id": "80f742ecdf3f83d2a110fcd4aee0431486bf8a51ab81f473f4bf586f8e6d3a78",
+      "analysis_sha256": "fecdd9d8ce81e0e4639877a1c70e6067be10aa7b67b1c1e8ce47f2fbe77b6a9c",
+      "density_mean_g_cm3": 0.9984127451630677,
+      "density_standard_error_g_cm3": 0.0006307286308734228,
+      "effective_sample_size": 202.96866813967395
+    },
+    {
+      "temperature_K": 298.15,
+      "replica": 1,
+      "production_ps": 800.0,
+      "run_id": "863a4d7fe6146dd029b938be87e75eafc579f4b85b214bd756942b8c7d73facb",
+      "analysis_sha256": "a540d22a8364808ed4e131e1dd92cccdb347b61dc71d95fc84ce0446c09269a7",
+      "density_mean_g_cm3": 0.9963309094185363,
+      "density_standard_error_g_cm3": 0.0007128879573028683,
+      "effective_sample_size": 162.8150651497327
+    },
+    {
+      "temperature_K": 298.15,
+      "replica": 2,
+      "production_ps": 800.0,
+      "run_id": "5698c30d1b2152655ab534cf25dcd8a25677a69ef80ee10e6d6c8c9b0131bbb4",
+      "analysis_sha256": "ec6a5a2c1d135fb34c59261b3eba5e983da1ed3e62d643ba9e14c3e899bbeac5",
+      "density_mean_g_cm3": 0.9974969618312889,
+      "density_standard_error_g_cm3": 0.0007266122057417799,
+      "effective_sample_size": 170.38375277796158
+    },
+    {
+      "temperature_K": 308.15,
+      "replica": 0,
+      "production_ps": 800.0,
+      "run_id": "800b6d5a267312bd47245a09647c1434ae2185b8dd6a003a0497a659d9413b2b",
+      "analysis_sha256": "347469cf5d95cccb7ce2c17d451b739ac3def4634825a5600f31a37d4602838c",
+      "density_mean_g_cm3": 0.995120948930351,
+      "density_standard_error_g_cm3": 0.0007467886285714862,
+      "effective_sample_size": 149.37966810103546
+    },
+    {
+      "temperature_K": 308.15,
+      "replica": 1,
+      "production_ps": 800.0,
+      "run_id": "116a95f055fd2d1795a28a913a05b45ee898192b21d40f074deaa7e0c611f76f",
+      "analysis_sha256": "ec084fd1dacd3529460f2c03e8baa548e9f66a683ff714f576969f97bb86c082",
+      "density_mean_g_cm3": 0.9951827267927453,
+      "density_standard_error_g_cm3": 0.0006294287230985048,
+      "effective_sample_size": 203.21692500752158
+    },
+    {
+      "temperature_K": 308.15,
+      "replica": 2,
+      "production_ps": 800.0,
+      "run_id": "cf5f119627d8565d1a963a97a34de2821c56c4b43b69b8731136e7d368d2456e",
+      "analysis_sha256": "90a3d49aab95a312621fcb804041c628eb89de382431d1ab919c2292fa1e83df",
+      "density_mean_g_cm3": 0.9958549940296009,
+      "density_standard_error_g_cm3": 0.000724374728767403,
+      "effective_sample_size": 152.8992454755663
+    }
+  ],
+  "state_estimates": [
+    {
+      "temperature_K": 288.15,
+      "density_mean_g_cm3": 0.998866824137347,
+      "within_standard_error_g_cm3": 0.0003882468921653156,
+      "between_standard_error_g_cm3": 0.0001553205523170971,
+      "selected_standard_error_g_cm3": 0.0003882468921653156
+    },
+    {
+      "temperature_K": 298.15,
+      "density_mean_g_cm3": 0.9974135388042976,
+      "within_standard_error_g_cm3": 0.0003991648424459156,
+      "between_standard_error_g_cm3": 0.0006024199996338096,
+      "selected_standard_error_g_cm3": 0.0006024199996338096
+    },
+    {
+      "temperature_K": 308.15,
+      "density_mean_g_cm3": 0.9953862232508991,
+      "within_standard_error_g_cm3": 0.00040532463270567923,
+      "between_standard_error_g_cm3": 0.00023506286981290277,
+      "selected_standard_error_g_cm3": 0.00040532463270567923
+    }
+  ],
+  "result": {
+    "npt_expansion_mean_K_inverse": 0.00017448133352091925,
+    "npt_expansion_standard_error_K_inverse": 0.000028136457080557587,
+    "npt_expansion_half_width_K_inverse": 0.00005514745587789287,
+    "npt_expansion_95_percent_interval_K_inverse": [
+      0.00011933387764302639,
+      0.0002296287893988121
+    ],
+    "target_K_inverse": 0.00025728743,
+    "relative_tolerance": 0.15,
+    "lowest_passing_mean_at_zero_uncertainty_K_inverse": 0.0002186943155,
+    "relative_error": -0.32184275959024017,
+    "standard_errors_below_lowest_passing_mean": 1.571377016391737,
+    "point_estimate_accuracy_passed": false,
+    "conservative_accuracy_gate_passed": false,
+    "precision_gate_passed": false,
+    "confidence_interval_entirely_below_passing_floor": false
+  },
+  "curvature_diagnostic": {
+    "288.15_to_298.15_K_expansion_K_inverse": 0.0001457053946542113,
+    "298.15_to_308.15_K_expansion_K_inverse": 0.00020325727238762722,
+    "interpretation": "The three-point density response is not perfectly linear, but both interval point estimates remain below the zero-uncertainty passing floor."
+  },
+  "replica_point_combination_diagnostic": {
+    "combinations": 27,
+    "minimum_expansion_K_inverse": 0.0001399642728213092,
+    "maximum_expansion_K_inverse": 0.00020308917789968746,
+    "mean_expansion_K_inverse": 0.00017448146083658567,
+    "standard_deviation_K_inverse": 0.00002035496704524154,
+    "all_point_combinations_below_passing_floor": true,
+    "note": "This enumerates replica point estimates and does not replace time-series uncertainty propagation."
+  },
+  "eos_consistency": {
+    "eos_expansion_mean_K_inverse": 0.00017528584161544242,
+    "eos_expansion_standard_error_K_inverse": 0.000012300283363386736,
+    "npt_minus_eos_K_inverse": -0.0000008045080945231619,
+    "independent_difference_z": 0.02619898283975395,
+    "central_estimates_compatible": true
+  },
+  "conclusion": {
+    "independent_central_value_corroborates_eos_shortfall": true,
+    "independent_npt_precision_sufficient_for_formal_failure": false,
+    "signed_tier_b_disposition_changed": false,
+    "recommended_action": "retain the signed inconclusive result; treat the leader-specific expansion deficit as corroborated but continue the estimator and static-bound audits before any symbolic decision"
+  }
+}
