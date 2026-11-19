@@ -8,6 +8,10 @@ from pathlib import Path
 
 from .campaigns import benchmark_plan, convergence_plan, eos_plan, load
 from .environment import doctor
+from .execution import (import_plan as campaign_import, preflight_plan, qualification_report,
+                        parity_probe, resume as campaign_resume, run_qualification_pilots, run_selected,
+                        waive_qualification_pilot)
+from .eos_report import build_decision_report, render_markdown
 from .optimization import OptimizationRegistry, campaign_plan, content_hash, validate_barrier_report
 from .release import verify, verify_archive_members
 from .store import DEFAULT_CAP_BYTES, Store
@@ -55,7 +59,9 @@ def plan_result(config_path: Path, kind: str) -> dict:
     config = load(config_path, kind)
     planner = {"eos": eos_plan, "convergence": convergence_plan, "benchmark": benchmark_plan}[kind]
     jobs = planner(config)
-    return {"status": "planned", "protocol": config, "job_count": len(jobs), "jobs": jobs, "execution": "not-run", "artifact_cap_bytes": DEFAULT_CAP_BYTES}
+    result = {"status": "planned", "protocol": config, "job_count": len(jobs), "jobs": jobs, "execution": "not-run", "artifact_cap_bytes": DEFAULT_CAP_BYTES}
+    result["plan_sha256"] = content_hash(result)
+    return result
 
 
 def parser() -> argparse.ArgumentParser:
@@ -106,6 +112,50 @@ def parser() -> argparse.ArgumentParser:
     add.add_argument("path", type=Path)
     add.add_argument("--store", type=Path)
 
+    campaign = sub.add_parser("campaign")
+    campaign_sub = campaign.add_subparsers(dest="command", required=True)
+    campaign_import_parser = campaign_sub.add_parser("import")
+    campaign_import_parser.add_argument("plan", type=Path)
+    campaign_import_parser.add_argument("--store", type=Path)
+    campaign_preflight = campaign_sub.add_parser("preflight")
+    campaign_preflight.add_argument("plan", type=Path)
+    campaign_preflight.add_argument("--store", type=Path)
+    campaign_pilot = campaign_sub.add_parser("pilot")
+    campaign_pilot.add_argument("--store", type=Path)
+    campaign_run = campaign_sub.add_parser("run")
+    campaign_run.add_argument("plan", type=Path)
+    selectors = campaign_run.add_mutually_exclusive_group(required=True)
+    selectors.add_argument("--job")
+    selectors.add_argument("--stage")
+    selectors.add_argument("--all", action="store_true")
+    campaign_run.add_argument("--confirm-plan-sha")
+    campaign_run.add_argument("--store", type=Path)
+    campaign_resume_parser = campaign_sub.add_parser("resume")
+    campaign_resume_parser.add_argument("run_id")
+    campaign_resume_parser.add_argument("--store", type=Path)
+    campaign_status = campaign_sub.add_parser("status")
+    campaign_status.add_argument("--store", type=Path)
+    campaign_report = campaign_sub.add_parser("report")
+    campaign_report.add_argument("--store", type=Path)
+    campaign_report.add_argument("--output")
+    campaign_eos_report = campaign_sub.add_parser("eos-report")
+    campaign_eos_report.add_argument("execution", type=Path)
+    campaign_eos_report.add_argument("--plan", type=Path)
+    campaign_eos_report.add_argument("--qualification", type=Path)
+    campaign_eos_report.add_argument("--output", type=Path, required=True)
+    campaign_eos_report.add_argument("--markdown", type=Path)
+    campaign_eos_report.add_argument("--store", type=Path)
+    campaign_probe = campaign_sub.add_parser("parity-probe", help=argparse.SUPPRESS)
+    campaign_probe.add_argument("--plugin")
+    campaign_approve = campaign_sub.add_parser("approve-eos")
+    campaign_approve.add_argument("report", type=Path)
+    campaign_approve.add_argument("--sha256", required=True)
+    campaign_approve.add_argument("--store", type=Path)
+    campaign_waive = campaign_sub.add_parser("waive-qualification")
+    campaign_waive.add_argument("pilot", choices=["conda-container-parity", "exclusive-512-benchmark-pair"])
+    campaign_waive.add_argument("--reason", required=True)
+    campaign_waive.add_argument("--authority", default="user")
+    campaign_waive.add_argument("--store", type=Path)
 
     optimize = sub.add_parser("optimize")
     optimize_sub = optimize.add_subparsers(dest="command", required=True)
@@ -285,6 +335,70 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "report":
             emit(registry.report(), args.output)
+            return 0
+    if args.group == "campaign":
+        store = Store(args.store or root / ".waterpot")
+        if args.command == "import":
+            emit(campaign_import(store, args.plan))
+            return 0
+        if args.command == "preflight":
+            result = preflight_plan(store, args.plan, root)
+            emit(result)
+            return result["status"] != "passed"
+        if args.command == "run":
+            result = run_selected(store, args.plan, root, job_id=args.job, stage=args.stage,
+                                  all_jobs=args.all, confirm_plan_sha=args.confirm_plan_sha)
+            emit(result)
+            return any(item["status"] not in {"complete", "skipped"} for item in result["results"])
+        if args.command == "resume":
+            result = campaign_resume(store, args.run_id, root)
+            emit(result)
+            return result["status"] != "complete"
+        if args.command == "status":
+            runs = store.list_runs()
+            counts = {status: sum(run["status"] == status for run in runs) for status in ("planned", "running", "interrupted", "complete", "failed", "inconclusive", "skipped", "waived")}
+            emit({"runs": runs, "counts": counts, "usage_bytes": store.usage_bytes(), "cap_bytes": store.cap_bytes})
+            return 0
+        if args.command == "pilot":
+            result = run_qualification_pilots(store, root)
+            emit(result)
+            return result["status"] != "complete"
+        if args.command == "report":
+            result = qualification_report(store, root)
+            emit(result, args.output)
+            return 0
+        if args.command == "eos-report":
+            result = build_decision_report(
+                root, args.execution,
+                args.qualification or root / "reports/stage1-qualification.json",
+                args.plan or root / "runs/eos-plan.json",
+                args.store or root / ".waterpot",
+            )
+            emit(result, str(args.output))
+            if args.markdown:
+                args.markdown.write_text(render_markdown(result))
+            emit({"status": "written", "report": str(args.output),
+                  "markdown": str(args.markdown) if args.markdown else None})
+            return 0
+        if args.command == "parity-probe":
+            emit(parity_probe(root, plugin=args.plugin))
+            return 0
+        if args.command == "approve-eos":
+            if not args.report.is_file():
+                raise ValueError("EOS report does not exist")
+            actual = __import__("hashlib").sha256(args.report.read_bytes()).hexdigest()
+            if actual != args.sha256:
+                raise ValueError("EOS report SHA-256 does not match --sha256")
+            report = json.loads(args.report.read_text())
+            if report.get("kind") != "eos-decision-report" or report.get("status") != "review-required":
+                raise ValueError("only a completed EOS decision report awaiting review can be approved")
+            store.record_approval("eos-manual-review", actual,
+                                  {"report": str(args.report.resolve()), "report_status": report["status"]})
+            emit({"status": "approved", "gate": "eos-manual-review", "evidence_sha256": actual})
+            return 0
+        if args.command == "waive-qualification":
+            emit(waive_qualification_pilot(store, args.pilot, reason=args.reason,
+                                            authority=args.authority))
             return 0
     if args.group == "report":
         report_path = root / "reports/baseline-v0.md"

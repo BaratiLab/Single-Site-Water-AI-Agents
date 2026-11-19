@@ -43,7 +43,7 @@
     "required_ensemble": "nvt",
     "required_model": "frozen-c34",
     "required_status": "complete",
-    "requires_job_ids": ["conv-feas-94da0846fd3a95aa"]
+    "requires_job_ids": ["conv-feas-b28936d17008c2b9"]
   },
   "repetitions": 7,
   "interleaved": true,

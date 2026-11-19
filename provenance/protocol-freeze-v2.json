@@ -1,22 +1,27 @@
 {
   "schema_version": 1,
-  "freeze": "baseline-v0-stage0-v2",
-  "parent_commit": "0febdd94e0c20bfa9a79c479a9a9b731b514e5bc",
+  "freeze": "baseline-v0-stage1-refreeze-v3",
+  "parent_commit": "ca880ec",
+  "execution_profile": {
+    "path": "protocols/execution-c34-v1.json",
+    "file_sha256": "228615cdbb8bad0b723b973fa48a7c65ed42db072213178adc237d4021d122eb",
+    "content_sha256": "fd5bfe04bbd7afcaabdd617affce7c8e874e557041a11abf5481a239d1bec438"
+  },
   "protocols": {
     "protocols/eos-v2.json": {
       "sha256": "7e8331009fb87cff9deab811b74e3e553f201cd0c7f7c25578b244cebb6e32e1",
       "job_count": 29,
-      "expanded_plan_sha256": "659659b9f46b60a396dae05bdf8b70f002aa6f1494f54250c94e8b7cdec4daea"
+      "expanded_plan_sha256": "0188a768fb3ca87fbb0ecb29ced49bf4843b71a973598f7a4e6207b52e64b9c7"
     },
     "protocols/convergence-v2.json": {
       "sha256": "3d6844d95eb27a9db9fe8ac1474183b7a8dcd04a2acca86b4c7a0d3dc9f74baa",
       "job_count": 68,
-      "expanded_plan_sha256": "0ab7e4f4df1bb553543639c2c3169b833ebf7b2e8c6f8a26fe5d2c3536713dc8"
+      "expanded_plan_sha256": "79a8bc6fa65f3e087bc2ca4417fbbbdcbf44e97b2f84345b45b83e3a3ddc73de"
     },
     "protocols/benchmark-v2.json": {
-      "sha256": "78f49cb52cc289c4511bda52fe19bc3082f902a7b349e7a0183dedecc37cff6d",
+      "sha256": "93d5577af5fa23f45db34077f55a6e1eacdd62651016fe971c7e5e63e20a7ab2",
       "job_count": 63,
-      "expanded_plan_sha256": "bd1c36fb07a7617771888def8091a0b1d0d4e6d06c8f81ba9e9a431ff8f0a31d"
+      "expanded_plan_sha256": "e89c723415f4f84fae2f2c79b9dc72b5b9cc796dfb9cc18d9864b9280b4bde27"
     }
   },
   "execution_status": "not-run"

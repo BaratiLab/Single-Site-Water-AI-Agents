@@ -4,7 +4,39 @@ import hashlib
 import json
 from pathlib import Path
 
+from .profile import load_execution_profile, resolve_job
 from .schemas import validate_protocol
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def execution_profile() -> dict:
+    return load_execution_profile(ROOT / "protocols/execution-c34-v1.json")
+
+
+def _resolved(jobs: list[dict]) -> list[dict]:
+    profile = execution_profile()
+    return [resolve_job(job, profile) for job in jobs]
+
+
+def _resolved_with_dependencies(jobs: list[dict]) -> list[dict]:
+    """Resolve prerequisites first, then make their final IDs part of dependants."""
+    profile = execution_profile()
+    mapping = {}
+    ready = {}
+    for job in jobs:
+        if not job.get("requires"):
+            item = resolve_job(job, profile)
+            mapping[job["id"]] = item["id"]
+            ready[job["id"]] = item
+    resolved = []
+    for job in jobs:
+        if job.get("requires"):
+            rewritten = {**job, "requires": [mapping.get(value, value) for value in job["requires"]]}
+            resolved.append(resolve_job(rewritten, profile))
+        else:
+            resolved.append(ready[job["id"]])
+    return resolved
 
 
 def load(path: Path, kind: str) -> dict:
@@ -49,7 +81,7 @@ def eos_plan(config: dict) -> list[dict]:
             }
             job["id"] = "eos-" + _id(job)
             jobs.append(job)
-    return jobs
+    return _resolved(jobs)
 
 
 def _legacy_convergence_plan(config: dict) -> list[dict]:
@@ -70,7 +102,7 @@ def _legacy_convergence_plan(config: dict) -> list[dict]:
             job = {"protocol": config["name"], "model": config["model"], "ensemble": ensemble, "sites": sites, "optional": sites in config.get("optional_sites", []), "timestep_fs": timestep, "thermostat_damping_fs": tdamp, "barostat_damping_fs": pdamp if ensemble == "npt" else None, "replica": replica, "production_ps": config["production_ps"], "maximum_production_ps": config["maximum_production_ps"]}
             job["id"] = "conv-" + _id(job)
             jobs.append(job)
-    return jobs
+    return _resolved_with_dependencies(jobs)
 
 
 def convergence_plan(config: dict) -> list[dict]:
@@ -203,7 +235,7 @@ def convergence_plan(config: dict) -> list[dict]:
                 job["rdf"] = rdf
             job["id"] = "conv-" + _id(job)
             jobs.append(job)
-    return jobs
+    return _resolved_with_dependencies(jobs)
 
 
 def benchmark_plan(config: dict) -> list[dict]:
@@ -273,4 +305,4 @@ def benchmark_plan(config: dict) -> list[dict]:
                 }
                 item["id"] = "bench-" + _id(item)
                 schedule.append(item)
-    return schedule
+    return _resolved(schedule)

@@ -6,7 +6,14 @@ lock, then install the local package (kept outside the dependency solve):
 ```sh
 conda-lock install -n waterpot-audit environment/conda-lock-linux-64.yml
 conda run -n waterpot-audit python -m pip install -e . --no-deps
+conda run -n waterpot-audit scripts/build_lammps.sh /path/to/lammps build/lammps-install
 ```
+
+The build script installs the official Python package from that same pinned
+LAMMPS source checkout. The runner preloads the matching project shared object
+by absolute path; standalone LAMMPS commands may still require
+`LD_LIBRARY_PATH=$PWD/build/lammps-install/lib`. The container bakes the
+matching wheel and shared library into the final image.
 
 Regenerate with `conda-lock lock -f environment/environment.yml -p linux-64
 --lockfile environment/conda-lock-linux-64.yml`.

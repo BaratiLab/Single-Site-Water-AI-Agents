@@ -5,7 +5,7 @@ import re
 
 KINDS = {"candidate", "protocol", "run", "artifact", "metric"}
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
-STATUSES = {"planned", "running", "complete", "failed", "inconclusive"}
+STATUSES = {"planned", "running", "interrupted", "complete", "failed", "inconclusive", "skipped"}
 
 
 def validate_record(record: dict) -> dict:
