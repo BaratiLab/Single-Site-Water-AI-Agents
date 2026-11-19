@@ -200,6 +200,16 @@ def test_single_job_runner_commits_raw_artifacts_and_exact_md_accounting(tmp_pat
     assert run_tier_b_job(store, run_id, ROOT, core=_core())["reused"] is True
 
 
+def test_v2_code_identity_is_independent_of_runtime_asset_root(tmp_path):
+    store, run_id = _registered_first_job(tmp_path)
+    runtime_root = tmp_path / "runtime-assets"
+    runtime_root.mkdir()
+    result = run_tier_b_job(
+        store, run_id, runtime_root, core=_core(), backend_factory=FakeBackend,
+        preflight=_no_preflight, environment_provider=lambda root: {"test": True})
+    assert result["status"] == "complete"
+
+
 def test_interrupted_job_resumes_from_retained_checkpoint(tmp_path):
     store, run_id = _registered_first_job(tmp_path)
     failed = run_tier_b_job(

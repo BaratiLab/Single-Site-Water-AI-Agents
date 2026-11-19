@@ -351,7 +351,8 @@ def analyze_tier_b_job(store: Store, run_id: str, root: Path, *,
         raise ValueError("unsafe Tier B execution cannot be analyzed")
     analysis = dict(analysis_protocol or load_tier_b_analysis_protocol())
     scientific = dict(scientific_protocol or load_tier_b_protocol())
-    implementation = tier_b_implementation_manifest(Path(root))
+    implementation_root = ROOT if job.get("protocol") == "c35-tier-b-execution-v2" else Path(root)
+    implementation = tier_b_implementation_manifest(implementation_root)
     if (job.get("implementation_sha256") != implementation["sha256"]
             or job.get("implementation_files") != implementation["files"]):
         raise RuntimeError("Tier B implementation changed after execution planning")

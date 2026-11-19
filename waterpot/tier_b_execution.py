@@ -564,7 +564,8 @@ def run_tier_b_job(store: Store, run_id: str, root: Path, *, core: int,
         return {"job_id": run_id, "status": "complete", "reused": True}
     if job.get("protocol") not in SUPPORTED_EXECUTION_PROTOCOLS:
         raise ValueError("run is not a c35 Tier B execution job")
-    implementation = tier_b_implementation_manifest(root)
+    implementation_root = ROOT if job.get("protocol") == "c35-tier-b-execution-v2" else root
+    implementation = tier_b_implementation_manifest(implementation_root)
     if (job.get("implementation_sha256") != implementation["sha256"]
             or job.get("implementation_files") != implementation["files"]):
         raise RuntimeError("Tier B implementation changed after execution planning")
