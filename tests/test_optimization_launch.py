@@ -1,4 +1,5 @@
 import json
+import importlib.util
 from pathlib import Path
 
 from waterpot.numerical_optimizer import OptimizerCampaign, baseline_candidate
@@ -56,6 +57,21 @@ def small_freeze():
     return record
 
 
+def mock_preflight_root(tmp_path: Path) -> Path:
+    root = tmp_path / "preflight-root"
+    for relative in ("frozen-c34.json", "frozen_model.params", "frozen_start512.data",
+                     "Campaign-source-and-audit.zip", "protocols/execution-c34-v1.json",
+                     "cg_moment.cpp"):
+        destination = root / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.symlink_to(ROOT / relative)
+    for relative in ("build/cg_joint_rebuilt.so", "build/lammps-install/lib/liblammps.so"):
+        destination = root / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(b"mock preflight fixture\n")
+    return root
+
+
 def test_evaluation_claims_are_unique_and_globally_capped(tmp_path):
     registry = OptimizationRegistry(tmp_path / "optimization")
     controller = SearchController(registry)
@@ -81,16 +97,20 @@ def test_end_to_end_mock_dry_run_reaches_tier_b_without_md(tmp_path):
                                                      if key != "report_sha256"})
 
 
-def test_preflight_distinguishes_sensitivity_from_coefficient_readiness(tmp_path):
+def test_preflight_distinguishes_sensitivity_from_coefficient_readiness(tmp_path, monkeypatch):
     registry, store = OptimizationRegistry(tmp_path / "optimization"), Store(tmp_path / "store")
     _, sentinel_id, tier_a = setup_sentinel(registry)
     baseline = persist_mock_baseline(registry, store, tier_a, sentinel_id)
     assert calibrated_baseline(registry) == baseline
     dry = end_to_end_mock_dry_run(root=ROOT, work_root=tmp_path / "dry")
-    sensitivity_ready = launch_preflight(root=ROOT, registry=registry, store=store, dry_run_report=dry)
+    root = mock_preflight_root(tmp_path)
+    real_find_spec = importlib.util.find_spec
+    monkeypatch.setattr("waterpot.optimization_launch.importlib.util.find_spec",
+                        lambda name: object() if name == "lammps" else real_find_spec(name))
+    sensitivity_ready = launch_preflight(root=root, registry=registry, store=store, dry_run_report=dry)
     assert sensitivity_ready["status"] == "ready-for-sensitivity"
     assert not sensitivity_ready["ready_for_coefficients"]
     OptimizerCampaign.create(registry, small_freeze(), sentinel_candidate_id=sentinel_id,
                              sentinel_reference=metrics())
-    coefficient_ready = launch_preflight(root=ROOT, registry=registry, store=store, dry_run_report=dry)
+    coefficient_ready = launch_preflight(root=root, registry=registry, store=store, dry_run_report=dry)
     assert coefficient_ready["status"] == "ready-for-coefficients"
