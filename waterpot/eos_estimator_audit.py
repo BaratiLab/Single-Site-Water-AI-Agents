@@ -23,6 +23,7 @@ from .optimization import canonical_json, content_hash
 from .stats import block_means, correlated_estimate
 from .store import Store, sha256_file
 from .tier_b_analysis import _thermo_rows
+from .tier_b_execution import SUPPORTED_EXECUTION_PROTOCOLS
 
 
 RHO0 = 0.99705
@@ -144,7 +145,7 @@ def _terminal_eos_runs(store: Store, evaluation_id: str) -> list[dict]:
     grouped: dict[str, list[dict]] = defaultdict(list)
     for run in store.list_runs():
         if (run.get("evaluation_id") == evaluation_id
-                and run.get("protocol") == "c35-tier-b-execution-v1"
+                and run.get("protocol") in SUPPORTED_EXECUTION_PROTOCOLS
                 and run.get("purpose") == "eos"):
             grouped[str(run["logical_job_id"])].append(run)
     selected = [max(runs, key=lambda run: (float(run["production_ps"]),

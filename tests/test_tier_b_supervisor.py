@@ -152,9 +152,18 @@ def test_supervisor_rejects_insufficient_md_reservation_and_excess_workers(tmp_p
     registry, store, evaluation_id = _campaign(tmp_path, reservation=11_699.0)
     with pytest.raises(RuntimeError, match="does not cover"):
         TierBInitialSupervisor(registry, store, root=ROOT, evaluation_id=evaluation_id)
-    with pytest.raises(ValueError, match="one to four"):
+    with pytest.raises(ValueError, match="one to eight"):
         TierBInitialSupervisor(
-            registry, store, root=ROOT, evaluation_id=evaluation_id, maximum_workers=5)
+            registry, store, root=ROOT, evaluation_id=evaluation_id, maximum_workers=9)
+
+
+def test_supervisor_accepts_eight_distinct_workers(tmp_path):
+    registry, store, evaluation_id = _campaign(tmp_path)
+    supervisor = TierBInitialSupervisor(
+        registry, store, root=ROOT, evaluation_id=evaluation_id, maximum_workers=8,
+        core_provider=lambda: list(range(16)))
+    assert supervisor.plan["maximum_concurrent_jobs"] == 8
+    assert len(supervisor._cores()) == len(set(supervisor._cores())) == 8
 
 
 def test_adaptive_supervisor_reserves_and_runs_only_the_failing_group(tmp_path):

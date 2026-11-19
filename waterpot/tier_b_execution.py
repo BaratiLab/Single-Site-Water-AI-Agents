@@ -22,7 +22,11 @@ from .tier_b import load_tier_b_protocol, tier_b_jobs
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXECUTION_PROTOCOL_PATH = ROOT / "protocols/c35-tier-b-execution-v1.json"
+EXECUTION_PROTOCOL_PATH = ROOT / "protocols/c35-tier-b-execution-v2.json"
+SUPPORTED_EXECUTION_PROTOCOLS = {
+    "c35-tier-b-execution-v1",
+    "c35-tier-b-execution-v2",
+}
 
 
 def _resolved_profile(profile: Mapping[str, object]) -> dict:
@@ -39,8 +43,12 @@ def _resolved_profile(profile: Mapping[str, object]) -> dict:
 def load_tier_b_execution_protocol(path: Path = EXECUTION_PROTOCOL_PATH) -> dict:
     protocol = json.loads(Path(path).read_text())
     if (protocol.get("kind") != "c35-tier-b-execution-protocol"
-            or protocol.get("name") != "c35-tier-b-execution-v1"):
+            or protocol.get("name") not in SUPPORTED_EXECUTION_PROTOCOLS):
         raise ValueError("unsupported Tier B execution protocol")
+    expected_workers = 8 if protocol["name"] == "c35-tier-b-execution-v2" else 4
+    workers = protocol.setdefault("maximum_concurrent_jobs", expected_workers)
+    if workers != expected_workers:
+        raise ValueError("invalid Tier B execution concurrency")
     required = {"mass_g_mol", "timestep_fs", "thermostat_damping_fs",
                 "barostat_damping_fs", "thermo_interval_steps",
                 "structure_interval_steps", "checkpoint_interval_steps",
@@ -87,6 +95,7 @@ def _runtime_job(logical: Mapping[str, object], profile: Mapping[str, object],
         "group_id": logical["group_id"],
         "purpose": purpose,
         "protocol": execution["name"],
+        "maximum_concurrent_jobs": int(execution["maximum_concurrent_jobs"]),
         "scientific_protocol": scientific["name"],
         "scientific_protocol_sha256": content_hash(scientific),
         "execution_profile": copy.deepcopy(dict(profile)),
@@ -168,7 +177,7 @@ def tier_b_execution_plan(evaluation_id: str, candidate_id: str,
         "execution_protocol_sha256": content_hash(execution),
         "execution_profile_sha256": profile["sha256"],
         "implementation": implementation,
-        "maximum_concurrent_jobs": 4,
+        "maximum_concurrent_jobs": int(execution["maximum_concurrent_jobs"]),
         "jobs": runtime_jobs,
     }
     plan["plan_sha256"] = content_hash(plan)
@@ -225,10 +234,14 @@ def tier_b_extension_plan(evaluation_id: str, candidate_id: str,
         jobs.append(job)
     if len({job["logical_job_id"] for job in jobs}) != len(jobs):
         raise ValueError("Tier B extension actions contain duplicate logical jobs")
+    concurrency = {int(run.get("maximum_concurrent_jobs", 4))
+                   for run in current_runs.values()}
+    if len(concurrency) != 1:
+        raise ValueError("Tier B continuation jobs disagree on concurrency")
     plan = {"schema_version": 1, "kind": "c35-tier-b-extension-execution-plan",
             "evaluation_id": evaluation_id, "candidate_id": candidate_id,
             "additional_reservation_ps": sum(float(item["reserve_ps"]) for item in actions),
-            "maximum_concurrent_jobs": 4, "jobs": jobs}
+            "maximum_concurrent_jobs": concurrency.pop(), "jobs": jobs}
     plan["plan_sha256"] = content_hash(plan)
     return plan
 
@@ -549,7 +562,7 @@ def run_tier_b_job(store: Store, run_id: str, root: Path, *, core: int,
     job = store.get_run(run_id)
     if job["status"] == "complete":
         return {"job_id": run_id, "status": "complete", "reused": True}
-    if job.get("protocol") != "c35-tier-b-execution-v1":
+    if job.get("protocol") not in SUPPORTED_EXECUTION_PROTOCOLS:
         raise ValueError("run is not a c35 Tier B execution job")
     implementation = tier_b_implementation_manifest(root)
     if (job.get("implementation_sha256") != implementation["sha256"]

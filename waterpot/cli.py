@@ -188,7 +188,7 @@ def parser() -> argparse.ArgumentParser:
     optimize_tier_b.add_argument("--confirm-candidate", required=True)
     optimize_tier_b.add_argument("--confirm-plan-sha")
     optimize_tier_b.add_argument("--prepare-only", action="store_true")
-    optimize_tier_b.add_argument("--maximum-workers", type=int, choices=range(1, 5), default=4)
+    optimize_tier_b.add_argument("--maximum-workers", type=int, choices=range(1, 9), default=8)
     optimize_tier_b.add_argument("--maximum-cycles", type=int, default=250)
     optimize_tier_b.add_argument("--store", type=Path)
     optimize_tier_b.add_argument("--artifacts", type=Path)

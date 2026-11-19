@@ -17,7 +17,7 @@ from .tier_b import (assess_tier_b, reserve_tier_b_continuation,
 from .tier_b_analysis import analyze_tier_b_job
 from .tier_b_execution import (register_tier_b_execution_plan, run_tier_b_job,
                                register_tier_b_extension_plan, tier_b_execution_plan,
-                               tier_b_extension_plan)
+                               tier_b_extension_plan, SUPPORTED_EXECUTION_PROTOCOLS)
 
 
 class TierBInitialSupervisor:
@@ -28,8 +28,8 @@ class TierBInitialSupervisor:
                  job_executor: Callable[..., dict] = run_tier_b_job,
                  analyzer: Callable[..., dict] = analyze_tier_b_job,
                  core_provider: Callable[[], list[int]] = physical_cores):
-        if maximum_workers < 1 or maximum_workers > 4:
-            raise ValueError("Tier B supervisor requires one to four workers")
+        if maximum_workers < 1 or maximum_workers > 8:
+            raise ValueError("Tier B supervisor requires one to eight workers")
         self.registry, self.store, self.root = registry, store, Path(root)
         self.evaluation_id = str(evaluation_id)
         self.maximum_workers = int(maximum_workers)
@@ -41,6 +41,8 @@ class TierBInitialSupervisor:
             registry, self.evaluation["candidate_id"], self.root)
         self.plan = tier_b_execution_plan(
             self.evaluation_id, self.evaluation["candidate_id"], profile)
+        if self.maximum_workers > int(self.plan["maximum_concurrent_jobs"]):
+            raise ValueError("worker count exceeds the execution protocol")
         required = tier_b_initial_reservation_ps(
             [job["logical_job"] for job in self.plan["jobs"]])
         if float(self.evaluation["reserved_ps"]) < required:
@@ -199,7 +201,7 @@ class TierBAdaptiveSupervisor(TierBInitialSupervisor):
             logical_id = run.get("logical_job_id")
             if (run.get("evaluation_id") == self.evaluation_id
                     and logical_id in candidates
-                    and run.get("protocol") == "c35-tier-b-execution-v1"):
+                    and run.get("protocol") in SUPPORTED_EXECUTION_PROTOCOLS):
                 candidates[logical_id].append(run)
         selected = {}
         for logical_id, runs in candidates.items():

@@ -18,6 +18,7 @@ from .stats import correlated_estimate
 from .store import Store, sha256_file
 from .tier_a import _isolated_energy
 from .tier_b import load_tier_b_protocol
+from .tier_b_execution import SUPPORTED_EXECUTION_PROTOCOLS
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -339,7 +340,8 @@ def analyze_tier_b_job(store: Store, run_id: str, root: Path, *,
                        scientific_protocol: Mapping[str, object] | None = None) -> dict:
     """Analyze one complete replica and persist an immutable evidence record."""
     job = store.get_run(run_id)
-    if job.get("protocol") != "c35-tier-b-execution-v1" or job.get("status") != "complete":
+    if (job.get("protocol") not in SUPPORTED_EXECUTION_PROTOCOLS
+            or job.get("status") != "complete"):
         raise ValueError("Tier B analysis requires a complete execution job")
     attempts = store.attempts_for_run(run_id)
     if not attempts or attempts[-1]["status"] != "complete":

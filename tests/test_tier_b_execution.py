@@ -25,6 +25,9 @@ def test_tier_b_execution_plan_is_hashed_complete_and_deterministic(tmp_path):
     assert first["plan_sha256"] == content_hash(
         {key: value for key, value in first.items() if key != "plan_sha256"})
     assert len(first["jobs"]) == 39
+    assert first["maximum_concurrent_jobs"] == 8
+    assert {job["protocol"] for job in first["jobs"]} == {"c35-tier-b-execution-v2"}
+    assert {job["maximum_concurrent_jobs"] for job in first["jobs"]} == {8}
     assert len({job["id"] for job in first["jobs"]}) == 39
     assert sum(job["equilibration_ps"] + job["production_ps"] for job in first["jobs"]) == 11_700
     assert all(job["execution_profile_sha256"] == content_hash(PROFILE) for job in first["jobs"])
@@ -49,6 +52,16 @@ def test_runtime_identity_changes_with_profile_or_execution_protocol():
     changed_execution = tier_b_execution_plan(
         "evaluation", "candidate", PROFILE, execution_protocol=execution)
     assert baseline["jobs"][0]["id"] != changed_execution["jobs"][0]["id"]
+
+
+def test_execution_v1_remains_supported_with_four_workers():
+    execution = load_tier_b_execution_protocol(
+        ROOT / "protocols/c35-tier-b-execution-v1.json")
+    plan = tier_b_execution_plan(
+        "evaluation", "candidate", PROFILE, execution_protocol=execution)
+    assert execution["maximum_concurrent_jobs"] == 4
+    assert plan["maximum_concurrent_jobs"] == 4
+    assert {job["protocol"] for job in plan["jobs"]} == {"c35-tier-b-execution-v1"}
 
 
 def test_execution_plan_rejects_hash_tampering(tmp_path):
