@@ -1,0 +1,177 @@
+{
+  "analysis_source_sha256": "f1c07a4720f0f0b71f89f4c7c32c4e3ca803ba0db94363a4910a6c079e0be137",
+  "campaign_mutated": false,
+  "config_sha256": "8fda20f682b726e906fe7ab7a67b3293362289a2053c198ec2415739553e14be",
+  "dataset_sha256": "62ac4b6e3c2b2bd583d20e42c6677961f1e994b16c611591a86c5c239960bef1",
+  "diagnosis": [
+    "The locked set contains no passing or near-passing rows within twice the worst gate threshold, so it does not directly validate enrichment at the intended decision boundary.",
+    "The pressure-screen ratio is the actual and predicted worst property for every locked row; pressure ranking is therefore the limiting ranking problem.",
+    "Extra Trees modestly improves central pressure, pressure-screen, and cohesion errors over nearest neighbor but is materially worse for RDF.",
+    "Normalized coefficient distribution shift is small and prediction error is only weakly related to nearest-training distance, so simple extrapolation distance does not explain the rejection.",
+    "All Tier A evaluations retain signed three-density pressures and other diagnostics that v1 discarded by learning only absolute aggregate gate metrics."
+  ],
+  "disposition": "v1-remains-rejected; v2 requires prospective validation",
+  "distribution_shift": {
+    "feature_shift": {
+      "K2": {
+        "mean_shift": 0.03360255104664589,
+        "wasserstein": 0.03362517934859086
+      },
+      "angular_scale": {
+        "mean_shift": -0.03413868549824989,
+        "wasserstein": 0.039532790094028575
+      },
+      "l0": {
+        "mean_shift": 0.00681272489602236,
+        "wasserstein": 0.02225617967086797
+      },
+      "radial_core": {
+        "mean_shift": -0.008559391780402825,
+        "wasserstein": 0.0286671191867304
+      },
+      "radial_first_shell": {
+        "mean_shift": -0.012904774956587817,
+        "wasserstein": 0.017802703648256854
+      },
+      "radial_shell_balance": {
+        "mean_shift": -0.004419290448590907,
+        "wasserstein": 0.029368437811746907
+      },
+      "radial_tail": {
+        "mean_shift": 0.04873595687674359,
+        "wasserstein": 0.04887730703965638
+      },
+      "rd": {
+        "mean_shift": -0.02104955054465668,
+        "wasserstein": 0.023360838357089866
+      }
+    },
+    "maximum_feature_wasserstein": 0.04887730703965638,
+    "nearest_training_distance": {
+      "maximum": 0.5754264619758162,
+      "median": 0.33699765068182175,
+      "minimum": 0.16580489158256173,
+      "p90": 0.42720590450466356,
+      "spearman_with_worst_gate_absolute_error": 0.13411973144349126
+    }
+  },
+  "kind": "c35-tier-a-surrogate-v1-error-analysis",
+  "locked_test": {
+    "actual_worst_gate_counts": {
+      "pressure_screen_relative_to_c34": 384
+    },
+    "boundary_counts_by_worst_gate_factor": {
+      "1.0": 0,
+      "1.25": 0,
+      "1.5": 0,
+      "2.0": 0,
+      "3.0": 2,
+      "5.0": 9
+    },
+    "predicted_worst_gate_counts": {
+      "pressure_screen_relative_to_c34": 384
+    },
+    "ranking": {
+      "10": {
+        "nearest_actual_best_worst_gate_factor": 6.472913799348598,
+        "nearest_actual_median_worst_gate_factor": 22.857097442169344,
+        "primary_actual_best_worst_gate_factor": 6.472913799348598,
+        "primary_actual_median_worst_gate_factor": 11.329057959578671
+      },
+      "100": {
+        "nearest_actual_best_worst_gate_factor": 2.054697553595233,
+        "nearest_actual_median_worst_gate_factor": 25.399536989429738,
+        "primary_actual_best_worst_gate_factor": 2.054697553595233,
+        "primary_actual_median_worst_gate_factor": 22.247137538625374
+      },
+      "25": {
+        "nearest_actual_best_worst_gate_factor": 2.054697553595233,
+        "nearest_actual_median_worst_gate_factor": 20.049752718141967,
+        "primary_actual_best_worst_gate_factor": 2.054697553595233,
+        "primary_actual_median_worst_gate_factor": 16.40633792233979
+      },
+      "50": {
+        "nearest_actual_best_worst_gate_factor": 2.054697553595233,
+        "nearest_actual_median_worst_gate_factor": 21.362029211564213,
+        "primary_actual_best_worst_gate_factor": 2.054697553595233,
+        "primary_actual_median_worst_gate_factor": 19.416040698025054
+      }
+    },
+    "rows": 384,
+    "worst_gate_spearman": 0.6336130090536095
+  },
+  "model_changed": false,
+  "schema_version": 1,
+  "target_diagnosis": {
+    "central_pressure_abs_error_bar": {
+      "nearest_neighbor_mae_log_gate_ratio": 0.7195855696663008,
+      "primary_mae_log_gate_ratio": 0.6854402049929105,
+      "primary_multiplicative_error_factor": 1.9846452940402508,
+      "primary_spearman": 0.6037988284561392,
+      "primary_to_neighbor_mae_ratio": 0.9525485694644699,
+      "primary_wins_fraction": 0.5130208333333334
+    },
+    "cohesion_relative_error": {
+      "nearest_neighbor_mae_log_gate_ratio": 0.4848984042920581,
+      "primary_mae_log_gate_ratio": 0.45040735360043377,
+      "primary_multiplicative_error_factor": 1.5689511732436774,
+      "primary_spearman": 0.8904659472381404,
+      "primary_to_neighbor_mae_ratio": 0.9288695314599342,
+      "primary_wins_fraction": 0.5572916666666666
+    },
+    "minimum_pair_distance_A": {
+      "nearest_neighbor_mae_log_gate_ratio": 0.0131492492682916,
+      "primary_mae_log_gate_ratio": 0.013638833090377207,
+      "primary_multiplicative_error_factor": 1.013732266264343,
+      "primary_spearman": 0.7521983401715777,
+      "primary_to_neighbor_mae_ratio": 1.0372328345212984,
+      "primary_wins_fraction": 0.4427083333333333
+    },
+    "nve_range_kj_mol_bead": {
+      "nearest_neighbor_mae_log_gate_ratio": 0.09151909100477251,
+      "primary_mae_log_gate_ratio": 0.09442896745539997,
+      "primary_multiplicative_error_factor": 1.0990310933851188,
+      "primary_spearman": 0.5402925892645214,
+      "primary_to_neighbor_mae_ratio": 1.0317952944973603,
+      "primary_wins_fraction": 0.4375
+    },
+    "pressure_screen_relative_to_c34": {
+      "nearest_neighbor_mae_log_gate_ratio": 0.6392003653385726,
+      "primary_mae_log_gate_ratio": 0.6203778944863813,
+      "primary_multiplicative_error_factor": 1.8596306532520621,
+      "primary_spearman": 0.6336130090536095,
+      "primary_to_neighbor_mae_ratio": 0.9705530974748091,
+      "primary_wins_fraction": 0.5
+    },
+    "rdf_rmse": {
+      "nearest_neighbor_mae_log_gate_ratio": 0.19392703326421012,
+      "primary_mae_log_gate_ratio": 0.2618205006940801,
+      "primary_multiplicative_error_factor": 1.2992932992511117,
+      "primary_spearman": 0.8612886134752975,
+      "primary_to_neighbor_mae_ratio": 1.3500980048375748,
+      "primary_wins_fraction": 0.3046875
+    }
+  },
+  "thresholds_changed": false,
+  "unused_signed_evidence": {
+    "diagnostic_fields": [
+      "cohesion_proxy_kJ_mol",
+      "coordination",
+      "dangerous_neighbor_builds",
+      "mean_pressure_bar",
+      "pressure_screen_rmse_bar",
+      "pressure_targets_bar",
+      "rdf_frames"
+    ],
+    "present": 2255,
+    "registered": 2255
+  },
+  "v2_evidence_requirements": [
+    "Use signed pressure residuals at all three densities as targets; derive aggregate gates only after prediction.",
+    "Select property-specific learners inside nested provenance-group cross-validation rather than forcing one learner on every property.",
+    "Treat generations 9 and 10 as exposed; they cannot serve as a new locked test.",
+    "Freeze v2 before collecting a prospective independently constructed validation batch containing deliberate boundary-region cases.",
+    "Do not authorize candidate advice unless the prospective batch meets predeclared ranking, error, calibration, and enrichment criteria."
+  ],
+  "validation_report_sha256": "840089cc5fde6745091cf53308f3c3bba0c7d6713ca4a653010efcb83a693a6a"
+}

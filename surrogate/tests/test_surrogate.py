@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from surrogate.dataset import TARGETS, inverse_target, load_dataset, transform_target
+from surrogate.error_analysis import _rank
 from surrogate.model import ensemble_prediction, forest_from_config
 
 
@@ -81,3 +82,7 @@ def test_forest_predictions_are_deterministic():
     second_mean, second_std = ensemble_prediction(second, features, 0.01)
     assert np.array_equal(first_mean, second_mean)
     assert np.array_equal(first_std, second_std)
+
+
+def test_constant_prediction_has_no_rank_information():
+    assert _rank(np.asarray([1.0, 2.0, 3.0]), np.ones(3)) == 0.0

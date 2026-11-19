@@ -42,6 +42,12 @@ better than the nearest-neighbor baseline and its worst-gate Spearman
 correlation was 0.634 rather than the required 0.8. These criteria were not
 changed after observing the result.
 
+The post hoc `output/error-analysis.md` explains the failure without retuning
+the model. Pressure-screen ranking is limiting, the tree ensemble is worse than
+nearest neighbor for RDF, and the locked set contains no candidates within twice
+the worst-property gate. All 2,255 original evidence artifacts retain signed
+three-density pressures that a future v2 could use instead of absolute errors.
+
 To inspect one advisory prediction, provide all eight active coefficients:
 
 ```bash
