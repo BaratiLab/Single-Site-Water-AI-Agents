@@ -99,3 +99,14 @@ def test_signed_targets_reconstruct_frozen_gate_ratios():
     ratios = gate_ratios(targets)[0]
     expected_screen = np.sqrt(np.mean(np.square([15.0, -30.0, 45.0]))) / (37.907364478481796 * 1.25)
     assert np.allclose(ratios, [0.4, expected_screen, 0.5, 0.8, 0.7, 0.6])
+
+
+def test_local_prospective_batch_is_fail_closed():
+    path = Path(__file__).resolve().parents[1] / "output/local-prospective-batch.json"
+    if not path.exists():
+        return
+    batch = json.loads(path.read_text())
+    assert batch["registered"] is False
+    assert batch["simulation_authorized"] is False
+    assert batch["recommended_for_launch"] is False
+    assert len({item["id"] for item in batch["items"]}) == batch["candidate_count"]

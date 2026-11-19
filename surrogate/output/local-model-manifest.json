@@ -1,0 +1,18 @@
+{
+  "authorized_for_candidate_advice": false,
+  "config_sha256": "635e4083450404ff87786603ea9d14bede9f62d82609a67ee3efad9e2b18a489",
+  "dataset_sha256": "8583790052fe0ab69d1cd2d4042fb37735a67da5d28f70805be757caff447ab0",
+  "implementation_files": {
+    "dataset.py": "b28876c26306713b8cd40ad46d216479aea7170a22a5e79ba8473c38a5f7a17f",
+    "dataset_v2.py": "8fd3bd4f7b11d1ff12c240cb56331d1586c767dbc1f096d5f0cf7ab2fe1dfc8b",
+    "local_config.json": "a59f18a4062198000ee67066b9c04f564e1c76838a03a12299d034109dfc8067",
+    "local_experiment.py": "acaf0c19182ef3f240071e79bc38b148d11b425d97d62b36e507394b43e85f5d",
+    "requirements.txt": "a2d848eed3ab6907ea595fc6072426ecdb8fc6f3c785eae3425632a7e22d7f7e"
+  },
+  "implementation_sha256": "60cce53e0a6bfd8895725505b5a5aa956205e6db114211792c5b77fd7d45531a",
+  "kind": "c35-tier-a-local-trust-surrogate-v3-experimental-model",
+  "model_path": "tier-a-local-surrogate-v3.joblib",
+  "model_sha256": "c2a4bbf46c84697ca1919eb303cd729dbb8550344030449e70f5a723892e5bc1",
+  "prospective_batch_sha256": "3b39f85e8b152c6b60550d0e75254d71643e66ff79651c1d527fa51258751d23",
+  "schema_version": 1
+}

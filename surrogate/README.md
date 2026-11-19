@@ -66,3 +66,11 @@ evidence artifacts. Nested generation-group validation independently selects
 Extra Trees, histogram gradient boosting, nearest-neighbor, or quadratic ridge
 for each property. Its artifact is always marked unauthorized because v1's test
 results were already exposed; only a future prospective batch can validate v2.
+
+## Local trust-region v3 experiment
+
+`python -m surrogate.local_experiment` restricts training to the dense c34
+basin and holds out Nelder–Mead iteration bins. It also freezes a 32-point Sobol
+validation batch selected geometrically without model ranking. The current v3
+fails all exploratory checks, so the batch is unregistered and explicitly marked
+do not launch.
