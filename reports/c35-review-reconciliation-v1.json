@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "kind": "c35-review-reconciliation",
+  "checkpoint_id": "coeff-tier-b-leader-final",
+  "candidate_id": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac",
+  "source_diagnostic_sha256": "dd0001b3394facc338ad4ec84f042dde4b9dddad96437a09a15ac2d837893970",
+  "reviews": [
+    {
+      "role": "thermodynamics",
+      "resolved_model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "task_id": "160701c808409757671bd716469fff6170e9f63930f99386e1da4e59d0cbd7ca",
+      "record_sha256": "c016875b1bd95d9f09fdff899fbeb615d8414495059dc4ca9c51c5be6dc67388",
+      "recommended_action": "audit"
+    },
+    {
+      "role": "structural",
+      "resolved_model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "task_id": "5b4884222293e37d59e2e22e8be4c38edfe709f026c753215a6dd3581df34e2d",
+      "record_sha256": "c29cb1dc2728c4336996b15cf65626ddb7fcf0258410603e5a9b742462b530d4",
+      "recommended_action": "continue"
+    },
+    {
+      "role": "numerical",
+      "resolved_model": "gpt-6.1-terra",
+      "reasoning_effort": "high",
+      "task_id": "cc70db754e48b7ee45af928366c5b74a6f9281ca817ce8e672dd783c98b4b962",
+      "record_sha256": "5a70561f1f1c36f89b4d3bc7f0c77883289cb5de87763389b4031fe14560d9ac",
+      "recommended_action": "audit"
+    }
+  ],
+  "task_accounting": {
+    "tasks_added": 3,
+    "campaign_tasks_used": 3,
+    "campaign_task_cap": 100
+  },
+  "consensus_findings": [
+    "The leader has a persistent diagnostic thermal-response shortfall within the tested state window.",
+    "The signed Tier B result remains inconclusive and cannot be reclassified from the diagnostic aggregate.",
+    "The reported expansion is exactly the product of the fitted compressibility and constant-density pressure-temperature slope, so these are not independent confirmations.",
+    "Passing RDF and cohesion at one state do not exclude compensating errors in the distribution of open and compact local structures.",
+    "The proposed coordination-dependent angular correction is physically plausible, but its favorable sign, accuracy benefit, and numerical safety are not established.",
+    "One completed Tier B leader does not establish a coefficient-family barrier, and the formal symbolic-unlock criteria remain unmet."
+  ],
+  "resolved_disagreements": [
+    {
+      "topic": "next action",
+      "positions": {
+        "thermodynamics": "audit",
+        "structural": "continue after eligibility and matched falsifiers",
+        "numerical": "audit"
+      },
+      "resolution": "audit",
+      "rule": "Use the conservative action when an unresolved estimator or numerical-safety concern could invalidate a downstream symbolic decision."
+    },
+    {
+      "topic": "symbolic coefficient bound",
+      "positions": {
+        "diagnostic_proposal": "[-40,40] kJ/mol per smooth-coordination unit",
+        "numerical_review": "not proven safe because the added term is not covered by the baseline angular-positivity check and can grow rapidly with occupancy"
+      },
+      "resolution": "No symbolic bound is approved. Retain [-40,40] only as a proposal requiring static boundedness and force analysis before registration."
+    }
+  ],
+  "decision": {
+    "recommended_action": "audit",
+    "launch_md": false,
+    "register_symbolic_candidate": false,
+    "unlock_symbolic": false,
+    "promote_candidate": false,
+    "change_targets_or_tolerances": false
+  },
+  "required_audits": [
+    {
+      "id": "npt-expansion-cross-check",
+      "purpose": "Estimate thermal expansion independently from the archived 1-bar NPT density replicas at 288.15, 298.15, and 308.15 K with replica-level uncertainty."
+    },
+    {
+      "id": "eos-estimator-audit",
+      "purpose": "Reproduce block statistics, stationarity, block-size sensitivity, replica compatibility, EOS fit conditioning, and uncertainty propagation from immutable evidence."
+    },
+    {
+      "id": "symbolic-static-bound-audit",
+      "purpose": "Characterize total energy and force behavior for both coupling signs across coordination, angle, short-distance, and high-occupancy probes before approving any coefficient bound."
+    }
+  ],
+  "formal_unlock_status": "ineligible"
+}
