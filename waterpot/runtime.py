@@ -16,7 +16,8 @@ from pathlib import Path
 from typing import Mapping
 
 from .commands import render_benchmark_phases, render_ensemble, render_setup
-from .profile import atmosphere_to_bar
+from .profile import (lammps_energy_to_kcal_mol, lammps_pressure_to_bar,
+                      lammps_time_from_fs)
 from .snapshots import prepare_snapshot, write_snapshot
 from .store import sha256_file
 
@@ -206,6 +207,7 @@ class LammpsBackend:
             self.lmp.command(command)
 
     def run(self, job: dict, *, checkpoint: Path | None = None) -> dict:
+        unit_style = str(job["execution_profile"]["system"]["units"])
         if checkpoint is None:
             source, factors, _ = _source_spec(job)
             snapshot = prepare_snapshot(self.root / source, factors, density_g_cm3=job.get("density_g_cm3"))
@@ -224,15 +226,13 @@ class LammpsBackend:
                 commands.append(f"plugin load {self.root / model['plugin']}")
             commands.append(f"read_restart {checkpoint}")
             commands.append(f"pair_style {model['pair_style']}")
-            if job.get("model") == "native-mw":
-                coeff = " ".join(str(self.root / value) if value == model.get("parameter_file") else str(value)
-                                 for value in model["pair_coeff"])
-                commands.append("pair_coeff " + coeff)
-            else:
-                commands.append(f"pair_coeff * * {self.root / model['parameter_file']}")
+            coeff = " ".join(
+                str(self.root / value) if value == model.get("parameter_file") else str(value)
+                for value in model.get("pair_coeff", ["*", "*", model["parameter_file"]]))
+            commands.append("pair_coeff " + coeff)
             commands += [f"neighbor {neighbor['skin_A']} {neighbor['style']}",
                          f"neigh_modify every {neighbor['every']} delay {neighbor['delay']} check {'yes' if neighbor['check'] else 'no'}",
-                         f"timestep {job.get('timestep_fs', 1.0)}"]
+                         f"timestep {lammps_time_from_fs(job.get('timestep_fs', 1.0), system['units']):.15g}"]
             self.commands(commands)
             state_hash = sha256_file(checkpoint)
         if job.get("protocol", "").startswith("baseline-v0-one-core"):
@@ -254,8 +254,8 @@ class LammpsBackend:
                     "lammps_loop_seconds": self._last_loop_time(),
                     "atom_steps_per_second": int(job.get("sites", 512)) * steps / wall,
                     "ns_per_day": (steps * float(job.get("timestep_fs", 1.0)) * 1e-6) / wall * 86400,
-                    "potential_energy_kcal_mol": energy,
-                    "pressure_bar": atmosphere_to_bar(pressure_atm), "temperature_K": temperature,
+                    "potential_energy_kcal_mol": lammps_energy_to_kcal_mol(energy, unit_style),
+                    "pressure_bar": lammps_pressure_to_bar(pressure_atm, unit_style), "temperature_K": temperature,
                     "finite_state": all(math.isfinite(value) for value in (energy, pressure_atm, temperature)),
                     "neighbor_builds": int(neighbor_builds[-1]) if neighbor_builds else None,
                     "dangerous_neighbor_builds": int(dangerous[-1]) if dangerous else None,
@@ -290,8 +290,9 @@ class LammpsBackend:
                 pressure = float(self.lmp.get_thermo("press"))
                 temperature_sample = float(self.lmp.get_thermo("temp"))
                 sample = {"step": current, "temperature_K": temperature_sample,
-                          "pressure_bar": atmosphere_to_bar(pressure),
-                          "potential_energy_kcal_mol": float(self.lmp.get_thermo("pe")),
+                          "pressure_bar": lammps_pressure_to_bar(pressure, unit_style),
+                          "potential_energy_kcal_mol": lammps_energy_to_kcal_mol(
+                              float(self.lmp.get_thermo("pe")), unit_style),
                           "volume_A3": float(self.lmp.get_thermo("vol"))}
                 thermo_stream.write(json.dumps(sample, sort_keys=True) + "\n")
                 thermo_stream.flush()
@@ -311,8 +312,8 @@ class LammpsBackend:
         dangerous = re.findall(r"Dangerous builds\s*=\s*(\d+)", log)
         return {"snapshot_sha256": state_hash, "start_step": start_step, "steps": steps,
                 "state_sha256": self._state_sha256(),
-                "potential_energy_kcal_mol": potential_energy,
-                "pressure_bar": atmosphere_to_bar(pressure_atm), "temperature_K": temperature,
+                "potential_energy_kcal_mol": lammps_energy_to_kcal_mol(potential_energy, unit_style),
+                "pressure_bar": lammps_pressure_to_bar(pressure_atm, unit_style), "temperature_K": temperature,
                 "finite_state": all(math.isfinite(value) for value in (pressure_atm, temperature, potential_energy)),
                 "neighbor_builds": int(neighbor_builds[-1]) if neighbor_builds else None,
                 "dangerous_neighbor_builds": int(dangerous[-1]) if dangerous else None,

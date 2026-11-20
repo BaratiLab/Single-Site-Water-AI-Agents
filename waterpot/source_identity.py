@@ -26,6 +26,20 @@ TIER_B_IMPLEMENTATION_FILES = (
     "waterpot/candidate_model.py",
 )
 
+MLBOP_IMPLEMENTATION_FILES = (
+    "waterpot/source_identity.py",
+    "waterpot/mlbop_benchmark.py",
+    "waterpot/runtime.py",
+    "waterpot/commands.py",
+    "waterpot/profile.py",
+    "waterpot/store.py",
+    "waterpot/tier_b.py",
+    "protocols/c35-mlbop-tier-b-v1.json",
+    "protocols/c35-mlbop-execution-v2.json",
+    "protocols/execution-mlbop-v1.json",
+    "potentials/WT_ML-BOP.tersoff",
+)
+
 
 def tier_b_implementation_manifest(root: Path = ROOT) -> dict:
     root = Path(root)
@@ -36,5 +50,19 @@ def tier_b_implementation_manifest(root: Path = ROOT) -> dict:
             raise RuntimeError(f"Tier B implementation source is missing: {relative}")
         files[relative] = sha256_file(path)
     manifest = {"schema_version": 1, "kind": "c35-tier-b-implementation", "files": files}
+    manifest["sha256"] = content_hash(manifest)
+    return manifest
+
+
+def mlbop_implementation_manifest(root: Path = ROOT) -> dict:
+    """Content identity for the prepared, qualification-gated ML-BOP path."""
+    root = Path(root)
+    files = {}
+    for relative in MLBOP_IMPLEMENTATION_FILES:
+        path = root / relative
+        if not path.is_file():
+            raise RuntimeError(f"ML-BOP implementation source is missing: {relative}")
+        files[relative] = sha256_file(path)
+    manifest = {"schema_version": 1, "kind": "c35-mlbop-implementation", "files": files}
     manifest["sha256"] = content_hash(manifest)
     return manifest

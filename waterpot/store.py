@@ -6,6 +6,7 @@ import json
 import shutil
 import sqlite3
 import uuid
+import re
 from contextlib import contextmanager
 from datetime import timedelta
 from datetime import datetime, timezone
@@ -25,14 +26,23 @@ def sha256_file(path: Path, chunk_size: int = 1024 * 1024) -> str:
 
 class Store:
     def __init__(self, root: Path, cap_bytes: int = DEFAULT_CAP_BYTES,
-                 filesystem_headroom_bytes: int = DEFAULT_FILESYSTEM_HEADROOM_BYTES):
+                 filesystem_headroom_bytes: int = DEFAULT_FILESYSTEM_HEADROOM_BYTES,
+                 *, namespace: str = "campaign"):
+        if not re.fullmatch(r"[a-z][a-z0-9-]{0,31}", namespace):
+            raise ValueError("invalid store namespace")
         self.root = Path(root)
+        self.namespace = namespace
         self.objects = self.root / "objects"
         self.db_path = self.root / "index.sqlite3"
         self.cap_bytes = int(cap_bytes)
         self.filesystem_headroom_bytes = int(filesystem_headroom_bytes)
         if self.filesystem_headroom_bytes < 0:
             raise ValueError("filesystem headroom cannot be negative")
+
+    @classmethod
+    def for_namespace(cls, root: Path, namespace: str, **kwargs) -> "Store":
+        """Create a physically separate registry and object store for one namespace."""
+        return cls(Path(root) / "namespaces" / namespace, namespace=namespace, **kwargs)
 
     def _filesystem_preflight(self, requested_and_reserved_bytes: int) -> None:
         free = shutil.disk_usage(self.root).free
@@ -204,7 +214,9 @@ class Store:
                 equivalence = db.execute("SELECT status FROM equivalence_records WHERE alias=?", (job.get("model"),)).fetchone()
                 unavailable = _unavailable_alias(job) or (job.get("conditional_on_equivalence") and
                                                            (equivalence is None or equivalence[0] != "passed"))
-                record = {"schema_version": 1, "kind": "run", "id": job["id"], "status": "skipped" if unavailable else "planned", "plan_sha256": digest, **job}
+                record = {"schema_version": 1, "kind": "run", "id": job["id"],
+                          "plan_sha256": digest, **job,
+                          "status": "skipped" if unavailable else "planned"}
                 self._register_run_db(db, record, independent=int(job.get("replica", 0)))
                 for dependency in job.get("requires", []):
                     required_status = job.get("required_dependency_status") or "complete"
@@ -424,4 +436,5 @@ def _now() -> str:
 
 def _unavailable_alias(job: dict) -> bool:
     return bool(job.get("conditional_on_implementation") or
+                job.get("conditional_on_qualification") or
                 job.get("model_execution", {}).get("implementation_status") not in {None, "ready"})

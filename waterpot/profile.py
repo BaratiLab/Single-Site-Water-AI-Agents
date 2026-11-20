@@ -8,6 +8,7 @@ from pathlib import Path
 
 BAR_PER_ATMOSPHERE = 1.01325
 KJ_PER_KCAL = 4.184
+EV_TO_KJ_MOL = 96.48533212331002
 
 
 def canonical_json(value: object) -> bytes:
@@ -48,6 +49,42 @@ def bar_to_atmosphere(value: float) -> float:
 
 def atmosphere_to_bar(value: float) -> float:
     return float(value) * BAR_PER_ATMOSPHERE
+
+
+def lammps_pressure_from_bar(value: float, units: str) -> float:
+    """Convert a canonical pressure in bar to the selected LAMMPS unit style."""
+    if units == "real":
+        return bar_to_atmosphere(value)
+    if units == "metal":
+        return float(value)
+    raise ValueError(f"unsupported LAMMPS unit style: {units}")
+
+
+def lammps_pressure_to_bar(value: float, units: str) -> float:
+    """Convert a pressure emitted by LAMMPS to canonical bar."""
+    if units == "real":
+        return atmosphere_to_bar(value)
+    if units == "metal":
+        return float(value)
+    raise ValueError(f"unsupported LAMMPS unit style: {units}")
+
+
+def lammps_time_from_fs(value: float, units: str) -> float:
+    """Convert canonical femtoseconds to the selected LAMMPS time unit."""
+    if units == "real":
+        return float(value)
+    if units == "metal":
+        return float(value) / 1000.0
+    raise ValueError(f"unsupported LAMMPS unit style: {units}")
+
+
+def lammps_energy_to_kcal_mol(value: float, units: str) -> float:
+    """Normalize LAMMPS total energy to the legacy canonical kcal/mol field."""
+    if units == "real":
+        return float(value)
+    if units == "metal":
+        return float(value) * EV_TO_KJ_MOL / KJ_PER_KCAL
+    raise ValueError(f"unsupported LAMMPS unit style: {units}")
 
 
 def kcal_mol_to_kj_mol(value: float) -> float:

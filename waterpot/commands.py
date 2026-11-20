@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .profile import bar_to_atmosphere
+from .profile import lammps_pressure_from_bar, lammps_time_from_fs
 
 
 def render_setup(job: dict, snapshot: Path, root: Path) -> list[str]:
@@ -17,24 +17,28 @@ def render_setup(job: dict, snapshot: Path, root: Path) -> list[str]:
         f"read_data {snapshot}", f"neighbor {neighbor['skin_A']} {neighbor['style']}",
         f"neigh_modify every {neighbor['every']} delay {neighbor['delay']} check {'yes' if neighbor['check'] else 'no'}"
     ]
-    if model_name == "native-mw":
-        commands += [f"pair_style {model['pair_style']}", "pair_coeff " + " ".join(str(root / x) if x == model.get("parameter_file") else str(x) for x in model["pair_coeff"])]
-    else:
+    if model.get("plugin"):
         plugin = root / model["plugin"]
-        commands += [f"plugin load {plugin}", f"pair_style {model['pair_style']}", f"pair_coeff * * {root / model['parameter_file']}"]
-    commands += [f"mass 1 {system['mass_g_mol']}", f"timestep {job.get('timestep_fs', 1.0)}"]
+        commands.append(f"plugin load {plugin}")
+    pair_coeff = " ".join(
+        str(root / value) if value == model.get("parameter_file") else str(value)
+        for value in model.get("pair_coeff", ["*", "*", model["parameter_file"]]))
+    commands += [f"pair_style {model['pair_style']}", f"pair_coeff {pair_coeff}"]
+    timestep = lammps_time_from_fs(job.get("timestep_fs", 1.0), system["units"])
+    commands += [f"mass 1 {system['mass_g_mol']}", f"timestep {timestep:.15g}"]
     return commands
 
 
 def render_ensemble(job: dict, *, fix_id: str = "integrator") -> list[str]:
     temperature = job.get("temperature_K", 298.15)
-    tdamp = job.get("thermostat_damping_fs", 100.0)
+    units = job.get("execution_profile", {}).get("system", {}).get("units", "real")
+    tdamp = lammps_time_from_fs(job.get("thermostat_damping_fs", 100.0), units)
     if job["ensemble"] == "nvt":
-        return [f"fix {fix_id} all nvt temp {temperature} {temperature} {tdamp}"]
+        return [f"fix {fix_id} all nvt temp {temperature} {temperature} {tdamp:.15g}"]
     if job["ensemble"] == "npt":
-        pressure = bar_to_atmosphere(job["target_pressure_bar"])
-        pdamp = job["barostat_damping_fs"]
-        return [f"fix {fix_id} all npt temp {temperature} {temperature} {tdamp} iso {pressure:.15g} {pressure:.15g} {pdamp}"]
+        pressure = lammps_pressure_from_bar(job["target_pressure_bar"], units)
+        pdamp = lammps_time_from_fs(job["barostat_damping_fs"], units)
+        return [f"fix {fix_id} all npt temp {temperature} {temperature} {tdamp:.15g} iso {pressure:.15g} {pressure:.15g} {pdamp:.15g}"]
     if job["ensemble"] == "nve":
         return [f"fix {fix_id} all nve"]
     raise ValueError(f"unsupported ensemble: {job['ensemble']}")
