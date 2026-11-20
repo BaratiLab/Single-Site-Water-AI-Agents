@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "kind": "c35-mlbop-initial-benchmark-report",
+  "generated_at": "2026-11-20T00:47:31-05:00",
+  "source_commit": "47b16792b65c3a6bbbb7b674e4fdcca4036c5b20",
+  "report_sha256": "1abc017318bc5f8923c2c6259a4b8b96eabfa9341826133a3f31cee37b2b136a",
+  "identity": {
+    "benchmark_id": "c35-mlbop-matched-v1",
+    "plan_sha256": "9603ef2d5b5a4c493ae2ca2de83cd92ca66da68e149c5b8cbd116aeacc2b0a27",
+    "implementation_sha256": "ad794c657b2b8273aeb66fb0f2e71a9989c2138b891aae87c54433e6fc087bab",
+    "activation_report_sha256": "d37936c7ad8f0b1eb14982286fdccaa023af31bfe34f79a04085061863303d3c",
+    "analysis_manifest_sha256": "8b0dbffc198c0397decc204ab4e6ad00f7c2429eea39963f6ef617ee6dc1ddba"
+  },
+  "execution": {
+    "registry_namespace": "benchmark",
+    "jobs_planned": 39,
+    "jobs_complete": 39,
+    "jobs_analyzed": 39,
+    "attempts": 39,
+    "equilibration_ps": 3900.0,
+    "production_ps": 7800.0,
+    "integrated_ps": 11700.0,
+    "dangerous_neighbor_builds": 0,
+    "artifact_usage_bytes": 158805745,
+    "signed_candidate_evaluations_modified": false,
+    "coefficient_tier_b_accounting": false,
+    "symbolic_unlock_accounting": false
+  },
+  "assessment": {
+    "initial_disposition": "extend",
+    "terminal_pass_fail_status": "not-assigned-before-required-precision",
+    "extension_actions": 39,
+    "additional_production_ps_requested": 7800.0,
+    "extension_actions_by_purpose": {"eos": 27, "density": 9, "structure": 3},
+    "adaptive_extensions_launched": false,
+    "adaptive_extensions_authorized": false,
+    "precision_failure_reasons": {
+      "effective_sample_size": 12,
+      "pressure_standard_error": 9,
+      "scalar_uncertainty": 3
+    },
+    "precision_failure_count": 24
+  },
+  "preliminary_aggregate_properties": {
+    "pressure": {"mean": 43.810017293641565, "standard_error": 6.8899319561065075, "half_width": 13.504266633968754, "unit": "bar"},
+    "compressibility": {"mean": 0.00005145214201441542, "standard_error": 0.0000013608641983961362, "half_width": 0.000002667293828856427, "unit": "bar^-1"},
+    "expansion": {"mean": 0.00015917399808054928, "standard_error": 0.00004341217254333912, "half_width": 0.00008508785818494466, "unit": "K^-1"},
+    "pressure_temperature_slope": {"mean": 3.093632098658852, "standard_error": 0.8367335191740501, "half_width": 1.6399976975811383, "unit": "bar/K"},
+    "ambient_density": {"mean": 0.9957392963394555, "standard_error": 0.0010322566420176342, "half_width": 0.002023223018354563, "unit": "g/cm3"},
+    "rdf_rmse": {"mean": 0.27857113075813916, "standard_error": 0.0008206214722593347, "half_width": 0.001608418085628296, "unit": "dimensionless"},
+    "cohesion": {"mean": 37.92383008710567, "standard_error": 0.007976469275930102, "half_width": 0.015633879780823, "unit": "kJ/mol"},
+    "energy": {"mean": -35.47033108627399, "standard_error": 0.008151782204256513, "half_width": 0.015977493120342766, "unit": "kJ/mol/bead"},
+    "coordination": {"mean": 4.907669270833334, "standard_error": 0.002720330417310117, "half_width": 0.005331847617927829, "unit": "neighbors"},
+    "tetrahedral_order": {"mean": 0.6731452367989554, "standard_error": 0.0005705482041778047, "half_width": 0.001118274480188497, "unit": "dimensionless"}
+  },
+  "preliminary_mandatory_property_checks": {
+    "pressure": {"target": 1.0, "tolerance": 50.0, "point_within_tolerance": true, "confidence_interval_within_tolerance": false},
+    "compressibility": {"target": 0.000045246326, "tolerance": 0.0000045246326, "point_within_tolerance": false, "confidence_interval_within_tolerance": false},
+    "expansion": {"target": 0.00025728743, "tolerance": 0.0000385931145, "point_within_tolerance": false, "confidence_interval_within_tolerance": false},
+    "pressure_temperature_slope": {"target": 5.6863717, "tolerance": 2.84318585, "point_within_tolerance": true, "confidence_interval_within_tolerance": false},
+    "ambient_density": {"target": 0.99705, "tolerance": 0.00299115, "point_within_tolerance": true, "confidence_interval_within_tolerance": false},
+    "cohesion": {"target": 43.98748, "tolerance": 2.0, "point_within_tolerance": false, "confidence_interval_within_tolerance": false},
+    "rdf_rmse": {"target": 0.0, "tolerance": 0.15, "point_within_tolerance": false, "confidence_interval_within_tolerance": false}
+  },
+  "density_curve": [
+    {"temperature_K": 288.15, "mean_g_cm3": 0.9977966770442533, "standard_error": 0.0011991487065820194, "half_width": 0.002350331464900758},
+    {"temperature_K": 298.15, "mean_g_cm3": 0.9957392963394555, "standard_error": 0.0010322566420176342, "half_width": 0.002023223018354563},
+    {"temperature_K": 308.15, "mean_g_cm3": 0.9940121233938098, "standard_error": 0.0012915190974493185, "half_width": 0.002531377431000664}
+  ],
+  "eos_pressure_states": [
+    {"temperature_K": 288.15, "density_g_cm3": 0.98, "mean_bar": -309.0852814762032, "standard_error_bar": 23.848018564556625},
+    {"temperature_K": 288.15, "density_g_cm3": 0.99705, "mean_bar": 21.519755478383136, "standard_error_bar": 18.19034543415682},
+    {"temperature_K": 288.15, "density_g_cm3": 1.015, "mean_bar": 343.9529143563812, "standard_error_bar": 22.325739463405213},
+    {"temperature_K": 298.15, "density_g_cm3": 0.98, "mean_bar": -297.0682952980422, "standard_error_bar": 18.817896321690267},
+    {"temperature_K": 298.15, "density_g_cm3": 0.99705, "mean_bar": 34.472849660997255, "standard_error_bar": 16.934480531051015},
+    {"temperature_K": 298.15, "density_g_cm3": 1.015, "mean_bar": 411.1241101000472, "standard_error_bar": 26.213954152298104},
+    {"temperature_K": 308.15, "density_g_cm3": 0.98, "mean_bar": -260.8311076265315, "standard_error_bar": 22.258399774690083},
+    {"temperature_K": 308.15, "density_g_cm3": 0.99705, "mean_bar": 78.06132516779206, "standard_error_bar": 17.34948256552533},
+    {"temperature_K": 308.15, "density_g_cm3": 1.015, "mean_bar": 424.7750967368317, "standard_error_bar": 18.053989329763596}
+  ],
+  "controller_incident": {
+    "physics_failure": false,
+    "safety_failure": false,
+    "description": "Concurrent artifact attachment observed a transient .partial object rename; one complete structure job was recovered serially from validated staging evidence.",
+    "affected_run_id": "dc485d14cec3a7ce6d27644e50a0e413e15ab417d69354011bdcad81b9bab4b9",
+    "md_rerun": false,
+    "recovered_after_controller_interruption": true,
+    "secondary_restart_issue": "Plan re-import after completion includes mutable checkpoint_sha256 in request identity; recovery bypassed only the redundant re-import.",
+    "implementation_modified_after_launch": false
+  },
+  "verification": {
+    "all_run_statuses_complete": true,
+    "all_analysis_artifacts_present": true,
+    "one_attempt_per_job": true,
+    "all_terminal_attempts_complete": true,
+    "all_dangerous_neighbor_build_counts_zero": true,
+    "initial_result_snapshot_raw_sha256": "295a8e4716207ca9b0e3c8a42230139e07e589f3f9fc0a6c7212a2a8974d3cd6"
+  }
+}
