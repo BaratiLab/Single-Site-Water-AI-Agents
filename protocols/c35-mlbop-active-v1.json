@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "kind": "c35-mlbop-active-protocol-selection",
+  "name": "c35-mlbop-active-v1",
+  "activated_at": "2026-11-20T00:05:37-05:00",
+  "scope": "matched-physical-model-benchmark-only",
+  "active_execution_protocol": {
+    "name": "c35-mlbop-execution-v3",
+    "path": "protocols/c35-mlbop-execution-v3.json",
+    "canonical_sha256": "527c88484894118bf222d6c0341c6e05f9c1fbb8b615b9120af49823604b28af"
+  },
+  "active_execution_profile": {
+    "name": "mlbop-serial-python-v2",
+    "path": "protocols/execution-mlbop-v2.json",
+    "canonical_sha256": "ed42cdabd38878cada0bde4af5ebe2f08d08be365f8d05b5526519fdd9ff7e3a"
+  },
+  "scientific_protocol": {
+    "name": "c35-mlbop-tier-b-v1",
+    "path": "protocols/c35-mlbop-tier-b-v1.json",
+    "canonical_sha256": "72c93aaf60ad03900ffcbe93ccb45f5cba1aecfea5f06f62e96db66d7fb2e1c7"
+  },
+  "qualification": {
+    "status": "passed",
+    "report_path": "reports/c35-mlbop-numerical-qualification-v1.json",
+    "report_sha256": "4a5fcbec7ba2f6f2d972cedfd59b8bb2e40f47c962a5aad7f4e21d87c1a40133"
+  },
+  "authorization": {
+    "explicit_user_permission": true,
+    "authorized_action": "activate and launch the 39-job initial matched benchmark"
+  },
+  "constraints": {
+    "registry_namespace": "benchmark",
+    "coefficient_campaign_accounting_forbidden": true,
+    "symbolic_unlock_accounting_forbidden": true,
+    "signed_candidate_evaluations_immutable": true,
+    "adaptive_extensions_not_yet_authorized": true
+  }
+}

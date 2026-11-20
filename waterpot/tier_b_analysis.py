@@ -13,12 +13,13 @@ from typing import Iterable, Mapping, Sequence
 import numpy as np
 
 from .optimization import canonical_json, content_hash
-from .source_identity import tier_b_implementation_manifest
 from .stats import correlated_estimate
 from .store import Store, sha256_file
 from .tier_a import _isolated_energy
 from .tier_b import load_tier_b_protocol
-from .tier_b_execution import SUPPORTED_EXECUTION_PROTOCOLS
+from .tier_b_execution import (MLBOP_ACTIVE_EXECUTION_PROTOCOL,
+                               SUPPORTED_EXECUTION_PROTOCOLS,
+                               implementation_for_job)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -174,12 +175,15 @@ def _scalar_observables(job: Mapping[str, object], rows: Sequence[Mapping[str, o
         return {"density": _estimate(density, block, multiplier)}
     if job["purpose"] != "structure":
         raise ValueError(f"unknown Tier B job purpose: {job['purpose']}")
-    model = _load_model(job, root)
+    model_spec = job["execution_profile"]["model"]
     kcal_to_kj = float(analysis["kcal_to_kJ"])
     gas = float(analysis["gas_constant_kJ_mol_K"])
     sites = int(job["sites"])
     energy = [float(row["potential_energy_kcal_mol"]) * kcal_to_kj / sites for row in rows]
-    isolated = _isolated_energy(model)
+    if "isolated_site_energy_kJ_mol" in model_spec:
+        isolated = float(model_spec["isolated_site_energy_kJ_mol"])
+    else:
+        isolated = _isolated_energy(_load_model(job, root))
     cohesion = [isolated - value + gas * float(row["temperature_K"])
                 for value, row in zip(energy, rows)]
     return {"energy": _estimate(energy, block, multiplier),
@@ -343,6 +347,9 @@ def analyze_tier_b_job(store: Store, run_id: str, root: Path, *,
     if (job.get("protocol") not in SUPPORTED_EXECUTION_PROTOCOLS
             or job.get("status") != "complete"):
         raise ValueError("Tier B analysis requires a complete execution job")
+    if (job.get("protocol") == MLBOP_ACTIVE_EXECUTION_PROTOCOL
+            and store.namespace != "benchmark"):
+        raise ValueError("active ML-BOP analysis requires the isolated benchmark namespace")
     attempts = store.attempts_for_run(run_id)
     if not attempts or attempts[-1]["status"] != "complete":
         raise ValueError("Tier B execution has no complete terminal attempt")
@@ -351,8 +358,7 @@ def analyze_tier_b_job(store: Store, run_id: str, root: Path, *,
         raise ValueError("unsafe Tier B execution cannot be analyzed")
     analysis = dict(analysis_protocol or load_tier_b_analysis_protocol())
     scientific = dict(scientific_protocol or load_tier_b_protocol())
-    implementation_root = ROOT if job.get("protocol") == "c35-tier-b-execution-v2" else Path(root)
-    implementation = tier_b_implementation_manifest(implementation_root)
+    implementation = implementation_for_job(job, Path(root))
     if (job.get("implementation_sha256") != implementation["sha256"]
             or job.get("implementation_files") != implementation["files"]):
         raise RuntimeError("Tier B implementation changed after execution planning")
@@ -382,7 +388,8 @@ def analyze_tier_b_job(store: Store, run_id: str, root: Path, *,
               "execution_protocol_sha256": job["execution_protocol_sha256"],
               "execution_profile_sha256": job["execution_profile_sha256"],
               "implementation_sha256": implementation["sha256"],
-              "model_sha256": job["execution_profile"]["model"]["model_sha256"],
+              "model_sha256": (job["execution_profile"]["model"].get("model_sha256")
+                               or job["execution_profile"]["model"]["parameter_sha256"]),
               "evaluation_id": job["evaluation_id"], "candidate_id": job["candidate_id"],
               "group_id": job["group_id"], "purpose": job["purpose"],
               "replica": job["replica"], "production_ps": float(job["production_ps"]),
