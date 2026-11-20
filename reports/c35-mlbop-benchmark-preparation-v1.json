@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "kind": "c35-mlbop-benchmark-preparation",
+  "generated_at": "2026-11-19T23:18:26-05:00",
+  "source_commit": "02b949ce6e01fc7ffdd34764db818306985e5835",
+  "report_sha256": "201223e23fc16cad25e7c18b0311d1ede6d1c9c095a925371ac58c4cf2b1647e",
+  "scope": {
+    "performed": "Protocol and implementation-identity preparation only",
+    "md_run": false,
+    "registry_mutated": false,
+    "signed_evaluations_modified": false,
+    "protocol_activated": false
+  },
+  "authoritative_source": {
+    "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6342926/",
+    "doi": "10.1038/s41467-018-08222-6",
+    "pmcid": "PMC6342926",
+    "official_dataset_url": "https://pmc.ncbi.nlm.nih.gov/tools/pmc-cloud/",
+    "official_s3_object": "s3://pmc-oa-opendata/PMC6342926.1/41467_2018_8222_MOESM7_ESM.zip",
+    "archive_bytes": 64249,
+    "archive_sha256": "31d5f352821ebbb9ffa5a93a4581da94fff306370120c0c2e361f440827600ae",
+    "verified_at": "2026-11-19"
+  },
+  "implementation_identity": {
+    "selected_model": "ML-BOP",
+    "excluded_model": "ML-BOPdih",
+    "reason_for_exclusion": "ML-BOPdih has an additional custom dihedral implementation and is a distinct published model.",
+    "published_pair_style": "tersoff",
+    "published_units": "metal",
+    "published_example_timestep_fs": 5.0,
+    "parameter_archive_member": "LAMMPS_input/WT_ML-BOP.tersoff",
+    "parameter_archive_member_sha256": "6c1fb1677b0f17bcc1ba451307b0c4d3cfaf280ed6adc5d1dd50bec1a27482a1",
+    "committed_parameter_path": "potentials/WT_ML-BOP.tersoff",
+    "committed_parameter_raw_sha256": "6c1fb1677b0f17bcc1ba451307b0c4d3cfaf280ed6adc5d1dd50bec1a27482a1",
+    "archive_member_byte_identity_verified": true,
+    "published_table_parameters_match": true,
+    "reference_lammps_version": "31Mar17",
+    "target_lammps_version": "22 Jul 2025 - Update 3",
+    "target_executable_sha256": "dbbac439dd744c0169c92cc3ff2db6aa020b818a8e2f559ec41a3bd5b1cfa97e",
+    "target_shared_library_sha256": "6aa38ff879e95925d4676e2ffbf949ac113065a1545a9c3da7b2d87f7d4fa1bd",
+    "target_pair_style_available": true
+  },
+  "protocols": {
+    "scientific": {
+      "path": "protocols/c35-mlbop-tier-b-v1.json",
+      "raw_sha256": "71e9d4b6f39ce2dd82009e3fde940432cdf4ab211d5c72282cecb8bffac12421",
+      "canonical_sha256": "72c93aaf60ad03900ffcbe93ccb45f5cba1aecfea5f06f62e96db66d7fb2e1c7",
+      "status": "prepared-pending-qualification"
+    },
+    "execution": {
+      "path": "protocols/c35-mlbop-execution-v1.json",
+      "raw_sha256": "a1bdd6fb5f671db8dc9ff7ab346bc15227f92b26f613ffb6dd177f2efba4da47",
+      "canonical_sha256": "1ac948f6c9f068c75d7acc9f4fbe159356adfa8e0f9027e9d01774f00f846e99",
+      "status": "prepared-nonexecutable"
+    },
+    "matched_reference": {
+      "path": "protocols/c35-tier-b-v2.json",
+      "raw_sha256": "cb4b49d3965074681cb3179c07a10592be478cced5ad2c3779ab3bdab294bd38",
+      "canonical_sha256": "cbdee34a7bc03996c9e86ba2fe7d9c2449c58b4ec7b23ff0d48816dce905339a"
+    }
+  },
+  "matched_design_verification": {
+    "matching_fields": [
+      "sites",
+      "initial_configuration",
+      "timestep_fs",
+      "equilibration_ps",
+      "initial_production_ps",
+      "extension_ps",
+      "maximum_production_ps",
+      "replicas",
+      "central_replicas",
+      "eos",
+      "density",
+      "structure",
+      "precision",
+      "mandatory_properties"
+    ],
+    "matching_fields_passed": 14,
+    "ordinary_jobs": 39,
+    "ordinary_breakdown": {"eos": 27, "density": 9, "structure": 3},
+    "initial_md_ps": 11700.0,
+    "maximum_md_ps": 81900.0,
+    "estimator_policy": "Use c35-tier-b-analysis-v1 without changing observable definitions or targets.",
+    "scientific_comparison": "same-state-point-and-estimator property comparison",
+    "performance_comparison": "separate matched hardware benchmark; not inferred from Tier B wall time"
+  },
+  "unit_boundary_finding": {
+    "status": "blocking",
+    "finding": "The published ML-BOP parameter file is in LAMMPS metal units, but the current shared Tier B runtime assumes real units, converts pressure from atm to bar, and records potential energy as kcal/mol.",
+    "required_correction": "Add and test a model-specific metal-units adapter: pressure is already bar and energy is eV, converted to kJ/mol by 96.48533212331002.",
+    "production_before_correction": "forbidden"
+  },
+  "qualification_gate": {
+    "required_before_production": true,
+    "static_checks_completed": [
+      "official-archive-identity",
+      "parameter-file-byte-identity",
+      "published-table-parameter-match",
+      "target-pair-style-availability",
+      "matched-scientific-field-equality",
+      "job-count-and-budget-arithmetic"
+    ],
+    "remaining_without_md": [
+      "implement-unit-aware-runtime-adapter",
+      "implement-deterministic-mlbop-job-generator",
+      "implement-isolated-benchmark-registry-namespace",
+      "add-static-and-unit tests"
+    ],
+    "remaining_requires_md_permission": [
+      "reference-target-energy-force-virial-parity",
+      "finite-difference-and-cutoff checks",
+      "restart-and-repeatability checks",
+      "1-fs-nve-energy-drift qualification",
+      "short-npt-density-and-nvt-pressure smoke qualification"
+    ]
+  },
+  "campaign_boundary": {
+    "counts_toward_coefficient_tier_b": false,
+    "counts_toward_symbolic_unlock": false,
+    "may_replace_or_rescore_candidate_evaluations": false,
+    "symbolic_unlock_effect": "none"
+  },
+  "decision": {
+    "protocol_preparation": "pass",
+    "implementation_identity": "pass",
+    "production_readiness": "blocked-pending-adapter-and-qualification",
+    "next_step": "Implement the no-MD runtime and planning boundary, test it, hash the implementation report, and request separate permission before any qualification MD."
+  }
+}
