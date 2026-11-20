@@ -22,6 +22,7 @@ from .tier_b_execution import (MLBOP_ACTIVE_EXECUTION_PROTOCOL,
                                MLBOP_EXTENSION_EXECUTION_PROTOCOL,
                                MLBOP_EXTENSION_ROUND2_EXECUTION_PROTOCOL,
                                SUPPORTED_EXECUTION_PROTOCOLS,
+                               TRACK1_CONFIRMATION_EXECUTION_PROTOCOL,
                                implementation_for_job)
 
 
@@ -356,6 +357,9 @@ def analyze_tier_b_job(store: Store, run_id: str, root: Path, *,
                                 MLBOP_AUTOMATIC_ADAPTIVE_EXECUTION_PROTOCOL}
             and store.namespace != "benchmark"):
         raise ValueError("active ML-BOP analysis requires the isolated benchmark namespace")
+    if (job.get("protocol") == TRACK1_CONFIRMATION_EXECUTION_PROTOCOL
+            and store.namespace != "track1-confirmation"):
+        raise ValueError("Track 1 analysis requires the isolated confirmation namespace")
     attempts = store.attempts_for_run(run_id)
     if not attempts or attempts[-1]["status"] != "complete":
         raise ValueError("Tier B execution has no complete terminal attempt")

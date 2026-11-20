@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "kind": "c35-track1-confirmation-seed-manifest",
+  "name": "c35-track1-confirmation-seeds-v1",
+  "status": "frozen",
+  "seed_base": 35400000,
+  "policy": {
+    "fresh_relative_to_prior_c35_tier_b": true,
+    "same_seed_by_state_and_replica_across_models": true,
+    "primary_analysis": "unpaired-conservative",
+    "paired_analysis": "secondary-diagnostic"
+  },
+  "assignments": [
+    {"group_index": 0, "temperature_K": 288.15, "density_g_cm3": 0.98, "seeds": [35400000, 35400001, 35400002]},
+    {"group_index": 1, "temperature_K": 288.15, "density_g_cm3": 0.99705, "seeds": [35400010, 35400011, 35400012]},
+    {"group_index": 2, "temperature_K": 288.15, "density_g_cm3": 1.015, "seeds": [35400020, 35400021, 35400022]},
+    {"group_index": 3, "temperature_K": 298.15, "density_g_cm3": 0.98, "seeds": [35400030, 35400031, 35400032]},
+    {"group_index": 4, "temperature_K": 298.15, "density_g_cm3": 0.99705, "seeds": [35400040, 35400041, 35400042]},
+    {"group_index": 5, "temperature_K": 298.15, "density_g_cm3": 1.015, "seeds": [35400050, 35400051, 35400052]},
+    {"group_index": 6, "temperature_K": 308.15, "density_g_cm3": 0.98, "seeds": [35400060, 35400061, 35400062]},
+    {"group_index": 7, "temperature_K": 308.15, "density_g_cm3": 0.99705, "seeds": [35400070, 35400071, 35400072]},
+    {"group_index": 8, "temperature_K": 308.15, "density_g_cm3": 1.015, "seeds": [35400080, 35400081, 35400082]}
+  ]
+}

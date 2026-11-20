@@ -20,6 +20,7 @@ from .source_identity import (mlbop_active_implementation_manifest,
                               mlbop_automatic_adaptive_implementation_manifest,
                               mlbop_extension_implementation_manifest,
                               mlbop_extension_round2_implementation_manifest,
+                              track1_confirmation_implementation_manifest,
                               tier_b_implementation_manifest)
 from .store import Store, sha256_file
 from .tier_b import load_tier_b_protocol, tier_b_jobs
@@ -34,11 +35,13 @@ SUPPORTED_EXECUTION_PROTOCOLS = {
     "c35-mlbop-execution-v4",
     "c35-mlbop-execution-v5",
     "c35-mlbop-execution-v6",
+    "c35-track1-confirmation-execution-v1",
 }
 MLBOP_ACTIVE_EXECUTION_PROTOCOL = "c35-mlbop-execution-v3"
 MLBOP_EXTENSION_EXECUTION_PROTOCOL = "c35-mlbop-execution-v4"
 MLBOP_EXTENSION_ROUND2_EXECUTION_PROTOCOL = "c35-mlbop-execution-v5"
 MLBOP_AUTOMATIC_ADAPTIVE_EXECUTION_PROTOCOL = "c35-mlbop-execution-v6"
+TRACK1_CONFIRMATION_EXECUTION_PROTOCOL = "c35-track1-confirmation-execution-v1"
 
 
 def implementation_for_job(job: Mapping[str, object], root: Path) -> dict:
@@ -64,6 +67,14 @@ def implementation_for_job(job: Mapping[str, object], root: Path) -> dict:
                 or float(job.get("production_ps", 0)) > 2000.0):
             raise ValueError("automatic ML-BOP job escaped its authorized boundary")
         return mlbop_automatic_adaptive_implementation_manifest(ROOT)
+    if protocol == TRACK1_CONFIRMATION_EXECUTION_PROTOCOL:
+        if (job.get("campaign_namespace") != "track1-confirmation"
+                or job.get("purpose") != "eos"
+                or job.get("counts_toward_coefficient_tier_b") is not False
+                or job.get("counts_toward_symbolic_unlock") is not False
+                or float(job.get("production_ps", 0)) > 2000.0):
+            raise ValueError("Track 1 job escaped its authorized boundary")
+        return track1_confirmation_implementation_manifest(ROOT)
     implementation_root = ROOT if protocol == "c35-tier-b-execution-v2" else Path(root)
     return tier_b_implementation_manifest(implementation_root)
 
@@ -609,6 +620,9 @@ def run_tier_b_job(store: Store, run_id: str, root: Path, *, core: int,
                                 MLBOP_AUTOMATIC_ADAPTIVE_EXECUTION_PROTOCOL}
             and store.namespace != "benchmark"):
         raise ValueError("active ML-BOP execution requires the isolated benchmark namespace")
+    if (job.get("protocol") == TRACK1_CONFIRMATION_EXECUTION_PROTOCOL
+            and store.namespace != "track1-confirmation"):
+        raise ValueError("Track 1 execution requires the isolated confirmation namespace")
     implementation = implementation_for_job(job, root)
     if (job.get("implementation_sha256") != implementation["sha256"]
             or job.get("implementation_files") != implementation["files"]):

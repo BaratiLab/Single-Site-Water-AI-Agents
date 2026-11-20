@@ -115,6 +115,30 @@ MLBOP_AUTOMATIC_ADAPTIVE_IMPLEMENTATION_FILES = (
     "potentials/WT_ML-BOP.tersoff",
 )
 
+TRACK1_CONFIRMATION_IMPLEMENTATION_FILES = (
+    "waterpot/source_identity.py",
+    "waterpot/track1_confirmation.py",
+    "waterpot/tier_b_execution.py",
+    "waterpot/tier_b_analysis.py",
+    "waterpot/tier_b.py",
+    "waterpot/eos.py",
+    "waterpot/runtime.py",
+    "waterpot/commands.py",
+    "waterpot/profile.py",
+    "waterpot/snapshots.py",
+    "waterpot/stats.py",
+    "waterpot/store.py",
+    "waterpot/optimization.py",
+    "scripts/run_c35_track1_confirmation.py",
+    "protocols/c35-track1-confirmation-v1.json",
+    "protocols/c35-track1-confirmation-execution-v1.json",
+    "protocols/c35-track1-confirmation-seeds-v1.json",
+    "protocols/c35-track1-confirmation-active-v1.json",
+    "protocols/c35-tier-b-analysis-v1.json",
+    "protocols/execution-mlbop-v2.json",
+    "potentials/WT_ML-BOP.tersoff",
+)
+
 
 def tier_b_implementation_manifest(root: Path = ROOT) -> dict:
     root = Path(root)
@@ -198,6 +222,21 @@ def mlbop_automatic_adaptive_implementation_manifest(root: Path = ROOT) -> dict:
             raise RuntimeError(f"ML-BOP automatic-adaptive source is missing: {relative}")
         files[relative] = sha256_file(path)
     manifest = {"schema_version": 1, "kind": "c35-mlbop-automatic-adaptive-implementation",
+                "files": files}
+    manifest["sha256"] = content_hash(manifest)
+    return manifest
+
+
+def track1_confirmation_implementation_manifest(root: Path = ROOT) -> dict:
+    """Content identity for the isolated four-model fresh-seed confirmation."""
+    root = Path(root)
+    files = {}
+    for relative in TRACK1_CONFIRMATION_IMPLEMENTATION_FILES:
+        path = root / relative
+        if not path.is_file():
+            raise RuntimeError(f"Track 1 confirmation source is missing: {relative}")
+        files[relative] = sha256_file(path)
+    manifest = {"schema_version": 1, "kind": "c35-track1-confirmation-implementation",
                 "files": files}
     manifest["sha256"] = content_hash(manifest)
     return manifest
