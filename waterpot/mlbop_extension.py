@@ -185,14 +185,15 @@ class MLBOPExtensionSupervisor:
         return bool(self.store.artifacts_for_run(run_id, "tier-b-analysis"))
 
     def progress(self) -> dict:
+        total = len(self.plan["jobs"])
         counts, analyzed, attempts = {}, 0, 0
         for job in self.plan["jobs"]:
             run = self.store.get_run(job["id"])
             counts[run["status"]] = counts.get(run["status"], 0) + 1
             analyzed += int(self._analyzed(job["id"]))
             attempts += len(self.store.attempts_for_run(job["id"]))
-        return {"jobs": 39, "run_status": counts, "analyzed": analyzed, "attempts": attempts,
-                "ready_for_assessment": analyzed == 39,
+        return {"jobs": total, "run_status": counts, "analyzed": analyzed, "attempts": attempts,
+                "ready_for_assessment": analyzed == total,
                 "artifact_usage_bytes": self.store.usage_bytes(),
                 "plan_sha256": self.plan["plan_sha256"]}
 
@@ -248,6 +249,9 @@ class MLBOPExtensionSupervisor:
         return {str(job["logical_job_id"]): _analysis_result(self.store, job)
                 for job in self.plan["jobs"]}
 
+    def assessment_jobs(self) -> list[dict]:
+        return [job["logical_job"] for job in self.plan["jobs"]]
+
     def run(self, *, maximum_cycles: int = 100) -> dict:
         preparation = self.prepare()
         for cycle in range(1, maximum_cycles + 1):
@@ -261,7 +265,7 @@ class MLBOPExtensionSupervisor:
             if progress["ready_for_assessment"]:
                 results = self.results()
                 assessment = assess_tier_b(
-                    [job["logical_job"] for job in self.plan["jobs"]], results,
+                    self.assessment_jobs(), results,
                     protocol=self.scientific)
                 return {"status": "extension-complete", "cycles": cycle,
                         "preparation": preparation, "assessment": assessment,

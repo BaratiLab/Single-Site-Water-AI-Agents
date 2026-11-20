@@ -19,6 +19,7 @@ from .tier_a import _isolated_energy
 from .tier_b import load_tier_b_protocol
 from .tier_b_execution import (MLBOP_ACTIVE_EXECUTION_PROTOCOL,
                                MLBOP_EXTENSION_EXECUTION_PROTOCOL,
+                               MLBOP_EXTENSION_ROUND2_EXECUTION_PROTOCOL,
                                SUPPORTED_EXECUTION_PROTOCOLS,
                                implementation_for_job)
 
@@ -349,7 +350,8 @@ def analyze_tier_b_job(store: Store, run_id: str, root: Path, *,
             or job.get("status") != "complete"):
         raise ValueError("Tier B analysis requires a complete execution job")
     if (job.get("protocol") in {MLBOP_ACTIVE_EXECUTION_PROTOCOL,
-                                MLBOP_EXTENSION_EXECUTION_PROTOCOL}
+                                MLBOP_EXTENSION_EXECUTION_PROTOCOL,
+                                MLBOP_EXTENSION_ROUND2_EXECUTION_PROTOCOL}
             and store.namespace != "benchmark"):
         raise ValueError("active ML-BOP analysis requires the isolated benchmark namespace")
     attempts = store.attempts_for_run(run_id)
