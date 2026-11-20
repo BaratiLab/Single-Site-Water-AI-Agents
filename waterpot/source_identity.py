@@ -58,6 +58,25 @@ MLBOP_ACTIVE_IMPLEMENTATION_FILES = (
     "potentials/WT_ML-BOP.tersoff",
 )
 
+MLBOP_EXTENSION_IMPLEMENTATION_FILES = (
+    "waterpot/source_identity.py",
+    "waterpot/mlbop_benchmark.py",
+    "waterpot/mlbop_benchmark_active.py",
+    "waterpot/mlbop_extension.py",
+    "waterpot/tier_b_execution.py",
+    "waterpot/tier_b_analysis.py",
+    "waterpot/runtime.py",
+    "waterpot/commands.py",
+    "waterpot/profile.py",
+    "waterpot/store.py",
+    "waterpot/tier_b.py",
+    "protocols/c35-mlbop-tier-b-v1.json",
+    "protocols/c35-mlbop-execution-v4.json",
+    "protocols/execution-mlbop-v2.json",
+    "protocols/c35-mlbop-extension-active-v1.json",
+    "potentials/WT_ML-BOP.tersoff",
+)
+
 
 def tier_b_implementation_manifest(root: Path = ROOT) -> dict:
     root = Path(root)
@@ -96,6 +115,21 @@ def mlbop_active_implementation_manifest(root: Path = ROOT) -> dict:
             raise RuntimeError(f"active ML-BOP implementation source is missing: {relative}")
         files[relative] = sha256_file(path)
     manifest = {"schema_version": 1, "kind": "c35-mlbop-active-implementation",
+                "files": files}
+    manifest["sha256"] = content_hash(manifest)
+    return manifest
+
+
+def mlbop_extension_implementation_manifest(root: Path = ROOT) -> dict:
+    """Content identity for the first authorized ML-BOP extension round."""
+    root = Path(root)
+    files = {}
+    for relative in MLBOP_EXTENSION_IMPLEMENTATION_FILES:
+        path = root / relative
+        if not path.is_file():
+            raise RuntimeError(f"ML-BOP extension implementation source is missing: {relative}")
+        files[relative] = sha256_file(path)
+    manifest = {"schema_version": 1, "kind": "c35-mlbop-extension-implementation",
                 "files": files}
     manifest["sha256"] = content_hash(manifest)
     return manifest

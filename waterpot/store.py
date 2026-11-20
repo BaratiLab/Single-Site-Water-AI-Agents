@@ -5,6 +5,7 @@ import hashlib
 import json
 import shutil
 import sqlite3
+import stat
 import uuid
 import re
 from contextlib import contextmanager
@@ -117,7 +118,16 @@ class Store:
     def usage_bytes(self) -> int:
         if not self.objects.exists():
             return 0
-        return sum(path.stat().st_size for path in self.objects.rglob("*") if path.is_file())
+        total = 0
+        for path in self.objects.rglob("*"):
+            try:
+                metadata = path.stat()
+            except FileNotFoundError:
+                # Concurrent artifact commits atomically rename .partial files.
+                continue
+            if stat.S_ISREG(metadata.st_mode):
+                total += metadata.st_size
+        return total
 
     def preflight(self, requested_bytes: int) -> None:
         if requested_bytes < 0:
@@ -174,7 +184,8 @@ class Store:
 
     @staticmethod
     def request_hash(record: dict) -> str:
-        ignored = {"id", "status", "created_at", "failure"}
+        # checkpoint_sha256 is terminal run state, not part of the request.
+        ignored = {"id", "status", "created_at", "failure", "checkpoint_sha256"}
         payload = {key: value for key, value in record.items() if key not in ignored}
         return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 

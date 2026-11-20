@@ -54,3 +54,28 @@ def test_store_reserves_filesystem_headroom(tmp_path, monkeypatch):
     store.preflight(500)
     with pytest.raises(RuntimeError, match="filesystem headroom"):
         store.preflight(501)
+
+
+def test_usage_tolerates_atomic_partial_rename(tmp_path, monkeypatch):
+    store = Store(tmp_path / "store")
+    store.objects.mkdir(parents=True)
+    stable = store.objects / "stable"
+    stable.write_bytes(b"1234")
+    transient = store.objects / "moving.partial"
+    transient.write_bytes(b"12345678")
+    original = Path.stat
+
+    def racing_stat(path, *args, **kwargs):
+        if path == transient:
+            raise FileNotFoundError(path)
+        return original(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "stat", racing_stat)
+    assert store.usage_bytes() == 4
+
+
+def test_checkpoint_state_is_not_part_of_request_identity():
+    record = {"schema_version": 1, "kind": "run", "id": "run-a",
+              "status": "planned", "model": "c34", "seed": 1}
+    completed = {**record, "status": "complete", "checkpoint_sha256": "a" * 64}
+    assert Store.request_hash(record) == Store.request_hash(completed)
