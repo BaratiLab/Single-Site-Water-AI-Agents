@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "kind": "c35-mlbop-automatic-adaptive-final-comparison",
+  "generated_at": "2026-11-20T11:12:41-05:00",
+  "source_commit": "1367f7365e76a8ff0e4fc6e6734ae20570728727",
+  "report_sha256": "146a8c66efcab604410f2f029483bebc8fb4bacdaff647692dcfcbc707e0d81f",
+  "scope": {
+    "comparison_policy": "common-c35-tier-b-v2-uncertainty-gates",
+    "candidate_records_modified": false,
+    "candidate_rescore_kind": "diagnostic-counterfactual",
+    "mlbop_registry_namespace": "benchmark",
+    "coefficient_campaign_accounting": false,
+    "symbolic_unlock_accounting": false
+  },
+  "sources": {
+    "automatic_result_snapshot_raw_sha256": "db5200bfd6660960cea37d6bc8e575c9df06fbd9624f1139b312f1b12efd0ab5",
+    "execution_protocol_raw_sha256": "ddc4defd08783d04f5a99eadcea2a61778e1f0a6f6e9161e9c7c3d9918da6eeb",
+    "authorization_raw_sha256": "47060ebec7d810152a77270b44759159b5bd9e39f02d77c3977dc20705ed63b8",
+    "candidate_counterfactual_report_path": "reports/c35-tier-b-v2-counterfactual-rescore-v1.json",
+    "candidate_counterfactual_report_raw_sha256": "74884d468e55c31e91e516d106ad21837b2b80d859d4a4de7c7b4da4fdb61fc3",
+    "candidate_counterfactual_report_sha256": "79e9d99f5f40093ad0d958b982ff3f0807dc64a34c108a83541d5f05b74da27f"
+  },
+  "automatic_execution": {
+    "terminal_status": "automatic-complete",
+    "terminal_disposition": "complete",
+    "terminal_failures": [],
+    "maximum_authorized_production_ps": 2000.0,
+    "maximum_used_production_ps": 1400.0,
+    "terminal_latest_logical_jobs": 39,
+    "terminal_integrated_ps": 46500.0,
+    "automatic_additional_production_ps": 19800.0,
+    "additional_equilibration_ps": 0.0,
+    "artifact_usage_bytes": 834929627,
+    "rounds": [
+      {"extension_round": 3, "target_production_ps": 800.0, "jobs": 36, "attempts": 36, "additional_production_ps": 7200.0, "plan_sha256": "213ff4ff31585bc3d38cc24d744eef58e33dc91eca97df9bd8922c24d9992de1"},
+      {"extension_round": 4, "target_production_ps": 1000.0, "jobs": 36, "attempts": 36, "additional_production_ps": 7200.0, "plan_sha256": "3c800e8cd7d2370ec74fc360e4b9163e8023ca0bafe4e03aae08a9e2da42842c"},
+      {"extension_round": 5, "target_production_ps": 1200.0, "jobs": 24, "attempts": 24, "additional_production_ps": 4800.0, "plan_sha256": "f91060fb850ced2079e49d981c19cce0290e18ff85d54c1d1b03d5dc0b32c24c"},
+      {"extension_round": 6, "target_production_ps": 1400.0, "jobs": 3, "attempts": 3, "additional_production_ps": 600.0, "plan_sha256": "4ba4f5c7e138de6392d3610e054571f03fc977c4b3ef7ec2041d96f9f6924b08"}
+    ],
+    "terminal_job_distribution": {
+      "eos_1000_ps": 12,
+      "eos_1200_ps": 15,
+      "density_1200_ps": 6,
+      "density_1400_ps": 3,
+      "structure_400_ps": 3
+    },
+    "integrity_verification": {
+      "automatic_runs": 99,
+      "complete_runs": 99,
+      "complete_attempts": 99,
+      "analysis_artifacts": 99,
+      "artifact_records_checked": 1287,
+      "unique_artifact_objects_checked": 1189,
+      "missing_artifacts": 0,
+      "artifact_hash_mismatches": 0,
+      "partial_objects": 0
+    }
+  },
+  "common_uncertainty_policy": {
+    "confidence_multiplier": 1.96,
+    "minimum_effective_samples": 100,
+    "maximum_replica_compatibility_z": 3.0,
+    "pressure_standard_error_bar": 15.0,
+    "scalar_half_width_limit": "one-half of the property-specific scalar tolerance",
+    "exact_numeric_uncertainty_required_to_match": false,
+    "same_acceptance_gates_required": true
+  },
+  "sampling_and_precision": {
+    "786c9e00": {
+      "integrated_ps": 68100.0,
+      "adaptive_replica_gates": "pass",
+      "aggregate_precision": "fail",
+      "aggregate_precision_failures": ["expansion:uncertainty"],
+      "expansion_half_width": 0.000024108555392238002
+    },
+    "0eed4e87": {
+      "integrated_ps": 69300.0,
+      "adaptive_replica_gates": "pass",
+      "aggregate_precision": "fail",
+      "aggregate_precision_failures": ["expansion:uncertainty"],
+      "expansion_half_width": 0.000020820101417643127
+    },
+    "67306bca": {
+      "integrated_ps": 68700.0,
+      "adaptive_replica_gates": "pass",
+      "aggregate_precision": "fail",
+      "aggregate_precision_failures": ["expansion:uncertainty"],
+      "expansion_half_width": 0.00002399051443780854
+    },
+    "mlbop": {
+      "integrated_ps": 46500.0,
+      "adaptive_replica_gates": "pass",
+      "aggregate_precision": "fail",
+      "aggregate_precision_failures": ["expansion:uncertainty"],
+      "expansion_half_width": 0.00003973994157514224
+    },
+    "aggregate_expansion_half_width_limit": 0.00001929655725,
+    "same_gate_comparison_ready": true,
+    "fully_precision_ready_models": 0,
+    "interpretation": "All four models were assessed under identical uncertainty gates. Their numerical uncertainties and integrated trajectory lengths are not identical. All pass adaptive replica gates, but all fail the aggregate expansion half-width gate, so central-value ranking is descriptive rather than a precision-complete Tier B verdict."
+  },
+  "mandatory_properties": {
+    "pressure_bar": {
+      "target": 1.0,
+      "tolerance": 50.0,
+      "786c9e00": {"mean": 0.5764414710680361, "standard_error": 2.080482588737264, "half_width": 4.077745873925037},
+      "0eed4e87": {"mean": 50.69804401665958, "standard_error": 1.9370200409637786, "half_width": 3.796559280289006},
+      "67306bca": {"mean": 52.4234597982537, "standard_error": 1.9831784409935158, "half_width": 3.887029744347291},
+      "mlbop": {"mean": 37.252319397980614, "standard_error": 2.922535828250391, "half_width": 5.728170223370766}
+    },
+    "compressibility_bar_inverse": {
+      "target": 0.000045246326,
+      "tolerance": 0.0000045246326,
+      "786c9e00": {"mean": 0.00004687943687941887, "standard_error": 0.00000032374231826471866, "half_width": 0.0000006345349437988486},
+      "0eed4e87": {"mean": 0.00004760254829841241, "standard_error": 0.00000030223943797806996, "half_width": 0.0000005923892984370171},
+      "67306bca": {"mean": 0.00004813602101481739, "standard_error": 0.000000330009044594215, "half_width": 0.0000006468177274046613},
+      "mlbop": {"mean": 0.00005322259871818307, "standard_error": 0.0000005825988274804765, "half_width": 0.000001141893701861734}
+    },
+    "expansion_K_inverse": {
+      "target": 0.00025728743,
+      "tolerance": 0.0000385931145,
+      "786c9e00": {"mean": 0.00017528584161544242, "standard_error": 0.000012300283363386736, "half_width": 0.000024108555392238002},
+      "0eed4e87": {"mean": 0.00021909589484813305, "standard_error": 0.00001062250072328731, "half_width": 0.000020820101417643127},
+      "67306bca": {"mean": 0.0001929179662381527, "standard_error": 0.00001224005838663701, "half_width": 0.00002399051443780854},
+      "mlbop": {"mean": 0.00020085248501506767, "standard_error": 0.000020275480395480738, "half_width": 0.00003973994157514224}
+    },
+    "pressure_temperature_slope_bar_K": {
+      "target": 5.6863717,
+      "tolerance": 2.84318585,
+      "786c9e00": {"mean": 3.7390773713068395, "standard_error": 0.25740913367280455, "half_width": 0.504521901998697},
+      "0eed4e87": {"mean": 4.602608530002586, "standard_error": 0.22149364544773711, "half_width": 0.43412754507756474},
+      "67306bca": {"mean": 4.00776720158835, "standard_error": 0.2585542616218507, "half_width": 0.5067663527788273},
+      "mlbop": {"mean": 3.773819577630809, "standard_error": 0.3718089966280198, "half_width": 0.7287456333909188}
+    },
+    "ambient_density_g_cm3": {
+      "target": 0.99705,
+      "tolerance": 0.00299115,
+      "786c9e00": {"mean": 0.9974135388042976, "standard_error": 0.0006024199996338096, "half_width": 0.0011807431992822668},
+      "0eed4e87": {"mean": 0.9956235962524951, "standard_error": 0.0007212760614261283, "half_width": 0.0014137010803952114},
+      "67306bca": {"mean": 0.9954805102891667, "standard_error": 0.0005087146642455823, "half_width": 0.0009970807419213414},
+      "mlbop": {"mean": 0.9951357820154915, "standard_error": 0.00040010064190027433, "half_width": 0.0007841972581245376}
+    },
+    "cohesion_kJ_mol": {
+      "target": 43.98748,
+      "tolerance": 2.0,
+      "786c9e00": {"mean": 44.396591653000065, "standard_error": 0.004779431658404736, "half_width": 0.009367686050473282},
+      "0eed4e87": {"mean": 44.040013137260075, "standard_error": 0.004576445932115592, "half_width": 0.00896983402694656},
+      "67306bca": {"mean": 44.0408948887524, "standard_error": 0.0048298597913172285, "half_width": 0.009466525190981767},
+      "mlbop": {"mean": 37.91885500214039, "standard_error": 0.006043280676193287, "half_width": 0.011844830125338842}
+    },
+    "rdf_rmse": {
+      "target": 0.0,
+      "tolerance": 0.15,
+      "786c9e00": {"mean": 0.1264503421536931, "standard_error": 0.0004979551606980723, "half_width": 0.0009759921149682216},
+      "0eed4e87": {"mean": 0.12786449441956324, "standard_error": 0.000500585097949966, "half_width": 0.0009811467919819332},
+      "67306bca": {"mean": 0.12636084759604294, "standard_error": 0.0008297749771669697, "half_width": 0.0016263589552472605},
+      "mlbop": {"mean": 0.27894414983091714, "standard_error": 0.0005757984297206014, "half_width": 0.0011285649222523787}
+    }
+  },
+  "mlbop_additional_properties": {
+    "energy_kJ_mol_bead": {"mean": -35.464627752141176, "standard_error": 0.006026595717440031, "half_width": 0.01181212760618246},
+    "coordination": {"mean": 4.912109375, "standard_error": 0.001980726674367801, "half_width": 0.0038822242817608903},
+    "tetrahedral_order": {"mean": 0.6723372663261488, "standard_error": 0.0004453532363725124, "half_width": 0.0008728923432901243},
+    "density_curve_g_cm3": [
+      {"temperature_K": 288.15, "mean": 0.9970252286748722, "standard_error": 0.0005383255682759683, "half_width": 0.0010551181138208977, "effective_sample_size": 696.8942920419692, "replica_z": 1.6202749829038963},
+      {"temperature_K": 298.15, "mean": 0.9951357820154915, "standard_error": 0.00040010064190027433, "half_width": 0.0007841972581245376, "effective_sample_size": 691.4903419782813, "replica_z": 0.3275437003408484},
+      {"temperature_K": 308.15, "mean": 0.9932318268011778, "standard_error": 0.000363632166854658, "half_width": 0.0007127190470351296, "effective_sample_size": 827.4183494749773, "replica_z": 1.1583736986527613}
+    ]
+  },
+  "accuracy_outcomes": {
+    "786c9e00": {"property_failures": ["expansion"], "diagnostic_status": "inconclusive"},
+    "0eed4e87": {"property_failures": ["pressure", "expansion"], "diagnostic_status": "inconclusive"},
+    "67306bca": {"property_failures": ["pressure", "expansion"], "diagnostic_status": "inconclusive"},
+    "mlbop": {"property_failures": ["compressibility", "expansion", "cohesion", "rdf_rmse"], "diagnostic_status": "inconclusive"}
+  },
+  "tradeoff_ranking": {
+    "normalization": "absolute central-value target error divided by mandatory tolerance; lower is better",
+    "overall_mean_normalized_error": [
+      {"rank": 1, "model": "0eed4e87", "score": 0.605865740751},
+      {"rank": 2, "model": "786c9e00", "score": 0.6211680596153505},
+      {"rank": 3, "model": "67306bca", "score": 0.7598925360454991},
+      {"rank": 4, "model": "mlbop", "score": 1.450969676551008}
+    ],
+    "thermodynamic_mean_normalized_error": [
+      {"rank": 1, "model": "0eed4e87", "score": 0.5647717037433186},
+      {"rank": 2, "model": "786c9e00", "score": 0.5841956893804721},
+      {"rank": 3, "model": "67306bca", "score": 0.7461403502797013},
+      {"rank": 4, "model": "mlbop", "score": 1.3828600117196015}
+    ],
+    "property_leaders": {
+      "pressure": "786c9e00",
+      "compressibility": "786c9e00",
+      "expansion": "0eed4e87",
+      "pressure_temperature_slope": "0eed4e87",
+      "ambient_density": "786c9e00",
+      "cohesion": "0eed4e87",
+      "rdf_rmse": "67306bca"
+    },
+    "pareto_dominance_relations": [],
+    "interpretation": "0eed4e87 is the overall and thermodynamic central-accuracy leader; 786c9e00 remains the pressure-compressibility-density leader; 67306bca retains a very small RDF advantage. ML-BOP is fourth overall. It is no longer Pareto-dominated because its expansion error is lower than 786c9e00 and 67306bca and its pressure error is lower than 0eed4e87 and 67306bca, but its compressibility, cohesion, and RDF gaps dominate its aggregate score."
+  },
+  "conclusion": {
+    "mlbop_sampling_result": "Adaptive replica-level sampling gates passed at or before 1400 ps, so the 2000 ps ceiling was not needed.",
+    "formal_comparison_result": "No model is fully precision-ready because all four fail the common aggregate expansion half-width gate.",
+    "ranking_result": "The descriptive central-value ordering is 0eed4e87, 786c9e00, 67306bca, then ML-BOP.",
+    "symbolic_unlock_effect": "None. The benchmark is isolated and the immutable signed candidate evaluations were not changed."
+  },
+  "recommended_next_steps": [
+    "Treat the common expansion-uncertainty failure as the next protocol/design issue; do not hide it by ranking central values alone.",
+    "Before any fresh MD, define a matched aggregate-expansion precision plan with the same target half-width, ceiling, and stopping rule for every model.",
+    "Use fresh seeds for that confirmation rather than altering the three immutable signed evaluations.",
+    "Prioritize 0eed4e87 for overall confirmation and 786c9e00 for pressure-density confirmation; retain 67306bca only if its marginal RDF advantage matters scientifically.",
+    "Do not advance ML-BOP as the accuracy leader; keep it as a reference tradeoff model unless its cohesion and RDF deficiencies are acceptable for the intended use."
+  ]
+}
