@@ -17,6 +17,7 @@ from .environment import doctor
 from .optimization import canonical_json, content_hash
 from .runtime import LammpsBackend, estimated_artifact_bytes, verify_job_inputs
 from .source_identity import (mlbop_active_implementation_manifest,
+                              mlbop_automatic_adaptive_implementation_manifest,
                               mlbop_extension_implementation_manifest,
                               mlbop_extension_round2_implementation_manifest,
                               tier_b_implementation_manifest)
@@ -32,10 +33,12 @@ SUPPORTED_EXECUTION_PROTOCOLS = {
     "c35-mlbop-execution-v3",
     "c35-mlbop-execution-v4",
     "c35-mlbop-execution-v5",
+    "c35-mlbop-execution-v6",
 }
 MLBOP_ACTIVE_EXECUTION_PROTOCOL = "c35-mlbop-execution-v3"
 MLBOP_EXTENSION_EXECUTION_PROTOCOL = "c35-mlbop-execution-v4"
 MLBOP_EXTENSION_ROUND2_EXECUTION_PROTOCOL = "c35-mlbop-execution-v5"
+MLBOP_AUTOMATIC_ADAPTIVE_EXECUTION_PROTOCOL = "c35-mlbop-execution-v6"
 
 
 def implementation_for_job(job: Mapping[str, object], root: Path) -> dict:
@@ -54,6 +57,13 @@ def implementation_for_job(job: Mapping[str, object], root: Path) -> dict:
                 or job.get("purpose") == "structure"):
             raise ValueError("ML-BOP round-2 job escaped its authorized boundary")
         return mlbop_extension_round2_implementation_manifest(ROOT)
+    if protocol == MLBOP_AUTOMATIC_ADAPTIVE_EXECUTION_PROTOCOL:
+        if (job.get("campaign_namespace") != "benchmark"
+                or not 3 <= int(job.get("extension_round", -1)) <= 9
+                or job.get("purpose") not in {"eos", "density"}
+                or float(job.get("production_ps", 0)) > 2000.0):
+            raise ValueError("automatic ML-BOP job escaped its authorized boundary")
+        return mlbop_automatic_adaptive_implementation_manifest(ROOT)
     implementation_root = ROOT if protocol == "c35-tier-b-execution-v2" else Path(root)
     return tier_b_implementation_manifest(implementation_root)
 
@@ -595,7 +605,8 @@ def run_tier_b_job(store: Store, run_id: str, root: Path, *, core: int,
         raise ValueError("run is not a c35 Tier B execution job")
     if (job.get("protocol") in {MLBOP_ACTIVE_EXECUTION_PROTOCOL,
                                 MLBOP_EXTENSION_EXECUTION_PROTOCOL,
-                                MLBOP_EXTENSION_ROUND2_EXECUTION_PROTOCOL}
+                                MLBOP_EXTENSION_ROUND2_EXECUTION_PROTOCOL,
+                                MLBOP_AUTOMATIC_ADAPTIVE_EXECUTION_PROTOCOL}
             and store.namespace != "benchmark"):
         raise ValueError("active ML-BOP execution requires the isolated benchmark namespace")
     implementation = implementation_for_job(job, root)

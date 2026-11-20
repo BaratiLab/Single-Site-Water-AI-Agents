@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "c35-physical-model-comparator-execution-protocol",
+  "name": "c35-mlbop-execution-v6",
+  "status": "active",
+  "supersedes": "c35-mlbop-execution-v5",
+  "change_reason": "Authorize automatic adaptive continuation after 600 ps, with 200 ps increments, dynamic removal of resolved groups, and the frozen 2000 ps ceiling.",
+  "scientific_protocol": {
+    "name": "c35-mlbop-tier-b-v1",
+    "path": "protocols/c35-mlbop-tier-b-v1.json",
+    "canonical_sha256": "72c93aaf60ad03900ffcbe93ccb45f5cba1aecfea5f06f62e96db66d7fb2e1c7"
+  },
+  "execution_profile": {
+    "name": "mlbop-serial-python-v2",
+    "path": "protocols/execution-mlbop-v2.json"
+  },
+  "qualification": {
+    "status": "passed",
+    "report_path": "reports/c35-mlbop-numerical-qualification-v1.json",
+    "report_sha256": "4a5fcbec7ba2f6f2d972cedfd59b8bb2e40f47c962a5aad7f4e21d87c1a40133"
+  },
+  "campaign_namespace": "benchmark",
+  "production_matrix_authorized": false,
+  "automatic_adaptive_authorized": true,
+  "starting_extension_round": 3,
+  "maximum_extension_round": 9,
+  "parent_plan_sha256": "767631620332f646e2ad088b55f7b7a0bb9d38ad15c5b5628c7abc11e5ea1127",
+  "maximum_concurrent_jobs": 8,
+  "maximum_wall_seconds": 7200,
+  "estimated_artifact_bytes_per_job": 67108864,
+  "coordinate_source_sha256": "b81053ebf22244febe05d9a57cc8b358eff4cc362d8a1668d3bc99e274d51cc5",
+  "adaptive_boundary": {
+    "increment_ps": 200.0,
+    "starting_production_ps": 600.0,
+    "maximum_production_ps": 2000.0,
+    "maximum_additional_production_ps": 50400.0,
+    "additional_equilibration_ps": 0.0,
+    "drop_resolved_groups": true,
+    "stop_when_all_gates_pass": true,
+    "stop_at_ceiling": true,
+    "allowed_purposes": ["eos", "density"],
+    "structure_extension_authorized": false,
+    "counts_toward_coefficient_tier_b": false,
+    "counts_toward_symbolic_unlock": false
+  }
+}
