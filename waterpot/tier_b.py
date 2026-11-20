@@ -17,12 +17,27 @@ from .store import Store
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOCOL_PATH = ROOT / "protocols/c35-tier-b-v1.json"
+PROTOCOL_V1_PATH = ROOT / "protocols/c35-tier-b-v1.json"
 PROTOCOL_V2_PATH = ROOT / "protocols/c35-tier-b-v2.json"
+ACTIVE_PROTOCOL_PATH = ROOT / "protocols/c35-tier-b-active-v1.json"
+PROTOCOL_PATH = PROTOCOL_V2_PATH
+
+
+def _validate_active_selection(protocol: Mapping[str, object]) -> None:
+    selection = json.loads(ACTIVE_PROTOCOL_PATH.read_text())
+    active = selection.get("active_protocol", {})
+    if (selection.get("kind") != "c35-tier-b-active-protocol-selection"
+            or selection.get("scope") != "future-tier-b-evaluations-only"
+            or active.get("name") != protocol.get("name")
+            or active.get("canonical_sha256") != content_hash(protocol)
+            or selection.get("constraints", {}).get("v1_signed_records_immutable") is not True
+            or selection.get("constraints", {}).get("retrospective_replacement_forbidden") is not True):
+        raise ValueError("active Tier B protocol selection is invalid")
 
 
 def load_tier_b_protocol(path: Path = PROTOCOL_PATH) -> dict:
-    protocol = json.loads(Path(path).read_text())
+    resolved = Path(path).resolve()
+    protocol = json.loads(resolved.read_text())
     name = protocol.get("name")
     if protocol.get("kind") != "c35-tier-b-protocol" or name not in {"c35-tier-b-v1", "c35-tier-b-v2"}:
         raise ValueError("unsupported Tier B protocol")
@@ -39,6 +54,8 @@ def load_tier_b_protocol(path: Path = PROTOCOL_PATH) -> dict:
                 or precision.get("pressure_precision_policy") != "standard-error-only"
                 or "pressure" in precision["scalar_tolerances"]):
             raise ValueError("Tier B v2 pressure precision policy is invalid")
+    if resolved == PROTOCOL_PATH.resolve():
+        _validate_active_selection(protocol)
     return protocol
 
 
@@ -315,11 +332,15 @@ def _aggregate(jobs, results, protocol) -> tuple[dict, dict, list[str]]:
 
 def evaluate_tier_b(candidate_id: str, jobs: Sequence[Mapping[str, object]],
                     results: Mapping[str, Mapping[str, object]], *,
-                    protocol: Mapping[str, object] | None = None, finalist: bool = False) -> dict:
+                    protocol: Mapping[str, object] | None = None, finalist: bool = False,
+                    allow_protocol_mismatch: bool = False) -> dict:
     p = dict(protocol or load_tier_b_protocol())
     job_ids = [str(job["id"]) for job in jobs]
     if len(set(job_ids)) != len(job_ids) or any(job.get("candidate_id") != candidate_id for job in jobs):
         raise ValueError("Tier B job identities do not match the candidate")
+    job_protocols = {job.get("protocol") for job in jobs}
+    if job_protocols != {p["name"]} and not allow_protocol_mismatch:
+        raise ValueError("Tier B job protocol does not match evaluator protocol")
     unknown = set(results) - set(job_ids)
     if unknown:
         raise ValueError(f"Tier B results contain unknown jobs: {sorted(unknown)}")

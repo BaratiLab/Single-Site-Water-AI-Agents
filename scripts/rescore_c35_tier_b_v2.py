@@ -15,8 +15,8 @@ if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
 from waterpot.optimization import content_hash, verify_signed_metric
-from waterpot.tier_b import (PROTOCOL_V2_PATH, evaluate_tier_b, load_tier_b_protocol,
-                             tier_b_jobs)
+from waterpot.tier_b import (PROTOCOL_V1_PATH, PROTOCOL_V2_PATH, evaluate_tier_b,
+                             load_tier_b_protocol, tier_b_jobs)
 
 
 EVALUATION_IDS = (
@@ -62,7 +62,7 @@ def _summary(evidence: dict) -> dict:
 
 
 def build_report(root: Path, database: Path) -> dict:
-    v1 = load_tier_b_protocol()
+    v1 = load_tier_b_protocol(PROTOCOL_V1_PATH)
     v2 = load_tier_b_protocol(PROTOCOL_V2_PATH)
     metadata = {"name", "status", "supersedes", "change_reason",
                 "activation_requires_explicit_approval", "precision"}
@@ -93,7 +93,8 @@ def build_report(root: Path, database: Path) -> dict:
             if set(supervisor["results"]) != {job["id"] for job in jobs}:
                 raise RuntimeError(f"supervisor result set mismatch for {evaluation_id}")
             counterfactual = evaluate_tier_b(
-                str(candidate_id), jobs, supervisor["results"], protocol=v2)
+                str(candidate_id), jobs, supervisor["results"], protocol=v2,
+                allow_protocol_mismatch=True)
             evaluations.append({
                 "evaluation_id": evaluation_id,
                 "candidate_id": candidate_id,

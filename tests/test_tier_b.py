@@ -1,11 +1,14 @@
 import copy
+import json
 from pathlib import Path
 
 import pytest
 
-from waterpot.optimization import OptimizationRegistry, SearchController, TIER_0_CHECKS
+from waterpot.optimization import (OptimizationRegistry, SearchController, TIER_0_CHECKS,
+                                   content_hash)
 from waterpot.store import Store
-from waterpot.tier_b import (PROTOCOL_V2_PATH, assess_tier_b, evaluate_tier_b, load_tier_b_protocol,
+from waterpot.tier_b import (ACTIVE_PROTOCOL_PATH, PROTOCOL_V1_PATH, PROTOCOL_V2_PATH,
+                             assess_tier_b, evaluate_tier_b, load_tier_b_protocol,
                              reserve_tier_b_continuation, run_tier_b,
                              tier_b_initial_reservation_ps, tier_b_jobs)
 
@@ -97,7 +100,7 @@ def test_adaptive_actions_extend_every_replica_in_a_failing_group():
 
 
 def test_v2_pressure_precision_uses_only_the_explicit_standard_error_limit():
-    v1 = load_tier_b_protocol()
+    v1 = load_tier_b_protocol(PROTOCOL_V1_PATH)
     v2 = load_tier_b_protocol(PROTOCOL_V2_PATH)
     jobs = tier_b_jobs("candidate", v1)
     results = complete_results(jobs)
@@ -117,7 +120,7 @@ def test_v2_pressure_precision_uses_only_the_explicit_standard_error_limit():
 
 
 def test_v2_changes_no_simulation_design_fields():
-    v1 = load_tier_b_protocol()
+    v1 = load_tier_b_protocol(PROTOCOL_V1_PATH)
     v2 = load_tier_b_protocol(PROTOCOL_V2_PATH)
     metadata = {"name", "status", "supersedes", "change_reason",
                 "activation_requires_explicit_approval", "precision"}
@@ -125,6 +128,28 @@ def test_v2_changes_no_simulation_design_fields():
         key: value for key, value in v2.items() if key not in metadata}
     assert v2["status"] == "proposed"
     assert v2["activation_requires_explicit_approval"] is True
+
+
+def test_v2_is_active_default_and_v1_remains_explicitly_loadable():
+    active = load_tier_b_protocol()
+    v1 = load_tier_b_protocol(PROTOCOL_V1_PATH)
+    selection = json.loads(ACTIVE_PROTOCOL_PATH.read_text())
+    assert active["name"] == selection["active_protocol"]["name"] == "c35-tier-b-v2"
+    assert v1["name"] == "c35-tier-b-v1"
+    assert tier_b_jobs("candidate")[0]["protocol"] == "c35-tier-b-v2"
+    assert tier_b_jobs("candidate", v1)[0]["protocol"] == "c35-tier-b-v1"
+
+
+def test_v1_jobs_cannot_be_silently_evaluated_as_v2():
+    v1 = load_tier_b_protocol(PROTOCOL_V1_PATH)
+    v2 = load_tier_b_protocol(PROTOCOL_V2_PATH)
+    jobs = tier_b_jobs("candidate", v1)
+    results = complete_results(jobs)
+    with pytest.raises(ValueError, match="job protocol"):
+        evaluate_tier_b("candidate", jobs, results, protocol=v2)
+    counterfactual = evaluate_tier_b(
+        "candidate", jobs, results, protocol=v2, allow_protocol_mismatch=True)
+    assert counterfactual["protocol_sha256"] != content_hash(v1)
 
 
 def test_missing_jobs_request_initial_budget_and_safety_rejects():
