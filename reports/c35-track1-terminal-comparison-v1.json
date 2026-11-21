@@ -1,0 +1,668 @@
+{
+  "accuracy_outcomes": {
+    "0eed4e87": {
+      "central_accuracy_failures": [
+        "pressure_bar",
+        "expansion_K_inverse"
+      ],
+      "precision_or_consistency_reason": "aggregate-expansion-ceiling",
+      "terminal_disposition": "inconclusive"
+    },
+    "67306bca": {
+      "central_accuracy_failures": [
+        "pressure_bar",
+        "expansion_K_inverse"
+      ],
+      "precision_or_consistency_reason": "aggregate-expansion-ceiling",
+      "terminal_disposition": "inconclusive"
+    },
+    "786c9e00": {
+      "central_accuracy_failures": [
+        "expansion_K_inverse"
+      ],
+      "precision_or_consistency_reason": "aggregate-expansion-ceiling",
+      "terminal_disposition": "inconclusive"
+    },
+    "mlbop": {
+      "central_accuracy_failures": [
+        "compressibility_bar_inverse",
+        "expansion_K_inverse",
+        "cohesion_kJ_mol",
+        "rdf_rmse"
+      ],
+      "precision_or_consistency_reason": "replica-level-ceiling",
+      "terminal_disposition": "inconclusive"
+    }
+  },
+  "claim_boundaries": {
+    "not_supported": [
+      "The candidates are generally more accurate than ML-BOP across water's phase diagram.",
+      "The benchmark is comprehensive for water potentials.",
+      "Any model met the common terminal expansion-precision target.",
+      "Adaptive allocation reduced total MD cost in this terminal campaign.",
+      "The current coefficient-only candidate is ready as a general-purpose water potential."
+    ],
+    "supported": [
+      "Under the exact seven-property ambient-state benchmark, 786c9e00 has the lowest central normalized error.",
+      "Under central estimates, 786c9e00 is better than the tested plain ML-BOP variant on all seven normalized errors.",
+      "All three candidates show a persistent thermal-expansion deficit after fresh-seed sampling to the common 2000 ps cap.",
+      "Immutable, uncertainty-gated execution exposed both an aggregate precision ceiling and an ML-BOP replica-consistency failure."
+    ]
+  },
+  "execution": {
+    "artifact_integrity": {
+      "artifact_records_checked": 12121,
+      "bytes_checked": 4106699168,
+      "hash_mismatches": 0,
+      "missing_artifacts": 0,
+      "passed": true,
+      "size_mismatches": 0
+    },
+    "eos_states_per_model": 9,
+    "equilibration_ps_per_replica": 100.0,
+    "logical_jobs": 108,
+    "models": 4,
+    "production_ps_per_replica": 2000.0,
+    "registered_run_records": 864,
+    "registry": {
+      "artifact_role_counts": {
+        "checkpoint": 8640,
+        "environment": 864,
+        "lammps-log": 871,
+        "raw-evidence": 108,
+        "result": 871,
+        "thermo-chunk": 871,
+        "tier-b-analysis": 864
+      },
+      "attempt_status_counts": {
+        "complete": 864,
+        "failed": 7
+      },
+      "first_attempt_started_at": "2026-11-20T18:47:18.666621+00:00",
+      "run_status_counts": {
+        "complete": 864
+      },
+      "terminal_attempt_finished_at": "2026-11-21T09:56:39.818291+00:00"
+    },
+    "replicas_per_state": 3,
+    "terminal_status": "complete-at-authorized-ceiling",
+    "total_integrated_ps": 226800.0
+  },
+  "execution_source_commit": "2a50a178677eb69cd8ffd50c9dc589dc285fc4ad",
+  "generated_at": "2026-11-21T09:56:39.818291+00:00",
+  "interpretation": {
+    "adaptive_result": "The automatic policy correctly exhausted the common cap without human round selection, but all 108 logical jobs ultimately reached 2000 ps, so this campaign does not demonstrate an MD-cost saving over a fixed 2000 ps design.",
+    "pareto_result": "786c9e00 centrally dominates plain ML-BOP on all seven tested normalized errors, but the dominance is not uncertainty-robust because the expansion estimates overlap and the benchmark is narrow.",
+    "publication_result": "The terminal evidence supports a scoped methods/case-study contribution and a negative representability result for the present coefficient family. It does not support a comprehensive benchmark or general superiority over ML-BOP.",
+    "ranking_result": "The seven-property central-value order is 786c9e00, 67306bca, 0eed4e87, then ML-BOP. This combines fresh Track 1 EOS results with the frozen matched density, cohesion, and RDF results.",
+    "scientific_result": "All four models remain below the thermal-expansion accuracy interval. The three c34/c35 candidates pass every replica-level gate but miss the common aggregate expansion half-width target at 2000 ps. ML-BOP additionally retains a central-state pressure replica-compatibility failure."
+  },
+  "kind": "c35-track1-terminal-comparison",
+  "mandatory_properties": {
+    "ambient_density_g_cm3": {
+      "0eed4e87": {
+        "central_accuracy": "pass",
+        "half_width": 0.0014137010803952114,
+        "mean": 0.9956235962524951,
+        "normalized_central_error": 0.47687469618872735,
+        "standard_error": 0.0007212760614261283
+      },
+      "67306bca": {
+        "central_accuracy": "pass",
+        "half_width": 0.0009970807419213414,
+        "mean": 0.9954805102891667,
+        "normalized_central_error": 0.5247111347920568,
+        "standard_error": 0.0005087146642455823
+      },
+      "786c9e00": {
+        "central_accuracy": "pass",
+        "half_width": 0.0011807431992822668,
+        "mean": 0.9974135388042976,
+        "normalized_central_error": 0.12153813894242184,
+        "standard_error": 0.0006024199996338096
+      },
+      "mlbop": {
+        "central_accuracy": "pass",
+        "half_width": 0.0007841972581245376,
+        "mean": 0.9951357820154915,
+        "normalized_central_error": 0.6399605451109193,
+        "standard_error": 0.00040010064190027433
+      },
+      "source": "frozen-matched-non-eos-benchmark",
+      "target": 0.99705,
+      "tolerance": 0.00299115
+    },
+    "cohesion_kJ_mol": {
+      "0eed4e87": {
+        "central_accuracy": "pass",
+        "half_width": 0.00896983402694656,
+        "mean": 44.040013137260075,
+        "normalized_central_error": 0.026266568630038734,
+        "standard_error": 0.004576445932115592
+      },
+      "67306bca": {
+        "central_accuracy": "pass",
+        "half_width": 0.009466525190981767,
+        "mean": 44.0408948887524,
+        "normalized_central_error": 0.026707444376199874,
+        "standard_error": 0.0048298597913172285
+      },
+      "786c9e00": {
+        "central_accuracy": "pass",
+        "half_width": 0.009367686050473282,
+        "mean": 44.396591653000065,
+        "normalized_central_error": 0.2045558265000338,
+        "standard_error": 0.004779431658404736
+      },
+      "mlbop": {
+        "central_accuracy": "fail",
+        "half_width": 0.011844830125338842,
+        "mean": 37.91885500214039,
+        "normalized_central_error": 3.034312498929804,
+        "standard_error": 0.006043280676193287
+      },
+      "source": "frozen-matched-non-eos-benchmark",
+      "target": 43.98748,
+      "tolerance": 2.0
+    },
+    "compressibility_bar_inverse": {
+      "0eed4e87": {
+        "central_accuracy": "pass",
+        "effective_sample_size": 3304.259825666339,
+        "half_width": 6.44033731315171e-07,
+        "mean": 4.825596282286386e-05,
+        "normalized_central_error": 0.6651671171851307,
+        "production_ps": 2000.0,
+        "replica_z": 2.3010863509987494,
+        "standard_error": 3.2858863842610764e-07,
+        "target": 4.5246326e-05,
+        "tolerance": 4.5246326e-06
+      },
+      "67306bca": {
+        "central_accuracy": "pass",
+        "effective_sample_size": 2955.276838054933,
+        "half_width": 5.793189114169137e-07,
+        "mean": 4.742906343382127e-05,
+        "normalized_central_error": 0.48241208221442544,
+        "production_ps": 2000.0,
+        "replica_z": 1.7994596904043856,
+        "standard_error": 2.955708731718948e-07,
+        "target": 4.5246326e-05,
+        "tolerance": 4.5246326e-06
+      },
+      "786c9e00": {
+        "central_accuracy": "pass",
+        "effective_sample_size": 3188.099342921022,
+        "half_width": 6.211360051451015e-07,
+        "mean": 4.71699333799503e-05,
+        "normalized_central_error": 0.42514112194442005,
+        "production_ps": 2000.0,
+        "replica_z": 2.4260766733374837,
+        "standard_error": 3.169061250740314e-07,
+        "target": 4.5246326e-05,
+        "tolerance": 4.5246326e-06
+      },
+      "mlbop": {
+        "central_accuracy": "fail",
+        "effective_sample_size": 3311.3255421347867,
+        "half_width": 7.611540417865388e-07,
+        "mean": 5.319141362826959e-05,
+        "normalized_central_error": 1.7559630428931596,
+        "production_ps": 2000.0,
+        "replica_z": 3.2754050355690025,
+        "standard_error": 3.8834389887068306e-07,
+        "target": 4.5246326e-05,
+        "tolerance": 4.5246326e-06
+      },
+      "source": "track1-fresh-seed-terminal-eos",
+      "target": 4.5246326e-05,
+      "tolerance": 4.5246326e-06
+    },
+    "expansion_K_inverse": {
+      "0eed4e87": {
+        "central_accuracy": "fail",
+        "effective_sample_size": 3304.259825666339,
+        "half_width": 2.172583934792427e-05,
+        "mean": 0.00019032530767474978,
+        "normalized_central_error": 1.7350795133481705,
+        "production_ps": 2000.0,
+        "replica_z": 2.3010863509987494,
+        "standard_error": 1.108461191220626e-05,
+        "target": 0.00025728743,
+        "tolerance": 3.85931145e-05
+      },
+      "67306bca": {
+        "central_accuracy": "fail",
+        "effective_sample_size": 2955.276838054933,
+        "half_width": 2.242219111123702e-05,
+        "mean": 0.00019058276695370978,
+        "normalized_central_error": 1.7284083938416066,
+        "production_ps": 2000.0,
+        "replica_z": 1.7994596904043856,
+        "standard_error": 1.1439893424100521e-05,
+        "target": 0.00025728743,
+        "tolerance": 3.85931145e-05
+      },
+      "786c9e00": {
+        "central_accuracy": "fail",
+        "effective_sample_size": 3188.099342921022,
+        "half_width": 2.6955105600183585e-05,
+        "mean": 0.00018198924881943115,
+        "normalized_central_error": 1.9510781173302003,
+        "production_ps": 2000.0,
+        "replica_z": 2.4260766733374837,
+        "standard_error": 1.3752604898052849e-05,
+        "target": 0.00025728743,
+        "tolerance": 3.85931145e-05
+      },
+      "mlbop": {
+        "central_accuracy": "fail",
+        "effective_sample_size": 3311.3255421347867,
+        "half_width": 2.954712244333011e-05,
+        "mean": 0.00018090715688892094,
+        "normalized_central_error": 1.979116588558279,
+        "production_ps": 2000.0,
+        "replica_z": 3.2754050355690025,
+        "standard_error": 1.5075062471086791e-05,
+        "target": 0.00025728743,
+        "tolerance": 3.85931145e-05
+      },
+      "source": "track1-fresh-seed-terminal-eos",
+      "target": 0.00025728743,
+      "tolerance": 3.85931145e-05
+    },
+    "pressure_bar": {
+      "0eed4e87": {
+        "central_accuracy": "fail",
+        "effective_sample_size": 3304.259825666339,
+        "half_width": 4.145689381697479,
+        "mean": 54.457353810203855,
+        "normalized_central_error": 1.0691470762040771,
+        "production_ps": 2000.0,
+        "replica_z": 2.3010863509987494,
+        "standard_error": 2.1151476437232035,
+        "target": 1.0,
+        "tolerance": 50.0
+      },
+      "67306bca": {
+        "central_accuracy": "fail",
+        "effective_sample_size": 2955.276838054933,
+        "half_width": 3.8768398191111375,
+        "mean": 51.886667050965805,
+        "normalized_central_error": 1.0177333410193161,
+        "production_ps": 2000.0,
+        "replica_z": 1.7994596904043856,
+        "standard_error": 1.9779794995464988,
+        "target": 1.0,
+        "tolerance": 50.0
+      },
+      "786c9e00": {
+        "central_accuracy": "pass",
+        "effective_sample_size": 3188.099342921022,
+        "half_width": 4.533531652401097,
+        "mean": -1.7566430785814688,
+        "normalized_central_error": 0.055132861571629374,
+        "production_ps": 2000.0,
+        "replica_z": 2.4260766733374837,
+        "standard_error": 2.3130263532658657,
+        "target": 1.0,
+        "tolerance": 50.0
+      },
+      "mlbop": {
+        "central_accuracy": "pass",
+        "effective_sample_size": 3311.3255421347867,
+        "half_width": 5.1036228024941765,
+        "mean": 38.75879300823439,
+        "normalized_central_error": 0.7551758601646879,
+        "production_ps": 2000.0,
+        "replica_z": 3.2754050355690025,
+        "standard_error": 2.6038891849460084,
+        "target": 1.0,
+        "tolerance": 50.0
+      },
+      "source": "track1-fresh-seed-terminal-eos",
+      "target": 1.0,
+      "tolerance": 50.0
+    },
+    "pressure_temperature_slope_bar_K": {
+      "0eed4e87": {
+        "central_accuracy": "pass",
+        "effective_sample_size": 3304.259825666339,
+        "half_width": 0.4518738306713244,
+        "mean": 3.9440785457620775,
+        "normalized_central_error": 0.612796083744551,
+        "production_ps": 2000.0,
+        "replica_z": 2.3010863509987494,
+        "standard_error": 0.23054787279149205,
+        "target": 5.6863717,
+        "tolerance": 2.84318585
+      },
+      "67306bca": {
+        "central_accuracy": "pass",
+        "effective_sample_size": 2955.276838054933,
+        "half_width": 0.46980244612685557,
+        "mean": 4.018269667492671,
+        "normalized_central_error": 0.586701721418362,
+        "production_ps": 2000.0,
+        "replica_z": 1.7994596904043856,
+        "standard_error": 0.2396951255749263,
+        "target": 5.6863717,
+        "tolerance": 2.84318585
+      },
+      "786c9e00": {
+        "central_accuracy": "pass",
+        "effective_sample_size": 3188.099342921022,
+        "half_width": 0.5798938933063135,
+        "mean": 3.8581620913797208,
+        "normalized_central_error": 0.6430144581017379,
+        "production_ps": 2000.0,
+        "replica_z": 2.4260766733374837,
+        "standard_error": 0.29586423127873135,
+        "target": 5.6863717,
+        "tolerance": 2.84318585
+      },
+      "mlbop": {
+        "central_accuracy": "pass",
+        "effective_sample_size": 3311.3255421347867,
+        "half_width": 0.5519865840189111,
+        "mean": 3.4010593919010716,
+        "normalized_central_error": 0.8037857631075817,
+        "production_ps": 2000.0,
+        "replica_z": 3.2754050355690025,
+        "standard_error": 0.2816258081729138,
+        "target": 5.6863717,
+        "tolerance": 2.84318585
+      },
+      "source": "track1-fresh-seed-terminal-eos",
+      "target": 5.6863717,
+      "tolerance": 2.84318585
+    },
+    "rdf_rmse": {
+      "0eed4e87": {
+        "central_accuracy": "pass",
+        "half_width": 0.0009811467919819332,
+        "mean": 0.12786449441956324,
+        "normalized_central_error": 0.8524299627970883,
+        "standard_error": 0.000500585097949966
+      },
+      "67306bca": {
+        "central_accuracy": "pass",
+        "half_width": 0.0016263589552472605,
+        "mean": 0.12636084759604294,
+        "normalized_central_error": 0.8424056506402863,
+        "standard_error": 0.0008297749771669697
+      },
+      "786c9e00": {
+        "central_accuracy": "pass",
+        "half_width": 0.0009759921149682216,
+        "mean": 0.1264503421536931,
+        "normalized_central_error": 0.8430022810246207,
+        "standard_error": 0.0004979551606980723
+      },
+      "mlbop": {
+        "central_accuracy": "fail",
+        "half_width": 0.0011285649222523787,
+        "mean": 0.27894414983091714,
+        "normalized_central_error": 1.8596276655394477,
+        "standard_error": 0.0005757984297206014
+      },
+      "source": "frozen-matched-non-eos-benchmark",
+      "target": 0.0,
+      "tolerance": 0.15
+    }
+  },
+  "recommended_next_steps": [
+    "Treat the persistent expansion deficit as evidence to test the coordination-dependent angular-stiffness symbolic hypothesis rather than extending the same coefficient forms further.",
+    "Preserve this cap-limited comparison as the preregistered baseline for every symbolic candidate.",
+    "Use held-out temperatures and pressures and add mW, mW_UQ, and ML-mW before making an accuracy-contribution claim.",
+    "Add dynamics, computational cost, and at least one phase or transferability axis before presenting a new-potential paper.",
+    "If exact rank precision is required, authorize new independent replica batches rather than silently relaxing the aggregate half-width gate."
+  ],
+  "report_sha256": "338f72b83f47261e433e9491e99d30d8ce5421dfd521b9367e44ccaacae79484",
+  "schema_version": 1,
+  "scope": {
+    "coefficient_tier_b_accounting": false,
+    "combined_ranking_uses_frozen_non_eos_properties": true,
+    "fresh_eos_models": [
+      "786c9e00",
+      "0eed4e87",
+      "67306bca",
+      "mlbop"
+    ],
+    "fresh_eos_only": true,
+    "md_run_by_report_builder": false,
+    "signed_evaluations_modified": false,
+    "symbolic_unlock_accounting": false,
+    "track1_namespace": "track1-confirmation"
+  },
+  "sources": {
+    "authorization_raw_sha256": "38bbc8dcd03d67ff2c882b4b10da7f3cfd57ffa0b9bb3eccae01b9930c54b1d7",
+    "execution_protocol_raw_sha256": "533ab0b251622a1f1a5f497060f2bf3a9178a8a7fa94ce49476fdb22683ea2fa",
+    "frozen_non_eos_report_path": "reports/c35-mlbop-automatic-adaptive-final-comparison-v1.json",
+    "frozen_non_eos_report_raw_sha256": "93f789ddbb8abff5309be5426718d7973da15acbb3cd6c1865d9aea5e0bb688a",
+    "frozen_non_eos_report_sha256": "146a8c66efcab604410f2f029483bebc8fb4bacdaff647692dcfcbc707e0d81f",
+    "generator_raw_sha256": "3fab2974a3b00e01cc0e95fdbdd80ce2a7dcfcb6dff6036ed2e658024de6c8eb",
+    "registry_path": ".waterpot/namespaces/track1-confirmation/index.sqlite3",
+    "registry_raw_sha256": "8cd097455e54bfd7daf5b13949632590d4b9c6df31cccd9ae86f14af683c511a",
+    "scientific_protocol_raw_sha256": "f110f546197f3e92866d4c5c2bbcc9112db4c2a2de5b64e096a7e77eb947e857",
+    "seed_manifest_raw_sha256": "58626e4e8ddcb009f7b72e36729072092f7217b555850f661ecea919e7361cea"
+  },
+  "terminal_assessments": {
+    "0eed4e87": {
+      "disposition": "inconclusive",
+      "expansion_half_width_K_inverse": 2.172583934792427e-05,
+      "expansion_half_width_limit_K_inverse": 1.929655725e-05,
+      "maximum_replica_z": 2.3010863509987494,
+      "minimum_effective_sample_size": 3304.259825666339,
+      "reason": "aggregate-expansion-ceiling",
+      "replica_disposition": "complete",
+      "replica_failures": []
+    },
+    "67306bca": {
+      "disposition": "inconclusive",
+      "expansion_half_width_K_inverse": 2.242219111123702e-05,
+      "expansion_half_width_limit_K_inverse": 1.929655725e-05,
+      "maximum_replica_z": 1.7994596904043856,
+      "minimum_effective_sample_size": 2955.276838054933,
+      "reason": "aggregate-expansion-ceiling",
+      "replica_disposition": "complete",
+      "replica_failures": []
+    },
+    "786c9e00": {
+      "disposition": "inconclusive",
+      "expansion_half_width_K_inverse": 2.6955105600183585e-05,
+      "expansion_half_width_limit_K_inverse": 1.929655725e-05,
+      "maximum_replica_z": 2.4260766733374837,
+      "minimum_effective_sample_size": 3188.099342921022,
+      "reason": "aggregate-expansion-ceiling",
+      "replica_disposition": "complete",
+      "replica_failures": []
+    },
+    "mlbop": {
+      "disposition": "inconclusive",
+      "expansion_half_width_K_inverse": 2.954712244333011e-05,
+      "expansion_half_width_limit_K_inverse": 1.929655725e-05,
+      "maximum_replica_z": 3.2754050355690025,
+      "minimum_effective_sample_size": 3311.3255421347867,
+      "reason": "replica-level-ceiling",
+      "replica_disposition": "inconclusive",
+      "replica_failures": [
+        "eos-T298.15-rho0.99705:pressure:replica-compatibility"
+      ]
+    }
+  },
+  "tradeoff_ranking": {
+    "central_pareto_dominance_relations": [
+      {
+        "dominated": "mlbop",
+        "dominates": "786c9e00"
+      }
+    ],
+    "eos_mean_normalized_error": [
+      {
+        "model": "786c9e00",
+        "rank": 1,
+        "score": 0.7685916397369968
+      },
+      {
+        "model": "67306bca",
+        "rank": 2,
+        "score": 0.9538138846234275
+      },
+      {
+        "model": "0eed4e87",
+        "rank": 3,
+        "score": 1.0205474476204823
+      },
+      {
+        "model": "mlbop",
+        "rank": 4,
+        "score": 1.323510313680927
+      }
+    ],
+    "normalization": "absolute central-value target error divided by mandatory tolerance",
+    "overall_mean_normalized_error": [
+      {
+        "model": "786c9e00",
+        "rank": 1,
+        "score": 0.606208972202152
+      },
+      {
+        "model": "67306bca",
+        "rank": 2,
+        "score": 0.7441542526146075
+      },
+      {
+        "model": "0eed4e87",
+        "rank": 3,
+        "score": 0.7768230025853977
+      },
+      {
+        "model": "mlbop",
+        "rank": 4,
+        "score": 1.5468488520434112
+      }
+    ],
+    "property_leaders_by_central_error": {
+      "ambient_density_g_cm3": "786c9e00",
+      "cohesion_kJ_mol": "0eed4e87",
+      "compressibility_bar_inverse": "786c9e00",
+      "expansion_K_inverse": "67306bca",
+      "pressure_bar": "786c9e00",
+      "pressure_temperature_slope_bar_K": "67306bca",
+      "rdf_rmse": "67306bca"
+    },
+    "property_normalized_errors": {
+      "0eed4e87": {
+        "ambient_density_g_cm3": 0.47687469618872735,
+        "cohesion_kJ_mol": 0.026266568630038734,
+        "compressibility_bar_inverse": 0.6651671171851307,
+        "expansion_K_inverse": 1.7350795133481705,
+        "pressure_bar": 1.0691470762040771,
+        "pressure_temperature_slope_bar_K": 0.612796083744551,
+        "rdf_rmse": 0.8524299627970883
+      },
+      "67306bca": {
+        "ambient_density_g_cm3": 0.5247111347920568,
+        "cohesion_kJ_mol": 0.026707444376199874,
+        "compressibility_bar_inverse": 0.48241208221442544,
+        "expansion_K_inverse": 1.7284083938416066,
+        "pressure_bar": 1.0177333410193161,
+        "pressure_temperature_slope_bar_K": 0.586701721418362,
+        "rdf_rmse": 0.8424056506402863
+      },
+      "786c9e00": {
+        "ambient_density_g_cm3": 0.12153813894242184,
+        "cohesion_kJ_mol": 0.2045558265000338,
+        "compressibility_bar_inverse": 0.42514112194442005,
+        "expansion_K_inverse": 1.9510781173302003,
+        "pressure_bar": 0.055132861571629374,
+        "pressure_temperature_slope_bar_K": 0.6430144581017379,
+        "rdf_rmse": 0.8430022810246207
+      },
+      "mlbop": {
+        "ambient_density_g_cm3": 0.6399605451109193,
+        "cohesion_kJ_mol": 3.034312498929804,
+        "compressibility_bar_inverse": 1.7559630428931596,
+        "expansion_K_inverse": 1.979116588558279,
+        "pressure_bar": 0.7551758601646879,
+        "pressure_temperature_slope_bar_K": 0.8037857631075817,
+        "rdf_rmse": 1.8596276655394477
+      }
+    }
+  },
+  "uncertainty_sensitivity": {
+    "assumption": "independent Gaussian property estimates; within-model EOS correlations are not represented",
+    "draws": 200000,
+    "models": {
+      "0eed4e87": {
+        "mean_score": 0.7774191477418534,
+        "rank_probabilities": {
+          "1": 0.01742,
+          "2": 0.317785,
+          "3": 0.664795,
+          "4": 0.0
+        },
+        "score_interval_95": [
+          0.6699651260717373,
+          0.886861195724435
+        ]
+      },
+      "67306bca": {
+        "mean_score": 0.7443217067705956,
+        "rank_probabilities": {
+          "1": 0.046185,
+          "2": 0.62647,
+          "3": 0.327345,
+          "4": 0.0
+        },
+        "score_interval_95": [
+          0.6438010101324311,
+          0.8447490223306066
+        ]
+      },
+      "786c9e00": {
+        "mean_score": 0.6166442790924332,
+        "rank_probabilities": {
+          "1": 0.936395,
+          "2": 0.055745,
+          "3": 0.00786,
+          "4": 0.0
+        },
+        "score_interval_95": [
+          0.5041104150067737,
+          0.7312501706618506
+        ]
+      },
+      "mlbop": {
+        "mean_score": 1.5466430148398789,
+        "rank_probabilities": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 1.0
+        },
+        "score_interval_95": [
+          1.424038481042177,
+          1.6686785267450936
+        ]
+      }
+    },
+    "pairwise_all_property_dominance_probabilities": {
+      "0eed4e87_over_67306bca": 1.5e-05,
+      "0eed4e87_over_786c9e00": 0.0,
+      "0eed4e87_over_mlbop": 0.0,
+      "67306bca_over_0eed4e87": 0.0425,
+      "67306bca_over_786c9e00": 0.0,
+      "67306bca_over_mlbop": 1.5e-05,
+      "786c9e00_over_0eed4e87": 0.0,
+      "786c9e00_over_67306bca": 0.0,
+      "786c9e00_over_mlbop": 0.443975,
+      "mlbop_over_0eed4e87": 0.0,
+      "mlbop_over_67306bca": 0.0,
+      "mlbop_over_786c9e00": 0.0
+    },
+    "random_seed": 20261121,
+    "status": "diagnostic-sensitivity-only"
+  }
+}
