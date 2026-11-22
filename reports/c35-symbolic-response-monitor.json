@@ -1,0 +1,151 @@
+{
+  "active_jobs": [],
+  "artifact_usage_bytes": 501916191,
+  "attempt_status": {
+    "complete": 132
+  },
+  "kind": "c35-symbolic-response-monitor",
+  "latest_complete_estimates": {
+    "-1.0": {
+      "compressibility_gate": true,
+      "difference_from_locked_parent": {
+        "compressibility": {
+          "half_width": 3.8238492441352475e-06,
+          "mean": 1.949045936486641e-06,
+          "standard_error": 1.9509434919057384e-06
+        },
+        "expansion": {
+          "half_width": 7.080125379110392e-05,
+          "mean": 6.934341563592756e-06,
+          "standard_error": 3.6123088668930576e-05
+        },
+        "pressure": {
+          "half_width": 18.14260121172052,
+          "mean": -46.620221243689286,
+          "standard_error": 9.256429189653327
+        },
+        "pressure_temperature_slope": {
+          "half_width": 1.4459595359047062,
+          "mean": -0.010153826229664542,
+          "standard_error": 0.7377344570942379
+        }
+      },
+      "pressure_gate": false,
+      "properties": {
+        "compressibility": {
+          "effective_sample_size": 264.6801995000489,
+          "half_width": 3.711144296707624e-06,
+          "mean": 4.9219849079599386e-05,
+          "production_ps": 200.0,
+          "replica_z": 2.360618277468923,
+          "standard_error": 1.8934409677079715e-06
+        },
+        "expansion": {
+          "effective_sample_size": 264.6801995000489,
+          "half_width": 4.378849702826519e-05,
+          "mean": 0.00018723610253223815,
+          "production_ps": 200.0,
+          "replica_z": 2.360618277468923,
+          "standard_error": 2.23410699123802e-05
+        },
+        "pressure": {
+          "effective_sample_size": 264.6801995000489,
+          "half_width": 17.008403487883516,
+          "mean": -59.782478653945766,
+          "production_ps": 200.0,
+          "replica_z": 2.360618277468923,
+          "standard_error": 8.677756881573222
+        },
+        "pressure_temperature_slope": {
+          "effective_sample_size": 264.6801995000489,
+          "half_width": 0.8422750002926865,
+          "mean": 3.8040771362268084,
+          "production_ps": 200.0,
+          "replica_z": 2.360618277468923,
+          "standard_error": 0.4297321430064727
+        }
+      },
+      "state_production_ps": {
+        "eos-T288.15-rho0.99705": 1400.0,
+        "eos-T298.15-rho0.98000": 200.0,
+        "eos-T298.15-rho0.99705": 200.0,
+        "eos-T298.15-rho1.01500": 200.0,
+        "eos-T308.15-rho0.99705": 2000.0
+      }
+    },
+    "1.0": {
+      "compressibility_gate": true,
+      "difference_from_locked_parent": {
+        "compressibility": {
+          "half_width": 2.8353515737470907e-06,
+          "mean": -2.99735831525717e-06,
+          "standard_error": 1.446607945789332e-06
+        },
+        "expansion": {
+          "half_width": 6.520989144085765e-05,
+          "mean": -8.872563974379153e-06,
+          "standard_error": 3.327035277594778e-05
+        },
+        "pressure": {
+          "half_width": 15.289857539450836,
+          "mean": 48.08384240537286,
+          "standard_error": 7.80094772420961
+        },
+        "pressure_temperature_slope": {
+          "half_width": 1.3844300064695934,
+          "mean": 0.05782366669693628,
+          "standard_error": 0.7063418400355068
+        }
+      },
+      "pressure_gate": true,
+      "properties": {
+        "compressibility": {
+          "effective_sample_size": 356.32818453841173,
+          "half_width": 2.6814152039290605e-06,
+          "mean": 4.4273444827855575e-05,
+          "production_ps": 200.0,
+          "replica_z": 1.8542741617414304,
+          "standard_error": 1.3680689815964595e-06
+        },
+        "expansion": {
+          "effective_sample_size": 356.32818453841173,
+          "half_width": 3.4013892387236746e-05,
+          "mean": 0.00017142919699426624,
+          "production_ps": 200.0,
+          "replica_z": 1.8542741617414304,
+          "standard_error": 1.7354026728182012e-05
+        },
+        "pressure": {
+          "effective_sample_size": 356.32818453841173,
+          "half_width": 13.92521289086191,
+          "mean": 34.92158499511638,
+          "production_ps": 200.0,
+          "replica_z": 1.8542741617414304,
+          "standard_error": 7.104700454521383
+        },
+        "pressure_temperature_slope": {
+          "effective_sample_size": 356.32818453841173,
+          "half_width": 0.7316246574970596,
+          "mean": 3.8720546291534093,
+          "production_ps": 200.0,
+          "replica_z": 1.8542741617414304,
+          "standard_error": 0.3732778864780916
+        }
+      },
+      "state_production_ps": {
+        "eos-T288.15-rho0.99705": 2200.0,
+        "eos-T298.15-rho0.98000": 200.0,
+        "eos-T298.15-rho0.99705": 200.0,
+        "eos-T298.15-rho1.01500": 200.0,
+        "eos-T308.15-rho0.99705": 2000.0
+      }
+    }
+  },
+  "namespace": "symbolic-response-v1",
+  "observed_at": "2026-11-21T23:39:07.670695+00:00",
+  "run_status": {
+    "complete": 132
+  },
+  "schema_version": 1,
+  "terminal_checkpoint_present": true
+}

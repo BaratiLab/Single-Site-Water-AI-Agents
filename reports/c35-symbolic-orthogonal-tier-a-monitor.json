@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-11-22T02:44:28.934289+00:00",
+  "checkpoint_hash_valid": true,
+  "checkpoint_path": "reports/c35-symbolic-orthogonal-tier-a-checkpoint-v1.json",
+  "checkpoint_present": true,
+  "checkpoint_sha256": "78b779f02751c3b49b91389e6ebcf4d0fe0620381a216e69a28aaabc0126c24d",
+  "decision": "orthogonal-shape-falsified",
+  "kind": "c35-symbolic-orthogonal-tier-a-monitor",
+  "new_integrated_ps": 310.0,
+  "schema_version": 1,
+  "status": "tier-a-complete-paused"
+}
