@@ -41,3 +41,8 @@ g(r) has its first maximum near 2.85 Å and its first minimum near 3.35–3.40 �
 - A screen gain worth confirming is at least 50 × 10⁻⁶ K⁻¹ in the worst fit
   replica and estimator.
 - No plugin work, Tier 0, Tier A, or other MD without a new explicit decision.
+
+## Outcome (appended after the screen)
+
+No nominee; see [screen report](c35-shell-angle-screen-v1.md). The campaign is
+paused at `no-nominee`. Replica 2 was not evaluated.
