@@ -16,7 +16,8 @@ from typing import Callable, Mapping, Sequence
 from .environment import doctor
 from .optimization import canonical_json, content_hash
 from .runtime import LammpsBackend, estimated_artifact_bytes, verify_job_inputs
-from .source_identity import (mlbop_active_implementation_manifest,
+from .source_identity import (benchmark_v2_implementation_manifest,
+                              mlbop_active_implementation_manifest,
                               mlbop_automatic_adaptive_implementation_manifest,
                               mlbop_extension_implementation_manifest,
                               mlbop_extension_round2_implementation_manifest,
@@ -40,6 +41,7 @@ SUPPORTED_EXECUTION_PROTOCOLS = {
     "c35-track1-confirmation-execution-v1",
     "c35-k2-confirmation-execution-v1",
     "c35-published-baselines-execution-v1",
+    "c35-benchmark-v2-execution-v1",
 }
 MLBOP_ACTIVE_EXECUTION_PROTOCOL = "c35-mlbop-execution-v3"
 MLBOP_EXTENSION_EXECUTION_PROTOCOL = "c35-mlbop-execution-v4"
@@ -50,6 +52,8 @@ K2_CONFIRMATION_EXECUTION_PROTOCOL = "c35-k2-confirmation-execution-v1"
 K2_CONFIRMATION_NAMESPACES = {"k2-confirmation", "k2-confirmation-smoke"}
 PUBLISHED_BASELINES_EXECUTION_PROTOCOL = "c35-published-baselines-execution-v1"
 PUBLISHED_BASELINES_NAMESPACES = {"published-baselines", "published-baselines-smoke"}
+BENCHMARK_V2_EXECUTION_PROTOCOL = "c35-benchmark-v2-execution-v1"
+BENCHMARK_V2_NAMESPACES = {"benchmark-v2", "benchmark-v2-smoke"}
 
 
 def implementation_for_job(job: Mapping[str, object], root: Path) -> dict:
@@ -101,6 +105,15 @@ def implementation_for_job(job: Mapping[str, object], root: Path) -> dict:
                 or float(job.get("production_ps", 0)) > (15.0 if smoke else 2000.0)):
             raise ValueError("published-baselines job escaped its authorized boundary")
         return published_baselines_implementation_manifest(ROOT)
+    if protocol == BENCHMARK_V2_EXECUTION_PROTOCOL:
+        smoke = job.get("campaign_namespace") == "benchmark-v2-smoke"
+        if (job.get("campaign_namespace") not in BENCHMARK_V2_NAMESPACES
+                or job.get("purpose") not in {"density", "diffusion"}
+                or job.get("counts_toward_coefficient_tier_b") is not False
+                or job.get("counts_toward_symbolic_unlock") is not False
+                or float(job.get("production_ps", 0)) > (15.0 if smoke else 4000.0)):
+            raise ValueError("benchmark-v2 job escaped its authorized boundary")
+        return benchmark_v2_implementation_manifest(ROOT)
     implementation_root = ROOT if protocol == "c35-tier-b-execution-v2" else Path(root)
     return tier_b_implementation_manifest(implementation_root)
 
@@ -657,6 +670,10 @@ def run_tier_b_job(store: Store, run_id: str, root: Path, *, core: int,
             and (store.namespace not in PUBLISHED_BASELINES_NAMESPACES
                  or job.get("campaign_namespace") != store.namespace)):
         raise ValueError("published-baselines execution requires its isolated namespace")
+    if (job.get("protocol") == BENCHMARK_V2_EXECUTION_PROTOCOL
+            and (store.namespace not in BENCHMARK_V2_NAMESPACES
+                 or job.get("campaign_namespace") != store.namespace)):
+        raise ValueError("benchmark-v2 execution requires its isolated namespace")
     implementation = implementation_for_job(job, root)
     if (job.get("implementation_sha256") != implementation["sha256"]
             or job.get("implementation_files") != implementation["files"]):
@@ -700,11 +717,15 @@ def run_tier_b_job(store: Store, run_id: str, root: Path, *, core: int,
             except BaseException:
                 exit_code = 1
         else:
+            factory = LammpsBackend
+            if job.get("protocol") == BENCHMARK_V2_EXECUTION_PROTOCOL:
+                from .benchmark_v2 import BenchmarkV2Backend
+                factory = BenchmarkV2Backend
             context = mp.get_context("spawn")
             process = context.Process(
                 target=_tier_b_child,
                 args=(job, str(root), str(staging), str(result_path), core,
-                      str(checkpoint) if checkpoint else None))
+                      str(checkpoint) if checkpoint else None, factory))
             process.start()
             process.join(int(job["maximum_wall_seconds"]))
             if process.is_alive():

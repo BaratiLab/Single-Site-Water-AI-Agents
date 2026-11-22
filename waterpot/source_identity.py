@@ -189,6 +189,34 @@ PUBLISHED_BASELINES_IMPLEMENTATION_FILES = (
     "protocols/c35-tier-b-analysis-v1.json",
 )
 
+BENCHMARK_V2_IMPLEMENTATION_FILES = (
+    "waterpot/source_identity.py",
+    "waterpot/benchmark_v2.py",
+    "waterpot/published_baselines.py",
+    "waterpot/k2_confirmation.py",
+    "waterpot/track1_confirmation.py",
+    "waterpot/tier_b_execution.py",
+    "waterpot/tier_b_analysis.py",
+    "waterpot/tier_b.py",
+    "waterpot/runtime.py",
+    "waterpot/commands.py",
+    "waterpot/profile.py",
+    "waterpot/snapshots.py",
+    "waterpot/stats.py",
+    "waterpot/store.py",
+    "waterpot/optimization.py",
+    "scripts/run_c35_benchmark_v2.py",
+    "protocols/c35-benchmark-v2.json",
+    "protocols/c35-benchmark-v2-execution-v1.json",
+    "protocols/c35-benchmark-v2-seeds-v1.json",
+    "protocols/execution-mw-v1.json",
+    "protocols/execution-mlmw-v1.json",
+    "potentials/mW.sw",
+    "potentials/ML-mW.sw",
+    "potentials/WT_ML-BOP.tersoff",
+    "protocols/c35-tier-b-analysis-v1.json",
+)
+
 
 def tier_b_implementation_manifest(root: Path = ROOT) -> dict:
     root = Path(root)
@@ -317,6 +345,21 @@ def published_baselines_implementation_manifest(root: Path = ROOT) -> dict:
             raise RuntimeError(f"published-baselines source is missing: {relative}")
         files[relative] = sha256_file(path)
     manifest = {"schema_version": 1, "kind": "c35-published-baselines-implementation",
+                "files": files}
+    manifest["sha256"] = content_hash(manifest)
+    return manifest
+
+
+def benchmark_v2_implementation_manifest(root: Path = ROOT) -> dict:
+    """Content identity for benchmark v2 (rho(T), high pressure, diffusion, finite size)."""
+    root = Path(root)
+    files = {}
+    for relative in BENCHMARK_V2_IMPLEMENTATION_FILES:
+        path = root / relative
+        if not path.is_file():
+            raise RuntimeError(f"benchmark-v2 source is missing: {relative}")
+        files[relative] = sha256_file(path)
+    manifest = {"schema_version": 1, "kind": "c35-benchmark-v2-implementation",
                 "files": files}
     manifest["sha256"] = content_hash(manifest)
     return manifest
