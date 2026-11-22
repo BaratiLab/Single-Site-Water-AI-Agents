@@ -1,0 +1,191 @@
+{
+  "anchor": {
+    "alpha": 0.00018198924881943115,
+    "cohesion": 44.396591653000065,
+    "kappa": 4.71699333799503e-05,
+    "parent_coefficients": {
+      "l0": 599.0125668714313,
+      "radial_tail": -0.002367198325909481
+    },
+    "pressure": -1.7566430785814688,
+    "rdf": 0.1264503421536931,
+    "slope": 3.8581620913797208,
+    "target": 0.00025728743
+  },
+  "archive_sha256": "2d25e37d71308c0832fcd256cd76365fc8b970f00e345583830a3f838bfa152d",
+  "attempts": [
+    {
+      "coefficients": {
+        "l0": 597.866760901957,
+        "radial_tail": 0.032922530417771705
+      },
+      "fit": [
+        {
+          "alpha_K_inverse": 0.00022376612559549857,
+          "expansion_improvement": 4.1776876776067427e-05,
+          "kappa_bar_inverse": 4.455210176299523e-05,
+          "minimum_ess_fraction": 0.681026155265045,
+          "pressure_bar": 3.5067165518547743,
+          "slope_bar_K": 5.022571702360351
+        },
+        {
+          "alpha_K_inverse": 0.00025424374187960606,
+          "expansion_improvement": 7.225449306017491e-05,
+          "kappa_bar_inverse": 4.991285753635389e-05,
+          "minimum_ess_fraction": 0.7022327663131247,
+          "pressure_bar": -7.0200027090182475,
+          "slope_bar_K": 5.09375248039903
+        }
+      ],
+      "passed": false,
+      "residual": [
+        -2.6778579353958776e-13,
+        -2.9976021664879227e-14
+      ],
+      "slope_increase_bar_K": 1.2,
+      "solver_success": true,
+      "start": [
+        0.03591174348409835,
+        -1.1988150604715806
+      ],
+      "step": [
+        0.035289728743681185,
+        -1.145805969474311
+      ]
+    },
+    {
+      "coefficients": {
+        "l0": 597.9596711383149,
+        "radial_tail": 0.030014918362434494
+      },
+      "fit": [
+        {
+          "alpha_K_inverse": 0.00022018173993529593,
+          "expansion_improvement": 3.819249111586479e-05,
+          "kappa_bar_inverse": 4.4774143771908565e-05,
+          "minimum_ess_fraction": 0.7294638829287833,
+          "pressure_bar": 2.9969971955617805,
+          "slope_bar_K": 4.917609168741684
+        },
+        {
+          "alpha_K_inverse": 0.00024779927388825587,
+          "expansion_improvement": 6.581002506882472e-05,
+          "kappa_bar_inverse": 4.9572594795534195e-05,
+          "minimum_ess_fraction": 0.7413806506274209,
+          "pressure_bar": -6.510283352725087,
+          "slope_bar_K": 4.998715014017769
+        }
+      ],
+      "passed": true,
+      "residual": [
+        -1.8429702208777599e-13,
+        5.995204332975845e-15
+      ],
+      "slope_increase_bar_K": 1.1,
+      "solver_success": true,
+      "start": [
+        0.03291909819375681,
+        -1.098913805432282
+      ],
+      "step": [
+        0.032382116688343975,
+        -1.0528957331163962
+      ]
+    }
+  ],
+  "freeze_sha256": "e0c07d3fe620282d7b2a489789ee46d1435e336f01f96a2d362e1909a9be818c",
+  "nominee": {
+    "candidate": {
+      "bounds": {
+        "K2": [
+          -4.0,
+          -1.0
+        ],
+        "angular_scale": [
+          0.8,
+          1.2
+        ],
+        "l0": [
+          450.0,
+          750.0
+        ],
+        "radial_core": [
+          -1.0,
+          1.0
+        ],
+        "radial_first_shell": [
+          -1.0,
+          1.0
+        ],
+        "radial_shell_balance": [
+          -1.0,
+          1.0
+        ],
+        "radial_tail": [
+          -1.0,
+          1.0
+        ],
+        "rd": [
+          4.8,
+          6.0
+        ]
+      },
+      "coefficients": {
+        "K2": -2.7659724054600554,
+        "angular_scale": 1.0008311306763127,
+        "l0": 597.9596711383149,
+        "radial_core": 0.022685063026629586,
+        "radial_first_shell": 0.0018110395891295815,
+        "radial_shell_balance": 0.03350755437441935,
+        "radial_tail": 0.030014918362434494,
+        "rd": 5.498708647254819
+      },
+      "hypothesis": "pressure-neutral radial_tail + l0 move (c35-tail-restoring-v1)",
+      "kind": "candidate",
+      "parent_id": "c34",
+      "schema_version": 1,
+      "symbolic_form": "c34"
+    },
+    "candidate_id": "5b7712082804170ead54e4e90524f4a761d038d19717a633c7103af70e915eed",
+    "coefficients": {
+      "l0": 597.9596711383149,
+      "radial_tail": 0.030014918362434494
+    },
+    "fit": [
+      {
+        "alpha_K_inverse": 0.00022018173993529593,
+        "expansion_improvement": 3.819249111586479e-05,
+        "kappa_bar_inverse": 4.4774143771908565e-05,
+        "minimum_ess_fraction": 0.7294638829287833,
+        "pressure_bar": 2.9969971955617805,
+        "slope_bar_K": 4.917609168741684
+      },
+      {
+        "alpha_K_inverse": 0.00024779927388825587,
+        "expansion_improvement": 6.581002506882472e-05,
+        "kappa_bar_inverse": 4.9572594795534195e-05,
+        "minimum_ess_fraction": 0.7413806506274209,
+        "pressure_bar": -6.510283352725087,
+        "slope_bar_K": 4.998715014017769
+      }
+    ],
+    "passed": true,
+    "residual": [
+      -1.8429702208777599e-13,
+      5.995204332975845e-15
+    ],
+    "slope_increase_bar_K": 1.1,
+    "solver_success": true,
+    "start": [
+      0.03291909819375681,
+      -1.098913805432282
+    ],
+    "step": [
+      0.032382116688343975,
+      -1.0528957331163962
+    ]
+  },
+  "parent_report_sha256": "338f72b83f47261e433e9491e99d30d8ce5421dfd521b9367e44ccaacae79484",
+  "protocol_sha256": "ffbf8c4307861dc0dd0aa2cacca46fe5a3947031ce58708852886dc81b3c5aa9",
+  "validation_sha256": "ba8c2b1a51291b53b21fdbdd98432205065801e24e26c7bea6a49edaafe21a71"
+}

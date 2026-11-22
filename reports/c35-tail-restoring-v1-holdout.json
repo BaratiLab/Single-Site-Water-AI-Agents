@@ -1,0 +1,146 @@
+{
+  "design_sha256": "e0c07d3fe620282d7b2a489789ee46d1435e336f01f96a2d362e1909a9be818c",
+  "holdout": {
+    "checks": {
+      "cohesion": true,
+      "free_energy_improvement_reaches_band": true,
+      "free_energy_pressure_compressibility": false,
+      "overlap": true,
+      "rdf": true,
+      "virial_pressure": true
+    },
+    "free_energy": {
+      "alpha_K_inverse": 0.0002327762214273491,
+      "expansion_improvement": 5.078697260791796e-05,
+      "kappa_bar_inverse": 5.1872934928858216e-05,
+      "minimum_ess_fraction": 0.7743476450485312,
+      "pressure_bar": 8.235878958608744,
+      "slope_bar_K": 4.487431099601227
+    },
+    "passed": false,
+    "percentile_95": {
+      "cohesion": [
+        44.15304905440152,
+        44.190406690505185
+      ],
+      "free_energy": [
+        9.088533787802593e-07,
+        7.373337768999238e-05
+      ],
+      "rdf": [
+        0.12389568900780663,
+        0.1302402498120276
+      ],
+      "virial": [
+        -0.00024720770461979095,
+        6.759301406307198e-05
+      ]
+    },
+    "structure": {
+      "cohesion_change_kJ_mol": -0.22472346014777855,
+      "cohesion_kJ_mol": 44.17186819285229,
+      "rdf_rmse": 0.12666568215528118,
+      "rdf_rmse_change": 0.00021534000158807132
+    },
+    "virial": {
+      "alpha_K_inverse": 0.00012120821031373093,
+      "expansion_improvement": -6.0781038505700215e-05,
+      "kappa_bar_inverse": 4.7953311356148444e-05,
+      "pressure_bar": -30.334983766278683,
+      "slope_bar_K": 2.5276296231874285
+    }
+  },
+  "nominee": {
+    "candidate": {
+      "bounds": {
+        "K2": [
+          -4.0,
+          -1.0
+        ],
+        "angular_scale": [
+          0.8,
+          1.2
+        ],
+        "l0": [
+          450.0,
+          750.0
+        ],
+        "radial_core": [
+          -1.0,
+          1.0
+        ],
+        "radial_first_shell": [
+          -1.0,
+          1.0
+        ],
+        "radial_shell_balance": [
+          -1.0,
+          1.0
+        ],
+        "radial_tail": [
+          -1.0,
+          1.0
+        ],
+        "rd": [
+          4.8,
+          6.0
+        ]
+      },
+      "coefficients": {
+        "K2": -2.7659724054600554,
+        "angular_scale": 1.0008311306763127,
+        "l0": 597.9596711383149,
+        "radial_core": 0.022685063026629586,
+        "radial_first_shell": 0.0018110395891295815,
+        "radial_shell_balance": 0.03350755437441935,
+        "radial_tail": 0.030014918362434494,
+        "rd": 5.498708647254819
+      },
+      "hypothesis": "pressure-neutral radial_tail + l0 move (c35-tail-restoring-v1)",
+      "kind": "candidate",
+      "parent_id": "c34",
+      "schema_version": 1,
+      "symbolic_form": "c34"
+    },
+    "candidate_id": "5b7712082804170ead54e4e90524f4a761d038d19717a633c7103af70e915eed",
+    "coefficients": {
+      "l0": 597.9596711383149,
+      "radial_tail": 0.030014918362434494
+    },
+    "fit": [
+      {
+        "alpha_K_inverse": 0.00022018173993529593,
+        "expansion_improvement": 3.819249111586479e-05,
+        "kappa_bar_inverse": 4.4774143771908565e-05,
+        "minimum_ess_fraction": 0.7294638829287833,
+        "pressure_bar": 2.9969971955617805,
+        "slope_bar_K": 4.917609168741684
+      },
+      {
+        "alpha_K_inverse": 0.00024779927388825587,
+        "expansion_improvement": 6.581002506882472e-05,
+        "kappa_bar_inverse": 4.9572594795534195e-05,
+        "minimum_ess_fraction": 0.7413806506274209,
+        "pressure_bar": -6.510283352725087,
+        "slope_bar_K": 4.998715014017769
+      }
+    ],
+    "passed": true,
+    "residual": [
+      -1.8429702208777599e-13,
+      5.995204332975845e-15
+    ],
+    "slope_increase_bar_K": 1.1,
+    "solver_success": true,
+    "start": [
+      0.03291909819375681,
+      -1.098913805432282
+    ],
+    "step": [
+      0.032382116688343975,
+      -1.0528957331163962
+    ]
+  },
+  "report_sha256": "ee92626e1d9b9db1d123a9073b6fc9a12cfc3639007da24ba131d25f5337e2e2",
+  "status": "holdout-failed-paused"
+}

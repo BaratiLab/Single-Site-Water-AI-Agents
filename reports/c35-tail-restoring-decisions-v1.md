@@ -34,3 +34,9 @@ possible; replica 2 was not used and serves as the holdout.
   structure is screened before any MD.
 - The campaign pauses after the holdout. Tier 0, Tier A and the nine-state
   confirmation each need a new explicit decision.
+
+## Outcome (appended after the holdout)
+
+The +1.1 bar/K fallback nominee failed the replica-2 compressibility gate
+(51.87 vs. 49.77 × 10⁻⁶ bar⁻¹) while passing expansion, pressure, cohesion and
+RDF. Status `holdout-failed-paused`; see [report](c35-tail-restoring-v1.md).
