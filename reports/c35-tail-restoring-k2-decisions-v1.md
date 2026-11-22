@@ -28,3 +28,10 @@ compressibility strongly with little effect on pressure or dP/dT.
   gate center, to preserve what the parent already gets right.
 - Tier A gates only stability, cohesion, RDF and gross EOS changes. Expansion is
   reported but not gated, because 20 ps windows cannot resolve it.
+
+## Outcome (appended after the design)
+
+No nominee: replica 2's predicted compressibility exceeded the gate at every
+slope target (49.8–50.8 vs. 49.77), while replica-mean compressibility was held
+at the parent value. Tier 0 and Tier A were not run. See
+[report](c35-tail-restoring-k2-v1.md).
