@@ -21,6 +21,7 @@ from .source_identity import (mlbop_active_implementation_manifest,
                               mlbop_extension_implementation_manifest,
                               mlbop_extension_round2_implementation_manifest,
                               k2_confirmation_implementation_manifest,
+                              published_baselines_implementation_manifest,
                               track1_confirmation_implementation_manifest,
                               tier_b_implementation_manifest)
 from .store import Store, sha256_file
@@ -38,6 +39,7 @@ SUPPORTED_EXECUTION_PROTOCOLS = {
     "c35-mlbop-execution-v6",
     "c35-track1-confirmation-execution-v1",
     "c35-k2-confirmation-execution-v1",
+    "c35-published-baselines-execution-v1",
 }
 MLBOP_ACTIVE_EXECUTION_PROTOCOL = "c35-mlbop-execution-v3"
 MLBOP_EXTENSION_EXECUTION_PROTOCOL = "c35-mlbop-execution-v4"
@@ -46,6 +48,8 @@ MLBOP_AUTOMATIC_ADAPTIVE_EXECUTION_PROTOCOL = "c35-mlbop-execution-v6"
 TRACK1_CONFIRMATION_EXECUTION_PROTOCOL = "c35-track1-confirmation-execution-v1"
 K2_CONFIRMATION_EXECUTION_PROTOCOL = "c35-k2-confirmation-execution-v1"
 K2_CONFIRMATION_NAMESPACES = {"k2-confirmation", "k2-confirmation-smoke"}
+PUBLISHED_BASELINES_EXECUTION_PROTOCOL = "c35-published-baselines-execution-v1"
+PUBLISHED_BASELINES_NAMESPACES = {"published-baselines", "published-baselines-smoke"}
 
 
 def implementation_for_job(job: Mapping[str, object], root: Path) -> dict:
@@ -88,6 +92,15 @@ def implementation_for_job(job: Mapping[str, object], root: Path) -> dict:
                 or float(job.get("production_ps", 0)) > (15.0 if smoke else 2000.0)):
             raise ValueError("K2 confirmation job escaped its authorized boundary")
         return k2_confirmation_implementation_manifest(ROOT)
+    if protocol == PUBLISHED_BASELINES_EXECUTION_PROTOCOL:
+        smoke = job.get("campaign_namespace") == "published-baselines-smoke"
+        if (job.get("campaign_namespace") not in PUBLISHED_BASELINES_NAMESPACES
+                or job.get("purpose") not in {"eos", "density"}
+                or job.get("counts_toward_coefficient_tier_b") is not False
+                or job.get("counts_toward_symbolic_unlock") is not False
+                or float(job.get("production_ps", 0)) > (15.0 if smoke else 2000.0)):
+            raise ValueError("published-baselines job escaped its authorized boundary")
+        return published_baselines_implementation_manifest(ROOT)
     implementation_root = ROOT if protocol == "c35-tier-b-execution-v2" else Path(root)
     return tier_b_implementation_manifest(implementation_root)
 
@@ -640,6 +653,10 @@ def run_tier_b_job(store: Store, run_id: str, root: Path, *, core: int,
             and (store.namespace not in K2_CONFIRMATION_NAMESPACES
                  or job.get("campaign_namespace") != store.namespace)):
         raise ValueError("K2 confirmation execution requires its isolated namespace")
+    if (job.get("protocol") == PUBLISHED_BASELINES_EXECUTION_PROTOCOL
+            and (store.namespace not in PUBLISHED_BASELINES_NAMESPACES
+                 or job.get("campaign_namespace") != store.namespace)):
+        raise ValueError("published-baselines execution requires its isolated namespace")
     implementation = implementation_for_job(job, root)
     if (job.get("implementation_sha256") != implementation["sha256"]
             or job.get("implementation_files") != implementation["files"]):

@@ -25,6 +25,8 @@ from .tier_b_execution import (MLBOP_ACTIVE_EXECUTION_PROTOCOL,
                                TRACK1_CONFIRMATION_EXECUTION_PROTOCOL,
                                K2_CONFIRMATION_EXECUTION_PROTOCOL,
                                K2_CONFIRMATION_NAMESPACES,
+                               PUBLISHED_BASELINES_EXECUTION_PROTOCOL,
+                               PUBLISHED_BASELINES_NAMESPACES,
                                implementation_for_job)
 
 
@@ -366,6 +368,10 @@ def analyze_tier_b_job(store: Store, run_id: str, root: Path, *,
             and (store.namespace not in K2_CONFIRMATION_NAMESPACES
                  or job.get("campaign_namespace") != store.namespace)):
         raise ValueError("K2 confirmation analysis requires its isolated namespace")
+    if (job.get("protocol") == PUBLISHED_BASELINES_EXECUTION_PROTOCOL
+            and (store.namespace not in PUBLISHED_BASELINES_NAMESPACES
+                 or job.get("campaign_namespace") != store.namespace)):
+        raise ValueError("published-baselines analysis requires its isolated namespace")
     attempts = store.attempts_for_run(run_id)
     if not attempts or attempts[-1]["status"] != "complete":
         raise ValueError("Tier B execution has no complete terminal attempt")
