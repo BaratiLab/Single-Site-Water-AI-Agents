@@ -61,6 +61,35 @@ def _tetrahedral_order(frames: list[np.ndarray], boxes: list[np.ndarray]) -> flo
     return float(np.mean(values))
 
 
+def matched_tier_a_protocol(protocol: Mapping[str, object] | None = None,
+                            base: Mapping[str, object] | None = None) -> dict:
+    """Tier A protocol with the sensitivity run settings, at the Tier A screen temperature."""
+    p = dict(protocol or load_sensitivity_protocol())
+    matched = copy.deepcopy(dict(base or load_tier_a_protocol()))
+    matched.update({field: p[field] for field in ("seed", "timestep_fs", "thermostat_damping_fs",
+                                                  "equilibration_ps", "production_ps", "nve_ps")})
+    return matched
+
+
+MATCHED_BASELINE = Path("reports/c35-sensitivity-c34-baseline-v1.json")
+
+
+def sensitivity_baseline(baseline: Mapping[str, object], root: Path) -> Mapping[str, object]:
+    """Map the original c34 Tier A calibration to the c34 calibration matched to the sensitivity protocol."""
+    if baseline.get("protocol_sha256") != content_hash(load_tier_a_protocol()):
+        return baseline
+    path = Path(root) / MATCHED_BASELINE
+    if not path.is_file():
+        raise RuntimeError("matched c34 sensitivity baseline is missing; run scripts/calibrate_c34_sensitivity_baseline.py")
+    report = json.loads(path.read_text())
+    if report.get("report_sha256") != content_hash({k: v for k, v in report.items() if k != "report_sha256"}):
+        raise RuntimeError("matched c34 sensitivity baseline checksum mismatch")
+    matched = report["baseline"]
+    if matched.get("protocol_sha256") != content_hash(matched_tier_a_protocol()):
+        raise RuntimeError("matched c34 sensitivity baseline protocol mismatch")
+    return matched
+
+
 def evaluate_sensitivity(candidate_id: str, model: Mapping[str, object], profile: Mapping[str, object],
                          baseline: Mapping[str, object], *, root: Path,
                          protocol: Mapping[str, object] | None = None, runner=None,
@@ -70,13 +99,10 @@ def evaluate_sensitivity(candidate_id: str, model: Mapping[str, object], profile
     execute = runner or LammpsTierARunner(root)
     states, used = [], 0.0
     try:
+        matched = matched_tier_a_protocol(p, base)
+        baseline = sensitivity_baseline(baseline, root)
         for state in p["states"]:
-            state_protocol = copy.deepcopy(base)
-            state_protocol.update({"temperature_K": state["temperature_K"], "seed": p["seed"],
-                                   "timestep_fs": p["timestep_fs"],
-                                   "thermostat_damping_fs": p["thermostat_damping_fs"],
-                                   "equilibration_ps": p["equilibration_ps"],
-                                   "production_ps": p["production_ps"], "nve_ps": p["nve_ps"]})
+            state_protocol = {**copy.deepcopy(matched), "temperature_K": state["temperature_K"]}
             central = state["purpose"] == "central-structure-nve"
             result = execute(profile, float(state["density_g_cm3"]), state_protocol, central=central)
             result["purpose"] = state["purpose"]
@@ -84,7 +110,8 @@ def evaluate_sensitivity(candidate_id: str, model: Mapping[str, object], profile
             used += float(result["integrated_ps"])
         tier_a_states = [next(item for item in states if item["purpose"] == purpose)
                          for purpose in ("density-minus", "central-structure-nve", "density-plus")]
-        tier_a = _summarize(candidate_id, model, tier_a_states, Path(root), base, baseline, baseline_run=False)
+        # The c34 baseline is validated against the protocol these states actually ran with.
+        tier_a = _summarize(candidate_id, model, tier_a_states, Path(root), matched, baseline, baseline_run=False)
         eos_states = []
         for state, result in zip(p["states"], states):
             eos_states.append({"temperature_K": float(np.mean(result["temperature_samples_K"])),
@@ -92,7 +119,7 @@ def evaluate_sensitivity(candidate_id: str, model: Mapping[str, object], profile
                                "pressure_bar": float(np.mean(result["pressure_samples_bar"]))})
         fitted = fit(eos_states)
         central = next(item for item in states if item["purpose"] == "central-structure-nve")
-        structure = _structure(central["frames_A"], central["boxes_A"], Path(root), base)
+        structure = _structure(central["frames_A"], central["boxes_A"], Path(root), matched)
         mean_temperature = float(np.mean(central["temperature_samples_K"]))
         mean_potential = float(np.mean(central["potential_samples_kJ_mol"]))
         cohesion = (_isolated_energy(model) - mean_potential / p["sites"]

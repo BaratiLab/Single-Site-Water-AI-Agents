@@ -202,3 +202,48 @@ def test_continue_mode_automatically_creates_coefficient_campaign(tmp_path):
     result = workflow.advance()
     assert result["status"] == "coefficients-running"
     assert result["optimizer_campaign_id"]
+
+
+def test_sensitivity_tier_a_summary_uses_the_protocol_the_states_ran_with(monkeypatch):
+    protocol = load_sensitivity_protocol()
+    model = json.loads((ROOT / "frozen-c34.json").read_text())
+    captured = {}
+
+    class Runner:
+        def __call__(self, profile, density, state_protocol, *, central):
+            return {"density_g_cm3": density, "temperature_samples_K": [state_protocol["temperature_K"]] * 2,
+                    "pressure_samples_bar": [1.0] * 2, "potential_samples_kJ_mol": [-22000.0] * 2,
+                    "frames_A": [np.zeros((512, 3))] if central else [],
+                    "boxes_A": [np.ones(3) * 25] if central else [],
+                    "nve_total_energy_kJ_mol": [0, .1] if central else [],
+                    "dangerous_neighbor_builds": 0, "integrated_ps": 35 if central else 30}
+
+    def summarize(candidate_id, model, states, root, summary_protocol, baseline, *, baseline_run):
+        captured["protocol"] = summary_protocol
+        return {"status": "passed", "metrics": tier_a_metrics(), "diagnostics": {}}
+
+    monkeypatch.setattr(sensitivity_module, "_summarize", summarize)
+    monkeypatch.setattr(sensitivity_module, "_structure", lambda *args, **kwargs: {"rdf_rmse": .12})
+    monkeypatch.setattr(sensitivity_module, "_tetrahedral_order", lambda *args: .72)
+    evaluate_sensitivity("candidate", model, {}, {"kind": "c35-tier-a-baseline"},
+                         root=ROOT, protocol=protocol, runner=Runner())
+    # The matched c34 baseline is validated against this protocol, so it must carry the run seed.
+    assert captured["protocol"]["seed"] == protocol["seed"]
+    assert captured["protocol"] == sensitivity_module.matched_tier_a_protocol(protocol)
+
+
+def test_original_c34_baseline_resolves_to_the_sensitivity_matched_calibration(tmp_path):
+    original = {"kind": "c35-tier-a-baseline", "protocol_sha256": content_hash(load_tier_a_protocol()),
+                "pressure_screen_rmse_bar": 37.9}
+    matched = {"kind": "c35-tier-a-baseline",
+               "protocol_sha256": content_hash(sensitivity_module.matched_tier_a_protocol()),
+               "pressure_screen_rmse_bar": 107.6}
+    report = {"kind": "c35-sensitivity-c34-baseline", "baseline": matched}
+    report["report_sha256"] = content_hash(report)
+    path = tmp_path / "reports/c35-sensitivity-c34-baseline-v1.json"
+    path.parent.mkdir()
+    path.write_text(json.dumps(report))
+    assert sensitivity_module.sensitivity_baseline(original, tmp_path) == matched
+    assert sensitivity_module.sensitivity_baseline(matched, tmp_path) == matched
+    with pytest.raises(RuntimeError, match="calibrate_c34_sensitivity_baseline"):
+        sensitivity_module.sensitivity_baseline(original, tmp_path / "missing")
