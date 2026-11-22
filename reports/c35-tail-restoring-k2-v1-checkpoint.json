@@ -1,0 +1,215 @@
+{
+  "artifacts": {
+    "execution-profile": {
+      "bytes": 2233,
+      "path": "/home/arz2/Single-site_water_potential/.waterpot/namespaces/c35-tail-restoring-k2-v1/886c4b43eb31cc522eb48dfd15c793edd2fbfd49d0272d8d9dd776c6afd5b2f1/profile.json",
+      "sha256": "bd7e7dc5b904f285cb598176078837bf92650deddc85dcf6e355efcc6057f7bc"
+    },
+    "model-json": {
+      "bytes": 12123,
+      "path": "/home/arz2/Single-site_water_potential/.waterpot/namespaces/c35-tail-restoring-k2-v1/886c4b43eb31cc522eb48dfd15c793edd2fbfd49d0272d8d9dd776c6afd5b2f1/model.json",
+      "sha256": "cab87d2d24975bf2875e3bcc7e86882f18da6415e3cd510c5bc000d649eeaa6c"
+    },
+    "parameter-file": {
+      "bytes": 3407,
+      "path": "/home/arz2/Single-site_water_potential/.waterpot/namespaces/c35-tail-restoring-k2-v1/886c4b43eb31cc522eb48dfd15c793edd2fbfd49d0272d8d9dd776c6afd5b2f1/model.params",
+      "sha256": "0f7e83da1ab0175d59b7d2b484d25074a83d6b1d969979b4842d7b509caefe10"
+    }
+  },
+  "candidate_id": "886c4b43eb31cc522eb48dfd15c793edd2fbfd49d0272d8d9dd776c6afd5b2f1",
+  "checkpoint_sha256": "bfafab5cb2e6a0d39a8c214ce3ade408a4e730a29ce9b39bb0184a32767874c2",
+  "checks": {
+    "cohesion": true,
+    "no_dangerous_neighbor_builds": true,
+    "no_gross_compressibility_change": true,
+    "no_gross_pressure_change": true,
+    "rdf": true,
+    "tier_a_status": false
+  },
+  "confirmation_started": false,
+  "control": {
+    "cohesion": 44.28332969696481,
+    "compressibility": 3.621689282246451e-05,
+    "energy": -44.88293176222225,
+    "expansion": -0.00021170632989073388,
+    "pressure": 58.377437199372054,
+    "pressure_temperature_slope": -5.845513333474518,
+    "rdf": 0.12748931082410542,
+    "structural_order": 0.7275439444153031
+  },
+  "control_sha256": "78a723d386e4100e19c0d1f6f8a457845d9cdb664382e5fe221fcb2a19994a5d",
+  "design_sha256": "df1f859bb5b6c82fb3a7a015618f0ab66057a2a305b1b2ca3f682e901f4cb1d8",
+  "evidence": {
+    "candidate_id": "886c4b43eb31cc522eb48dfd15c793edd2fbfd49d0272d8d9dd776c6afd5b2f1",
+    "design": {
+      "coefficients": {
+        "K2": -2.693441838548717,
+        "l0": 597.5483540456988,
+        "radial_tail": 0.039688284062243714
+      },
+      "design_sha256": "df1f859bb5b6c82fb3a7a015618f0ab66057a2a305b1b2ca3f682e901f4cb1d8"
+    },
+    "eos_states": [
+      {
+        "density_g_cm3": 0.98,
+        "pressure_bar": -270.8735650498527,
+        "temperature_K": 298.05033643215285
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "pressure_bar": -31.732230374897426,
+        "temperature_K": 297.6687393039121
+      },
+      {
+        "density_g_cm3": 1.015,
+        "pressure_bar": 518.9651897788825,
+        "temperature_K": 297.68104333300636
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "pressure_bar": -134.2768296462527,
+        "temperature_K": 287.5847962762834
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "pressure_bar": 202.70842606634514,
+        "temperature_K": 306.49203818831256
+      }
+    ],
+    "integrated_ps": 155.0,
+    "kind": "c35-sensitivity-evidence",
+    "protocol_sha256": "b9ea09f36cbdab4b04f8c3c6108bf89c1ce2c4c7d38f71521873541c070242c4",
+    "schema_version": 1,
+    "sensitivity": {
+      "cohesion": 44.507462704758005,
+      "compressibility": 4.3918808958256084e-05,
+      "energy": -44.660369199507805,
+      "expansion": 0.0007913662389797495,
+      "pressure": -31.732230374897426,
+      "pressure_temperature_slope": 18.01884563244706,
+      "rdf": 0.1286882607771098,
+      "structural_order": 0.7239358051850505
+    },
+    "status": "rejected",
+    "tier_a": {
+      "candidate_id": "886c4b43eb31cc522eb48dfd15c793edd2fbfd49d0272d8d9dd776c6afd5b2f1",
+      "diagnostics": {
+        "cohesion_proxy_kJ_mol": 44.507462704758005,
+        "coordination": 4.6720703125,
+        "dangerous_neighbor_builds": [
+          0,
+          0,
+          0
+        ],
+        "mean_pressure_bar": [
+          -270.8735650498527,
+          -31.732230374897426,
+          518.9651897788825
+        ],
+        "pressure_screen_rmse_bar": 94.4095952182468,
+        "pressure_targets_bar": [
+          -376.94110214902486,
+          1.0,
+          398.89107235043747
+        ],
+        "rdf_frames": 20,
+        "symbolic_runtime": null
+      },
+      "failure_classes": [
+        "pressure_screen_relative_to_c34"
+      ],
+      "integrated_ps": 95.0,
+      "kind": "c35-tier-a-evidence",
+      "metrics": {
+        "central_pressure_abs_error_bar": 32.732230374897426,
+        "cohesion_relative_error": 0.011821152399682984,
+        "dangerous_neighbor_build": false,
+        "minimum_pair_distance_A": 2.2546004105618604,
+        "nve_range_kj_mol_bead": 0.00015462567671420402,
+        "pressure_screen_relative_to_c34": 2.4905343992415676,
+        "rdf_rmse": 0.1286882607771098,
+        "safety_failure": false,
+        "temperature_K": 297.80003968969044
+      },
+      "physics_model_sha256": "ef45501fbba5f55862dbe541b87b324bcfc68f58c03c4c05d5370158de68bd4b",
+      "protocol_sha256": "d99813765642a1bc1c144bd6c08ad6bf2a4220341106f46c7505e0d6b615f3e7",
+      "schema_version": 1,
+      "status": "rejected"
+    }
+  },
+  "new_integrated_ps": 155.0,
+  "paired_expansion_difference": 0.0010030725688704833,
+  "paired_expansion_half_width_95": 0.0019627107811348225,
+  "passed": false,
+  "state_hashes": {
+    "central-structure-nve": "916f90413cdf4eb9dda36e43857ea7ae5401c057d6a20bb905df28e093ffcb5e",
+    "density-minus": "e513ce515b82aaa003b7fba8bc0b70335e9a6ef6a4335213d2ba5a39e2492aee",
+    "density-plus": "9abd09a03dda84ca7340ed6a45ed07a3d1ed0b192f9ab79b6334909a74a1c616",
+    "temperature-minus": "52f9bbb12fadbc4462f499807c50d403faed48e5c558a81e2dcd6ac0fffb0aa4",
+    "temperature-plus": "9849755a4d72ce0f2f5406f67127237f90c3594e2dc84616e5a619ba108d4de9"
+  },
+  "status": "tier-a-complete-paused",
+  "tier0_sha256": "3e82d95d32115871ceb3dba5f1847f00539374c6021589dda77215ab616f425e",
+  "uncertainty_blocks": [
+    {
+      "block": 0,
+      "compressibility_bar_inverse": 3.0437438699755217e-05,
+      "expansion_K_inverse": 0.0015320840267885067,
+      "pressure_temperature_slope_bar_K": 50.33551087860845
+    },
+    {
+      "block": 1,
+      "compressibility_bar_inverse": 0.00012230165656122757,
+      "expansion_K_inverse": 0.007801301815018907,
+      "pressure_temperature_slope_bar_K": 63.78737651123606
+    },
+    {
+      "block": 2,
+      "compressibility_bar_inverse": 2.4087982802740237e-05,
+      "expansion_K_inverse": 0.0007168248157781348,
+      "pressure_temperature_slope_bar_K": 29.758607088368944
+    },
+    {
+      "block": 3,
+      "compressibility_bar_inverse": 5.503936649795979e-05,
+      "expansion_K_inverse": 0.0012808966149141236,
+      "pressure_temperature_slope_bar_K": 23.272372056855055
+    },
+    {
+      "block": 4,
+      "compressibility_bar_inverse": 7.88629843956605e-05,
+      "expansion_K_inverse": 0.00038922778922954946,
+      "pressure_temperature_slope_bar_K": 4.935494037060142
+    },
+    {
+      "block": 5,
+      "compressibility_bar_inverse": 0.00023163188429865968,
+      "expansion_K_inverse": -0.001170163699352512,
+      "pressure_temperature_slope_bar_K": -5.051824807692432
+    },
+    {
+      "block": 6,
+      "compressibility_bar_inverse": 3.278434317987248e-05,
+      "expansion_K_inverse": -0.00033401515798585607,
+      "pressure_temperature_slope_bar_K": -10.188252244471387
+    },
+    {
+      "block": 7,
+      "compressibility_bar_inverse": 2.798347049390406e-05,
+      "expansion_K_inverse": -0.0002616102884055729,
+      "pressure_temperature_slope_bar_K": -9.348743518519703
+    },
+    {
+      "block": 8,
+      "compressibility_bar_inverse": 6.025364234869441e-05,
+      "expansion_K_inverse": 0.00010211033616362237,
+      "pressure_temperature_slope_bar_K": 1.694674913969494
+    },
+    {
+      "block": 9,
+      "compressibility_bar_inverse": 4.978665338737963e-05,
+      "expansion_K_inverse": 0.0011242697446685612,
+      "pressure_temperature_slope_bar_K": 22.581749689436872
+    }
+  ]
+}

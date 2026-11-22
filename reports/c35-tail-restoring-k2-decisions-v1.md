@@ -42,3 +42,9 @@ The design compressibility gate is applied to the replica mean instead of each
 replica ([deviation record](../protocols/c35-tail-restoring-k2-v1-deviation-1.json)).
 This was decided with knowledge of the result. Live MD, not the archive, is the
 independent test of compressibility. All other gates are unchanged.
+
+## Tier A outcome (appended)
+
+Tier 0 passed. Tier A passed every gate except `tier_a_status`, which is driven
+by a pressure screen that the matched parent control also fails. See
+[checkpoint](c35-tail-restoring-k2-v1-checkpoint.md). Paused before confirmation.
