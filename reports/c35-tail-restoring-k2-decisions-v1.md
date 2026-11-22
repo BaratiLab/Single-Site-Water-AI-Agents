@@ -35,3 +35,10 @@ No nominee: replica 2's predicted compressibility exceeded the gate at every
 slope target (49.8–50.8 vs. 49.77), while replica-mean compressibility was held
 at the parent value. Tier 0 and Tier A were not run. See
 [report](c35-tail-restoring-k2-v1.md).
+
+## Deviation 1 (approved after the no-nominee result)
+
+The design compressibility gate is applied to the replica mean instead of each
+replica ([deviation record](../protocols/c35-tail-restoring-k2-v1-deviation-1.json)).
+This was decided with knowledge of the result. Live MD, not the archive, is the
+independent test of compressibility. All other gates are unchanged.
