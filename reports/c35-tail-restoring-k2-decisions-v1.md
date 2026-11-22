@@ -75,3 +75,12 @@ with up to 16 concurrent workers. The run is frozen in
   or above 70% of 0.73 ps/s. Otherwise 8.
 - Outcome classes: confirmed, improved-not-confirmed, unresolved or regression. The
   run pauses after the report in every case.
+
+## Confirmation outcome (appended)
+
+**Unresolved.** Expansion is 199 ± 12 × 10⁻⁶ K⁻¹ against the parent's 182 ± 14.
+The difference is +17, with a 95% interval of (−19, +53). No protected property
+regressed, and the candidate stays below the expansion band. The archive prediction
+of about 238 was too high: the measured dP/dT gain was +0.43 bar/K against the
+designed +1.2. See [report](c35-k2-confirmation-v1.md). Paused. Any extension or new
+direction needs a new decision.
