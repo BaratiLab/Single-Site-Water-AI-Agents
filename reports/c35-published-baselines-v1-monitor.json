@@ -1,0 +1,10 @@
+{
+  "analyzed": 75,
+  "campaign_id": "c35-published-baselines-v1",
+  "jobs": 75,
+  "median_speed_ps_per_s": 1.0273868024413837,
+  "status_counts": {
+    "complete": 75
+  },
+  "updated_at": "2026-11-22T13:42:20.913068"
+}

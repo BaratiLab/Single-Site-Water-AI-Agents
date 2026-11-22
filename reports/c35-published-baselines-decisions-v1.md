@@ -69,3 +69,20 @@ agentic potential search.
 - **Reproduction checks are pre-registered.** A failure marks the model "not
   reproduced"; parameters are never adjusted.
 - **The interpretation rule is descriptive only.** The run pauses after the report.
+
+## Outcome (2026-11-22)
+
+- **The run completed.** All 75/75 jobs finished with no extension. The report is
+  [c35-published-baselines-v1.md](c35-published-baselines-v1.md).
+- **Reproduction: 5/5 checks pass.** mW: ρ 0.9978, κ 19.5 × 10⁻⁶ bar⁻¹, cohesion
+  44.65. ML-mW: ρ 0.9969, cohesion 43.28.
+- **No model has α in the band.** mW is closest at 214 ± 9, but its κ is 2.3× too
+  stiff. The models with the right κ are the parent and K2, and their α is 182–199.
+  The pre-registered rule is descriptive. It reads this as a fixed-potential α–κ
+  trade-off, so the motivation for a temperature-dependent term is not weakened.
+- **The deficit is in (∂P/∂T)_V.** Models with realistic κ have 3.4–4.3 bar/K
+  against the 5.69 target.
+- **Ranking.** K2 0.52 and the parent 0.60 have the best tradeoff scores, against
+  about 1.5 for every published model.
+- **Paused.** The decision on a temperature-dependent term rests with the project
+  owner.
