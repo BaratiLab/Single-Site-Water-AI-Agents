@@ -97,9 +97,11 @@ coefficient, not compressibility. A temperature-dependent energy term adds to
 - **ML-mW**: the automated refit of mW improves κ over mW (27 vs 19.5) at the cost
   of α (114) and RDF (0.19).
 - **ML-BOP**: κ, cohesion and RDF fail at its published parameters.
-- **All values are new tabulations.** These are the first tabulations of α at
-  298 K for mW, ML-mW and ML-BOP under one protocol, so they should be presented
-  as such.
+- **Novelty of the values is not established.** mW's density curve ρ(T) and its
+  response functions have been published (e.g. Molinero & Moore 2009; Moore &
+  Molinero 2011), so α for mW is not new. What is new is the matched, reproduced,
+  same-evaluator comparison of all five models. A literature search is needed
+  before any "first" claim.
 
 ## Status
 
