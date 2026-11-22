@@ -119,3 +119,17 @@ def test_smoke_verdict():
     assert k2.smoke_verdict([0.6] * 16, [1.0] * 16)["workers"] == 16
     assert k2.smoke_verdict([0.4] * 16, [1.0] * 16)["workers"] == 8
     assert k2.smoke_verdict([0.6] * 15 + [None], [1.0] * 16)["passed"] is False
+
+
+def test_speed_counts_equilibration_only_on_a_fresh_start(tmp_path):
+    store = Store.for_namespace(tmp_path, k2.SMOKE_NAMESPACE)
+    plan = k2.smoke_plan(root=ROOT, profile=PROFILE, jobs=1)
+    k2.register_plan(store, plan)
+    run_id = plan["jobs"][0]["id"]
+    attempt = store.start_attempt(run_id, tmp_path)
+    store.finish_attempt(run_id, attempt, "complete", exit_code=0,
+                         details={"start_step": 0, "steps": 15000})
+    with store.connect() as db:
+        db.execute("UPDATE attempts SET started_at=?, finished_at=? WHERE run_id=?",
+                   ("2026-11-22T00:00:00+00:00", "2026-11-22T00:00:40+00:00", run_id))
+    assert k2._speed(store, run_id) == pytest.approx(20.0 / 40)

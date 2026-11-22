@@ -266,10 +266,12 @@ def _speed(store: Store, run_id: str) -> float | None:
     attempts = store.attempts_for_run(run_id)
     if not attempts or attempts[-1]["status"] != "complete" or not attempts[-1]["finished_at"]:
         return None
-    details = attempts[-1]["details"]
+    details, job = attempts[-1]["details"], store.get_run(run_id)
     seconds = (datetime.fromisoformat(attempts[-1]["finished_at"])
                - datetime.fromisoformat(attempts[-1]["started_at"])).total_seconds()
-    ps = float(details.get("attempt_equilibration_ps", 0)) + float(details.get("attempt_production_ps", 0))
+    start = int(details["start_step"])
+    ps = ((int(details["steps"]) - start) * float(job["timestep_fs"]) / 1000.0
+          + (float(job["equilibration_ps"]) if start == 0 else 0.0))
     return ps / seconds if seconds > 0 else None
 
 
