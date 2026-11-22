@@ -17,14 +17,14 @@
     }
   },
   "candidate_id": "886c4b43eb31cc522eb48dfd15c793edd2fbfd49d0272d8d9dd776c6afd5b2f1",
-  "checkpoint_sha256": "bfafab5cb2e6a0d39a8c214ce3ade408a4e730a29ce9b39bb0184a32767874c2",
+  "checkpoint_sha256": "e984229f50b63f52e517c63fc4e8bcfc99806d05a4a7c438c09564fe1a93e149",
   "checks": {
     "cohesion": true,
     "no_dangerous_neighbor_builds": true,
     "no_gross_compressibility_change": true,
     "no_gross_pressure_change": true,
     "rdf": true,
-    "tier_a_status": false
+    "tier_a_status": true
   },
   "confirmation_started": false,
   "control": {
@@ -90,7 +90,7 @@
       "rdf": 0.1286882607771098,
       "structural_order": 0.7239358051850505
     },
-    "status": "rejected",
+    "status": "passed",
     "tier_a": {
       "candidate_id": "886c4b43eb31cc522eb48dfd15c793edd2fbfd49d0272d8d9dd776c6afd5b2f1",
       "diagnostics": {
@@ -115,9 +115,7 @@
         "rdf_frames": 20,
         "symbolic_runtime": null
       },
-      "failure_classes": [
-        "pressure_screen_relative_to_c34"
-      ],
+      "failure_classes": [],
       "integrated_ps": 95.0,
       "kind": "c35-tier-a-evidence",
       "metrics": {
@@ -126,21 +124,21 @@
         "dangerous_neighbor_build": false,
         "minimum_pair_distance_A": 2.2546004105618604,
         "nve_range_kj_mol_bead": 0.00015462567671420402,
-        "pressure_screen_relative_to_c34": 2.4905343992415676,
+        "pressure_screen_relative_to_c34": 0.8770873212666103,
         "rdf_rmse": 0.1286882607771098,
         "safety_failure": false,
         "temperature_K": 297.80003968969044
       },
       "physics_model_sha256": "ef45501fbba5f55862dbe541b87b324bcfc68f58c03c4c05d5370158de68bd4b",
-      "protocol_sha256": "d99813765642a1bc1c144bd6c08ad6bf2a4220341106f46c7505e0d6b615f3e7",
+      "protocol_sha256": "1d7064ccbf31b2d05caabdfbfdb4e9411635073871cb11f7770967b4d39b205a",
       "schema_version": 1,
-      "status": "rejected"
+      "status": "passed"
     }
   },
   "new_integrated_ps": 155.0,
   "paired_expansion_difference": 0.0010030725688704833,
   "paired_expansion_half_width_95": 0.0019627107811348225,
-  "passed": false,
+  "passed": true,
   "state_hashes": {
     "central-structure-nve": "916f90413cdf4eb9dda36e43857ea7ae5401c057d6a20bb905df28e093ffcb5e",
     "density-minus": "e513ce515b82aaa003b7fba8bc0b70335e9a6ef6a4335213d2ba5a39e2492aee",

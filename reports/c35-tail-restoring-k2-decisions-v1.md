@@ -48,3 +48,9 @@ independent test of compressibility. All other gates are unchanged.
 Tier 0 passed. Tier A passed every gate except `tier_a_status`, which is driven
 by a pressure screen that the matched parent control also fails. See
 [checkpoint](c35-tail-restoring-k2-v1-checkpoint.md). Paused before confirmation.
+
+## Evaluator fix and re-score (appended)
+
+The `tier_a_status` failure was an evaluator bug (unmatched c34 baseline seed),
+fixed in `6133d1c`. Re-scored from the stored states without new MD, the nominee
+passes every Tier 0 and Tier A gate. Paused before confirmation.
