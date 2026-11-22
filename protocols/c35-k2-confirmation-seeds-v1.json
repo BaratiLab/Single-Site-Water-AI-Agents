@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "kind": "c35-k2-confirmation-seed-manifest",
+  "name": "c35-k2-confirmation-seeds-v1",
+  "status": "frozen",
+  "seed_base": 35500000,
+  "policy": {
+    "fresh_relative_to_track1_confirmation": true,
+    "fresh_relative_to_tier_a": true,
+    "same_state_replica_layout_as_track1": true,
+    "primary_analysis": "unpaired-conservative"
+  },
+  "assignments": [
+    {
+      "group_index": 0,
+      "temperature_K": 288.15,
+      "density_g_cm3": 0.98,
+      "seeds": [
+        35500000,
+        35500001,
+        35500002
+      ]
+    },
+    {
+      "group_index": 1,
+      "temperature_K": 288.15,
+      "density_g_cm3": 0.99705,
+      "seeds": [
+        35500010,
+        35500011,
+        35500012
+      ]
+    },
+    {
+      "group_index": 2,
+      "temperature_K": 288.15,
+      "density_g_cm3": 1.015,
+      "seeds": [
+        35500020,
+        35500021,
+        35500022
+      ]
+    },
+    {
+      "group_index": 3,
+      "temperature_K": 298.15,
+      "density_g_cm3": 0.98,
+      "seeds": [
+        35500030,
+        35500031,
+        35500032
+      ]
+    },
+    {
+      "group_index": 4,
+      "temperature_K": 298.15,
+      "density_g_cm3": 0.99705,
+      "seeds": [
+        35500040,
+        35500041,
+        35500042
+      ]
+    },
+    {
+      "group_index": 5,
+      "temperature_K": 298.15,
+      "density_g_cm3": 1.015,
+      "seeds": [
+        35500050,
+        35500051,
+        35500052
+      ]
+    },
+    {
+      "group_index": 6,
+      "temperature_K": 308.15,
+      "density_g_cm3": 0.98,
+      "seeds": [
+        35500060,
+        35500061,
+        35500062
+      ]
+    },
+    {
+      "group_index": 7,
+      "temperature_K": 308.15,
+      "density_g_cm3": 0.99705,
+      "seeds": [
+        35500070,
+        35500071,
+        35500072
+      ]
+    },
+    {
+      "group_index": 8,
+      "temperature_K": 308.15,
+      "density_g_cm3": 1.015,
+      "seeds": [
+        35500080,
+        35500081,
+        35500082
+      ]
+    }
+  ]
+}

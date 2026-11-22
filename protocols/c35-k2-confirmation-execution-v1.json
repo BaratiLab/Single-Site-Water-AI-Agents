@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "c35-k2-confirmation-execution-protocol",
+  "name": "c35-k2-confirmation-execution-v1",
+  "status": "active",
+  "scientific_protocol": {
+    "path": "protocols/c35-k2-confirmation-v1.json",
+    "canonical_sha256": "7de070b668e0a02f32be71cb877a7bbf0c314f5ce57ac510bd767c9e4902c2e7"
+  },
+  "campaign_namespace": "k2-confirmation",
+  "maximum_concurrent_jobs": 16,
+  "mass_g_mol": 18.01528,
+  "timestep_fs": 1.0,
+  "thermostat_damping_fs": 100.0,
+  "barostat_damping_fs": 1000.0,
+  "thermo_interval_steps": 100,
+  "structure_interval_steps": 1000,
+  "checkpoint_interval_steps": 25000,
+  "maximum_wall_seconds": 7200,
+  "estimated_artifact_bytes_per_job": 67108864,
+  "coordinate_source_sha256": "b81053ebf22244febe05d9a57cc8b358eff4cc362d8a1668d3bc99e274d51cc5",
+  "limits": {
+    "temperature_minimum_K": 100.0,
+    "temperature_maximum_K": 700.0,
+    "maximum_dangerous_neighbor_builds": 0
+  },
+  "concurrency_note": "16 workers on distinct physical cores if the scaling smoke passes (median speed >= 70% of 0.73 ps/s); otherwise 8"
+}

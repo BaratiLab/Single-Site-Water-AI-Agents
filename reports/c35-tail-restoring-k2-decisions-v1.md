@@ -54,3 +54,24 @@ by a pressure screen that the matched parent control also fails. See
 The `tier_a_status` failure was an evaluator bug (unmatched c34 baseline seed),
 fixed in `6133d1c`. Re-scored from the stored states without new MD, the nominee
 passes every Tier 0 and Tier A gate. Paused before confirmation.
+
+## Confirmation decision (appended 2026-11-22, before any confirmation MD)
+
+The project owner approved the nine-state confirmation of nominee `886c4b43`
+with up to 16 concurrent workers. The run is frozen in
+[c35-k2-confirmation-v1](../protocols/c35-k2-confirmation-v1.json), with its
+[execution](../protocols/c35-k2-confirmation-execution-v1.json),
+[seed](../protocols/c35-k2-confirmation-seeds-v1.json) and
+[authorization](../protocols/c35-k2-confirmation-active-v1.json) records.
+
+- Design: 9 NVT states × 3 fresh-seed replicas (base 35500000), 100 ps equilibration
+  plus 2000 ps production, 56,700 ps total, with no adaptive extension.
+- Comparison arm: the parent's Track 1 terminal values, hash-verified and not rerun.
+  The difference SE is computed in quadrature.
+- Ambient density is EOS-derived (where the fit gives 1 bar at 298.15 K) for both arms,
+  because NVT runs cannot measure it directly. Cohesion and RDF come from `run 0` on the
+  central-state restarts of both arms, using the same code.
+- Concurrency: 16 workers if a 16-job, 20 ps scaling smoke keeps the median speed at
+  or above 70% of 0.73 ps/s. Otherwise 8.
+- Outcome classes: confirmed, improved-not-confirmed, unresolved or regression. The
+  run pauses after the report in every case.

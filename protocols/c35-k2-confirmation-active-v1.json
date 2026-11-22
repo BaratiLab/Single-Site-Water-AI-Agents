@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "c35-k2-confirmation-authorization",
+  "scope": "nine-state three-replica 2000 ps fresh-seed EOS confirmation of K2 nominee 886c4b43",
+  "authorized_at": "2026-11-22",
+  "user_approval": "yes, go aheaad, but /compact first and keep plan (concurrency: can we try 16?)",
+  "authorization": {
+    "explicit_user_permission": true,
+    "automatic_initial_launch": true,
+    "automatic_extensions": false,
+    "maximum_production_ps": 2000.0,
+    "additional_replica_batches": false,
+    "maximum_concurrent_jobs": 16,
+    "scaling_smoke_ps_per_job": 20.0,
+    "scaling_smoke_jobs": 16
+  },
+  "protocols": {
+    "scientific_canonical_sha256": "7de070b668e0a02f32be71cb877a7bbf0c314f5ce57ac510bd767c9e4902c2e7",
+    "execution_canonical_sha256": "4bfbdef2a35a87117d718f4c51bbd70b47d76c42bb6b7839d7cf68cc373304ba",
+    "seed_manifest_canonical_sha256": "554d3c7b50270a34a800160b59fc521127077ac39f29c4daff7d81a72f04e5da"
+  },
+  "constraints": {
+    "registry_namespace": "k2-confirmation",
+    "smoke_namespace": "k2-confirmation-smoke",
+    "eos_only": true,
+    "signed_candidate_evaluations_immutable": true,
+    "coefficient_campaign_accounting_forbidden": true,
+    "symbolic_unlock_accounting_forbidden": true,
+    "pause_after_report": true
+  }
+}
