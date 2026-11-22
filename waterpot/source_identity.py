@@ -139,6 +139,29 @@ TRACK1_CONFIRMATION_IMPLEMENTATION_FILES = (
     "potentials/WT_ML-BOP.tersoff",
 )
 
+K2_CONFIRMATION_IMPLEMENTATION_FILES = (
+    "waterpot/source_identity.py",
+    "waterpot/k2_confirmation.py",
+    "waterpot/track1_confirmation.py",
+    "waterpot/tier_b_execution.py",
+    "waterpot/tier_b_analysis.py",
+    "waterpot/tier_b.py",
+    "waterpot/eos.py",
+    "waterpot/runtime.py",
+    "waterpot/commands.py",
+    "waterpot/profile.py",
+    "waterpot/snapshots.py",
+    "waterpot/stats.py",
+    "waterpot/store.py",
+    "waterpot/optimization.py",
+    "scripts/run_c35_k2_confirmation.py",
+    "protocols/c35-k2-confirmation-v1.json",
+    "protocols/c35-k2-confirmation-execution-v1.json",
+    "protocols/c35-k2-confirmation-seeds-v1.json",
+    "protocols/c35-k2-confirmation-active-v1.json",
+    "protocols/c35-tier-b-analysis-v1.json",
+)
+
 
 def tier_b_implementation_manifest(root: Path = ROOT) -> dict:
     root = Path(root)
@@ -237,6 +260,21 @@ def track1_confirmation_implementation_manifest(root: Path = ROOT) -> dict:
             raise RuntimeError(f"Track 1 confirmation source is missing: {relative}")
         files[relative] = sha256_file(path)
     manifest = {"schema_version": 1, "kind": "c35-track1-confirmation-implementation",
+                "files": files}
+    manifest["sha256"] = content_hash(manifest)
+    return manifest
+
+
+def k2_confirmation_implementation_manifest(root: Path = ROOT) -> dict:
+    """Content identity for the isolated K2 nominee nine-state confirmation."""
+    root = Path(root)
+    files = {}
+    for relative in K2_CONFIRMATION_IMPLEMENTATION_FILES:
+        path = root / relative
+        if not path.is_file():
+            raise RuntimeError(f"K2 confirmation source is missing: {relative}")
+        files[relative] = sha256_file(path)
+    manifest = {"schema_version": 1, "kind": "c35-k2-confirmation-implementation",
                 "files": files}
     manifest["sha256"] = content_hash(manifest)
     return manifest

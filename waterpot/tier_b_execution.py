@@ -20,6 +20,7 @@ from .source_identity import (mlbop_active_implementation_manifest,
                               mlbop_automatic_adaptive_implementation_manifest,
                               mlbop_extension_implementation_manifest,
                               mlbop_extension_round2_implementation_manifest,
+                              k2_confirmation_implementation_manifest,
                               track1_confirmation_implementation_manifest,
                               tier_b_implementation_manifest)
 from .store import Store, sha256_file
@@ -36,12 +37,15 @@ SUPPORTED_EXECUTION_PROTOCOLS = {
     "c35-mlbop-execution-v5",
     "c35-mlbop-execution-v6",
     "c35-track1-confirmation-execution-v1",
+    "c35-k2-confirmation-execution-v1",
 }
 MLBOP_ACTIVE_EXECUTION_PROTOCOL = "c35-mlbop-execution-v3"
 MLBOP_EXTENSION_EXECUTION_PROTOCOL = "c35-mlbop-execution-v4"
 MLBOP_EXTENSION_ROUND2_EXECUTION_PROTOCOL = "c35-mlbop-execution-v5"
 MLBOP_AUTOMATIC_ADAPTIVE_EXECUTION_PROTOCOL = "c35-mlbop-execution-v6"
 TRACK1_CONFIRMATION_EXECUTION_PROTOCOL = "c35-track1-confirmation-execution-v1"
+K2_CONFIRMATION_EXECUTION_PROTOCOL = "c35-k2-confirmation-execution-v1"
+K2_CONFIRMATION_NAMESPACES = {"k2-confirmation", "k2-confirmation-smoke"}
 
 
 def implementation_for_job(job: Mapping[str, object], root: Path) -> dict:
@@ -75,6 +79,15 @@ def implementation_for_job(job: Mapping[str, object], root: Path) -> dict:
                 or float(job.get("production_ps", 0)) > 2000.0):
             raise ValueError("Track 1 job escaped its authorized boundary")
         return track1_confirmation_implementation_manifest(ROOT)
+    if protocol == K2_CONFIRMATION_EXECUTION_PROTOCOL:
+        smoke = job.get("campaign_namespace") == "k2-confirmation-smoke"
+        if (job.get("campaign_namespace") not in K2_CONFIRMATION_NAMESPACES
+                or job.get("purpose") != "eos"
+                or job.get("counts_toward_coefficient_tier_b") is not False
+                or job.get("counts_toward_symbolic_unlock") is not False
+                or float(job.get("production_ps", 0)) > (15.0 if smoke else 2000.0)):
+            raise ValueError("K2 confirmation job escaped its authorized boundary")
+        return k2_confirmation_implementation_manifest(ROOT)
     implementation_root = ROOT if protocol == "c35-tier-b-execution-v2" else Path(root)
     return tier_b_implementation_manifest(implementation_root)
 
@@ -623,6 +636,10 @@ def run_tier_b_job(store: Store, run_id: str, root: Path, *, core: int,
     if (job.get("protocol") == TRACK1_CONFIRMATION_EXECUTION_PROTOCOL
             and store.namespace != "track1-confirmation"):
         raise ValueError("Track 1 execution requires the isolated confirmation namespace")
+    if (job.get("protocol") == K2_CONFIRMATION_EXECUTION_PROTOCOL
+            and (store.namespace not in K2_CONFIRMATION_NAMESPACES
+                 or job.get("campaign_namespace") != store.namespace)):
+        raise ValueError("K2 confirmation execution requires its isolated namespace")
     implementation = implementation_for_job(job, root)
     if (job.get("implementation_sha256") != implementation["sha256"]
             or job.get("implementation_files") != implementation["files"]):

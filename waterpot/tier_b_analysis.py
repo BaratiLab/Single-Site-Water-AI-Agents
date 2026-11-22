@@ -23,6 +23,8 @@ from .tier_b_execution import (MLBOP_ACTIVE_EXECUTION_PROTOCOL,
                                MLBOP_EXTENSION_ROUND2_EXECUTION_PROTOCOL,
                                SUPPORTED_EXECUTION_PROTOCOLS,
                                TRACK1_CONFIRMATION_EXECUTION_PROTOCOL,
+                               K2_CONFIRMATION_EXECUTION_PROTOCOL,
+                               K2_CONFIRMATION_NAMESPACES,
                                implementation_for_job)
 
 
@@ -360,6 +362,10 @@ def analyze_tier_b_job(store: Store, run_id: str, root: Path, *,
     if (job.get("protocol") == TRACK1_CONFIRMATION_EXECUTION_PROTOCOL
             and store.namespace != "track1-confirmation"):
         raise ValueError("Track 1 analysis requires the isolated confirmation namespace")
+    if (job.get("protocol") == K2_CONFIRMATION_EXECUTION_PROTOCOL
+            and (store.namespace not in K2_CONFIRMATION_NAMESPACES
+                 or job.get("campaign_namespace") != store.namespace)):
+        raise ValueError("K2 confirmation analysis requires its isolated namespace")
     attempts = store.attempts_for_run(run_id)
     if not attempts or attempts[-1]["status"] != "complete":
         raise ValueError("Tier B execution has no complete terminal attempt")
