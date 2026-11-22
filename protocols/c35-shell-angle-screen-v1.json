@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "kind": "c35-shell-angle-screen-protocol",
+  "name": "c35-shell-angle-screen-v1",
+  "status": "active",
+  "purpose": "archive-only comparison of shell-occupancy and shell-angle corrections for thermal expansion",
+  "decision_record": "reports/c35-shell-angle-screen-decisions-v1.md",
+  "parent_id": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac",
+  "parent_evaluation_id": "786c9e00912738370b5cdc5a77334bb5b3f2ff91dbc364765624dc20a2d91f0f",
+  "archive": {
+    "source_campaign": "c35-track1-confirmation-v1",
+    "temperatures_K": [288.15, 298.15, 308.15],
+    "densities_g_cm3": [0.98, 0.99705, 1.015],
+    "replicas": 3,
+    "frames_per_run": 80,
+    "frame_spacing_ps": 25
+  },
+  "shell_descriptor": {
+    "decision": "fixed physics-based window chosen before any screen result",
+    "definition": "m_i = sum_j S(r_ij)",
+    "window": "S(r) = sigma((r-3.2)/0.1) * sigma((3.7-r)/0.1), sigma(t) = 6t^5-15t^4+10t^3 clipped to [0,1]",
+    "support_A": [3.2, 3.7],
+    "plateau_A": [3.3, 3.6],
+    "rationale": "brackets the parent first g(r) minimum near 3.35-3.40 A, where the mean fifth neighbor sits"
+  },
+  "arms": {
+    "shell_linear": {
+      "energy": "a * sum_i m_i",
+      "role": "pair-equivalent control"
+    },
+    "shell_saturating": {
+      "energy": "a * sum_i m_c * tanh(m_i / m_c)",
+      "m_c": 2.0,
+      "role": "many-body shell occupancy without angular coupling"
+    },
+    "shell_angle": {
+      "energy": "a * sum_i m_i * A_i",
+      "angular_invariant": "parent A_i, all neighbor pairs within the parent angular cutoff, parent angular weight",
+      "decision": "modulate the whole parent angular penalty; interloper-only angles deferred",
+      "stiffness_guard": "l0 + a*8 >= 0.5*l0",
+      "role": "tests whether coupling shell occupancy to angular order adds to shell occupancy alone"
+    }
+  },
+  "amplitude_magnitudes": [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0],
+  "amplitude_signs": [-1, 1],
+  "amplitude_units": "kJ/mol per unit of the arm basis",
+  "implementation_validation": {
+    "required_before_screen": true,
+    "method": "perturb parent l0 by +10 kJ/mol in the LAMMPS parameter file on one replica-0 frame per state; compare LAMMPS energy and virial-pressure differences with numpy 10*sum_i A_i and its isotropic scaling derivative",
+    "energy_tolerance_kJ_mol_box": 1e-6,
+    "pressure_tolerance_bar": 0.01
+  },
+  "estimators": {
+    "free_energy": "NVT exponential reweighting; quadratic in volume at each temperature; central-density temperature difference (reuses coordination_response.estimate)",
+    "virial": "reweighted parent virial pressure plus exact correction pressure from central-difference isotropic scaling (lambda = 1 +/- 1e-5); reuses coordination_virial_check.pressure_response",
+    "anchor": "locked parent properties from reports/c35-track1-terminal-comparison-v1.json"
+  },
+  "selection": {
+    "fit_replicas": [0, 1],
+    "holdout_replica": 2,
+    "minimum_state_weight_ess_fraction": 0.35,
+    "pressure_gate_bar": [-49.0, 51.0],
+    "compressibility_target_bar_inverse": 0.000045246326,
+    "compressibility_relative_tolerance": 0.10,
+    "eligibility": "in every fit replica: overlap passes; both estimators within pressure and compressibility gates; both estimators raise dP/dT; both estimators agree on the sign of the expansion change; arm guards pass",
+    "score": "minimum expansion improvement toward target over fit replicas and both estimators",
+    "worth_confirming_minimum_K_inverse": 0.00005,
+    "nominee": "highest score among eligible trials meeting the minimum; frozen and hashed before holdout evaluation",
+    "arm_comparison": "best eligible score per arm reported regardless of the minimum"
+  },
+  "holdout_confirmation": {
+    "requirements": "overlap passes; both estimators within pressure and compressibility gates; both estimators improve expansion by at least 36.71e-6 K^-1 (reach the lower edge of the accuracy band)",
+    "uncertainty": "1000 stratified moving-block bootstrap draws of four consecutive frames per block, seed 8843, for both estimators"
+  },
+  "handoff": {
+    "new_md_authorized": false,
+    "plugin_implementation_authorized": false,
+    "tier0_tier_a_authorized": false,
+    "terminal_status": "archive-screen-complete-paused"
+  }
+}
