@@ -169,8 +169,9 @@ def central_structure(features, step, replica, anchor, n0):
     return {"cohesion_kJ_mol": float(anchor["cohesion"] + cohesion_change), "rdf_rmse": float(anchor["rdf"] + rdf_change)}
 
 
-def design(features, protocol, anchor, n0):
+def design(features, protocol, anchor, n0, kappa_gate="per-replica"):
     replicas, gates = protocol["design"]["replicas"], protocol["gates"]
+    pressure_only = {**gates, "compressibility_relative_tolerance": np.inf}
     bounds = protocol["family"]["bounds"]
     increase = protocol["design"]["slope_increase_bar_K"]
     attempts = []
@@ -193,11 +194,14 @@ def design(features, protocol, anchor, n0):
         coefficients = {k: anchor["parent_coefficients"][k] + float(d) for k, d in zip(COEFFICIENTS, step)}
         passed = (bool(solution.success)
                   and all(row["free_energy"]["minimum_ess_fraction"] >= gates["minimum_state_weight_ess_fraction"]
-                          and in_gates(row["free_energy"], gates)
+                          and in_gates(row["free_energy"], gates if kappa_gate == "per-replica" else pressure_only)
                           and abs(row["cohesion_kJ_mol"] - gates["cohesion_target_kJ_mol"]) <= gates["cohesion_absolute_tolerance_kJ_mol"]
                           and row["rdf_rmse"] <= gates["rdf_rmse_maximum"] for row in rows)
                   and all(bounds[k][0] <= v <= bounds[k][1] for k, v in coefficients.items()))
-        attempts.append({"slope_increase_bar_K": round(increase, 10), "step": step.tolist(), "start": start.tolist(),
+        mean_kappa = float(np.mean([row["free_energy"]["kappa_bar_inverse"] for row in rows]))
+        if kappa_gate == "replica-mean":
+            passed = passed and abs(mean_kappa/gates["compressibility_target_bar_inverse"] - 1) <= gates["compressibility_relative_tolerance"]
+        attempts.append({"replica_mean_kappa_bar_inverse": mean_kappa, "slope_increase_bar_K": round(increase, 10), "step": step.tolist(), "start": start.tolist(),
                          "solver_success": bool(solution.success), "residual": list(map(float, solution.fun)),
                          "coefficients": coefficients, "replicas": rows, "passed": bool(passed)})
         if passed:
@@ -206,8 +210,12 @@ def design(features, protocol, anchor, n0):
     return attempts, None
 
 
-def run_design():
+DEVIATION = ROOT/f"protocols/{NAME}-deviation-1.json"
+
+
+def run_design(deviation=False):
     protocol = json.loads((ROOT/f"protocols/{NAME}.json").read_text())
+    amendment = json.loads(DEVIATION.read_text()) if deviation else None
     parent, model, profile, _ = _read_parent(ROOT, load_bounded_protocol())
     if protocol["parent_id"] != parent["id"]:
         raise ValueError("wrong parent")
@@ -219,7 +227,8 @@ def run_design():
     anchor.update(cohesion=track["cohesion_kJ_mol"]["786c9e00"]["mean"], rdf=track["rdf_rmse"]["786c9e00"]["mean"],
                   parent_coefficients={k: parent["coefficients"][k] for k in COEFFICIENTS})
     features, manifest = archive_features(protocol, model, profile)
-    attempts, nominee = design(features, protocol, anchor, _embedding(model)[1])
+    attempts, nominee = design(features, protocol, anchor, _embedding(model)[1],
+                               kappa_gate="replica-mean" if deviation else "per-replica")
     if nominee is not None:
         candidate = move_candidate(parent, nominee["step"])
         nominee = {**nominee, "candidate": candidate,
@@ -227,8 +236,10 @@ def run_design():
     record = {"protocol_sha256": content_hash(protocol), "archive_sha256": manifest, "parent_report_sha256": track_sha,
               "validation_sha256": validation["report_sha256"], "anchor": anchor, "attempts": attempts,
               "nominee": nominee, "status": "nominee-frozen" if nominee else "no-nominee"}
+    if amendment:
+        record["deviation_sha256"] = content_hash(amendment)
     record["design_sha256"] = content_hash(record)
-    save(ROOT/f"reports/{NAME}-design.json", record)
+    save(ROOT/(amendment["outputs"]["design_record"] if amendment else f"reports/{NAME}-design.json"), record)
     return record
 
 
@@ -236,8 +247,10 @@ def run_tier_a():
     """Tier 0 then the five-state Tier A of the frozen nominee against the matched zero control; then pause."""
     reports = ROOT/"reports"
     protocol = json.loads((ROOT/f"protocols/{NAME}.json").read_text())
-    record = verified(reports/f"{NAME}-design.json", "design_sha256")
-    if record["status"] != "nominee-frozen" or record["protocol_sha256"] != content_hash(protocol):
+    amendment = json.loads(DEVIATION.read_text())
+    record = verified(ROOT/amendment["outputs"]["design_record"], "design_sha256")
+    if (record["status"] != "nominee-frozen" or record["protocol_sha256"] != content_hash(protocol)
+            or record.get("deviation_sha256") != content_hash(amendment)):
         raise ValueError("no frozen nominee for this protocol")
     candidate = record["nominee"]["candidate"]
     _, _, parent_profile, baseline = _read_parent(ROOT, load_bounded_protocol())
@@ -320,4 +333,6 @@ def run_tier_a():
 
 if __name__ == "__main__":
     import sys
-    print(json.dumps(run_tier_a() if sys.argv[1:] == ["tier-a"] else run_design(), indent=2, default=float))
+    command = sys.argv[1:]
+    result = (run_tier_a() if command == ["tier-a"] else run_design(deviation=command == ["design-deviation-1"]))
+    print(json.dumps(result, indent=2, default=float))
