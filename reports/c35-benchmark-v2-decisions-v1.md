@@ -80,3 +80,12 @@ failures as well as our wins.
 - **Parent finite size.** The finite-size α_NPT check is flagged: −26 ± 12 ×10⁻⁶ K⁻¹ at 4096 sites (2.2 SE). The paper quotes the parent's α with its system size.
 - **Diffusion temperatures.** NVE replica means were 297–302 K. No correction was pre-registered, so D is reported uncorrected.
 - **Timing.** Not run, because the host was never idle. It still needs an exclusive window.
+
+## Addendum: K2 finite-size α (2026-11-23)
+
+- **Request:** the user asked for K2 at 4096 sites at 288.15 and 308.15 K, so K2's α_NPT can be compared across sizes like the parent's and mW's.
+- **Protocol:** [c35-benchmark-v2-addendum-k2-v1](../protocols/c35-benchmark-v2-addendum-k2-v1.json).
+  - 6 jobs, 3 replicas per temperature, at the frozen finite-size settings: NPT, 1 bar, 100 ps equilibration plus 600 ps production.
+  - Seeds 35800237–35800242.
+  - α_4096 uses the existing K2 4096-site state at 298 K. α_512 is the K2 quartic-fit value; the flag rule is unchanged.
+- **Code:** `waterpot/benchmark_v2_addendum.py` and `scripts/run_c35_benchmark_v2_addendum.py` only plan and summarize. Execution and analysis use the hashed benchmark-v2 code unchanged, so the main plan (`916d628a`) and its `--compare` remain reproducible. The two new files' hashes are recorded in the addendum plan.
