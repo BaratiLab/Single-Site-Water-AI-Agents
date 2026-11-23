@@ -71,3 +71,12 @@ failures as well as our wins.
     published-baselines `--compare`, would no longer find its runs, so those reports
     stay as committed.
 - **Wall limits by size:** 3 h at 512 sites and 8 h at 4096 sites.
+
+## Outcome (2026-11-23)
+
+- **Run:** 237/237 jobs complete with no failures, no extensions and no flagged replicas. Report: [c35-benchmark-v2](c35-benchmark-v2.md) (`report_sha256` 1fe5e478…).
+- **Chan 2019 values verified.** Table 5 of PMC6342926 was re-read on 2026-11-23. It gives TMD 251 / 279 / 276 K and D at 298 K of 6.4 / 4.7 / 3.0 ×10⁻⁵ cm²/s (mW / ML-mW / ML-BOP), matching the frozen values. The "4.8 at 300 K" text note could not be verified verbatim; it is unused.
+- **mW TMD decision.** The fit maximum lies on the 253.15 K edge (`tmd_below_range`). The automated check marked it reproduced. We report it as "TMD < 253 K, consistent with 250 K", not as a reproduction. ρ_max is reported as a lower bound.
+- **Parent finite size.** The finite-size α_NPT check is flagged: −26 ± 12 ×10⁻⁶ K⁻¹ at 4096 sites (2.2 SE). The paper quotes the parent's α with its system size.
+- **Diffusion temperatures.** NVE replica means were 297–302 K. No correction was pre-registered, so D is reported uncorrected.
+- **Timing.** Not run, because the host was never idle. It still needs an exclusive window.
