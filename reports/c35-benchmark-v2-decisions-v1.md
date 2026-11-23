@@ -89,3 +89,12 @@ failures as well as our wins.
   - Seeds 35800237–35800242.
   - α_4096 uses the existing K2 4096-site state at 298 K. α_512 is the K2 quartic-fit value; the flag rule is unchanged.
 - **Code:** `waterpot/benchmark_v2_addendum.py` and `scripts/run_c35_benchmark_v2_addendum.py` only plan and summarize. Execution and analysis use the hashed benchmark-v2 code unchanged, so the main plan (`916d628a`) and its `--compare` remain reproducible. The two new files' hashes are recorded in the addendum plan.
+
+### Addendum outcome (2026-11-23)
+
+- **Run:** 6/6 MD jobs complete, no failures, no flagged replicas.
+- **Analysis plumbing fix.** The addendum supervisor passed the main benchmark-v2 scientific protocol to the analyzer. The jobs record the addendum protocol, so analysis refused them after MD had finished. They were analyzed with `scripts/analyze_c35_benchmark_v2_addendum.py`, which calls the same `bv2.analyze_job` with the addendum protocol. No hashed or frozen source changed: addendum plan `8fa74178`, main plan still `916d628a`.
+- **Result:** [c35-benchmark-v2-addendum-k2](c35-benchmark-v2-addendum-k2.json) (`report_sha256` 4df701b4…).
+  - ρ(288.15) = 0.99943 ± 0.00024, ρ(308.15) = 0.99520 ± 0.00011, ρ(298.15) = 0.99765 ± 0.00010 g/cm³ at 4096 sites.
+  - α_4096 = 212 ± 13 vs α_512 = 205 ± 5 ×10⁻⁶ K⁻¹; Δ +6 ± 14. **Not flagged.**
+- **Interpretation:** K2's α is size-stable; unlike the parent's, its 512-site α is not inflated. At 4096 sites K2 (212 ± 13) exceeds the parent (185 ± 9) by 27 ± 16 (1.7 SE). Descriptive only.

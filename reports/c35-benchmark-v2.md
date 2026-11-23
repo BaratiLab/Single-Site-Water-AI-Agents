@@ -16,6 +16,7 @@
    - ML-mW and mW are too incompressible, short by 0.016 and 0.022.
 3. **Thermal expansion.** No model reaches experiment at 298 K (α ≈ 257). The parent is closest by the ρ(T) fit (218).
    - However, the parent's α_NPT falls by 26 ± 12 at 4096 sites (2.2 SE). This is the only flagged finite-size effect.
+   - K2's α_NPT is size-stable (205 → 212 ± 13 at 4096 sites, addendum), so at 4096 sites K2 has the highest α of our models.
 4. **Diffusion.** The parent and K2 diffuse about 2× faster than experiment (D∞ 4.5 and 5.0 vs 2.3), similar to ML-mW (4.7).
    - Only ML-BOP (3.0) is close to experiment.
 5. **Reproduction.** All seven pre-registered checks pass. The mW TMD check passes only as a bound (see below).
@@ -90,12 +91,15 @@ Every model's error grows above 300 K. This is the same α deficit seen at 298 K
 | mW | −0.00001 | no |
 | ML-BOP | −0.00016 | no |
 
-**α_NPT from 288–308 K at both sizes (parent and mW only):**
+**α_NPT from 288–308 K at both sizes:**
 - **mW:** 203 at 512 sites and 207 at 4096 sites (Δ +4 ± 5). Not flagged.
 - **Parent:** 211 ± 7 at 512 sites and 185 ± 9 at 4096 sites (Δ −26 ± 12, 2.2 SE). **Flagged**, but only just past the threshold.
   - The main contribution is ρ(288 K), which is 0.00076 lower at 4096 sites.
   - So the parent's 512-site α is size-inflated by about 12%.
   - The larger-system value (185) agrees with the earlier EOS estimate (182 ± 27).
+- **K2 (addendum, [c35-benchmark-v2-addendum-k2](c35-benchmark-v2-addendum-k2.json)):** 205 ± 5 at 512 sites and 212 ± 13 at 4096 sites (Δ +6 ± 14). Not flagged.
+  - Δρ vs the 512-site fit is −0.0002 (288 K) and −0.0003 (308 K), so the K2 curve shifts almost rigidly.
+  - At 4096 sites K2's α exceeds the parent's by 27 ± 16 (1.7 SE, not significant).
 - **Implication:** any α comparison involving the parent should quote the 4096-site value or state the size. The 512-site ρ(T) ranking of α overstates the parent's lead.
 
 ## Caveats

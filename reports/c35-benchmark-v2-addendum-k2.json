@@ -1,0 +1,70 @@
+{
+  "alpha_npt": {
+    "alpha_4096": 0.0002117795068922122,
+    "alpha_4096_se": 1.3302658261529873e-05,
+    "alpha_512": 0.0002053982535595883,
+    "alpha_512_se": 5.248914769169451e-06,
+    "difference": 6.381253332623886e-06,
+    "difference_se": 1.4300763024295388e-05,
+    "flagged": false
+  },
+  "campaign_id": "c35-benchmark-v2-addendum-k2",
+  "density_differences": {
+    "288.15": -0.00020763343044372107,
+    "308.15": -0.0003335749021354806
+  },
+  "kind": "c35-benchmark-v2-addendum-comparison",
+  "plan_sha256": "8fa74178ffff4b1df83755753b7950e0131bb70f2c8b76ec39c10a9e86d25e2f",
+  "protocol_sha256": "578141207bd1c3c3df0c31d12231e5eb278603a2689d8a4fb9ba625b847bc497",
+  "report_sha256": "4df701b44d0a0c4c33ab6349fd21761ee5284b44142ffa3e42200af5a43dbaff",
+  "rho_298_4096": {
+    "mean": 0.9976485767898889,
+    "standard_error": 0.00010498749569039693
+  },
+  "states_4096": {
+    "288.15": {
+      "kept": 3,
+      "mean": 0.9994259135681082,
+      "replicas": [
+        {
+          "density": 0.9998307792592352,
+          "flagged": false,
+          "replica": 0
+        },
+        {
+          "density": 0.9994566551792969,
+          "flagged": false,
+          "replica": 1
+        },
+        {
+          "density": 0.9989903062657922,
+          "flagged": false,
+          "replica": 2
+        }
+      ],
+      "standard_error": 0.00024311005612728502
+    },
+    "308.15": {
+      "kept": 3,
+      "mean": 0.9952002830952226,
+      "replicas": [
+        {
+          "density": 0.9951744080577148,
+          "flagged": false,
+          "replica": 0
+        },
+        {
+          "density": 0.9950300656656575,
+          "flagged": false,
+          "replica": 1
+        },
+        {
+          "density": 0.9953963755622953,
+          "flagged": false,
+          "replica": 2
+        }
+      ],
+      "standard_error": 0.00010653305162908168
+    }
+  }
+}
