@@ -1,0 +1,223 @@
+{
+  "kind": "c35-benchmark-v2-smoke",
+  "plan_sha256": "1b6e931dbad0355c38add2be679050a93d3e411bfdf5ddfd55fc62310327bf47",
+  "report_sha256": "3aee6e479cc958cb58dfe5c36037e50928468c5ace5f047a20aa9c1ba86dc082",
+  "results": [
+    {
+      "block": "finite_size",
+      "model_label": "786c9e00",
+      "sites": 4096,
+      "speed": 0.08198795875644926,
+      "temperature_K": 298.15,
+      "value": 0.99741049899959
+    },
+    {
+      "block": "finite_size",
+      "model_label": "886c4b43",
+      "sites": 4096,
+      "speed": 0.07553875258114029,
+      "temperature_K": 298.15,
+      "value": 1.0000517802021207
+    },
+    {
+      "block": "finite_size",
+      "model_label": "mlbop",
+      "sites": 4096,
+      "speed": 0.08633612163032815,
+      "temperature_K": 298.15,
+      "value": 0.9951489319701102
+    },
+    {
+      "block": "finite_size",
+      "model_label": "mW",
+      "sites": 4096,
+      "speed": 0.11469609363169726,
+      "temperature_K": 298.15,
+      "value": 0.9976641723944553
+    },
+    {
+      "block": "finite_size",
+      "model_label": "ML-mW",
+      "sites": 4096,
+      "speed": 0.184005822017811,
+      "temperature_K": 298.15,
+      "value": 0.9968638770782786
+    },
+    {
+      "block": "diffusion",
+      "model_label": "786c9e00",
+      "sites": 4096,
+      "speed": 0.08698512017746773,
+      "temperature_K": 298.15,
+      "value": 4.2458278974956335e-05
+    },
+    {
+      "block": "diffusion",
+      "model_label": "886c4b43",
+      "sites": 4096,
+      "speed": 0.08670827105818857,
+      "temperature_K": 298.15,
+      "value": 4.3584996893807034e-05
+    },
+    {
+      "block": "diffusion",
+      "model_label": "mlbop",
+      "sites": 4096,
+      "speed": 0.09089922999534969,
+      "temperature_K": 298.15,
+      "value": 2.669277751892837e-05
+    },
+    {
+      "block": "diffusion",
+      "model_label": "mW",
+      "sites": 4096,
+      "speed": 0.11672293723840348,
+      "temperature_K": 298.15,
+      "value": 6.262007241312368e-05
+    },
+    {
+      "block": "diffusion",
+      "model_label": "ML-mW",
+      "sites": 4096,
+      "speed": 0.18731479132935566,
+      "temperature_K": 298.15,
+      "value": 4.2286889147738314e-05
+    },
+    {
+      "block": "rho_t",
+      "model_label": "786c9e00",
+      "sites": 512,
+      "speed": 0.6700232374109083,
+      "temperature_K": 298.15,
+      "value": 1.0020881298312876
+    },
+    {
+      "block": "rho_t",
+      "model_label": "886c4b43",
+      "sites": 512,
+      "speed": 0.6660009543127675,
+      "temperature_K": 298.15,
+      "value": 1.0091987113208263
+    },
+    {
+      "block": "rho_t",
+      "model_label": "mlbop",
+      "sites": 512,
+      "speed": 0.7259267534824249,
+      "temperature_K": 298.15,
+      "value": 0.9857574801858402
+    },
+    {
+      "block": "rho_t",
+      "model_label": "mW",
+      "sites": 512,
+      "speed": 0.9085179233551568,
+      "temperature_K": 298.15,
+      "value": 0.9970254147748528
+    },
+    {
+      "block": "rho_t",
+      "model_label": "ML-mW",
+      "sites": 512,
+      "speed": 1.4820632187404523,
+      "temperature_K": 298.15,
+      "value": 0.9988619293602621
+    },
+    {
+      "block": "high_pressure",
+      "model_label": "786c9e00",
+      "sites": 512,
+      "speed": 0.6435112030474116,
+      "temperature_K": 298.15,
+      "value": 1.040646016507316
+    },
+    {
+      "block": "high_pressure",
+      "model_label": "886c4b43",
+      "sites": 512,
+      "speed": 0.6563533643738154,
+      "temperature_K": 298.15,
+      "value": 1.0363834923993882
+    },
+    {
+      "block": "high_pressure",
+      "model_label": "mlbop",
+      "sites": 512,
+      "speed": 0.6272300576672178,
+      "temperature_K": 298.15,
+      "value": 1.045528109881792
+    },
+    {
+      "block": "high_pressure",
+      "model_label": "mW",
+      "sites": 512,
+      "speed": 0.8933935379326632,
+      "temperature_K": 298.15,
+      "value": 1.0164237204853757
+    },
+    {
+      "block": "high_pressure",
+      "model_label": "ML-mW",
+      "sites": 512,
+      "speed": 1.4085543619231133,
+      "temperature_K": 298.15,
+      "value": 1.0239557598383526
+    },
+    {
+      "block": "diffusion",
+      "model_label": "786c9e00",
+      "sites": 512,
+      "speed": 0.7161317997609552,
+      "temperature_K": 298.15,
+      "value": 3.857900601824889e-05
+    },
+    {
+      "block": "diffusion",
+      "model_label": "886c4b43",
+      "sites": 512,
+      "speed": 0.7156917162226522,
+      "temperature_K": 298.15,
+      "value": 4.487660201902544e-05
+    },
+    {
+      "block": "diffusion",
+      "model_label": "mlbop",
+      "sites": 512,
+      "speed": 0.7369760215639184,
+      "temperature_K": 298.15,
+      "value": 2.8267467715006796e-05
+    },
+    {
+      "block": "diffusion",
+      "model_label": "mW",
+      "sites": 512,
+      "speed": 0.9043732051583276,
+      "temperature_K": 298.15,
+      "value": 6.901959211803535e-05
+    },
+    {
+      "block": "diffusion",
+      "model_label": "ML-mW",
+      "sites": 512,
+      "speed": 1.378332964169821,
+      "temperature_K": 298.15,
+      "value": 5.072389982527666e-05
+    }
+  ],
+  "verdict": {
+    "completed": 25,
+    "median_speed_ps_per_s": {
+      "786c9e00/N4096": 0.0844865394669585,
+      "786c9e00/N512": 0.6700232374109083,
+      "886c4b43/N4096": 0.08112351181966443,
+      "886c4b43/N512": 0.6660009543127675,
+      "ML-mW/N4096": 0.18566030667358333,
+      "ML-mW/N512": 1.4085543619231133,
+      "mW/N4096": 0.11570951543505037,
+      "mW/N512": 0.9043732051583276,
+      "mlbop/N4096": 0.08861767581283891,
+      "mlbop/N512": 0.7259267534824249
+    },
+    "passed": true
+  }
+}
