@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "kind": "lineage-production-authorization",
+  "protocol_sha256": "5895261d42feb4240324793f9d63726cb4825687c36e418ab93739889f7dc099",
+  "smoke_report_sha256": "7368b8e799b05dfa3740354071353efe5b51ec8b495b86d851bfc59fb861579d",
+  "recorded_at_utc": "2026-11-25T20:33:09.528661+00:00",
+  "authorization": "User explicitly authorized c35-lineage-benchmark-v1 production at 10 workers, with dispatch stopping below 5 GiB free.",
+  "maximum_workers": 10,
+  "minimum_free_bytes": 5368709120
+}

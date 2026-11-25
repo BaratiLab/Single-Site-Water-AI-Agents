@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the frozen lineage matrix and run its isolated, pre-launch smoke tests."""
+"""Validate the frozen lineage matrix and run its isolated smoke or authorized production jobs."""
 from __future__ import annotations
 
 import argparse
@@ -113,39 +113,50 @@ def matrix_budget(spec, manifest):
     return observed
 
 
-def smoke_plan(spec, manifest, profiles, stage):
+def stage_plan(spec, manifest, profiles, stage, *, production=False, diffusion_density=None):
     source = ambient if stage == "ambient" else extended
     # The original executors validate their internal namespaces. Each lineage
     # registry is physically isolated under STORE_ROOT.
-    namespace = source.SMOKE_NAMESPACE
-    campaign = f"{CAMPAIGN}-{stage}-smoke"
+    namespace = source.NAMESPACE if production else source.SMOKE_NAMESPACE
+    mode = "production" if production else "smoke"
+    campaign = f"{CAMPAIGN}-{stage}-{mode}"
     execution = spec["execution"][stage]
-    density = {label: spec["smoke"]["smoke_diffusion_density_g_cm3"] for label in profiles}
-    scientific = scientific_protocol(spec, stage, density)
+    if not production:
+        diffusion_density = {label: spec["smoke"]["smoke_diffusion_density_g_cm3"] for label in profiles}
+    if stage == "extended" and diffusion_density is None:
+        raise ValueError("The extended stage needs resolved ambient densities")
+    scientific = scientific_protocol(spec, stage, diffusion_density)
     implementation = (published_baselines_implementation_manifest(ROOT) if stage == "ambient"
                       else benchmark_v2_implementation_manifest(ROOT))
     rows = []
-    for entry in manifest["smoke"]:
+    for entry in manifest[mode]:
         block, label = entry["block"], entry["model_label"]
         if (block in {"eos", "density"}) != (stage == "ambient"):
             continue
-        seed, = entry["seeds"]
-        if stage == "ambient":
-            group = (f"eos-T{entry['temperature_K']:.2f}-rho{entry['density_g_cm3']:.5f}"
-                     if block == "eos" else f"density-T{entry['temperature_K']:.2f}")
-            logical = ambient._logical(scientific, {"label": label, "candidate_id": label},
-                                       block, group, entry, 0, seed)
-        else:
-            logical = extended._logical(scientific, label, label, entry, 0, seed)
-        logical["id"] = content_hash({"lineage_smoke_group": entry, "protocol": content_hash(spec)})
-        prod = spec["smoke"]["production_ps"]
-        logical.update(equilibration_ps=spec["smoke"]["equilibration_ps"],
-                       production_ps=prod, maximum_production_ps=prod)
-        rows.append(source._runtime(logical, profiles[label], scientific, execution, implementation,
-                                    campaign_id=campaign, namespace=namespace))
-    # Keep the expensive 4096-site jobs from forming a tail after all 512-site jobs.
-    rows.sort(key=lambda job: -job["sites"])
-    plan = {"schema_version": 1, "kind": f"{CAMPAIGN}-{stage}-smoke-plan",
+        for replica, seed in enumerate(entry["seeds"]):
+            if stage == "ambient":
+                group = (f"eos-T{entry['temperature_K']:.2f}-rho{entry['density_g_cm3']:.5f}"
+                         if block == "eos" else f"density-T{entry['temperature_K']:.2f}")
+                logical = ambient._logical(scientific, {"label": label, "candidate_id": label},
+                                           block, group, entry, replica, seed)
+            else:
+                logical = extended._logical(scientific, label, label, entry, replica, seed)
+            key = {"lineage_smoke_group": entry, "protocol": content_hash(spec)}
+            if production:
+                key = {"lineage_production_group": entry, "seed": seed,
+                       "protocol": content_hash(spec), "scientific": content_hash(scientific)}
+            else:
+                prod = spec["smoke"]["production_ps"]
+                logical.update(equilibration_ps=spec["smoke"]["equilibration_ps"],
+                               production_ps=prod, maximum_production_ps=prod)
+            logical["id"] = content_hash(key)
+            rows.append(source._runtime(logical, profiles[label], scientific, execution, implementation,
+                                        campaign_id=campaign, namespace=namespace))
+    if production:
+        rows.sort(key=lambda job: -(job["equilibration_ps"] + job["production_ps"]) * job["sites"])
+    else:
+        rows.sort(key=lambda job: -job["sites"])
+    plan = {"schema_version": 1, "kind": f"{CAMPAIGN}-{stage}-{mode}-plan",
             "campaign_id": campaign, "campaign_namespace": namespace,
             "implementation": implementation, "jobs": rows,
             "lineage_protocol_sha256": content_hash(spec)}
@@ -172,7 +183,7 @@ def smoke_structure(store, job):
 
 
 def smoke(spec, manifest, profiles):
-    plans = {stage: smoke_plan(spec, manifest, profiles, stage) for stage in ("ambient", "extended")}
+    plans = {stage: stage_plan(spec, manifest, profiles, stage) for stage in ("ambient", "extended")}
     jobs = [job for plan, _ in plans.values() for job in plan["jobs"]]
     if (len({job["id"] for job in jobs}) != spec["budget"]["smoke_jobs"]
             or sum(job["equilibration_ps"] + job["production_ps"] for job in jobs)
