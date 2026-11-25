@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "models": [
+    {
+      "label": "mW-polynomial control",
+      "round": 5,
+      "single_site": true,
+      "status": "located",
+      "parameter_files": [
+        {
+          "path": "outputs/cg_water/round5_mw_poly/candidate.json",
+          "sha256": "4d66b8eb70b24cceef677962782c1ff9d41cb1e72cb761017ae69cf032ff0116",
+          "archive": "Campaign-source-and-audit.zip"
+        },
+        {
+          "path": "outputs/cg_water/round6_fit/seed1_baseline.json",
+          "sha256": "4d66b8eb70b24cceef677962782c1ff9d41cb1e72cb761017ae69cf032ff0116",
+          "archive": "Campaign-source-and-audit.zip"
+        }
+      ],
+      "form": "Cubic radial spline and tetrahedral angle with squared polynomial weight. No embedding or undercoordination.",
+      "implementation": "cg/joint via archived native.py export. Earlier polynomial plugin cg/polyadapt.",
+      "historical_langevin": "Yes, round-six NVT baseline gamma = 5 ps^-1.",
+      "historical_result": {
+        "property": "NVT pressure",
+        "estimate": -254.20634551135896,
+        "unit": "bar",
+        "condition": "64 sites, 298.15 K, 0.99705 g/cm3, 10 + 40 ps",
+        "source": "Campaign-source-and-audit.zip!outputs/cg_water/round6_fit/baseline_seed1/RUN.json:8\u201313",
+        "standard_error": null,
+        "uncertainty_status": "unavailable"
+      }
+    },
+    {
+      "label": "c21 (selected round-five model)",
+      "round": 5,
+      "single_site": true,
+      "status": "located",
+      "parameter_files": [
+        {
+          "path": "outputs/cg_water/round5_fit/selected_candidate.json",
+          "sha256": "ee2b690057c727e25226d09ef03a7dbc1c2841fb2e7f6eb61d190865cb8f5a97",
+          "archive": "Campaign-data-19.zip"
+        },
+        {
+          "path": "outputs/cg_water/round5_validation/frozen_candidate.json",
+          "sha256": "ee2b690057c727e25226d09ef03a7dbc1c2841fb2e7f6eb61d190865cb8f5a97",
+          "archive": "Campaign-data-20.zip"
+        },
+        {
+          "path": "outputs/cg_water/round6_fit/seed0_baseline.json",
+          "sha256": "ee2b690057c727e25226d09ef03a7dbc1c2841fb2e7f6eb61d190865cb8f5a97",
+          "archive": "Campaign-source-and-audit.zip"
+        }
+      ],
+      "form": "Cubic radial spline, coordination-modulated angular term, quadratic/linear embedding and quartic undercoordination.",
+      "implementation": "Historical round5_engine/cg_moment.dylib. Same JSON was run through round-six cg/joint exporter.",
+      "historical_langevin": "Yes, round-six NVT baseline gamma = 5 ps^-1. Original round-five thermostat details unavailable.",
+      "historical_result": {
+        "property": "NPT density",
+        "estimate": 0.9999015841685559,
+        "unit": "g/cm3",
+        "condition": "512 sites, 298.15 K, 1 bar, 30 + 150 ps",
+        "source": "Campaign-data-20.zip!outputs/cg_water/round5_validation/ambient/REPORT.json:2\u201312,55\u201374",
+        "standard_error": 0.0006087437378860012,
+        "uncertainty_status": "descriptive SE"
+      }
+    },
+    {
+      "label": "c34",
+      "round": 6,
+      "single_site": true,
+      "status": "located",
+      "parameter_files": [
+        {
+          "path": "manuscript/evidence/models/c34.json",
+          "sha256": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+          "archive": null
+        },
+        {
+          "path": "manuscript/evidence/models/c34.params",
+          "sha256": "0cb50d1276ed4212c3d8e04acf2a2e905c9ec49375db82a97461f48d7de24b0d",
+          "archive": null
+        }
+      ],
+      "form": "Cubic radial spline, squared polynomial angular weight, independent quadratic angular strength and coordination embedding/undercoordination.",
+      "implementation": "cg/joint; cg_moment.cpp; build/cg_joint_rebuilt.so; protocols/execution-c34-v1.json:5\u201334.",
+      "historical_langevin": "Yes for historical NVT. Nos\u00e9\u2013Hoover for NPT. NVE mechanics also recorded.",
+      "historical_result": {
+        "property": "O\u2013O RDF RMSE",
+        "estimate": 0.12370728578222939,
+        "unit": "dimensionless",
+        "condition": "512 sites, 295.15 K, 0.997772886443 g/cm3, 10 + 60 ps",
+        "source": "manuscript/evidence/historical/round6_validation/COMPARISON.json:148\u2013155,379\u2013389",
+        "standard_error": 0.0015869392415143405,
+        "uncertainty_status": "descriptive SE"
+      }
+    },
+    {
+      "label": "v5 electrostatics-free polynomial",
+      "round": "pre-single-bead campaign, outputs/v5",
+      "single_site": true,
+      "status": "unavailable",
+      "parameter_files": [],
+      "form": "SW-like inverse-fourth pair core and tetrahedral angular term modulated by separate compact squared Chebyshev envelopes.",
+      "implementation": "Native LAMMPS reported. Pair style and plugin unavailable.",
+      "historical_langevin": "unavailable",
+      "historical_result": {
+        "property": "NPT density",
+        "estimate": 0.99829,
+        "unit": "g/cm3",
+        "condition": "256-particle reported holdout, 285 K",
+        "source": "Pasted text(1).txt:433\u2013451",
+        "standard_error": null,
+        "uncertainty_status": "unavailable"
+      }
+    }
+  ],
+  "missing": [
+    "v5 electrostatics-free polynomial"
+  ],
+  "checked_release_parts": 20,
+  "verified_release_parts": [
+    "Campaign-data-19.zip",
+    "Campaign-data-20.zip"
+  ],
+  "benchmark_transport": "NVE without fitted Langevin friction",
+  "inventory_gate": "passed for the three user-authorized located models",
+  "historical_reproductions_run": 3,
+  "scope_override": "User authorized proceeding without v5, which remains unavailable.",
+  "historical_reproduction_report": "reports/lineage-reproduction-v1.json"
+}

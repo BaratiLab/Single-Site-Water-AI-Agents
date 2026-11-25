@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "kind": "c35-lineage-benchmark-protocol",
+  "name": "c35-lineage-benchmark-v1",
+  "status": "frozen-pending-user-go",
+  "maximum_workers": 10,
+  "source_protocols": {
+    "protocols/c35-published-baselines-v1.json": "33acca8a3405ba395cf7bb3aae983e52f09732edec1cb548873d511e1ba068b6",
+    "protocols/c35-published-baselines-execution-v1.json": "64cb90b54519a8fa62afb76ab5fe2dbc388085d4f097abf35ee2590a1bfe3645",
+    "protocols/c35-benchmark-v2.json": "5a351159061f9b707b25cd87bf01de7537576fd312f2ddd6ffe945cd78a2b524",
+    "protocols/c35-benchmark-v2-execution-v1.json": "6e1f9c0afd370b57b9647201e408e87556e3a22515e8374aeddebcab9fb65629",
+    "protocols/c35-tier-b-analysis-v1.json": "3e03df6306aaa4f405cb1fac33eed3d4bb76a9df82856d8458dfb114ebd69f8e"
+  },
+  "engine": {
+    "version": "22 Jul 2025 - Update 3",
+    "threads_per_job": 1,
+    "sha256": {
+      "build/lammps-install/bin/lmp": "dbbac439dd744c0169c92cc3ff2db6aa020b818a8e2f559ec41a3bd5b1cfa97e",
+      "build/lammps-install/lib/liblammps.so.0": "6aa38ff879e95925d4676e2ffbf949ac113065a1545a9c3da7b2d87f7d4fa1bd",
+      "build/cg_joint_rebuilt.so": "a05cd111cdfcc88c7e37c5396b53d6bc51501e549120537da7dcb8c890178582",
+      "cg_moment.cpp": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734"
+    }
+  },
+  "reproduction_gate": {
+    "path": "reports/lineage-reproduction-v1.json",
+    "raw_sha256": "bef5a9ee846506003a264b419a4ea0caed380f08783b294fe08b309f660f97bc"
+  },
+  "models": {
+    "mW-polynomial": {
+      "model_file": "potentials/lineage-mw-polynomial.json",
+      "model_sha256": "4d66b8eb70b24cceef677962782c1ff9d41cb1e72cb761017ae69cf032ff0116",
+      "parameter_file": "potentials/lineage-mw-polynomial.params",
+      "parameter_sha256": "e20de9ab8777f0b6e4abc8d3541695a97d4adc8149abd7bb1aa9f592292507c0"
+    },
+    "c21": {
+      "model_file": "potentials/lineage-c21.json",
+      "model_sha256": "ee2b690057c727e25226d09ef03a7dbc1c2841fb2e7f6eb61d190865cb8f5a97",
+      "parameter_file": "potentials/lineage-c21.params",
+      "parameter_sha256": "a55e1c0eaca027b0e285a6bd4c3872cc26e54bda22d854ac470f660777e0669e"
+    },
+    "c34": {
+      "model_file": "frozen-c34.json",
+      "model_sha256": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+      "parameter_file": "frozen_model.params",
+      "parameter_sha256": "0cb50d1276ed4212c3d8e04acf2a2e905c9ec49375db82a97461f48d7de24b0d"
+    }
+  },
+  "v5": "unavailable",
+  "ambient": {
+    "initial_configuration": "frozen_start512.data",
+    "sites": 512,
+    "timestep_fs": 1.0,
+    "equilibration_ps": 100.0,
+    "initial_production_ps": 2000.0,
+    "extension_ps": 0.0,
+    "maximum_production_ps": 2000.0,
+    "density_production_ps": 1200.0,
+    "replicas": 3,
+    "adaptive_extension_authorized": false,
+    "additional_replica_batches_authorized": false,
+    "eos": {
+      "ensemble": "nvt",
+      "temperatures_K": [
+        288.15,
+        298.15,
+        308.15
+      ],
+      "densities_g_cm3": [
+        0.98,
+        0.99705,
+        1.015
+      ],
+      "central_state": {
+        "temperature_K": 298.15,
+        "density_g_cm3": 0.99705
+      }
+    },
+    "density": {
+      "ensemble": "npt",
+      "pressure_bar": 1.0,
+      "barostat": "Nose-Hoover iso, 1000 fs damping (Track 1 frozen density settings)",
+      "temperatures_K": {
+        "mW-polynomial": [
+          288.15,
+          298.15,
+          308.15
+        ],
+        "c21": [
+          288.15,
+          298.15,
+          308.15
+        ],
+        "c34": [
+          288.15,
+          298.15,
+          308.15
+        ]
+      },
+      "estimator": "replica-combined mean volume density (tier_b density estimate)"
+    },
+    "precision": {
+      "minimum_effective_samples": 100,
+      "replica_compatibility_z": 3.0,
+      "pressure_precision_policy": "standard-error-only",
+      "pressure_standard_error_bar": 15.0,
+      "confidence_multiplier": 1.96,
+      "scalar_tolerances": {},
+      "aggregate_expansion_half_width_K_inverse": 1.929655725e-05,
+      "note": "replica-level and aggregate precision are reported; none triggers an extension"
+    },
+    "mandatory_properties": {
+      "pressure": {
+        "target": 1.0,
+        "absolute_tolerance": 50.0
+      },
+      "compressibility": {
+        "target": 4.5246326e-05,
+        "relative_tolerance": 0.1
+      },
+      "expansion": {
+        "target": 0.00025728743,
+        "relative_tolerance": 0.15
+      },
+      "pressure_temperature_slope": {
+        "target": 5.6863717,
+        "relative_tolerance": 0.5
+      },
+      "ambient_density": {
+        "target": 0.99705,
+        "relative_tolerance": 0.003,
+        "estimator": "direct NPT density at 298.15 K and 1 bar (Track 1 frozen-density method); EOS-derived value reported as secondary"
+      },
+      "cohesion": {
+        "target": 43.98748,
+        "absolute_tolerance": 2.0
+      },
+      "rdf_rmse": {
+        "maximum": 0.15
+      }
+    },
+    "analysis": {
+      "eos_estimator": "track1_confirmation.model_assessment (global-linear fit; unchanged, fit-form sensitivity check A showed |delta alpha| <= 0.19 SE)",
+      "pressure_reporting": "report both the global-linear intercept (gated, as in Track 1) and the directly measured central-state pressure for every arm (check A: linear intercept is biased high by 25-35 bar)",
+      "fit_sensitivity": "also report alpha, kappa and P from the quadratic estimator (eos.fit 'quadratic') for every arm",
+      "npt_alpha_crosscheck": "alpha from the NPT density slope, -(rho308 - rho288)/(20 K * rho298), for mW and ML-mW (literature method)",
+      "structure_and_cohesion": {
+        "frames": "production checkpoints (every 25 ps, 80 per replica) of the three central-state (298.15 K, 0.99705 g/cm3) EOS replicas",
+        "method": "LAMMPS run 0 on each restart with the arm's own profile; cohesion = E_isolated - <PE>/512 + R*298.15; RDF RMSE of the frame-averaged histogram against the Tier A reference",
+        "applied_to": "all five arms with the same code (parent and ML-BOP from track1-confirmation, K2 from k2-confirmation, mW and ML-mW from this campaign)"
+      },
+      "difference": "each arm minus parent; SE in quadrature; 95% = +/- 1.96 SE"
+    }
+  },
+  "extended": {
+    "initial_configuration": "frozen_start512.data",
+    "replication_factors": {
+      "512": [
+        1,
+        1,
+        1
+      ],
+      "4096": [
+        2,
+        2,
+        2
+      ]
+    },
+    "timestep_fs": 1.0,
+    "replicas": 3,
+    "extension_ps": 0.0,
+    "adaptive_extension_authorized": false,
+    "additional_replica_batches_authorized": false,
+    "blocks": {
+      "rho_t": {
+        "ensemble": "npt",
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "temperatures_K": [
+          253.15,
+          263.15,
+          273.15,
+          278.15,
+          283.15,
+          293.15,
+          298.15,
+          303.15,
+          313.15,
+          323.15,
+          333.15
+        ],
+        "equilibration_ps": 100.0,
+        "production_ps": 2000.0,
+        "supercooled_production_ps": 4000.0,
+        "supercooled_temperatures_K": [
+          253.15,
+          263.15
+        ],
+        "observable": "density"
+      },
+      "high_pressure": {
+        "ensemble": "npt",
+        "pressure_bar": 1000.0,
+        "temperature_K": 298.15,
+        "sites": 512,
+        "equilibration_ps": 100.0,
+        "production_ps": 1200.0,
+        "observable": "density"
+      },
+      "diffusion": {
+        "ensemble": "nve",
+        "equilibration_ensemble": "nvt",
+        "temperature_K": 298.15,
+        "sites": [
+          512,
+          4096
+        ],
+        "equilibration_ps": 100.0,
+        "production_ps": {
+          "512": 1000.0,
+          "4096": 300.0
+        },
+        "density_g_cm3": {
+          "mW-polynomial": null,
+          "c21": null,
+          "c34": null
+        },
+        "density_source": {
+          "stage": "matched ambient block",
+          "field": "arms[label].ambient_density.mean",
+          "exact_state": {
+            "temperature_K": 298.15,
+            "pressure_bar": 1.0,
+            "sites": 512
+          },
+          "resolution": "Use the direct three-replica 1 bar NPT mean per model. Record the ambient analysis hash and each density before materializing production diffusion jobs."
+        },
+        "msd": "LAMMPS compute msd (com yes) on all sites from the start of NVE production, written every thermo interval by fix ave/time"
+      },
+      "finite_size": {
+        "ensemble": "npt",
+        "pressure_bar": 1.0,
+        "sites": 4096,
+        "equilibration_ps": 100.0,
+        "production_ps": 600.0,
+        "temperatures_K": {
+          "c34": [
+            288.15,
+            298.15,
+            308.15
+          ]
+        },
+        "observable": "density"
+      }
+    },
+    "references": {
+      "source": "NIST Chemistry WebBook fluid data for water (fetched 2026-11-22; the page lists rows at T+0.01 K for the 273.15-start isobar, used as-is; the offset changes rho by < 3e-6 g/cm3)",
+      "density_1bar_g_cm3": {
+        "273.15": 0.9998431,
+        "283.15": 0.999701,
+        "293.15": 0.9982045,
+        "298.15": 0.997047,
+        "303.15": 0.9956458,
+        "313.15": 0.9922119,
+        "323.15": 0.9880299,
+        "333.15": 0.9831901
+      },
+      "density_298K_1000bar_g_cm3": 1.037872,
+      "tmd_K": 277.13,
+      "rho_max_g_cm3": 0.99997,
+      "tmd_source": "Molinero & Moore 2009 Table 1 experimental row (TMD 277 K, rho_max 0.99997)",
+      "diffusion_298K_cm2_s": 2.3e-05,
+      "diffusion_source": "Molinero & Moore 2009 Table 1 experimental row"
+    },
+    "analysis": {
+      "tmd": "weighted quartic least-squares fit to the 11 replica-mean densities (weights 1/SE^2); TMD = argmax on [253.15, 333.15]; uncertainty = 2.5/50/97.5 percentiles of 10000 parametric bootstrap refits (seed 35899999) drawing each state mean from N(mean, SE); a maximum within 0.5 K of 253.15 is reported as the bound 'TMD < 253 K'",
+      "expansion_curve": "alpha(T) = -d ln rho / dT from the same quartic, reported at 273.15, 298.15, 323.15 K; alpha(298.15) also compared with the published-baselines NVT EOS value",
+      "held_out_rmse": "RMSE of model rho(T) replica means against the 8 NIST 1 bar densities (273.15-333.15 K)",
+      "high_pressure": "rho(298.15 K, 1000 bar) and the secant compressibility ln(rho_1000/rho_1)/999 bar, against NIST",
+      "crystallization_guard": "a rho_t or finite_size replica is flagged and excluded from fits if its mean density differs by more than 0.01 g/cm3 between production halves, or its mean potential energy per site drops by more than 1 kJ/mol between halves; flagged replicas are always reported; a state with fewer than 2 unflagged replicas is dropped from the TMD fit and reported",
+      "diffusion": "D = slope/6 of a least-squares line to MSD over 20-200 ps of NVE production, per replica; state value = replica mean, SE = sample SD/sqrt(3); D_inf from linear extrapolation in 1/L between 512 and 4096 sites (L = cube root of box volume), SE propagated in quadrature; D reported at the measured mean NVE temperature; descriptive only (coarse-grained dynamics are accelerated), not a gate",
+      "finite_size": "report rho(4096) - rho(512) at each temperature, and alpha_NPT(4096) - alpha_NPT(512) for the parent and mW, each with SE in quadrature; a difference beyond 2 SE is flagged",
+      "timing": "matched one-core timing is a separate exclusive-host measurement (scripts/run_c35_timing.py); median and range of ns/day per model at 512 and 4096 sites, relative to mW",
+      "confidence_multiplier": 1.96
+    }
+  },
+  "execution": {
+    "ambient": {
+      "schema_version": 1,
+      "kind": "c35-published-baselines-execution-protocol",
+      "name": "c35-published-baselines-execution-v1",
+      "maximum_concurrent_jobs": 10,
+      "mass_g_mol": 18.01528,
+      "timestep_fs": 1.0,
+      "thermostat_damping_fs": 100.0,
+      "barostat_damping_fs": 1000.0,
+      "thermo_interval_steps": 100,
+      "structure_interval_steps": 1000,
+      "checkpoint_interval_steps": 25000,
+      "maximum_wall_seconds": 7200,
+      "estimated_artifact_bytes_per_job": 67108864,
+      "coordinate_source_sha256": "b81053ebf22244febe05d9a57cc8b358eff4cc362d8a1668d3bc99e274d51cc5",
+      "limits": {
+        "temperature_minimum_K": 100.0,
+        "temperature_maximum_K": 700.0,
+        "maximum_dangerous_neighbor_builds": 0
+      }
+    },
+    "extended": {
+      "schema_version": 1,
+      "kind": "c35-benchmark-v2-execution-protocol",
+      "name": "c35-benchmark-v2-execution-v1",
+      "maximum_concurrent_jobs": 10,
+      "mass_g_mol": 18.01528,
+      "timestep_fs": 1.0,
+      "thermostat_damping_fs": 100.0,
+      "barostat_damping_fs": 1000.0,
+      "thermo_interval_steps": 100,
+      "structure_interval_steps": 1000,
+      "checkpoint_interval_steps": 25000,
+      "maximum_wall_seconds": 10800,
+      "estimated_artifact_bytes_per_job": 268435456,
+      "coordinate_source_sha256": "b81053ebf22244febe05d9a57cc8b358eff4cc362d8a1668d3bc99e274d51cc5",
+      "limits": {
+        "temperature_minimum_K": 100.0,
+        "temperature_maximum_K": 700.0,
+        "maximum_dangerous_neighbor_builds": 0
+      },
+      "maximum_wall_seconds_by_sites": {
+        "512": 10800,
+        "4096": 28800
+      }
+    }
+  },
+  "seeds": {
+    "path": "protocols/c35-lineage-benchmark-v1-seeds.json",
+    "canonical_sha256": "9ae21f08a0bf2d240beaa6097177d6eb41dad4f7a7ab6377b69906e9e96aaa18"
+  },
+  "smoke": {
+    "equilibration_ps": 5.0,
+    "production_ps": 15.0,
+    "smoke_diffusion_density_g_cm3": 0.99705,
+    "note": "Provisional only, disjoint seeds, one smoke replica per selected state. Production diffusion must use each model\u2019s own measured 1 bar NPT density."
+  },
+  "budget": {
+    "jobs": 243,
+    "integrated_ps": 480600.0,
+    "blocks": {
+      "eos": {
+        "jobs": 81,
+        "integrated_ps": 170100
+      },
+      "density": {
+        "jobs": 27,
+        "integrated_ps": 35100
+      },
+      "rho_t": {
+        "jobs": 99,
+        "integrated_ps": 243900
+      },
+      "high_pressure": {
+        "jobs": 9,
+        "integrated_ps": 11700
+      },
+      "diffusion": {
+        "jobs": 18,
+        "integrated_ps": 13500
+      },
+      "finite_size": {
+        "jobs": 9,
+        "integrated_ps": 6300
+      }
+    },
+    "smoke_jobs": 43,
+    "smoke_integrated_ps": 860.0
+  },
+  "production_requires_user_go": true,
+  "melting_in_scope": false
+}
