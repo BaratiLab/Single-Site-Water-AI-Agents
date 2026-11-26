@@ -1,0 +1,9 @@
+{
+  "protocol": "protocols/ice-coexistence-v3.json",
+  "authorization": "User directed v3 recovery, priority tie-breaks, per-campaign slot accounting, and immediate mW-bracket snapshot.",
+  "science": "Unchanged. Use the v3 parameters, seeds, preparation, stopping rules and mW interpretation gates.",
+  "recovery": "Rebuild results from raw terminal records. Preserve running and completed jobs. Move a demonstrably interrupted attempt aside before reusing its v3 seed. Use a detached file-logged controller with an exclusive recovery lock.",
+  "priority": ["coexistence-mW-274-r2", "coexistence-mW-278-r2", "coexistence-c36-290-r2"],
+  "slot_rule": {"ice": 16, "lineage": 10, "shared": 26, "host_load_blocks_launch": false},
+  "snapshot": "Save the immutable first-round snapshot immediately upon resolving the mW bracket, even when other first-round jobs remain in progress. Record a separate complete first-round snapshot later."
+}
