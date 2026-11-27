@@ -221,11 +221,11 @@ def render_markdown(report):
         *comparison_table(report["combined_models"]), "",
         "Entries are estimates ± one standard error. TMD brackets are frozen parametric-bootstrap "
         "95% intervals where a maximum is resolved. The 8-state density RMSE standard error propagates "
-        "the individual state SEs by the delta method. All diffusion columns use 10⁻⁵ cm²/s. "
+        "the independent state SEs by the delta method. All diffusion columns use 10⁻⁵ cm²/s. "
         "The D∞ estimator uses the observed 512- and 4096-site box lengths and a linear 1/L extrapolation.", "",
         "Direct pressure and RDF are at 298.15 K and 0.99705 g/cm³. The EOS intercept and derivatives "
         "use the linear nine-state fit. Ambient NPT density is at 298.15 K and 1 bar. Cohesion uses "
-        "isolated-site plus liquid potential energies and RT. For the three lineage models, NVE diffusion "
+        "the isolated-site energy minus the per-site liquid potential energy plus RT. For the three lineage models, NVE diffusion "
         "uses that model’s own measured ambient NPT density. The fit uses the frozen 20–200 ps window.", "",
     ]
     for label, model in report["lineage_models"].items():
@@ -233,6 +233,12 @@ def render_markdown(report):
         flagged = sum(3 - s["kept"] for s in detail["rho_t"].values())
         if flagged:
             lines.extend([f"- {LABELS[label]} had {flagged} density-curve replicas flagged by the frozen stability guard."])
+        eos = model["ambient"]["eos"]
+        if eos["disposition"] != "complete":
+            half_width = 1.96e6 * eos["properties"]["expansion"]["standard_error"]
+            lines.append(f"- {LABELS[label]} reached the frozen EOS run-length cap with "
+                         f"a 95% expansion half-width of {half_width:.1f} × 10⁻⁶ K⁻¹. "
+                         "The precision target was 19.3 × 10⁻⁶ K⁻¹. The table retains the estimate and SE.")
         if detail.get("summary_limitation"):
             lines.append(f"- {LABELS[label]} reported a qualified partial extended summary. {detail['summary_limitation']}")
     return "\n".join(lines).rstrip() + "\n"

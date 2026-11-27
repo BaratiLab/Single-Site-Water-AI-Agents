@@ -1,0 +1,2679 @@
+{
+  "kind": "c35-lineage-benchmark-v1-report",
+  "campaign": "c35-lineage-benchmark-v1",
+  "execution": {
+    "campaign": "c35-lineage-benchmark-v1",
+    "started_at_utc": "2026-11-25T20:33:26.487943+00:00",
+    "state": "md-complete",
+    "maximum_workers": 10,
+    "cores": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "stages": {
+      "ambient": {
+        "jobs": 108,
+        "integrated_ps": 205200.0,
+        "plan_sha256": "61d0aa24bb329da1c03fb0142bac449154bb4d37fbb8f8eea66e3ac540645671",
+        "started_at_utc": "2026-11-25T20:33:26.558857+00:00",
+        "status_counts": {
+          "complete": 108
+        },
+        "finished_at_utc": "2026-11-26T03:08:17.946211+00:00"
+      },
+      "extended": {
+        "jobs": 135,
+        "integrated_ps": 275400.0,
+        "plan_sha256": "b662d981272e0b21f845ddbbbaf7d832ad1c2e788c6af667eff6abf2e3f4b7c1",
+        "started_at_utc": "2026-11-26T03:08:18.077062+00:00",
+        "status_counts": {
+          "complete": 135
+        },
+        "finished_at_utc": "2026-11-26T15:22:39.829910+00:00"
+      }
+    },
+    "host_load_at_start": [
+      13.3525390625,
+      5.04931640625,
+      2.85693359375
+    ],
+    "minimum_free_bytes": 5368709120,
+    "free_bytes": 20192743424,
+    "updated_at_utc": "2026-11-26T15:22:39.830173+00:00",
+    "wall_seconds": 67753.34223870095,
+    "current_stage": "extended",
+    "diffusion_density_g_cm3": {
+      "mW-polynomial": 0.9977554207004934,
+      "c21": 0.9996898785008946,
+      "c34": 0.9950089040300737
+    },
+    "diffusion_density_evidence_sha256": "5e493b362a111713d734cf0938061e162303929fa7e4e5ac9e1d33a7f49ae3bc"
+  },
+  "jobs": 243,
+  "integrated_ns": 480.6,
+  "protocol_sha256": "5895261d42feb4240324793f9d63726cb4825687c36e418ab93739889f7dc099",
+  "authorization_sha256": "b77b5be9c691de05694e287ea749e664519f4af780880aa1e6a26dc5e62e0740",
+  "seed_manifest_sha256": "9ae21f08a0bf2d240beaa6097177d6eb41dad4f7a7ab6377b69906e9e96aaa18",
+  "diffusion_density_evidence": {
+    "ambient_plan_sha256": "61d0aa24bb329da1c03fb0142bac449154bb4d37fbb8f8eea66e3ac540645671",
+    "models": {
+      "mW-polynomial": {
+        "curve": {
+          "288.15": {
+            "mean": 0.9998030336710567,
+            "standard_error": 0.00012410975615368018
+          },
+          "298.15": {
+            "mean": 0.9977554207004934,
+            "standard_error": 0.00016674794236011165
+          },
+          "308.15": {
+            "mean": 0.9955642160495035,
+            "standard_error": 0.0001324830625273683
+          }
+        },
+        "ambient_density": {
+          "mean": 0.9977554207004934,
+          "standard_error": 0.00016674794236011165
+        },
+        "npt_expansion": {
+          "mean": 0.00021241766938120268,
+          "standard_error": 9.097174453011239e-06
+        }
+      },
+      "c21": {
+        "curve": {
+          "288.15": {
+            "mean": 1.0098474779253703,
+            "standard_error": 0.0001081939728362151
+          },
+          "298.15": {
+            "mean": 0.9996898785008946,
+            "standard_error": 0.00016089788171764336
+          },
+          "308.15": {
+            "mean": 0.9900182379117863,
+            "standard_error": 0.00011252703315831546
+          }
+        },
+        "ambient_density": {
+          "mean": 0.9996898785008946,
+          "standard_error": 0.00016089788171764336
+        },
+        "npt_expansion": {
+          "mean": 0.0009917695697449361,
+          "standard_error": 7.807590894680484e-06
+        }
+      },
+      "c34": {
+        "curve": {
+          "288.15": {
+            "mean": 0.9966562729094095,
+            "standard_error": 0.00041198879157491294
+          },
+          "298.15": {
+            "mean": 0.9950089040300737,
+            "standard_error": 0.0004620518315139429
+          },
+          "308.15": {
+            "mean": 0.9933502320343325,
+            "standard_error": 0.0003079312178407315
+          }
+        },
+        "ambient_density": {
+          "mean": 0.9950089040300737,
+          "standard_error": 0.0004620518315139429
+        },
+        "npt_expansion": {
+          "mean": 0.00016613122061956428,
+          "standard_error": 2.5846525665160204e-05
+        }
+      }
+    },
+    "analysis_artifact_sha256": {
+      "mW-polynomial": [
+        "0d5c3718966393713f40485050b7c808b56ca6f65df5b87775b98cd9eed423a9",
+        "11b129f89b568e294285df8cb89a3508d4176fe14a1f844e08746b768325dd32",
+        "194ee47142160ce5035de8b28db8bdd61f3068026d96b453998335c1978b069c",
+        "688a35da6b155830f415bd7bb07b83d4ae5853cdea8158dfce2ae8993446dbd9",
+        "8bf9d72f821c3bbd45a5ca9754c55a45b14854bd1024f0aa88edc01831dc0380",
+        "e01654a660c67de745a7db2fd0b2127cd97eea0fb9996aad33b8fc5716e5d881",
+        "e2f6293e6a4719cbc26665da99c2d255ad99284af8d6ce76b6fa686c08b9ab60",
+        "e782e9df05addd2cc49853d1eae46db2a63252f9a3fc7d548dc06ff182233922",
+        "f3c1d2dcf822aa3e6ae545cf8a00a2a57724d1abc7c2cd08e0f035f2f4ad3b55"
+      ],
+      "c21": [
+        "5d885ff7f88dc1daba4897c9173bbad9aac396a520fa296ed99c4df031674133",
+        "61522cec06ee3868c16a1d4f1e43a4f5d5ac60feaae05aa70b57c37799e7d73f",
+        "6757cf81b0ec4ed940d006ffde683756dd53a3d609bd24dfdbb986f3b38cb3a4",
+        "7836552da828dd75f70c4bb11237defae273bb941138a4df2c54cb74fc4c5f4d",
+        "b009a43bb4cd5a2349ddceafa11af9701d087757ed56bd0f0951a11d22725899",
+        "c4caaf676816d3704d65bd2c456a26eae1f050d7143c1e36fd1a46256a809771",
+        "d5a4ae66b9e81d97cf5add9cf4b3d67192befe483ff884a1db01d1eb78a1e40a",
+        "f3cd9db8f4421ccece15d71ec02e043549e907f0ac9aaaad8f0e860c107c858c",
+        "fa35d569a19d03adc0ad846dbab9f3c827d50c3c4954f432827251ed244c2fe9"
+      ],
+      "c34": [
+        "11dbfb5ee4a4781c119ed413fbe78926e74163f0207b69ba166ac4f1212f9d56",
+        "28dcb4686722bdc1754cec1db80e4c4ccc890f0c14e26c2680d6e6354a7d3a7c",
+        "3a59ea285482acba39dcaba03fbb71e25dfcf32538bb8452974ea91538d2c424",
+        "47b7c8a8700d630b62b772d4ffb17f4dde046525dcacaef8b1f39a8ffcb05349",
+        "956f6d494be110fabdf481f77a8a1074708ad45264501162c8e7b359b14f384c",
+        "9dede1b0985b3cf24ccd3ba59395af739d58df5bfe1bc23c6bbc109e534dc88b",
+        "9fc95e561c1ec5437a0d4755caa24d621442fc07b143dd3543e631ae4cfe4484",
+        "d14575be8f3db86e470144fbe8c6899f1ee468c57b860f6cc0236d8217f826c0",
+        "d58fa13fd64a2747887dffc00424cecc1663415a455a978b2e6c58730ac63a85"
+      ]
+    }
+  },
+  "lineage_models": {
+    "mW-polynomial": {
+      "ambient": {
+        "eos": {
+          "disposition": "complete",
+          "properties": {
+            "pressure": {
+              "mean": 13.662776749320136,
+              "standard_error": 1.6432125218373428
+            },
+            "compressibility": {
+              "mean": 1.9480145299873787e-05,
+              "standard_error": 4.3855000706665074e-08
+            },
+            "expansion": {
+              "mean": 0.00020871910927071585,
+              "standard_error": 4.029116089962189e-06
+            },
+            "pressure_temperature_slope": {
+              "mean": 10.714453411806335,
+              "standard_error": 0.20431031603050084
+            }
+          },
+          "central_pressure_direct": {
+            "mean": -42.65192168266932,
+            "standard_error": 4.680656295652802
+          },
+          "quadratic": {
+            "pressure": -43.48393904065447,
+            "compressibility": 1.958211928439032e-05,
+            "expansion": 0.00020893978378305452
+          },
+          "states": [
+            {
+              "temperature_K": 288.15,
+              "density_g_cm3": 0.98,
+              "pressure_bar": -918.6157632663104,
+              "standard_error": 5.069195130057469
+            },
+            {
+              "temperature_K": 288.15,
+              "density_g_cm3": 0.99705,
+              "pressure_bar": -138.0406676585869,
+              "standard_error": 4.991530780595188
+            },
+            {
+              "temperature_K": 288.15,
+              "density_g_cm3": 1.015,
+              "pressure_bar": 830.1277945057512,
+              "standard_error": 4.943285434172234
+            },
+            {
+              "temperature_K": 298.15,
+              "density_g_cm3": 0.98,
+              "pressure_bar": -843.0435230186657,
+              "standard_error": 4.638438842387888
+            },
+            {
+              "temperature_K": 298.15,
+              "density_g_cm3": 0.99705,
+              "pressure_bar": -42.65192168266932,
+              "standard_error": 4.680656295652802
+            },
+            {
+              "temperature_K": 298.15,
+              "density_g_cm3": 1.015,
+              "pressure_bar": 957.8632534588646,
+              "standard_error": 4.959064892747629
+            },
+            {
+              "temperature_K": 308.15,
+              "density_g_cm3": 0.98,
+              "pressure_bar": -750.7213388692753,
+              "standard_error": 5.487109955685099
+            },
+            {
+              "temperature_K": 308.15,
+              "density_g_cm3": 0.99705,
+              "pressure_bar": 65.39887700430243,
+              "standard_error": 4.816895081370073
+            },
+            {
+              "temperature_K": 308.15,
+              "density_g_cm3": 1.015,
+              "pressure_bar": 1101.661030154207,
+              "standard_error": 4.681313413799488
+            }
+          ]
+        },
+        "density": {
+          "curve": {
+            "288.15": {
+              "mean": 0.9998030336710567,
+              "standard_error": 0.00012410975615368018
+            },
+            "298.15": {
+              "mean": 0.9977554207004934,
+              "standard_error": 0.00016674794236011165
+            },
+            "308.15": {
+              "mean": 0.9955642160495035,
+              "standard_error": 0.0001324830625273683
+            }
+          },
+          "ambient_density": {
+            "mean": 0.9977554207004934,
+            "standard_error": 0.00016674794236011165
+          },
+          "npt_expansion": {
+            "mean": 0.00021241766938120268,
+            "standard_error": 9.097174453011239e-06
+          }
+        },
+        "properties": {
+          "pressure": {
+            "mean": 13.662776749320136,
+            "standard_error": 1.6432125218373428
+          },
+          "compressibility": {
+            "mean": 1.9480145299873787e-05,
+            "standard_error": 4.3855000706665074e-08
+          },
+          "expansion": {
+            "mean": 0.00020871910927071585,
+            "standard_error": 4.029116089962189e-06
+          },
+          "pressure_temperature_slope": {
+            "mean": 10.714453411806335,
+            "standard_error": 0.20431031603050084
+          },
+          "central_pressure_direct": {
+            "mean": -42.65192168266932,
+            "standard_error": 4.680656295652802
+          },
+          "ambient_density": {
+            "mean": 0.9977554207004934,
+            "standard_error": 0.00016674794236011165
+          },
+          "cohesion": {
+            "mean": 44.64012114546491,
+            "standard_error": 0.016886188981566564
+          },
+          "rdf_rmse": {
+            "mean": 0.13190220535311753,
+            "standard_error": 0.0016409263776846529
+          }
+        },
+        "structure": [
+          {
+            "cohesion_kJ_mol": 44.64789005799584,
+            "rdf_rmse": 0.13242586343799265,
+            "frames": 80
+          },
+          {
+            "cohesion_kJ_mol": 44.66470005396063,
+            "rdf_rmse": 0.12883462243898122,
+            "frames": 80
+          },
+          {
+            "cohesion_kJ_mol": 44.60777332443825,
+            "rdf_rmse": 0.13444613018237872,
+            "frames": 80
+          }
+        ]
+      },
+      "extended": {
+        "rho_t": {
+          "253.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 1.0037927394194983,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 1.003776036425298,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 1.0035427017446104,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 1.0037038258631357,
+            "standard_error": 8.070622380316247e-05
+          },
+          "263.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 1.002958332020726,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 1.0029291315313869,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 1.0031937625211182,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 1.0030270753577437,
+            "standard_error": 8.376877892906291e-05
+          },
+          "273.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 1.0017901360761723,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 1.002176729708692,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 1.0017092800209029,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 1.0018920486019225,
+            "standard_error": 0.00014424160845856113
+          },
+          "278.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 1.0013372911798728,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 1.0014324797470895,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 1.0009899616929188,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 1.0012532442066269,
+            "standard_error": 0.000134478594765852
+          },
+          "283.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 1.0003277178778878,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 1.0008578409653248,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 1.000616210776264,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 1.000600589873159,
+            "standard_error": 0.00015323253725282163
+          },
+          "293.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.9988037456864349,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.9987893810836813,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9988390142986642,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.9988107136895935,
+            "standard_error": 1.4745381292648448e-05
+          },
+          "298.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.9978639519492762,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.9976020861391934,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9974314741159702,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.9976325040681466,
+            "standard_error": 0.00012576857964348534
+          },
+          "303.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.9967654469310583,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.996737551069778,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9967604559435437,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.9967544846481267,
+            "standard_error": 8.588500953018125e-06
+          },
+          "313.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.9944445089086523,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.994648997906482,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9942381345846854,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.9944438804666066,
+            "standard_error": 0.00011860644094932006
+          },
+          "323.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.9921205179306193,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.991900479747331,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9921881538153903,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.9920697171644468,
+            "standard_error": 8.684206112483023e-05
+          },
+          "333.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.9893809027486077,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.9892418360304553,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9893738240107199,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.9893321875965944,
+            "standard_error": 4.522197570630593e-05
+          }
+        },
+        "fit": {
+          "tmd_K": {
+            "point": 253.15,
+            "median": 253.15,
+            "lower_95": 253.15,
+            "upper_95": 253.15,
+            "standard_error": 0.02981192127429911
+          },
+          "rho_max_g_cm3": {
+            "point": 1.0036936915734516,
+            "median": 1.0036933816778746,
+            "lower_95": 1.0035387756819083,
+            "upper_95": 1.0038499629631066,
+            "standard_error": 7.906130938585666e-05
+          },
+          "tmd_below_range": true,
+          "alpha_K_inverse": {
+            "273.15": {
+              "point": 0.00012420681318814315,
+              "median": 0.0001241907848262566,
+              "lower_95": 0.00011844636685743726,
+              "upper_95": 0.00012992527760025913,
+              "standard_error": 2.928332505698249e-06
+            },
+            "298.15": {
+              "point": 0.00020539721892596255,
+              "median": 0.00020540019876322924,
+              "lower_95": 0.0002023070059023946,
+              "upper_95": 0.00020845679036757755,
+              "standard_error": 1.5792619102625535e-06
+            },
+            "323.15": {
+              "point": 0.00025906150277592836,
+              "median": 0.0002590285828656869,
+              "lower_95": 0.00025490939051076044,
+              "upper_95": 0.00026322714548845293,
+              "standard_error": 2.1425087537550813e-06
+            }
+          },
+          "alpha_npt_288_308": {
+            "point": 0.00020463658300569473,
+            "median": 0.000204637338371063,
+            "lower_95": 0.0002018054476138873,
+            "upper_95": 0.00020745787860266654,
+            "standard_error": 1.4531668342729793e-06
+          },
+          "fitted_density": {
+            "288.15": 0.9997206333074206,
+            "298.15": 0.9978136650553514,
+            "308.15": 0.9956368497295542
+          }
+        },
+        "held_out": {
+          "rmse_g_cm3": 0.00287171646370206,
+          "deviation_g_cm3": {
+            "273.15": 0.0020489486019225067,
+            "283.15": 0.000899589873158968,
+            "293.15": 0.00060621368959346,
+            "298.15": 0.0005855040681466139,
+            "303.15": 0.0011086846481266344,
+            "313.15": 0.0022319804666065535,
+            "323.15": 0.004039817164446791,
+            "333.15": 0.006142087596594403
+          },
+          "points": 8
+        },
+        "high_pressure": {
+          "replicas": [
+            {
+              "replica": 0,
+              "density": 1.0153070520454777,
+              "flagged": false
+            },
+            {
+              "replica": 1,
+              "density": 1.015465735681144,
+              "flagged": false
+            },
+            {
+              "replica": 2,
+              "density": 1.0154915153220958,
+              "flagged": false
+            }
+          ],
+          "kept": 3,
+          "mean": 1.0154214343495724,
+          "standard_error": 5.767330719791365e-05,
+          "secant_compressibility_bar_inverse": 1.769172718392304e-05
+        },
+        "diffusion": {
+          "512": {
+            "mean": 5.6367068184316934e-05,
+            "standard_error": 9.202537908698422e-07,
+            "temperature_K": 295.38614993892696,
+            "box_length_A": 24.852990837302993,
+            "replicas": [
+              5.8046222570886464e-05,
+              5.6180125290145535e-05,
+              5.487485669191882e-05
+            ]
+          },
+          "4096": {
+            "mean": 6.28110894079047e-05,
+            "standard_error": 1.293549230318496e-06,
+            "temperature_K": 299.5058541286905,
+            "box_length_A": 49.70598167460599,
+            "replicas": [
+              6.0958772585851246e-05,
+              6.53013771699846e-05,
+              6.217311846787821e-05
+            ]
+          },
+          "inf": {
+            "mean": 6.925511063149247e-05,
+            "standard_error": 2.7458961168697933e-06
+          }
+        },
+        "finite_size": {}
+      }
+    },
+    "c21": {
+      "ambient": {
+        "eos": {
+          "disposition": "complete",
+          "properties": {
+            "pressure": {
+              "mean": -52.00579402030628,
+              "standard_error": 0.888631224440942
+            },
+            "compressibility": {
+              "mean": 4.8667186993144005e-05,
+              "standard_error": 1.5404491289150808e-07
+            },
+            "expansion": {
+              "mean": 0.000995871288321011,
+              "standard_error": 6.383383647143407e-06
+            },
+            "pressure_temperature_slope": {
+              "mean": 20.462889882279498,
+              "standard_error": 0.11030041374475535
+            }
+          },
+          "central_pressure_direct": {
+            "mean": -63.61543892245052,
+            "standard_error": 2.3387366445807154
+          },
+          "quadratic": {
+            "pressure": -65.52994999594044,
+            "compressibility": 4.884453830106679e-05,
+            "expansion": 0.0009985424319152443
+          },
+          "states": [
+            {
+              "temperature_K": 288.15,
+              "density_g_cm3": 0.98,
+              "pressure_bar": -587.7125262059726,
+              "standard_error": 3.0332458492720935
+            },
+            {
+              "temperature_K": 288.15,
+              "density_g_cm3": 0.99705,
+              "pressure_bar": -273.6679502422771,
+              "standard_error": 2.2910430748534556
+            },
+            {
+              "temperature_K": 288.15,
+              "density_g_cm3": 1.015,
+              "pressure_bar": 108.50190469810222,
+              "standard_error": 2.382620074476274
+            },
+            {
+              "temperature_K": 298.15,
+              "density_g_cm3": 0.98,
+              "pressure_bar": -397.66400575054513,
+              "standard_error": 2.2882387416106296
+            },
+            {
+              "temperature_K": 298.15,
+              "density_g_cm3": 0.99705,
+              "pressure_bar": -63.61543892245052,
+              "standard_error": 2.3387366445807154
+            },
+            {
+              "temperature_K": 298.15,
+              "density_g_cm3": 1.015,
+              "pressure_bar": 326.85405481556614,
+              "standard_error": 3.022228172530589
+            },
+            {
+              "temperature_K": 308.15,
+              "density_g_cm3": 0.98,
+              "pressure_bar": -202.3974983894725,
+              "standard_error": 3.4633303293672206
+            },
+            {
+              "temperature_K": 308.15,
+              "density_g_cm3": 0.99705,
+              "pressure_bar": 137.64921556068415,
+              "standard_error": 2.427700422064557
+            },
+            {
+              "temperature_K": 308.15,
+              "density_g_cm3": 1.015,
+              "pressure_bar": 539.6431040154106,
+              "standard_error": 2.40489689957938
+            }
+          ]
+        },
+        "density": {
+          "curve": {
+            "288.15": {
+              "mean": 1.0098474779253703,
+              "standard_error": 0.0001081939728362151
+            },
+            "298.15": {
+              "mean": 0.9996898785008946,
+              "standard_error": 0.00016089788171764336
+            },
+            "308.15": {
+              "mean": 0.9900182379117863,
+              "standard_error": 0.00011252703315831546
+            }
+          },
+          "ambient_density": {
+            "mean": 0.9996898785008946,
+            "standard_error": 0.00016089788171764336
+          },
+          "npt_expansion": {
+            "mean": 0.0009917695697449361,
+            "standard_error": 7.807590894680484e-06
+          }
+        },
+        "properties": {
+          "pressure": {
+            "mean": -52.00579402030628,
+            "standard_error": 0.888631224440942
+          },
+          "compressibility": {
+            "mean": 4.8667186993144005e-05,
+            "standard_error": 1.5404491289150808e-07
+          },
+          "expansion": {
+            "mean": 0.000995871288321011,
+            "standard_error": 6.383383647143407e-06
+          },
+          "pressure_temperature_slope": {
+            "mean": 20.462889882279498,
+            "standard_error": 0.11030041374475535
+          },
+          "central_pressure_direct": {
+            "mean": -63.61543892245052,
+            "standard_error": 2.3387366445807154
+          },
+          "ambient_density": {
+            "mean": 0.9996898785008946,
+            "standard_error": 0.00016089788171764336
+          },
+          "cohesion": {
+            "mean": 43.937472203537226,
+            "standard_error": 0.0058362972685324
+          },
+          "rdf_rmse": {
+            "mean": 0.16839055469887468,
+            "standard_error": 0.001366486625072018
+          }
+        },
+        "structure": [
+          {
+            "cohesion_kJ_mol": 43.92815308443054,
+            "rdf_rmse": 0.16729116665998503,
+            "frames": 80
+          },
+          {
+            "cohesion_kJ_mol": 43.936044677439234,
+            "rdf_rmse": 0.17110712816684956,
+            "frames": 80
+          },
+          {
+            "cohesion_kJ_mol": 43.948218848741895,
+            "rdf_rmse": 0.16677336926978945,
+            "frames": 80
+          }
+        ]
+      },
+      "extended": {
+        "rho_t": {
+          "253.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 1.0448883518852,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 1.044931055995129,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 1.0448575935823048,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 1.0448923338208778,
+            "standard_error": 2.1300026473361507e-05
+          },
+          "263.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 1.034868375548652,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 1.0348790537838932,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 1.0348075619248838,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 1.0348516637524763,
+            "standard_error": 2.2265328612898158e-05
+          },
+          "273.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 1.024732008231231,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 1.0246712823781912,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 1.0246737059762794,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 1.024692332195234,
+            "standard_error": 1.98503512249285e-05
+          },
+          "278.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 1.019525959456682,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 1.0199655831133176,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 1.019792469111453,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 1.0197613372271508,
+            "standard_error": 0.0001278594743375184
+          },
+          "283.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 1.0147429394343337,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 1.0147392206750798,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 1.0146653566040358,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 1.0147158389044832,
+            "standard_error": 2.5263968324056523e-05
+          },
+          "293.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 1.0049625871987096,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 1.0050488067823375,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 1.004812553110757,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 1.0049413156972682,
+            "standard_error": 6.902489143780722e-05
+          },
+          "298.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.9997687174700146,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.9997113458073034,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 1.0000332772583669,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.9998377801785616,
+            "standard_error": 9.914166308848525e-05
+          },
+          "303.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.994957166884116,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.9950451210345833,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9947310478177447,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.994911111912148,
+            "standard_error": 9.354373614530759e-05
+          },
+          "313.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.9849920228697058,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.9852345846062792,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9849802267402622,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.9850689447387491,
+            "standard_error": 8.28899098282729e-05
+          },
+          "323.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.9753414582086897,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.9754197319408333,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9751660922908842,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.9753090941468024,
+            "standard_error": 7.498631515806322e-05
+          },
+          "333.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.9656897073677985,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.9654078900855191,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9653882542616191,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.9654952839049789,
+            "standard_error": 9.737685140067003e-05
+          }
+        },
+        "fit": {
+          "tmd_K": {
+            "point": 253.15,
+            "median": 253.15,
+            "lower_95": 253.15,
+            "upper_95": 253.15,
+            "standard_error": 2.8423130622465817e-14
+          },
+          "rho_max_g_cm3": {
+            "point": 1.0449022000618728,
+            "median": 1.044902299214349,
+            "lower_95": 1.0448611644592916,
+            "upper_95": 1.0449442345425521,
+            "standard_error": 2.1145834019289678e-05
+          },
+          "tmd_below_range": true,
+          "alpha_K_inverse": {
+            "273.15": {
+              "point": 0.0009814899955146357,
+              "median": 0.0009814658133286028,
+              "lower_95": 0.0009780352837080713,
+              "upper_95": 0.000984895304135842,
+              "standard_error": 1.7702906820931837e-06
+            },
+            "298.15": {
+              "point": 0.0009849268410591892,
+              "median": 0.0009849971886245021,
+              "lower_95": 0.0009802889296364808,
+              "upper_95": 0.0009894417057289388,
+              "standard_error": 2.354249739612943e-06
+            },
+            "323.15": {
+              "point": 0.0010070632145465983,
+              "median": 0.0010070051885555235,
+              "lower_95": 0.0009968063370299927,
+              "upper_95": 0.0010173426489372324,
+              "standard_error": 5.247317081916292e-06
+            }
+          },
+          "alpha_npt_288_308": {
+            "point": 0.0009854188180868672,
+            "median": 0.0009854699309939218,
+            "lower_95": 0.0009812350550074216,
+            "upper_95": 0.000989498652567478,
+            "standard_error": 2.1257071769953713e-06
+          },
+          "fitted_density": {
+            "288.15": 1.009731166903227,
+            "298.15": 0.999841869682603,
+            "308.15": 0.9900259070332991
+          }
+        },
+        "held_out": {
+          "rmse_g_cm3": 0.013335056535342638,
+          "deviation_g_cm3": {
+            "273.15": 0.02484923219523394,
+            "283.15": 0.015014838904483296,
+            "293.15": 0.006736815697268139,
+            "298.15": 0.0027907801785616027,
+            "303.15": -0.0007346880878520423,
+            "313.15": -0.007142955261250972,
+            "323.15": -0.01272080585319757,
+            "333.15": -0.017694816095021104
+          },
+          "points": 8
+        },
+        "high_pressure": {
+          "replicas": [
+            {
+              "replica": 0,
+              "density": 1.042261308930517,
+              "flagged": false
+            },
+            {
+              "replica": 1,
+              "density": 1.042235405772045,
+              "flagged": false
+            },
+            {
+              "replica": 2,
+              "density": 1.0425643621513039,
+              "flagged": false
+            }
+          ],
+          "kept": 3,
+          "mean": 1.042353692284622,
+          "standard_error": 0.00010560001254817439,
+          "secant_compressibility_bar_inverse": 4.168523992997005e-05
+        },
+        "diffusion": {
+          "512": {
+            "mean": 0.00014363726125259793,
+            "standard_error": 2.1634312594324386e-06,
+            "temperature_K": 301.21464028572956,
+            "box_length_A": 24.83694982730699,
+            "replicas": [
+              0.00013958675668598912,
+              0.0001469802251924415,
+              0.00014434480187936318
+            ]
+          },
+          "4096": {
+            "mean": 0.0001495927721036534,
+            "standard_error": 1.9233186241327933e-06,
+            "temperature_K": 298.3990966584763,
+            "box_length_A": 49.6738996546139,
+            "replicas": [
+              0.00015222301054058774,
+              0.00014584684069304487,
+              0.00015070846507732758
+            ]
+          },
+          "inf": {
+            "mean": 0.00015554828295470893,
+            "standard_error": 4.4132814247489085e-06
+          }
+        },
+        "finite_size": {}
+      }
+    },
+    "c34": {
+      "ambient": {
+        "eos": {
+          "disposition": "inconclusive",
+          "properties": {
+            "pressure": {
+              "mean": 50.81561678709774,
+              "standard_error": 2.1416228102642845
+            },
+            "compressibility": {
+              "mean": 4.719586845736681e-05,
+              "standard_error": 3.571179155460953e-07
+            },
+            "expansion": {
+              "mean": 0.00019803310817707574,
+              "standard_error": 1.381396325564801e-05
+            },
+            "pressure_temperature_slope": {
+              "mean": 4.195983984402447,
+              "standard_error": 0.2807913764146054
+            }
+          },
+          "central_pressure_direct": {
+            "mean": 25.032740560008786,
+            "standard_error": 5.423656172877556
+          },
+          "quadratic": {
+            "pressure": 24.569035124152293,
+            "compressibility": 4.742499818410233e-05,
+            "expansion": 0.0001972564133328213
+          },
+          "states": [
+            {
+              "temperature_K": 288.15,
+              "density_g_cm3": 0.98,
+              "pressure_bar": -320.39237866726853,
+              "standard_error": 6.116595068802764
+            },
+            {
+              "temperature_K": 288.15,
+              "density_g_cm3": 0.99705,
+              "pressure_bar": -7.768177871352631,
+              "standard_error": 5.508332656029617
+            },
+            {
+              "temperature_K": 288.15,
+              "density_g_cm3": 1.015,
+              "pressure_bar": 383.30019386804275,
+              "standard_error": 10.501651362309035
+            },
+            {
+              "temperature_K": 298.15,
+              "density_g_cm3": 0.98,
+              "pressure_bar": -304.63403978401703,
+              "standard_error": 5.265106584765683
+            },
+            {
+              "temperature_K": 298.15,
+              "density_g_cm3": 0.99705,
+              "pressure_bar": 25.032740560008786,
+              "standard_error": 5.423656172877556
+            },
+            {
+              "temperature_K": 298.15,
+              "density_g_cm3": 1.015,
+              "pressure_bar": 432.2811981214452,
+              "standard_error": 5.782622683720735
+            },
+            {
+              "temperature_K": 308.15,
+              "density_g_cm3": 0.98,
+              "pressure_bar": -278.8217391212824,
+              "standard_error": 6.878210471940792
+            },
+            {
+              "temperature_K": 308.15,
+              "density_g_cm3": 0.99705,
+              "pressure_bar": 75.33538132650607,
+              "standard_error": 5.524763482034697
+            },
+            {
+              "temperature_K": 308.15,
+              "density_g_cm3": 1.015,
+              "pressure_bar": 510.3850341883447,
+              "standard_error": 5.288263741496519
+            }
+          ]
+        },
+        "density": {
+          "curve": {
+            "288.15": {
+              "mean": 0.9966562729094095,
+              "standard_error": 0.00041198879157491294
+            },
+            "298.15": {
+              "mean": 0.9950089040300737,
+              "standard_error": 0.0004620518315139429
+            },
+            "308.15": {
+              "mean": 0.9933502320343325,
+              "standard_error": 0.0003079312178407315
+            }
+          },
+          "ambient_density": {
+            "mean": 0.9950089040300737,
+            "standard_error": 0.0004620518315139429
+          },
+          "npt_expansion": {
+            "mean": 0.00016613122061956428,
+            "standard_error": 2.5846525665160204e-05
+          }
+        },
+        "properties": {
+          "pressure": {
+            "mean": 50.81561678709774,
+            "standard_error": 2.1416228102642845
+          },
+          "compressibility": {
+            "mean": 4.719586845736681e-05,
+            "standard_error": 3.571179155460953e-07
+          },
+          "expansion": {
+            "mean": 0.00019803310817707574,
+            "standard_error": 1.381396325564801e-05
+          },
+          "pressure_temperature_slope": {
+            "mean": 4.195983984402447,
+            "standard_error": 0.2807913764146054
+          },
+          "central_pressure_direct": {
+            "mean": 25.032740560008786,
+            "standard_error": 5.423656172877556
+          },
+          "ambient_density": {
+            "mean": 0.9950089040300737,
+            "standard_error": 0.0004620518315139429
+          },
+          "cohesion": {
+            "mean": 43.98155361535302,
+            "standard_error": 0.00825766451761077
+          },
+          "rdf_rmse": {
+            "mean": 0.12465019257182547,
+            "standard_error": 0.0018104552035514607
+          }
+        },
+        "structure": [
+          {
+            "cohesion_kJ_mol": 43.98167797421312,
+            "rdf_rmse": 0.12413610699412957,
+            "frames": 80
+          },
+          {
+            "cohesion_kJ_mol": 43.995793724935986,
+            "rdf_rmse": 0.12801127001677884,
+            "frames": 80
+          },
+          {
+            "cohesion_kJ_mol": 43.967189146909966,
+            "rdf_rmse": 0.121803200704568,
+            "frames": 80
+          }
+        ]
+      },
+      "extended": {
+        "rho_t": {
+          "253.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.9880093891504322,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.9879698278152511,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9881552338024016,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.9880448169226949,
+            "standard_error": 5.6377271730821355e-05
+          },
+          "263.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.9947284454645816,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.9949772064337811,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9939670958131194,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.994557582570494,
+            "standard_error": 0.00030385109452130284
+          },
+          "273.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.9958447372309102,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.9956653389591884,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9970514906962992,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.9961871889621325,
+            "standard_error": 0.0004352428635205563
+          },
+          "278.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.9971146442236238,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.9969272222365415,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9960728556482372,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.9967049073694675,
+            "standard_error": 0.000320623758759449
+          },
+          "283.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.9973036803694717,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.996708800848797,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9967491572804089,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.9969205461662258,
+            "standard_error": 0.0001919210112396309
+          },
+          "293.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.9962113415420577,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.996121493466296,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9963723063108563,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.9962350471064033,
+            "standard_error": 7.33671954050655e-05
+          },
+          "298.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.9946021891024313,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.9951818266026771,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9962397751628228,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.9953412636226436,
+            "standard_error": 0.00047940489108861534
+          },
+          "303.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.9946392523664989,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.9942672359090308,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9949838197077948,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.9946301026611081,
+            "standard_error": 0.00020691050641467436
+          },
+          "313.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.9914315740629532,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.9920315708486521,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9920910187070207,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.9918513878728753,
+            "standard_error": 0.00021060724759382047
+          },
+          "323.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.988702734801457,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.98874184765215,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9884188951334795,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.9886211591956955,
+            "standard_error": 0.00010176036707288926
+          },
+          "333.15": {
+            "replicas": [
+              {
+                "replica": 0,
+                "density": 0.9846769267188105,
+                "flagged": false
+              },
+              {
+                "replica": 1,
+                "density": 0.9849685760657522,
+                "flagged": false
+              },
+              {
+                "replica": 2,
+                "density": 0.9846252635075327,
+                "flagged": false
+              }
+            ],
+            "kept": 3,
+            "mean": 0.9847569220973651,
+            "standard_error": 0.00010687270247102441
+          }
+        },
+        "fit": {
+          "tmd_K": {
+            "point": 281.43,
+            "median": 281.42,
+            "lower_95": 280.11,
+            "upper_95": 282.82,
+            "standard_error": 0.6917785801189505
+          },
+          "rho_max_g_cm3": {
+            "point": 0.9971268759968711,
+            "median": 0.997129543841575,
+            "lower_95": 0.9969180175009289,
+            "upper_95": 0.9973532282978089,
+            "standard_error": 0.00011126683614749898
+          },
+          "tmd_below_range": false,
+          "alpha_K_inverse": {
+            "273.15": {
+              "point": -0.00015121058074270974,
+              "median": -0.00015119528750447966,
+              "lower_95": -0.00016748496850932116,
+              "upper_95": -0.0001350332585679316,
+              "standard_error": 8.363333474037688e-06
+            },
+            "298.15": {
+              "point": 0.00018656002870204652,
+              "median": 0.0001866869616875094,
+              "lower_95": 0.00017520111559488798,
+              "upper_95": 0.00019789811273954031,
+              "standard_error": 5.904605239366793e-06
+            },
+            "323.15": {
+              "point": 0.00035520132490815775,
+              "median": 0.00035506320068441405,
+              "lower_95": 0.0003409870420789354,
+              "upper_95": 0.00036940129618248923,
+              "standard_error": 7.2367363327121215e-06
+            }
+          },
+          "alpha_npt_288_308": {
+            "point": 0.00018198133363803046,
+            "median": 0.00018209162809675375,
+            "lower_95": 0.00017137991223673666,
+            "upper_95": 0.00019266593535489912,
+            "standard_error": 5.525049903727011e-06
+          },
+          "fitted_density": {
+            "288.15": 0.9968095955082739,
+            "298.15": 0.9953985086844374,
+            "308.15": 0.9931867165460398
+          }
+        },
+        "held_out": {
+          "rmse_g_cm3": 0.0019953389225582075,
+          "deviation_g_cm3": {
+            "273.15": -0.003655911037867443,
+            "283.15": -0.0027804538337741214,
+            "293.15": -0.001969452893596735,
+            "298.15": -0.0017057363773563816,
+            "303.15": -0.0010156973388919521,
+            "313.15": -0.0003605121271247347,
+            "323.15": 0.0005912591956954705,
+            "333.15": 0.0015668220973651392
+          },
+          "points": 8
+        },
+        "high_pressure": {
+          "replicas": [
+            {
+              "replica": 0,
+              "density": 1.0338492511170805,
+              "flagged": false
+            },
+            {
+              "replica": 1,
+              "density": 1.034451586912218,
+              "flagged": false
+            },
+            {
+              "replica": 2,
+              "density": 1.03441454886813,
+              "flagged": false
+            }
+          ],
+          "kept": 3,
+          "mean": 1.0342384622991427,
+          "standard_error": 0.00019489908701618853,
+          "secant_compressibility_bar_inverse": 3.837336615448093e-05
+        },
+        "diffusion": {
+          "512": {
+            "mean": 3.9180187464067416e-05,
+            "standard_error": 2.4796694644918415e-06,
+            "temperature_K": 297.57213666510955,
+            "box_length_A": 24.8758370129844,
+            "replicas": [
+              3.43227415325162e-05,
+              4.0742771742367295e-05,
+              4.247504911731875e-05
+            ]
+          },
+          "4096": {
+            "mean": 4.270043579002381e-05,
+            "standard_error": 3.115642038468207e-07,
+            "temperature_K": 298.7108598212486,
+            "box_length_A": 49.75167402596889,
+            "replicas": [
+              4.31166915279251e-05,
+              4.2090729622538126e-05,
+              4.289388621960822e-05
+            ]
+          },
+          "inf": {
+            "mean": 4.622068411598021e-05,
+            "standard_error": 2.5567654694179568e-06
+          }
+        },
+        "finite_size": {
+          "288.15": {
+            "rho_4096": 0.996312082393116,
+            "rho_4096_se": 7.965530012263258e-05,
+            "rho_512": 0.9968095955082739,
+            "difference": -0.0004975131151578882
+          },
+          "298.15": {
+            "rho_4096": 0.9952894402795612,
+            "rho_4096_se": 0.00024118879028268452,
+            "rho_512": 0.9953412636226436,
+            "difference": -5.182334308240222e-05,
+            "difference_se": 0.0005366573228399216,
+            "flagged": false
+          },
+          "308.15": {
+            "rho_4096": 0.9930867788766861,
+            "rho_4096_se": 0.00013975281356835753,
+            "rho_512": 0.9931867165460398,
+            "difference": -9.9937669353789e-05
+          },
+          "alpha_npt": {
+            "alpha_4096": 0.00016202842037206654,
+            "alpha_4096_se": 8.081047004510733e-06,
+            "alpha_512": 0.00018198133363803046,
+            "alpha_512_se": 5.525049903727011e-06,
+            "difference": -1.9952913265963913e-05,
+            "difference_se": 9.789254166063202e-06,
+            "flagged": true
+          }
+        }
+      }
+    }
+  },
+  "combined_models": {
+    "mW-polynomial": {
+      "pressure": {
+        "mean": 13.662776749320136,
+        "standard_error": 1.6432125218373428
+      },
+      "compressibility": {
+        "mean": 1.9480145299873787e-05,
+        "standard_error": 4.3855000706665074e-08
+      },
+      "expansion": {
+        "mean": 0.00020871910927071585,
+        "standard_error": 4.029116089962189e-06
+      },
+      "pressure_temperature_slope": {
+        "mean": 10.714453411806335,
+        "standard_error": 0.20431031603050084
+      },
+      "central_pressure_direct": {
+        "mean": -42.65192168266932,
+        "standard_error": 4.680656295652802
+      },
+      "ambient_density": {
+        "mean": 0.9977554207004934,
+        "standard_error": 0.00016674794236011165
+      },
+      "cohesion": {
+        "mean": 44.64012114546491,
+        "standard_error": 0.016886188981566564
+      },
+      "rdf_rmse": {
+        "mean": 0.13190220535311753,
+        "standard_error": 0.0016409263776846529
+      },
+      "tmd": {
+        "point": 253.15,
+        "median": 253.15,
+        "lower_95": 253.15,
+        "upper_95": 253.15,
+        "standard_error": 0.02981192127429911
+      },
+      "tmd_below_range": true,
+      "rho_rmse": {
+        "rmse_g_cm3": 0.00287171646370206,
+        "deviation_g_cm3": {
+          "273.15": 0.0020489486019225067,
+          "283.15": 0.000899589873158968,
+          "293.15": 0.00060621368959346,
+          "298.15": 0.0005855040681466139,
+          "303.15": 0.0011086846481266344,
+          "313.15": 0.0022319804666065535,
+          "323.15": 0.004039817164446791,
+          "333.15": 0.006142087596594403
+        },
+        "points": 8,
+        "standard_error_g_cm3": 2.6911744748027944e-05
+      },
+      "density_1000bar": {
+        "replicas": [
+          {
+            "replica": 0,
+            "density": 1.0153070520454777,
+            "flagged": false
+          },
+          {
+            "replica": 1,
+            "density": 1.015465735681144,
+            "flagged": false
+          },
+          {
+            "replica": 2,
+            "density": 1.0154915153220958,
+            "flagged": false
+          }
+        ],
+        "kept": 3,
+        "mean": 1.0154214343495724,
+        "standard_error": 5.767330719791365e-05,
+        "secant_compressibility_bar_inverse": 1.769172718392304e-05
+      },
+      "diffusion_512": {
+        "mean": 5.6367068184316934e-05,
+        "standard_error": 9.202537908698422e-07,
+        "temperature_K": 295.38614993892696,
+        "box_length_A": 24.852990837302993,
+        "replicas": [
+          5.8046222570886464e-05,
+          5.6180125290145535e-05,
+          5.487485669191882e-05
+        ]
+      },
+      "diffusion_4096": {
+        "mean": 6.28110894079047e-05,
+        "standard_error": 1.293549230318496e-06,
+        "temperature_K": 299.5058541286905,
+        "box_length_A": 49.70598167460599,
+        "replicas": [
+          6.0958772585851246e-05,
+          6.53013771699846e-05,
+          6.217311846787821e-05
+        ]
+      },
+      "diffusion_inf": {
+        "mean": 6.925511063149247e-05,
+        "standard_error": 2.7458961168697933e-06
+      }
+    },
+    "c21": {
+      "pressure": {
+        "mean": -52.00579402030628,
+        "standard_error": 0.888631224440942
+      },
+      "compressibility": {
+        "mean": 4.8667186993144005e-05,
+        "standard_error": 1.5404491289150808e-07
+      },
+      "expansion": {
+        "mean": 0.000995871288321011,
+        "standard_error": 6.383383647143407e-06
+      },
+      "pressure_temperature_slope": {
+        "mean": 20.462889882279498,
+        "standard_error": 0.11030041374475535
+      },
+      "central_pressure_direct": {
+        "mean": -63.61543892245052,
+        "standard_error": 2.3387366445807154
+      },
+      "ambient_density": {
+        "mean": 0.9996898785008946,
+        "standard_error": 0.00016089788171764336
+      },
+      "cohesion": {
+        "mean": 43.937472203537226,
+        "standard_error": 0.0058362972685324
+      },
+      "rdf_rmse": {
+        "mean": 0.16839055469887468,
+        "standard_error": 0.001366486625072018
+      },
+      "tmd": {
+        "point": 253.15,
+        "median": 253.15,
+        "lower_95": 253.15,
+        "upper_95": 253.15,
+        "standard_error": 2.8423130622465817e-14
+      },
+      "tmd_below_range": true,
+      "rho_rmse": {
+        "rmse_g_cm3": 0.013335056535342638,
+        "deviation_g_cm3": {
+          "273.15": 0.02484923219523394,
+          "283.15": 0.015014838904483296,
+          "293.15": 0.006736815697268139,
+          "298.15": 0.0027907801785616027,
+          "303.15": -0.0007346880878520423,
+          "313.15": -0.007142955261250972,
+          "323.15": -0.01272080585319757,
+          "333.15": -0.017694816095021104
+        },
+        "points": 8,
+        "standard_error_g_cm3": 2.0779653340722105e-05
+      },
+      "density_1000bar": {
+        "replicas": [
+          {
+            "replica": 0,
+            "density": 1.042261308930517,
+            "flagged": false
+          },
+          {
+            "replica": 1,
+            "density": 1.042235405772045,
+            "flagged": false
+          },
+          {
+            "replica": 2,
+            "density": 1.0425643621513039,
+            "flagged": false
+          }
+        ],
+        "kept": 3,
+        "mean": 1.042353692284622,
+        "standard_error": 0.00010560001254817439,
+        "secant_compressibility_bar_inverse": 4.168523992997005e-05
+      },
+      "diffusion_512": {
+        "mean": 0.00014363726125259793,
+        "standard_error": 2.1634312594324386e-06,
+        "temperature_K": 301.21464028572956,
+        "box_length_A": 24.83694982730699,
+        "replicas": [
+          0.00013958675668598912,
+          0.0001469802251924415,
+          0.00014434480187936318
+        ]
+      },
+      "diffusion_4096": {
+        "mean": 0.0001495927721036534,
+        "standard_error": 1.9233186241327933e-06,
+        "temperature_K": 298.3990966584763,
+        "box_length_A": 49.6738996546139,
+        "replicas": [
+          0.00015222301054058774,
+          0.00014584684069304487,
+          0.00015070846507732758
+        ]
+      },
+      "diffusion_inf": {
+        "mean": 0.00015554828295470893,
+        "standard_error": 4.4132814247489085e-06
+      }
+    },
+    "c34": {
+      "pressure": {
+        "mean": 50.81561678709774,
+        "standard_error": 2.1416228102642845
+      },
+      "compressibility": {
+        "mean": 4.719586845736681e-05,
+        "standard_error": 3.571179155460953e-07
+      },
+      "expansion": {
+        "mean": 0.00019803310817707574,
+        "standard_error": 1.381396325564801e-05
+      },
+      "pressure_temperature_slope": {
+        "mean": 4.195983984402447,
+        "standard_error": 0.2807913764146054
+      },
+      "central_pressure_direct": {
+        "mean": 25.032740560008786,
+        "standard_error": 5.423656172877556
+      },
+      "ambient_density": {
+        "mean": 0.9950089040300737,
+        "standard_error": 0.0004620518315139429
+      },
+      "cohesion": {
+        "mean": 43.98155361535302,
+        "standard_error": 0.00825766451761077
+      },
+      "rdf_rmse": {
+        "mean": 0.12465019257182547,
+        "standard_error": 0.0018104552035514607
+      },
+      "tmd": {
+        "point": 281.43,
+        "median": 281.42,
+        "lower_95": 280.11,
+        "upper_95": 282.82,
+        "standard_error": 0.6917785801189505
+      },
+      "tmd_below_range": false,
+      "rho_rmse": {
+        "rmse_g_cm3": 0.0019953389225582075,
+        "deviation_g_cm3": {
+          "273.15": -0.003655911037867443,
+          "283.15": -0.0027804538337741214,
+          "293.15": -0.001969452893596735,
+          "298.15": -0.0017057363773563816,
+          "303.15": -0.0010156973388919521,
+          "313.15": -0.0003605121271247347,
+          "323.15": 0.0005912591956954705,
+          "333.15": 0.0015668220973651392
+        },
+        "points": 8,
+        "standard_error_g_cm3": 0.00011866201392598262
+      },
+      "density_1000bar": {
+        "replicas": [
+          {
+            "replica": 0,
+            "density": 1.0338492511170805,
+            "flagged": false
+          },
+          {
+            "replica": 1,
+            "density": 1.034451586912218,
+            "flagged": false
+          },
+          {
+            "replica": 2,
+            "density": 1.03441454886813,
+            "flagged": false
+          }
+        ],
+        "kept": 3,
+        "mean": 1.0342384622991427,
+        "standard_error": 0.00019489908701618853,
+        "secant_compressibility_bar_inverse": 3.837336615448093e-05
+      },
+      "diffusion_512": {
+        "mean": 3.9180187464067416e-05,
+        "standard_error": 2.4796694644918415e-06,
+        "temperature_K": 297.57213666510955,
+        "box_length_A": 24.8758370129844,
+        "replicas": [
+          3.43227415325162e-05,
+          4.0742771742367295e-05,
+          4.247504911731875e-05
+        ]
+      },
+      "diffusion_4096": {
+        "mean": 4.270043579002381e-05,
+        "standard_error": 3.115642038468207e-07,
+        "temperature_K": 298.7108598212486,
+        "box_length_A": 49.75167402596889,
+        "replicas": [
+          4.31166915279251e-05,
+          4.2090729622538126e-05,
+          4.289388621960822e-05
+        ]
+      },
+      "diffusion_inf": {
+        "mean": 4.622068411598021e-05,
+        "standard_error": 2.5567654694179568e-06
+      }
+    },
+    "786c9e00": {
+      "ambient_density": {
+        "mean": 0.9974135388042976,
+        "standard_error": 0.0006024199996338096
+      },
+      "ambient_density_eos": {
+        "mean": 0.9971796470798914,
+        "standard_error": 0.00010878692539400657
+      },
+      "central_pressure_direct": {
+        "mean": -27.314836558678596,
+        "standard_error": 7.818446923850513
+      },
+      "cohesion": {
+        "mean": 44.35987354736005,
+        "standard_error": 0.014209584117356646
+      },
+      "compressibility": {
+        "mean": 4.71699333799503e-05,
+        "standard_error": 3.169061250740314e-07
+      },
+      "expansion": {
+        "mean": 0.00018198924881943115,
+        "standard_error": 1.3752604898052849e-05
+      },
+      "pressure": {
+        "mean": -1.7566430785814688,
+        "standard_error": 2.3130263532658657
+      },
+      "pressure_temperature_slope": {
+        "mean": 3.8581620913797208,
+        "standard_error": 0.29586423127873135
+      },
+      "rdf_rmse": {
+        "mean": 0.12521899660681965,
+        "standard_error": 0.000710907222553022
+      },
+      "tmd": {
+        "lower_95": 280.4,
+        "median": 281.08,
+        "point": 281.08,
+        "standard_error": 0.35326644820778397,
+        "upper_95": 281.79
+      },
+      "tmd_below_range": false,
+      "rho_rmse": {
+        "deviation_g_cm3": {
+          "273.15": 0.00013852520717005934,
+          "283.15": 0.00022843005547645845,
+          "293.15": 0.0011431792375619088,
+          "298.15": 0.001180933235245596,
+          "303.15": 0.0009599883285625888,
+          "313.15": 0.0024889448303929695,
+          "323.15": 0.003415862112798651,
+          "333.15": 0.004682335834179208
+        },
+        "points": 8,
+        "rmse_g_cm3": 0.0023313525686812953,
+        "standard_error_g_cm3": 0.00010280467124227643
+      },
+      "density_1000bar": {
+        "kept": 3,
+        "mean": 1.035822161712071,
+        "replicas": [
+          {
+            "density": 1.0356884313868984,
+            "flagged": false,
+            "replica": 0
+          },
+          {
+            "density": 1.0360054652859219,
+            "flagged": false,
+            "replica": 1
+          },
+          {
+            "density": 1.0357725884633928,
+            "flagged": false,
+            "replica": 2
+          }
+        ],
+        "secant_compressibility_bar_inverse": 3.700611537098614e-05,
+        "standard_error": 9.481693505714334e-05
+      },
+      "diffusion_512": {
+        "box_length_A": 24.855826288958596,
+        "mean": 4.062286016367957e-05,
+        "replicas": [
+          3.6050560642102285e-05,
+          4.693644191621804e-05,
+          3.8881577932718354e-05
+        ],
+        "standard_error": 3.260861370580477e-06,
+        "temperature_K": 300.30857813796655
+      },
+      "diffusion_4096": {
+        "box_length_A": 49.711652577917086,
+        "mean": 4.299215808123253e-05,
+        "replicas": [
+          4.6026002880793615e-05,
+          4.113634446590389e-05,
+          4.181412689700008e-05
+        ],
+        "standard_error": 1.5294887987868756e-06,
+        "temperature_K": 299.4493897823989
+      },
+      "diffusion_inf": {
+        "mean": 4.536145599878551e-05,
+        "standard_error": 4.4710804981125305e-06
+      }
+    },
+    "886c4b43": {
+      "ambient_density": {
+        "mean": 0.9978643508721778,
+        "standard_error": 0.0006726530795772932
+      },
+      "ambient_density_eos": {
+        "mean": 0.9969908228604678,
+        "standard_error": 9.334087116216222e-05
+      },
+      "central_pressure_direct": {
+        "mean": -32.031443779359165,
+        "standard_error": 5.1333258132492
+      },
+      "cohesion": {
+        "mean": 44.48854444969521,
+        "standard_error": 0.0022845852215422403
+      },
+      "compressibility": {
+        "mean": 4.6387120529949324e-05,
+        "standard_error": 3.001874583996936e-07
+      },
+      "expansion": {
+        "mean": 0.00019900183424850955,
+        "standard_error": 1.2266676127519846e-05
+      },
+      "pressure": {
+        "mean": 2.2794980142873227,
+        "standard_error": 2.0181518586728435
+      },
+      "pressure_temperature_slope": {
+        "mean": 4.290023437001791,
+        "standard_error": 0.2606215595987996
+      },
+      "rdf_rmse": {
+        "mean": 0.12152355609074046,
+        "standard_error": 0.001968147733949093
+      },
+      "tmd": {
+        "lower_95": 277.4,
+        "median": 278.54,
+        "point": 278.54,
+        "standard_error": 0.6200077948950099,
+        "upper_95": 279.83
+      },
+      "tmd_below_range": false,
+      "rho_rmse": {
+        "deviation_g_cm3": {
+          "273.15": -5.272297579872465e-05,
+          "283.15": 0.00020741870860196965,
+          "293.15": 0.0009055993857760569,
+          "298.15": 0.0007179580269232044,
+          "303.15": 0.0011108539439128595,
+          "313.15": 0.0018343302662268135,
+          "323.15": 0.002888323297401074,
+          "333.15": 0.0041701591089639
+        },
+        "points": 8,
+        "rmse_g_cm3": 0.0019910041023150703,
+        "standard_error_g_cm3": 5.441300379748248e-05
+      },
+      "density_1000bar": {
+        "kept": 3,
+        "mean": 1.035532878480272,
+        "replicas": [
+          {
+            "density": 1.0355943566874248,
+            "flagged": false,
+            "replica": 0
+          },
+          {
+            "density": 1.035537580730645,
+            "flagged": false,
+            "replica": 1
+          },
+          {
+            "density": 1.0354666980227463,
+            "flagged": false,
+            "replica": 2
+          }
+        ],
+        "secant_compressibility_bar_inverse": 3.719088695249089e-05,
+        "standard_error": 3.692680614317277e-05
+      },
+      "diffusion_512": {
+        "box_length_A": 24.852089372367697,
+        "mean": 4.0949288257778375e-05,
+        "replicas": [
+          4.31253235328012e-05,
+          3.933359334358102e-05,
+          4.038894789695291e-05
+        ],
+        "standard_error": 1.1298658396668814e-06,
+        "temperature_K": 298.3685146103259
+      },
+      "diffusion_4096": {
+        "box_length_A": 49.704178744735394,
+        "mean": 4.524139686661427e-05,
+        "replicas": [
+          4.266619962354947e-05,
+          4.830656051470836e-05,
+          4.4751430461585e-05
+        ],
+        "standard_error": 1.6465588413589172e-06,
+        "temperature_K": 299.6276281727624
+      },
+      "diffusion_inf": {
+        "mean": 4.953350547545016e-05,
+        "standard_error": 3.4815543781298355e-06
+      }
+    },
+    "mW": {
+      "ambient_density": {
+        "mean": 0.9978244230109325,
+        "standard_error": 0.00013458113213077831
+      },
+      "ambient_density_eos": {
+        "mean": 0.996832696976911,
+        "standard_error": 3.5936257852876566e-05
+      },
+      "central_pressure_direct": {
+        "mean": -42.609445664118034,
+        "standard_error": 5.0487309126998445
+      },
+      "cohesion": {
+        "mean": 44.65365885521186,
+        "standard_error": 0.00602001528272331
+      },
+      "compressibility": {
+        "mean": 1.9506273690700836e-05,
+        "standard_error": 4.678290414962401e-08
+      },
+      "expansion": {
+        "mean": 0.00021366617034597026,
+        "standard_error": 4.599054969779673e-06
+      },
+      "npt_expansion": {
+        "mean": 0.00021226549747247085,
+        "standard_error": 1.0641929536178811e-05
+      },
+      "pressure": {
+        "mean": 12.173121383286203,
+        "standard_error": 1.8475488200487395
+      },
+      "pressure_temperature_slope": {
+        "mean": 10.953715390952945,
+        "standard_error": 0.2384939948970245
+      },
+      "rdf_rmse": {
+        "mean": 0.1312538635337718,
+        "standard_error": 0.0016314568023156524
+      },
+      "tmd": {
+        "lower_95": 253.15,
+        "median": 253.15,
+        "point": 253.15,
+        "standard_error": 0.1150598671835825,
+        "upper_95": 253.15
+      },
+      "tmd_below_range": true,
+      "rho_rmse": {
+        "deviation_g_cm3": {
+          "273.15": 0.001971339132270322,
+          "283.15": 0.00072828488901866,
+          "293.15": 0.0005110403697695665,
+          "298.15": 0.0007227526210480395,
+          "303.15": 0.001023549722657835,
+          "313.15": 0.002241170520799529,
+          "323.15": 0.0038972143717757035,
+          "333.15": 0.006415519454026408
+        },
+        "points": 8,
+        "rmse_g_cm3": 0.002907270617077541,
+        "standard_error_g_cm3": 4.166196567458243e-05
+      },
+      "density_1000bar": {
+        "kept": 3,
+        "mean": 1.0154919673368263,
+        "replicas": [
+          {
+            "density": 1.0153948610790857,
+            "flagged": false,
+            "replica": 0
+          },
+          {
+            "density": 1.0155679382453084,
+            "flagged": false,
+            "replica": 1
+          },
+          {
+            "density": 1.0155131026860849,
+            "flagged": false,
+            "replica": 2
+          }
+        ],
+        "secant_compressibility_bar_inverse": 1.762355358790628e-05,
+        "standard_error": 5.106842993517518e-05
+      },
+      "diffusion_512": {
+        "box_length_A": 24.852421451736394,
+        "mean": 5.9194497818064084e-05,
+        "replicas": [
+          5.846481417706927e-05,
+          6.464611363974841e-05,
+          5.447256563737456e-05
+        ],
+        "standard_error": 2.9594255299017544e-06,
+        "temperature_K": 302.1426612923545
+      },
+      "diffusion_4096": {
+        "box_length_A": 49.704842903472695,
+        "mean": 6.464885756579333e-05,
+        "replicas": [
+          6.357906396577888e-05,
+          6.539928826567559e-05,
+          6.496822046592551e-05
+        ],
+        "standard_error": 5.491807905020129e-07,
+        "temperature_K": 299.7212640451591
+      },
+      "diffusion_inf": {
+        "mean": 7.010321731352257e-05,
+        "standard_error": 3.156675090923995e-06
+      }
+    },
+    "ML-mW": {
+      "ambient_density": {
+        "mean": 0.996897141545554,
+        "standard_error": 0.00019514329702206533
+      },
+      "ambient_density_eos": {
+        "mean": 0.9961292900637244,
+        "standard_error": 5.913430943918645e-05
+      },
+      "central_pressure_direct": {
+        "mean": -1.9591974751568053,
+        "standard_error": 6.6116230156252715
+      },
+      "cohesion": {
+        "mean": 43.28121432649247,
+        "standard_error": 0.022375822530273662
+      },
+      "compressibility": {
+        "mean": 2.702624817892353e-05,
+        "standard_error": 1.091569667399426e-07
+      },
+      "expansion": {
+        "mean": 0.00011403596287878983,
+        "standard_error": 7.409737097283932e-06
+      },
+      "npt_expansion": {
+        "mean": 0.0001244592003435188,
+        "standard_error": 1.5525602482119473e-05
+      },
+      "pressure": {
+        "mean": 35.16804510411946,
+        "standard_error": 2.1901628461288927
+      },
+      "pressure_temperature_slope": {
+        "mean": 4.2194522200725215,
+        "standard_error": 0.27579269215376173
+      },
+      "rdf_rmse": {
+        "mean": 0.19334831973951572,
+        "standard_error": 0.0013128282126626978
+      },
+      "tmd": {
+        "lower_95": 279.13,
+        "median": 280.11,
+        "point": 280.11,
+        "standard_error": 0.49984221788508176,
+        "upper_95": 281.09024999999997
+      },
+      "tmd_below_range": false,
+      "rho_rmse": {
+        "deviation_g_cm3": {
+          "273.15": -0.0017236036559964418,
+          "283.15": -0.0016145050609943645,
+          "293.15": -0.0004655067751416775,
+          "298.15": 0.00015219935123156336,
+          "303.15": 0.000630907743155551,
+          "313.15": 0.0023740428199200414,
+          "323.15": 0.004560391554583432,
+          "333.15": 0.006958322224918989
+        },
+        "points": 8,
+        "rmse_g_cm3": 0.0031832931172620558,
+        "standard_error_g_cm3": 3.491342636385171e-05
+      },
+      "density_1000bar": {
+        "kept": 3,
+        "mean": 1.0215313588552695,
+        "replicas": [
+          {
+            "density": 1.0212350124391054,
+            "flagged": false,
+            "replica": 0
+          },
+          {
+            "density": 1.0216549128265364,
+            "flagged": false,
+            "replica": 1
+          },
+          {
+            "density": 1.0217041513001668,
+            "flagged": false,
+            "replica": 2
+          }
+        ],
+        "secant_compressibility_bar_inverse": 2.41316955602522e-05,
+        "standard_error": 0.00014885340170936906
+      },
+      "diffusion_512": {
+        "box_length_A": 24.860122366813197,
+        "mean": 3.989076250972689e-05,
+        "replicas": [
+          4.123216602572571e-05,
+          3.64378846509616e-05,
+          4.2002236852493356e-05
+        ],
+        "standard_error": 1.7406920463064227e-06,
+        "temperature_K": 297.2286121066643
+      },
+      "diffusion_4096": {
+        "box_length_A": 49.72024473362629,
+        "mean": 4.3196194001110706e-05,
+        "replicas": [
+          4.5411244589730356e-05,
+          4.1856935362570086e-05,
+          4.232040205103166e-05
+        ],
+        "standard_error": 1.1155771563689342e-06,
+        "temperature_K": 297.93549650293636
+      },
+      "diffusion_inf": {
+        "mean": 4.6501625492494545e-05,
+        "standard_error": 2.829851297740445e-06
+      }
+    },
+    "mlbop": {
+      "ambient_density": {
+        "mean": 0.9951357820154915,
+        "standard_error": 0.00040010064190027433
+      },
+      "ambient_density_eos": {
+        "mean": 0.995047481331547,
+        "standard_error": 0.00013886771467581404
+      },
+      "central_pressure_direct": {
+        "mean": 30.936668533422587,
+        "standard_error": 13.891448688946205
+      },
+      "cohesion": {
+        "mean": 37.87991872497138,
+        "standard_error": 0.0025317069734137275
+      },
+      "compressibility": {
+        "mean": 5.319141362826959e-05,
+        "standard_error": 3.8834389887068306e-07
+      },
+      "expansion": {
+        "mean": 0.00018090715688892094,
+        "standard_error": 1.5075062471086791e-05
+      },
+      "pressure": {
+        "mean": 38.75879300823439,
+        "standard_error": 2.6038891849460084
+      },
+      "pressure_temperature_slope": {
+        "mean": 3.4010593919010716,
+        "standard_error": 0.2816258081729138
+      },
+      "rdf_rmse": {
+        "mean": 0.27849814135010936,
+        "standard_error": 0.0017943165697094719
+      },
+      "tmd": {
+        "lower_95": 278.88,
+        "median": 280.53,
+        "point": 280.52,
+        "standard_error": 0.8120481177402925,
+        "upper_95": 282.08
+      },
+      "tmd_below_range": false,
+      "rho_rmse": {
+        "deviation_g_cm3": {
+          "273.15": -0.0025899846300585505,
+          "283.15": -0.002639224161099185,
+          "293.15": -0.0020788280755177357,
+          "298.15": -0.0013571604613640265,
+          "303.15": -0.0015277582886800145,
+          "313.15": -0.0005386276890781971,
+          "323.15": 0.0004101211519377257,
+          "333.15": 0.0019714458760116127
+        },
+        "points": 8,
+        "rmse_g_cm3": 0.0018205733512860016,
+        "standard_error_g_cm3": 0.00014992454679923803
+      },
+      "density_1000bar": {
+        "kept": 3,
+        "mean": 1.0424718620897528,
+        "replicas": [
+          {
+            "density": 1.0425515946467132,
+            "flagged": false,
+            "replica": 0
+          },
+          {
+            "density": 1.0423755569641702,
+            "flagged": false,
+            "replica": 1
+          },
+          {
+            "density": 1.0424884346583752,
+            "flagged": false,
+            "replica": 2
+          }
+        ],
+        "secant_compressibility_bar_inverse": 4.59601196251793e-05,
+        "standard_error": 5.1488846500437555e-05
+      },
+      "diffusion_512": {
+        "box_length_A": 24.874777943925793,
+        "mean": 2.722799077085172e-05,
+        "replicas": [
+          2.898284295295999e-05,
+          3.0219630453724318e-05,
+          2.2481498905870864e-05
+        ],
+        "standard_error": 2.3999513605320443e-06,
+        "temperature_K": 301.04384352626994
+      },
+      "diffusion_4096": {
+        "box_length_A": 49.74955588785169,
+        "mean": 2.8428516902477218e-05,
+        "replicas": [
+          2.9191666287258096e-05,
+          2.8141404784676935e-05,
+          2.7952479635496626e-05
+        ],
+        "standard_error": 3.8545251139268056e-07,
+        "temperature_K": 299.7889418739764
+      },
+      "diffusion_inf": {
+        "mean": 2.9629043034102713e-05,
+        "standard_error": 2.520726301500275e-06
+      }
+    }
+  },
+  "comparator_raw_sha256": {
+    "c35-published-baselines-v1.json": "739ce33145a6ff8b300230dbbc357f6ca27b100bae194a7df6a8399f9b88add7",
+    "c35-benchmark-v2.json": "31ba2d5d8986553c646888ce35c9ee7c40cc1be50cfbb8383432423422dcf383"
+  },
+  "report_sha256": "4d576aebb9f4e1638be7dfa663fbba201479b29579b2b11286f806940cfb88c1"
+}
