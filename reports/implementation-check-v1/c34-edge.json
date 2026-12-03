@@ -1,0 +1,141 @@
+{
+ "model": "c34",
+ "h_A": 0.0001,
+ "eps": 1e-05,
+ "compressed": {
+  "min_distance_A": 1.4582596452277645,
+  "components": 96,
+  "max_abs_kJ_mol_A": 0.00021664799919562938,
+  "rms_force_kJ_mol_A": 456.39968307095796,
+  "max_abs_force_kJ_mol_A": 1674.9325455680905,
+  "rel_rms": 1.508109255936863e-07,
+  "pressure_bar": 4338.5508541641675,
+  "err_iso_bar": 0.00014967017796152504,
+  "max_err_diag_bar": 0.0009307141308454447
+ },
+ "ice": {
+  "beads": 192,
+  "components": 300,
+  "max_abs_kJ_mol_A": 3.0730300615289252e-06,
+  "rms_force_kJ_mol_A": 19.993197366262464,
+  "max_abs_force_kJ_mol_A": 48.41427583088695,
+  "rel_rms": 3.9479751615623497e-08,
+  "pressure_bar": -804.032596742942,
+  "err_iso_bar": -1.636704200791428e-05,
+  "max_err_diag_bar": 6.867379750019609e-05
+ },
+ "monomer": {
+  "energy_kJ_mol": -3.3136661900162654,
+  "E0_kJ_mol": -3.313666190016267,
+  "difference_kJ_mol": 1.7763568394002505e-15
+ },
+ "dimers": {
+  "1.6000": {
+   "energy_kJ_mol": 128.21501245237238,
+   "components": 6,
+   "max_abs_kJ_mol_A": 1.4829496535639919e-05,
+   "rms_force_kJ_mol_A": 369.46113226778306,
+   "max_abs_force_kJ_mol_A": 409.55228960622424,
+   "rel_rms": 2.9229214462770206e-08
+  },
+  "1.7995": {
+   "energy_kJ_mol": 48.37557847415914,
+   "components": 6,
+   "max_abs_kJ_mol_A": 1.6070521269284654e-07,
+   "rms_force_kJ_mol_A": 184.78467096619855,
+   "max_abs_force_kJ_mol_A": 204.83612068694623,
+   "rel_rms": 8.013796958320695e-10
+  },
+  "1.8005": {
+   "energy_kJ_mol": 48.055649074590384,
+   "components": 6,
+   "max_abs_kJ_mol_A": 6.960423206692212e-07,
+   "rms_force_kJ_mol_A": 184.49109393693098,
+   "max_abs_force_kJ_mol_A": 204.51068687534513,
+   "rel_rms": 2.30400055965375e-09
+  },
+  "2.8000": {
+   "energy_kJ_mol": -43.348505297591906,
+   "components": 6,
+   "max_abs_kJ_mol_A": 9.51863148301868e-08,
+   "rms_force_kJ_mol_A": 2.5027784209408703,
+   "max_abs_force_kJ_mol_A": 2.7743612065002186,
+   "rel_rms": 3.7484854371929045e-08
+  },
+  "4.3055": {
+   "energy_kJ_mol": -11.156206660741468,
+   "components": 6,
+   "max_abs_kJ_mol_A": 3.293920869396061e-08,
+   "rms_force_kJ_mol_A": 4.674089023864713,
+   "max_abs_force_kJ_mol_A": 5.181286187797564,
+   "rel_rms": 5.601944923640489e-09
+  },
+  "4.3075": {
+   "energy_kJ_mol": -11.140020050251605,
+   "components": 6,
+   "max_abs_kJ_mol_A": 1.2274099958631268e-08,
+   "rms_force_kJ_mol_A": 4.671279349939093,
+   "max_abs_force_kJ_mol_A": 5.178171629082769,
+   "rel_rms": 2.1121202118233508e-09
+  },
+  "5.4990": {
+   "energy_kJ_mol": -6.627332384552993,
+   "components": 6,
+   "max_abs_kJ_mol_A": 1.1811008153802285e-08,
+   "rms_force_kJ_mol_A": 7.828959577142218e-06,
+   "max_abs_force_kJ_mol_A": 8.678499685128497e-06,
+   "rel_rms": 0.0011849316423002626
+  },
+  "5.5010": {
+   "energy_kJ_mol": -6.627332380032531,
+   "components": 6,
+   "max_abs_kJ_mol_A": 0.0,
+   "rms_force_kJ_mol_A": 0.0,
+   "max_abs_force_kJ_mol_A": 0.0,
+   "rel_rms": null
+  },
+  "5.9990": {
+   "energy_kJ_mol": -6.627332380032531,
+   "components": 6,
+   "max_abs_kJ_mol_A": 0.0,
+   "rms_force_kJ_mol_A": 0.0,
+   "max_abs_force_kJ_mol_A": 0.0,
+   "rel_rms": null
+  },
+  "6.0010": {
+   "energy_kJ_mol": -6.627332380032531,
+   "components": 6,
+   "max_abs_kJ_mol_A": 0.0,
+   "rms_force_kJ_mol_A": 0.0,
+   "max_abs_force_kJ_mol_A": 0.0,
+   "rel_rms": null
+  }
+ },
+ "pentamer": {
+  "components": 15,
+  "max_abs_kJ_mol_A": 5.47023105923472e-07,
+  "rms_force_kJ_mol_A": 11.589550890531921,
+  "max_abs_force_kJ_mol_A": 28.69671555349852,
+  "rel_rms": 1.924595999260939e-08
+ },
+ "trimers": {
+  "4.3055": {
+   "energy_kJ_mol": -48.69133224941601,
+   "components": 9,
+   "max_abs_kJ_mol_A": 9.324243421815481e-08,
+   "rms_force_kJ_mol_A": 2.4491968778130047,
+   "max_abs_force_kJ_mol_A": 4.156278540862237,
+   "rel_rms": 1.856963756403118e-08,
+   "radial_force_outer_kJ_mol_A": -3.4971989548622475
+  },
+  "4.3075": {
+   "energy_kJ_mol": -48.684338832104984,
+   "components": 9,
+   "max_abs_kJ_mol_A": 2.5774344880602484e-08,
+   "rms_force_kJ_mol_A": 2.4490998836250117,
+   "max_abs_force_kJ_mol_A": 4.156758651273895,
+   "rel_rms": 6.083852886455598e-09,
+   "radial_force_outer_kJ_mol_A": -3.496268465794146
+  }
+ }
+}
