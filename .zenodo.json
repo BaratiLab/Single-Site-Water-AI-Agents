@@ -1,0 +1,28 @@
+{
+  "title": "LLM-mW single-site water potential",
+  "upload_type": "software",
+  "description": "Source code, frozen potential parameters, simulation protocols, numerical evidence, and manuscript sources for the LLM-mW (c36 / 886c4b43) water model.",
+  "creators": [
+    {
+      "name": "Zhao, Alexander",
+      "affiliation": "Department of Materials Science and Engineering, Carnegie Mellon University"
+    },
+    {
+      "name": "Chandrasekhar, Achuth",
+      "affiliation": "Department of Mechanical Engineering, Carnegie Mellon University"
+    },
+    {
+      "name": "Heiranian, Dariush M.",
+      "affiliation": "Department of Mechanical and Aerospace Engineering, North Carolina State University"
+    },
+    {
+      "name": "Barati Farimani, Amir",
+      "affiliation": "Department of Mechanical Engineering, Carnegie Mellon University"
+    }
+  ],
+  "keywords": [
+    "coarse-grained water",
+    "molecular dynamics",
+    "LAMMPS"
+  ]
+}

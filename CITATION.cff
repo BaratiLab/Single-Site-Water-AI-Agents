@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, cite the versioned GitHub release and its corresponding Zenodo record."
+title: "LLM-mW single-site water potential"
+type: software
+authors:
+  - family-names: "Zhao"
+    given-names: "Alexander"
+    affiliation: "Department of Materials Science and Engineering, Carnegie Mellon University"
+  - family-names: "Chandrasekhar"
+    given-names: "Achuth"
+    affiliation: "Department of Mechanical Engineering, Carnegie Mellon University"
+  - family-names: "Heiranian"
+    given-names: "Dariush M."
+    affiliation: "Department of Mechanical and Aerospace Engineering, North Carolina State University"
+  - family-names: "Barati Farimani"
+    given-names: "Amir"
+    affiliation: "Department of Mechanical Engineering, Carnegie Mellon University"
+repository-code: "https://github.com/BaratiLab/Single-Site-Water-AI-Agents"
+keywords:
+  - coarse-grained water
+  - molecular dynamics
+  - LAMMPS

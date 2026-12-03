@@ -1,4 +1,7 @@
-# Baseline audit runbook
+# c34 baseline audit runbook
+
+These commands cover the c34 baseline audit (Baseline v0). The protocol index
+links to the later campaigns and their results. [Protocol index](../protocols/README.md)
 
 ```sh
 python -m pip install -e .
@@ -13,9 +16,11 @@ waterpot analyze RUN_ID
 waterpot report baseline-v0
 ```
 
-The v2 protocols are the production definitions; v1 is retained only as audit
-history. Campaign commands produce deterministic, content-identifiable run
-plans. Stage 1 execution is explicit and uses the official Python interface:
+For this audit, the v2 EOS, convergence, and CPU benchmark protocols are the
+production definitions and CLI defaults. Their v1 counterparts document
+earlier audit plans. Campaign commands produce deterministic,
+content-identifiable run plans. Stage 1 execution uses the official LAMMPS
+Python interface.
 
 ```sh
 waterpot campaign import runs/convergence-plan.json
