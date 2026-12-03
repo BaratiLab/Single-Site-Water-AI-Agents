@@ -1,0 +1,702 @@
+{
+  "status": "paused_after_smoke",
+  "uncertainty": "Mean \u00b1 one standard error across independent replicas for production quantities. Use propagated one standard error for derived thermodynamic quantities and density ratios. Label the melting range as a deterministic grid bracket. Smoke point values have one seed and no SE.",
+  "analysis_commit": "45b553d8135c47bdab19f3533c8c88273d89410d",
+  "protocol_sha256": "cdf4da62328c6d031a860929ad1883f2f56c2f7403687ccc5846702c00220058",
+  "protocol_path": "protocols/ice-coexistence-v1.json",
+  "seed_manifest": {
+    "path": "protocols/ice-coexistence-v1-seeds.json",
+    "sha256": "4e36bac229290dbd9a67c49fea853ee77871bade3fb9ebbf79065c8e4d89c40e"
+  },
+  "engine": {
+    "version": "22 Jul 2025 - Update 3",
+    "source_tag": "stable_22Jul2025_update3",
+    "source_commit": "9f06a79b033159c606ca880ee63f0ec82b37dc3a",
+    "threads_per_job": 1,
+    "max_workers": 6,
+    "reserved_workers_for_lineage": 10,
+    "sha256": {
+      "build/lammps-install/bin/lmp": "dbbac439dd744c0169c92cc3ff2db6aa020b818a8e2f559ec41a3bd5b1cfa97e",
+      "build/lammps-install/lib/liblammps.so.0": "6aa38ff879e95925d4676e2ffbf949ac113065a1545a9c3da7b2d87f7d4fa1bd",
+      "build/cg_joint_rebuilt.so": "a05cd111cdfcc88c7e37c5396b53d6bc51501e549120537da7dcb8c890178582",
+      "cg_moment.cpp": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734"
+    }
+  },
+  "model_provenance": {
+    "c36": {
+      "benchmark_label": "886c4b43",
+      "execution_profile_sha256": "11d16105e7073e92ffbf201e427e1d490e1037d19319458d8aa0a9c23f080734",
+      "parameter_path": "manuscript/evidence/models/c36.params",
+      "parameter_sha256": "0f7e83da1ab0175d59b7d2b484d25074a83d6b1d969979b4842d7b509caefe10",
+      "model_path": "manuscript/evidence/models/c36.json",
+      "model_sha256": "cab87d2d24975bf2875e3bcc7e86882f18da6415e3cd510c5bc000d649eeaa6c",
+      "candidate_id": "886c4b43eb31cc522eb48dfd15c793edd2fbfd49d0272d8d9dd776c6afd5b2f1"
+    },
+    "c35": {
+      "benchmark_label": "786c9e00",
+      "execution_profile_sha256": "32be47013dea15cf4eee954052d747c1d83ba7bacefb33adb7ae72f808c1ba73",
+      "parameter_path": "manuscript/evidence/models/c35.params",
+      "parameter_sha256": "f9e736857c594422b837dabd1ab0aeb73a122073bfe66e93c7dcf86b559db071",
+      "model_path": "manuscript/evidence/models/c35.json",
+      "model_sha256": "9ebf33ec9ca6c34b49c1b0bd03c15d55ce1ae935d616335bf6e0050d141dc7fc",
+      "candidate_id": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac",
+      "evaluation_id": "786c9e00912738370b5cdc5a77334bb5b3f2ff91dbc364765624dc20a2d91f0f"
+    },
+    "mW": {
+      "benchmark_label": "mW",
+      "execution_profile_sha256": "17eb6255e372e58016540f73357cb70d7648a42f1005cfa5bfaddb52cbd22eb7",
+      "parameter_path": "manuscript/evidence/models/mW.sw",
+      "parameter_sha256": "cfc95a5407b1358a3100e3eaf38f59a4a88a4f844f252675866612b70570fa6c"
+    },
+    "ML-mW": {
+      "benchmark_label": "ML-mW",
+      "execution_profile_sha256": "6d9c1994b943f7d9891275eec256014a108ff69e5ace6b8d616b8d885f912f6c",
+      "parameter_path": "manuscript/evidence/models/ML-mW.sw",
+      "parameter_sha256": "0477f86d8c3a13364558f30ca1d9d5882f243883b4d20dfac8da36aff54b8eae"
+    },
+    "ML-BOP": {
+      "benchmark_label": "mlbop",
+      "execution_profile_sha256": "ed42cdabd38878cada0bde4af5ebe2f08d08be365f8d05b5526519fdd9ff7e3a",
+      "parameter_path": "manuscript/evidence/models/WT_ML-BOP.tersoff",
+      "parameter_sha256": "6c1fb1677b0f17bcc1ba451307b0c4d3cfaf280ed6adc5d1dd50bec1a27482a1"
+    }
+  },
+  "smoke": {
+    "load_1_5_15": [
+      0.45263671875,
+      0.99072265625,
+      2.00390625
+    ],
+    "available_cpus": 64,
+    "workers": 5,
+    "reserved_workers_for_lineage": 10,
+    "analysis_commit": "45b553d8135c47bdab19f3533c8c88273d89410d",
+    "protocol_sha256": "cdf4da62328c6d031a860929ad1883f2f56c2f7403687ccc5846702c00220058",
+    "elapsed_wall_s": 297.89393976237625,
+    "models": {
+      "c36": {
+        "solid": {
+          "stage": "solid",
+          "seed": 711252149,
+          "sites": 2400,
+          "wall_s": 40.24483109265566,
+          "integrated_steps_from_completed_segments": 8000,
+          "integrated_ps": 8.0,
+          "returncode": 0,
+          "path": ".waterpot/ice-coexistence-v1/smoke/c36/solid",
+          "status": "pass",
+          "initial_strict_fractions": [
+            0.995,
+            0.0
+          ],
+          "final_strict_fractions": [
+            0.9970833333333333,
+            0.0
+          ],
+          "mean_lengths_A": [
+            45.240545953853776,
+            46.85970324492008,
+            36.930819932819055
+          ],
+          "max_lateral_drift_A": 0.18527191952923516,
+          "mean_density_g_cm3": 0.916413
+        },
+        "liquid": {
+          "stage": "liquid",
+          "seed": 711252150,
+          "sites": 2400,
+          "wall_s": 161.19049014803022,
+          "integrated_steps_from_completed_segments": 26000,
+          "integrated_ps": 26.0,
+          "returncode": 0,
+          "path": ".waterpot/ice-coexistence-v1/smoke/c36/liquid",
+          "status": "pass",
+          "initial_strict_fractions": [
+            0.0,
+            0.0
+          ],
+          "final_strict_fractions": [
+            0.00125,
+            0.0
+          ],
+          "mean_lengths_A": [
+            43.99279878049047,
+            45.718657592977934,
+            35.81839537716555
+          ],
+          "max_lateral_drift_A": 1.3653518070069737,
+          "mean_density_g_cm3": 0.9979894
+        },
+        "slab": {
+          "stage": "slab",
+          "seed": 711252151,
+          "sites": 4800,
+          "wall_s": 96.2246428327635,
+          "integrated_steps_from_completed_segments": 8000,
+          "integrated_ps": 8.0,
+          "returncode": 0,
+          "path": ".waterpot/ice-coexistence-v1/smoke/c36/slab",
+          "status": "pass",
+          "initial_strict_fractions": [
+            0.3752083333333333,
+            0.002916666666666667
+          ],
+          "final_strict_fractions": [
+            0.37666666666666665,
+            0.00375
+          ],
+          "mean_lengths_A": [
+            45.240545953854,
+            46.85970324492,
+            71.00962843592075
+          ],
+          "max_lateral_drift_A": 2.2737367544323206e-13,
+          "mean_density_g_cm3": 0.9518234
+        }
+      },
+      "c35": {
+        "solid": {
+          "stage": "solid",
+          "seed": 711352149,
+          "sites": 2400,
+          "wall_s": 40.41181656625122,
+          "integrated_steps_from_completed_segments": 8000,
+          "integrated_ps": 8.0,
+          "returncode": 0,
+          "path": ".waterpot/ice-coexistence-v1/smoke/c35/solid",
+          "status": "pass",
+          "initial_strict_fractions": [
+            0.99125,
+            0.0
+          ],
+          "final_strict_fractions": [
+            0.9975,
+            0.0
+          ],
+          "mean_lengths_A": [
+            45.18650301510901,
+            46.87981614211225,
+            36.98420264475651
+          ],
+          "max_lateral_drift_A": 0.21101058929772876,
+          "mean_density_g_cm3": 0.9180234
+        },
+        "liquid": {
+          "stage": "liquid",
+          "seed": 711352150,
+          "sites": 2400,
+          "wall_s": 160.38060342520475,
+          "integrated_steps_from_completed_segments": 26000,
+          "integrated_ps": 26.0,
+          "returncode": 0,
+          "path": ".waterpot/ice-coexistence-v1/smoke/c35/liquid",
+          "status": "pass",
+          "initial_strict_fractions": [
+            0.0008333333333333334,
+            0.0
+          ],
+          "final_strict_fractions": [
+            0.0008333333333333334,
+            0.0004166666666666667
+          ],
+          "mean_lengths_A": [
+            43.991219028470866,
+            45.717015866520356,
+            35.8171091625119
+          ],
+          "max_lateral_drift_A": 1.2877681902249236,
+          "mean_density_g_cm3": 0.9963944
+        },
+        "slab": {
+          "stage": "slab",
+          "seed": 711352151,
+          "sites": 4800,
+          "wall_s": 96.18838249053806,
+          "integrated_steps_from_completed_segments": 8000,
+          "integrated_ps": 8.0,
+          "returncode": 0,
+          "path": ".waterpot/ice-coexistence-v1/smoke/c35/slab",
+          "status": "pass",
+          "initial_strict_fractions": [
+            0.38645833333333335,
+            0.003958333333333334
+          ],
+          "final_strict_fractions": [
+            0.3935416666666667,
+            0.004375
+          ],
+          "mean_lengths_A": [
+            45.186503015109,
+            46.879816142112,
+            71.23097178241684
+          ],
+          "max_lateral_drift_A": 2.4868995751603507e-13,
+          "mean_density_g_cm3": 0.9513605999999999
+        }
+      },
+      "mW": {
+        "solid": {
+          "stage": "solid",
+          "seed": 711452149,
+          "sites": 2400,
+          "wall_s": 24.574040272273123,
+          "integrated_steps_from_completed_segments": 8000,
+          "integrated_ps": 8.0,
+          "returncode": 0,
+          "path": ".waterpot/ice-coexistence-v1/smoke/mW/solid",
+          "status": "pass",
+          "initial_strict_fractions": [
+            0.9975,
+            0.0
+          ],
+          "final_strict_fractions": [
+            0.9983333333333333,
+            0.0
+          ],
+          "mean_lengths_A": [
+            44.31734222442116,
+            45.99622028773615,
+            36.01474653926219
+          ],
+          "max_lateral_drift_A": 1.1305298557569472,
+          "mean_density_g_cm3": 0.9786007999999999
+        },
+        "liquid": {
+          "stage": "liquid",
+          "seed": 711452150,
+          "sites": 2400,
+          "wall_s": 112.20243892539293,
+          "integrated_steps_from_completed_segments": 26000,
+          "integrated_ps": 26.0,
+          "returncode": 0,
+          "path": ".waterpot/ice-coexistence-v1/smoke/mW/liquid",
+          "status": "pass",
+          "initial_strict_fractions": [
+            0.0008333333333333334,
+            0.0
+          ],
+          "final_strict_fractions": [
+            0.0025,
+            0.0004166666666666667
+          ],
+          "mean_lengths_A": [
+            43.89397664108555,
+            45.61595861316094,
+            35.73793560740019
+          ],
+          "max_lateral_drift_A": 1.3974254693170565,
+          "mean_density_g_cm3": 1.003504
+        },
+        "slab": {
+          "stage": "slab",
+          "seed": 711452151,
+          "sites": 4800,
+          "wall_s": 64.45958973281085,
+          "integrated_steps_from_completed_segments": 8000,
+          "integrated_ps": 8.0,
+          "returncode": 0,
+          "path": ".waterpot/ice-coexistence-v1/smoke/mW/slab",
+          "status": "pass",
+          "initial_strict_fractions": [
+            0.36833333333333335,
+            0.0033333333333333335
+          ],
+          "final_strict_fractions": [
+            0.37583333333333335,
+            0.006458333333333333
+          ],
+          "mean_lengths_A": [
+            44.317342224421,
+            45.996220287736,
+            71.31519896394056
+          ],
+          "max_lateral_drift_A": 1.6342482922482304e-13,
+          "mean_density_g_cm3": 0.9882712
+        }
+      },
+      "ML-mW": {
+        "solid": {
+          "stage": "solid",
+          "seed": 711552149,
+          "sites": 2400,
+          "wall_s": 9.087763587012887,
+          "integrated_steps_from_completed_segments": 8000,
+          "integrated_ps": 8.0,
+          "returncode": 0,
+          "path": ".waterpot/ice-coexistence-v1/smoke/ML-mW/solid",
+          "status": "pass",
+          "initial_strict_fractions": [
+            0.9983333333333333,
+            0.0
+          ],
+          "final_strict_fractions": [
+            0.9991666666666666,
+            0.0
+          ],
+          "mean_lengths_A": [
+            45.02992887893108,
+            46.78600782069575,
+            36.71010368287826
+          ],
+          "max_lateral_drift_A": 0.34536231392119987,
+          "mean_density_g_cm3": 0.9276218
+        },
+        "liquid": {
+          "stage": "liquid",
+          "seed": 711552150,
+          "sites": 2400,
+          "wall_s": 66.50245449505746,
+          "integrated_steps_from_completed_segments": 26000,
+          "integrated_ps": 26.0,
+          "returncode": 0,
+          "path": ".waterpot/ice-coexistence-v1/smoke/ML-mW/liquid",
+          "status": "pass",
+          "initial_strict_fractions": [
+            0.0004166666666666667,
+            0.0
+          ],
+          "final_strict_fractions": [
+            0.00125,
+            0.0
+          ],
+          "mean_lengths_A": [
+            44.02053712254929,
+            45.747484123636085,
+            35.84097959391314
+          ],
+          "max_lateral_drift_A": 1.2675366061920883,
+          "mean_density_g_cm3": 0.995194
+        },
+        "slab": {
+          "stage": "slab",
+          "seed": 711552151,
+          "sites": 4800,
+          "wall_s": 35.87599681224674,
+          "integrated_steps_from_completed_segments": 8000,
+          "integrated_ps": 8.0,
+          "returncode": 0,
+          "path": ".waterpot/ice-coexistence-v1/smoke/ML-mW/slab",
+          "status": "pass",
+          "initial_strict_fractions": [
+            0.378125,
+            0.002916666666666667
+          ],
+          "final_strict_fractions": [
+            0.3858333333333333,
+            0.0060416666666666665
+          ],
+          "mean_lengths_A": [
+            45.029928878931,
+            46.786007820696,
+            70.81324167714209
+          ],
+          "max_lateral_drift_A": 2.4868995751603507e-13,
+          "mean_density_g_cm3": 0.9625577999999999
+        }
+      },
+      "ML-BOP": {
+        "solid": {
+          "stage": "solid",
+          "seed": 711652149,
+          "sites": 2400,
+          "wall_s": 24.64446779061109,
+          "integrated_steps_from_completed_segments": 8000,
+          "integrated_ps": 8.0,
+          "returncode": 0,
+          "path": ".waterpot/ice-coexistence-v1/smoke/ML-BOP/solid",
+          "status": "pass",
+          "initial_strict_fractions": [
+            0.9966666666666667,
+            0.0
+          ],
+          "final_strict_fractions": [
+            0.9958333333333333,
+            0.0
+          ],
+          "mean_lengths_A": [
+            45.00921313879799,
+            46.76749267596163,
+            36.74002841550216
+          ],
+          "max_lateral_drift_A": 0.30803827971138276,
+          "mean_density_g_cm3": 0.9284734
+        },
+        "liquid": {
+          "stage": "liquid",
+          "seed": 711652150,
+          "sites": 2400,
+          "wall_s": 147.93274432234466,
+          "integrated_steps_from_completed_segments": 26000,
+          "integrated_ps": 26.0,
+          "returncode": 0,
+          "path": ".waterpot/ice-coexistence-v1/smoke/ML-BOP/liquid",
+          "status": "pass",
+          "initial_strict_fractions": [
+            0.0008333333333333334,
+            0.0
+          ],
+          "final_strict_fractions": [
+            0.0016666666666666668,
+            0.0
+          ],
+          "mean_lengths_A": [
+            43.93237769650558,
+            45.6558661605912,
+            35.769201274145715
+          ],
+          "max_lateral_drift_A": 1.3693293393021122,
+          "mean_density_g_cm3": 1.001196
+        },
+        "slab": {
+          "stage": "slab",
+          "seed": 711652151,
+          "sites": 4800,
+          "wall_s": 70.82678785640746,
+          "integrated_steps_from_completed_segments": 8000,
+          "integrated_ps": 8.0,
+          "returncode": 0,
+          "path": ".waterpot/ice-coexistence-v1/smoke/ML-BOP/slab",
+          "status": "pass",
+          "initial_strict_fractions": [
+            0.390625,
+            0.0035416666666666665
+          ],
+          "final_strict_fractions": [
+            0.390625,
+            0.005208333333333333
+          ],
+          "mean_lengths_A": [
+            45.009213138798,
+            46.767492675962,
+            71.36274928200098
+          ],
+          "max_lateral_drift_A": 3.765876499528531e-13,
+          "mean_density_g_cm3": 0.9549972
+        }
+      }
+    }
+  },
+  "smoke_counts": {
+    "pass": 15,
+    "failed": 0,
+    "skipped": 0
+  },
+  "smoke_integrated_ns": 0.21,
+  "failures": [],
+  "smoke_rate_ps_per_s": {
+    "c36": {
+      "solid": 0.1987832917370582,
+      "liquid": 0.16129983832248881,
+      "slab": 0.08313878612055584
+    },
+    "c35": {
+      "solid": 0.1979619002497644,
+      "liquid": 0.16211436697908038,
+      "slab": 0.0831701271282626
+    },
+    "mW": {
+      "solid": 0.32554679293117283,
+      "liquid": 0.23172401820327854,
+      "slab": 0.1241087638497315
+    },
+    "ML-mW": {
+      "solid": 0.8803045901670038,
+      "liquid": 0.39096301328144734,
+      "slab": 0.22299031973570405
+    },
+    "ML-BOP": {
+      "solid": 0.32461646435098895,
+      "liquid": 0.17575554431239468,
+      "slab": 0.1129516139602294
+    }
+  },
+  "production_estimate": {
+    "coarse_only": {
+      "1000": {
+        "jobs": 198,
+        "integrated_ns": 141.0,
+        "cpu_hours": 255.00234006279743,
+        "wall_hours_ideal_six_workers": 42.50039001046624
+      },
+      "2000": {
+        "jobs": 198,
+        "integrated_ns": 183.0,
+        "cpu_hours": 384.25797223148453,
+        "wall_hours_ideal_six_workers": 64.04299537191409
+      }
+    },
+    "all_reserved_refinements": {
+      "1000": {
+        "jobs": 234,
+        "integrated_ns": 165.6,
+        "cpu_hours": 316.7890925268114,
+        "wall_hours_ideal_six_workers": 52.79818208780189
+      },
+      "2000": {
+        "jobs": 234,
+        "integrated_ns": 219.6,
+        "cpu_hours": 486.1383258758166,
+        "wall_hours_ideal_six_workers": 81.02305431263609
+      }
+    },
+    "c35_optional_upper_bound_cpu_fraction": 0.5878937864042949,
+    "c35_coexistence_included": false,
+    "wall_method": "Measured smoke per-stage seconds per ps; larger cells scaled linearly by site count; divide CPU work by six. Queue, staged gates, I/O and sampling imbalance can add time."
+  },
+  "results_by_model": {
+    "c36": {
+      "Tm_interval_K": null,
+      "fusion_temperature_K": null,
+      "delta_H_kJ_mol": null,
+      "delta_H_J_molecule": null,
+      "delta_S_J_mol_K": null,
+      "delta_V_cm3_mol": null,
+      "dTm_dP_K_bar": null,
+      "crystal_type": null,
+      "ice_density_g_cm3": {
+        "233.15": null,
+        "253.15": null,
+        "263.15": null,
+        "273.15": null
+      },
+      "liquid_density_273_15_K_g_cm3": {
+        "mean": 0.9997903770242013,
+        "standard_error": 0.0005184103255319965
+      },
+      "ice_liquid_density_ratio_273_15_K": null,
+      "scout_ice_density_g_cm3": {
+        "275.15": 0.9155,
+        "275.15_480_sites": 0.9153
+      }
+    },
+    "c35": {
+      "Tm_interval_K": null,
+      "fusion_temperature_K": null,
+      "delta_H_kJ_mol": null,
+      "delta_H_J_molecule": null,
+      "delta_S_J_mol_K": null,
+      "delta_V_cm3_mol": null,
+      "dTm_dP_K_bar": null,
+      "crystal_type": null,
+      "ice_density_g_cm3": {
+        "233.15": null,
+        "253.15": null,
+        "263.15": null,
+        "273.15": null
+      },
+      "liquid_density_273_15_K_g_cm3": {
+        "mean": 0.99998162520717,
+        "standard_error": 0.0007333626650384927
+      },
+      "ice_liquid_density_ratio_273_15_K": null,
+      "scout_ice_density_g_cm3": {
+        "275.15": 0.9168
+      }
+    },
+    "mW": {
+      "Tm_interval_K": null,
+      "fusion_temperature_K": null,
+      "delta_H_kJ_mol": null,
+      "delta_H_J_molecule": null,
+      "delta_S_J_mol_K": null,
+      "delta_V_cm3_mol": null,
+      "dTm_dP_K_bar": null,
+      "crystal_type": null,
+      "ice_density_g_cm3": {
+        "233.15": null,
+        "253.15": null,
+        "263.15": null,
+        "273.15": null
+      },
+      "liquid_density_273_15_K_g_cm3": {
+        "mean": 1.0018144391322703,
+        "standard_error": 0.0001762603713048551
+      },
+      "ice_liquid_density_ratio_273_15_K": null,
+      "scout_ice_density_g_cm3": {
+        "273.15": 0.9791
+      }
+    },
+    "ML-mW": {
+      "Tm_interval_K": null,
+      "fusion_temperature_K": null,
+      "delta_H_kJ_mol": null,
+      "delta_H_J_molecule": null,
+      "delta_S_J_mol_K": null,
+      "delta_V_cm3_mol": null,
+      "dTm_dP_K_bar": null,
+      "crystal_type": null,
+      "ice_density_g_cm3": {
+        "233.15": null,
+        "253.15": null,
+        "263.15": null,
+        "273.15": null
+      },
+      "liquid_density_273_15_K_g_cm3": {
+        "mean": 0.9981194963440035,
+        "standard_error": 7.66946572929574e-05
+      },
+      "ice_liquid_density_ratio_273_15_K": null,
+      "scout_ice_density_g_cm3": {
+        "274.15": 0.9292
+      }
+    },
+    "ML-BOP": {
+      "Tm_interval_K": null,
+      "fusion_temperature_K": null,
+      "delta_H_kJ_mol": null,
+      "delta_H_J_molecule": null,
+      "delta_S_J_mol_K": null,
+      "delta_V_cm3_mol": null,
+      "dTm_dP_K_bar": null,
+      "crystal_type": null,
+      "ice_density_g_cm3": {
+        "233.15": null,
+        "253.15": null,
+        "263.15": null,
+        "273.15": null
+      },
+      "liquid_density_273_15_K_g_cm3": {
+        "mean": 0.9972531153699414,
+        "standard_error": 0.0004156821314483449
+      },
+      "ice_liquid_density_ratio_273_15_K": null,
+      "scout_ice_density_g_cm3": {
+        "273.15": 0.9294
+      }
+    }
+  },
+  "references": {
+    "experimental_Ih_eos": "https://iapws.org/technical-guidance/release/Ice-2009",
+    "experimental_melting_curve": "https://iapws.org/technical-guidance/release/MeltSub",
+    "experimental_and_mW_fusion": "https://doi.org/10.1021/jp903439a",
+    "mW_original": "https://doi.org/10.1021/jp805227c",
+    "experimental": {
+      "fusion_enthalpy_kJ_mol": 6.01,
+      "fusion_entropy_J_mol_K": 22.0,
+      "melting_slope_K_bar": -0.0074,
+      "ice_Ih_density_273_15_K_g_cm3": 0.9167
+    },
+    "IAPWS_Ih_density_g_cm3_at_1_bar": {
+      "233.15": 0.9222190611,
+      "253.15": 0.9195650845,
+      "263.15": 0.9181656284,
+      "273.15": 0.9167216895
+    },
+    "liquid_density_source": {
+      "path": "reports/c35-benchmark-v2.json",
+      "sha256": "31ba2d5d8986553c646888ce35c9ee7c40cc1be50cfbb8383432423422dcf383",
+      "quantity": "models[benchmark_label].rho_t[273.15].mean"
+    },
+    "existing_scout": {
+      "path": "reports/c36-ice-coexistence-v1.md",
+      "sha256": "633fe31797730cabb59e8d5d421c4313ae7c723125c4b23f92b36a1dfaaf36e9"
+    }
+  },
+  "unresolved": [
+    "Production melting intervals and model interpretation await explicit go, mW controls, and unanimous replica outcomes.",
+    "Fusion enthalpy, entropy, phase densities, volume and Clapeyron slope require independent bulk runs at a measured bracket midpoint.",
+    "Crystal assignments for grown ice and validated bulk ice require production endpoint analysis.",
+    "The full ice density series and its 273.15 K ratios require three independent bulk replicas per model and temperature."
+  ]
+}

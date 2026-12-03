@@ -1,0 +1,4387 @@
+{
+  "status": "production complete",
+  "elapsed_hours": 24.725141230053527,
+  "analysis_commit": "2cf8f48498f11f13ace30a4ee05b30b58ef60780",
+  "protocol_sha256": "1cc00da6f13aad2aacfa59efbf033ef0f36a419deef46a621a1b72bd1ba724d8",
+  "site_pressure_bar": 1,
+  "host": {
+    "load_1_5_15": [
+      0.58544921875,
+      0.70458984375,
+      1.3671875
+    ],
+    "online_cpus": 64,
+    "workers": 16,
+    "lineage_reserved": 10,
+    "combined": 26,
+    "slot_policy": "campaign slots only",
+    "recovery_pid": 2199868,
+    "active_ice": 0,
+    "active_lineage": 0,
+    "combined_active": 0
+  },
+  "uncertainty": "Mean \u00b1 one standard error across independent replicas for production quantities. Use propagated one standard error for derived thermodynamic quantities and density ratios. Label the melting range as a deterministic grid bracket. Smoke point values have one seed and no SE.",
+  "engine": {
+    "version": "22 Jul 2025 - Update 3",
+    "source_tag": "stable_22Jul2025_update3",
+    "source_commit": "9f06a79b033159c606ca880ee63f0ec82b37dc3a",
+    "threads_per_job": 1,
+    "max_workers": 16,
+    "reserved_workers_for_lineage": 10,
+    "sha256": {
+      "build/lammps-install/bin/lmp": "dbbac439dd744c0169c92cc3ff2db6aa020b818a8e2f559ec41a3bd5b1cfa97e",
+      "build/lammps-install/lib/liblammps.so.0": "6aa38ff879e95925d4676e2ffbf949ac113065a1545a9c3da7b2d87f7d4fa1bd",
+      "build/cg_joint_rebuilt.so": "a05cd111cdfcc88c7e37c5396b53d6bc51501e549120537da7dcb8c890178582",
+      "cg_moment.cpp": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734"
+    },
+    "max_combined_workers": 28
+  },
+  "seed_manifest": {
+    "path": "protocols/ice-coexistence-v3-seeds.json",
+    "sha256": "52416d2f0cbcc7370132970214deafd572c4d5e9e1e761306c83ce30e8211734"
+  },
+  "models": {
+    "c36": {
+      "benchmark_label": "886c4b43",
+      "execution_profile_sha256": "11d16105e7073e92ffbf201e427e1d490e1037d19319458d8aa0a9c23f080734",
+      "parameter_path": "manuscript/evidence/models/c36.params",
+      "parameter_sha256": "0f7e83da1ab0175d59b7d2b484d25074a83d6b1d969979b4842d7b509caefe10",
+      "model_path": "manuscript/evidence/models/c36.json",
+      "model_sha256": "cab87d2d24975bf2875e3bcc7e86882f18da6415e3cd510c5bc000d649eeaa6c",
+      "candidate_id": "886c4b43eb31cc522eb48dfd15c793edd2fbfd49d0272d8d9dd776c6afd5b2f1"
+    },
+    "c35": {
+      "benchmark_label": "786c9e00",
+      "execution_profile_sha256": "32be47013dea15cf4eee954052d747c1d83ba7bacefb33adb7ae72f808c1ba73",
+      "parameter_path": "manuscript/evidence/models/c35.params",
+      "parameter_sha256": "f9e736857c594422b837dabd1ab0aeb73a122073bfe66e93c7dcf86b559db071",
+      "model_path": "manuscript/evidence/models/c35.json",
+      "model_sha256": "9ebf33ec9ca6c34b49c1b0bd03c15d55ce1ae935d616335bf6e0050d141dc7fc",
+      "candidate_id": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac",
+      "evaluation_id": "786c9e00912738370b5cdc5a77334bb5b3f2ff91dbc364765624dc20a2d91f0f"
+    },
+    "mW": {
+      "benchmark_label": "mW",
+      "execution_profile_sha256": "17eb6255e372e58016540f73357cb70d7648a42f1005cfa5bfaddb52cbd22eb7",
+      "parameter_path": "manuscript/evidence/models/mW.sw",
+      "parameter_sha256": "cfc95a5407b1358a3100e3eaf38f59a4a88a4f844f252675866612b70570fa6c"
+    },
+    "ML-mW": {
+      "benchmark_label": "ML-mW",
+      "execution_profile_sha256": "6d9c1994b943f7d9891275eec256014a108ff69e5ace6b8d616b8d885f912f6c",
+      "parameter_path": "manuscript/evidence/models/ML-mW.sw",
+      "parameter_sha256": "0477f86d8c3a13364558f30ca1d9d5882f243883b4d20dfac8da36aff54b8eae"
+    },
+    "ML-BOP": {
+      "benchmark_label": "mlbop",
+      "execution_profile_sha256": "ed42cdabd38878cada0bde4af5ebe2f08d08be365f8d05b5526519fdd9ff7e3a",
+      "parameter_path": "manuscript/evidence/models/WT_ML-BOP.tersoff",
+      "parameter_sha256": "6c1fb1677b0f17bcc1ba451307b0c4d3cfaf280ed6adc5d1dd50bec1a27482a1"
+    }
+  },
+  "planning": {
+    "initial_md_jobs": 70,
+    "first_round_max_md_jobs": 94,
+    "first_round_expected_h": 5.891652376417491,
+    "first_round_max_ideal_h": 10.539557183700307,
+    "full_max_md_jobs": 134,
+    "full_cap_ideal_h": 15.79271163814542,
+    "calculation": "Smoke rates phase-by-phase, approximate site scaling, divide CPU hours by 16. Pool tails and sequential rounds can add time."
+  },
+  "mW_gate_passed": false,
+  "mW_gate_details": {
+    "bracket_K": null,
+    "fusion_reference_K": 274.6,
+    "fusion_reference_kJ_mol": 5.27
+  },
+  "replica_votes": {
+    "mW": {
+      "270": {
+        "verdict": "growth",
+        "replicas": {
+          "0": "growth",
+          "1": "growth"
+        }
+      },
+      "274": {
+        "verdict": "growth",
+        "replicas": {
+          "0": "unresolved",
+          "1": "growth",
+          "2": "growth"
+        }
+      },
+      "278": {
+        "verdict": "unresolved",
+        "replicas": {
+          "0": "melt",
+          "1": "unresolved",
+          "2": "unresolved"
+        }
+      }
+    },
+    "c36": {
+      "285": {
+        "verdict": "growth",
+        "replicas": {
+          "0": "growth",
+          "1": "growth"
+        }
+      },
+      "290": {
+        "verdict": "growth",
+        "replicas": {
+          "0": "growth",
+          "1": "unresolved",
+          "2": "growth"
+        }
+      },
+      "292.5": {
+        "verdict": "growth",
+        "replicas": {
+          "0": "unresolved",
+          "1": "growth",
+          "2": "growth"
+        }
+      },
+      "295": {
+        "verdict": "melt",
+        "replicas": {
+          "0": "melt",
+          "1": "melt"
+        }
+      },
+      "300": {
+        "verdict": "melt",
+        "replicas": {
+          "0": "melt",
+          "1": "melt"
+        }
+      },
+      "305": {
+        "verdict": "melt",
+        "replicas": {
+          "0": "melt",
+          "1": "melt"
+        }
+      }
+    }
+  },
+  "results_by_model": {
+    "c36": {
+      "Tm_interval_K": null,
+      "fusion": null,
+      "ice_density_g_cm3": null,
+      "ice_liquid_density_ratio": null
+    },
+    "c35": {
+      "Tm_interval_K": null,
+      "fusion": null,
+      "ice_density_g_cm3": {
+        "mean": 0.9168246813333331,
+        "se": 8.453988513016524e-06
+      },
+      "ice_liquid_density_ratio": {
+        "mean": 0.9168415281064699,
+        "se": 0.0006724428475493595
+      }
+    },
+    "mW": {
+      "Tm_interval_K": null,
+      "fusion": {
+        "temperature_K": 274.6,
+        "delta_H_kJ_mol": {
+          "mean": 5.278967904240012,
+          "se": 0.0017486982770929143
+        },
+        "delta_H_J_molecule": {
+          "mean": 8.765932439347386e-21,
+          "se": 2.903781805812381e-24
+        },
+        "delta_V_cm3_mol": {
+          "mean": -0.4196087967902393,
+          "se": 0.0021065869218179793
+        },
+        "delta_S_J_mol_K": {
+          "mean": 19.224209410925024,
+          "se": 0.006368165612137342
+        },
+        "dTm_dP_K_bar": {
+          "mean": -0.0021827102889951755,
+          "se": 1.0444663417840786e-05
+        },
+        "ice_density_g_cm3": {
+          "mean": 0.9787887660000002,
+          "se": 2.1158000001020305e-05
+        },
+        "liquid_density_g_cm3": {
+          "mean": 1.001630177,
+          "se": 0.0001143689999997255
+        }
+      },
+      "ice_density_g_cm3": {
+        "mean": 0.9788907620000001,
+        "se": 2.402227918675549e-05
+      },
+      "ice_liquid_density_ratio": {
+        "mean": 0.9771178411521741,
+        "se": 0.0001735794504950758
+      }
+    },
+    "ML-mW": {
+      "Tm_interval_K": null,
+      "fusion": null,
+      "ice_density_g_cm3": {
+        "mean": 0.9288257573333337,
+        "se": 8.867494372044092e-06
+      },
+      "ice_liquid_density_ratio": {
+        "mean": 0.930575708355077,
+        "se": 7.205445143758858e-05
+      }
+    },
+    "ML-BOP": {
+      "Tm_interval_K": null,
+      "fusion": null,
+      "ice_density_g_cm3": {
+        "mean": 0.9294231506666663,
+        "se": 3.589046726394387e-05
+      },
+      "ice_liquid_density_ratio": {
+        "mean": 0.9319832009969575,
+        "se": 0.0003901393684338578
+      }
+    }
+  },
+  "jobs": [
+    {
+      "purpose": "coexistence",
+      "model": "c36",
+      "temperature_K": 285,
+      "replica": 0,
+      "phase": null,
+      "id": "coexistence-c36-285-r0",
+      "status": "complete",
+      "outcome": "growth",
+      "stages": {
+        "solid": {
+          "seed": 950700342,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9941666666666666,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.005833333333333357,
+            "strict_ice_fraction": 0.9941666666666666,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2386,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9160732133333329,
+          "enthalpy_kJ_mol": -46.73492854399996,
+          "volume_cm3_mol": 19.6659044717602,
+          "mean_lengths_A": [
+            45.17348233333332,
+            46.948158000000014,
+            36.955087666666614
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9975,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0024999999999999467,
+            "strict_ice_fraction": 0.9975,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2394,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950700343,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0004166666666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9995833333333334,
+            "strict_ice_fraction": 0.0004166666666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 100,
+          "density_g_cm3": 1.0010055500000001,
+          "enthalpy_kJ_mol": -41.457933856000004,
+          "volume_cm3_mol": 17.997563918122015,
+          "mean_lengths_A": [
+            43.92835000000001,
+            45.65168000000003,
+            35.765925
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 1.0,
+            "strict_ice_fraction": 0.0,
+            "morphology": "unassigned",
+            "largest_crystal_sites": 0
+          }
+        },
+        "slab": {
+          "seed": 950700344,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.41791666666666666,
+            "Ic_fraction": 0.028333333333333332,
+            "unassigned_fraction": 0.55375,
+            "strict_ice_fraction": 0.44625,
+            "morphology": "stacking-disordered Ih/Ic",
+            "largest_crystal_sites": 2136,
+            "Ic_fraction_in_largest_crystal": 0.06273408239700375,
+            "non_Ih_flag": true
+          },
+          "outcome": "growth",
+          "threshold_crossing_ps": 340,
+          "production_ps": 440,
+          "final_crystal": {
+            "Ih_fraction": 0.45958333333333334,
+            "Ic_fraction": 0.11104166666666666,
+            "unassigned_fraction": 0.42937499999999995,
+            "strict_ice_fraction": 0.570625,
+            "morphology": "stacking-disordered Ih/Ic",
+            "largest_crystal_sites": 2733,
+            "Ic_fraction_in_largest_crystal": 0.19465788510794,
+            "non_Ih_flag": true
+          }
+        }
+      },
+      "integrated_ns": 1.49,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 3173.3838081890717,
+          "seed": 950700343,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 2665.913407612592,
+          "seed": 950700342,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 540000,
+          "wall_s": 7074.835133079439,
+          "seed": 950700344,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "c36",
+      "temperature_K": 285,
+      "replica": 1,
+      "phase": null,
+      "id": "coexistence-c36-285-r1",
+      "status": "complete",
+      "outcome": "growth",
+      "stages": {
+        "solid": {
+          "seed": 950700346,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9975,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0024999999999999467,
+            "strict_ice_fraction": 0.9975,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2394,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9161442100000001,
+          "enthalpy_kJ_mol": -46.73504569600001,
+          "volume_cm3_mol": 19.66436842439036,
+          "mean_lengths_A": [
+            45.17531733333339,
+            46.94576766666666,
+            36.95258800000001
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9970833333333333,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0029166666666666785,
+            "strict_ice_fraction": 0.9970833333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2393,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950700347,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 1.0,
+            "strict_ice_fraction": 0.0,
+            "morphology": "unassigned",
+            "largest_crystal_sites": 0
+          },
+          "production_ps": 100,
+          "density_g_cm3": 1.00057149,
+          "enthalpy_kJ_mol": -41.4495662744,
+          "volume_cm3_mol": 18.00553482363194,
+          "mean_lengths_A": [
+            43.93478799999998,
+            45.658369,
+            35.771162000000004
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.00125,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.99875,
+            "strict_ice_fraction": 0.00125,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "slab": {
+          "seed": 950700348,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.39479166666666665,
+            "Ic_fraction": 0.04729166666666667,
+            "unassigned_fraction": 0.5579166666666666,
+            "strict_ice_fraction": 0.44208333333333333,
+            "morphology": "stacking-disordered Ih/Ic",
+            "largest_crystal_sites": 2117,
+            "Ic_fraction_in_largest_crystal": 0.1067548417572036,
+            "non_Ih_flag": true
+          },
+          "outcome": "growth",
+          "threshold_crossing_ps": 160,
+          "production_ps": 260,
+          "final_crystal": {
+            "Ih_fraction": 0.44416666666666665,
+            "Ic_fraction": 0.11666666666666667,
+            "unassigned_fraction": 0.4391666666666667,
+            "strict_ice_fraction": 0.5608333333333333,
+            "morphology": "stacking-disordered Ih/Ic",
+            "largest_crystal_sites": 2689,
+            "Ic_fraction_in_largest_crystal": 0.20751208627742657,
+            "non_Ih_flag": true
+          }
+        }
+      },
+      "integrated_ns": 1.31,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 3186.1344787357375,
+          "seed": 950700347,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 3018.738296251744,
+          "seed": 950700346,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 360000,
+          "wall_s": 4707.771345066838,
+          "seed": 950700348,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "c36",
+      "temperature_K": 290,
+      "replica": 0,
+      "phase": null,
+      "id": "coexistence-c36-290-r0",
+      "status": "complete",
+      "outcome": "growth",
+      "stages": {
+        "solid": {
+          "seed": 950700406,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9954166666666666,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.004583333333333384,
+            "strict_ice_fraction": 0.9954166666666666,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2389,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.91623627,
+          "enthalpy_kJ_mol": -46.58425294133337,
+          "volume_cm3_mol": 19.662406611668786,
+          "mean_lengths_A": [
+            45.17595133333332,
+            46.946246666666674,
+            36.94799166666667
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9991666666666666,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0008333333333333526,
+            "strict_ice_fraction": 0.9991666666666666,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2398,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950700407,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0004166666666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9995833333333334,
+            "strict_ice_fraction": 0.0004166666666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 100,
+          "density_g_cm3": 0.9998650699999996,
+          "enthalpy_kJ_mol": -41.27676623760001,
+          "volume_cm3_mol": 18.01827887790825,
+          "mean_lengths_A": [
+            43.945146000000015,
+            45.66913499999999,
+            35.77959899999999
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.0016666666666666668,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9983333333333333,
+            "strict_ice_fraction": 0.0016666666666666668,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "slab": {
+          "seed": 950700408,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.40229166666666666,
+            "Ic_fraction": 0.021666666666666667,
+            "unassigned_fraction": 0.5760416666666667,
+            "strict_ice_fraction": 0.4239583333333333,
+            "morphology": "mixed Ih/Ic, stacking unresolved",
+            "largest_crystal_sites": 2033,
+            "Ic_fraction_in_largest_crystal": 0.05115592720118052,
+            "non_Ih_flag": true
+          },
+          "outcome": "growth",
+          "threshold_crossing_ps": 220,
+          "production_ps": 320,
+          "final_crystal": {
+            "Ih_fraction": 0.45145833333333335,
+            "Ic_fraction": 0.055,
+            "unassigned_fraction": 0.49354166666666666,
+            "strict_ice_fraction": 0.5064583333333333,
+            "morphology": "stacking-disordered Ih/Ic",
+            "largest_crystal_sites": 2426,
+            "Ic_fraction_in_largest_crystal": 0.10882110469909316,
+            "non_Ih_flag": true
+          }
+        }
+      },
+      "integrated_ns": 1.37,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 3187.195574088022,
+          "seed": 950700407,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 2630.2354520689696,
+          "seed": 950700406,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 420000,
+          "wall_s": 5512.513525922783,
+          "seed": 950700408,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "c36",
+      "temperature_K": 290,
+      "replica": 1,
+      "phase": null,
+      "id": "coexistence-c36-290-r1",
+      "status": "complete",
+      "outcome": "unresolved",
+      "stages": {
+        "solid": {
+          "seed": 950700410,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9945833333333334,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.005416666666666625,
+            "strict_ice_fraction": 0.9945833333333334,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2387,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9161634300000004,
+          "enthalpy_kJ_mol": -46.58735189066668,
+          "volume_cm3_mol": 19.66398260590567,
+          "mean_lengths_A": [
+            45.17443966666662,
+            46.94841300000001,
+            36.950467666666654
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9991666666666666,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0008333333333333526,
+            "strict_ice_fraction": 0.9991666666666666,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2398,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950700411,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 1.0,
+            "strict_ice_fraction": 0.0,
+            "morphology": "unassigned",
+            "largest_crystal_sites": 0
+          },
+          "production_ps": 100,
+          "density_g_cm3": 0.99830808,
+          "enthalpy_kJ_mol": -41.26146283920001,
+          "volume_cm3_mol": 18.04623365531617,
+          "mean_lengths_A": [
+            43.96789900000002,
+            45.692778000000004,
+            35.798119
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.0016666666666666668,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9983333333333333,
+            "strict_ice_fraction": 0.0016666666666666668,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "slab": {
+          "seed": 950700412,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.4,
+            "Ic_fraction": 0.008541666666666666,
+            "unassigned_fraction": 0.5914583333333333,
+            "strict_ice_fraction": 0.4085416666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1959,
+            "Ic_fraction_in_largest_crystal": 0.02092904543134252,
+            "non_Ih_flag": false
+          },
+          "outcome": "unresolved",
+          "production_ps": 1500,
+          "final_crystal": {
+            "Ih_fraction": 0.4066666666666667,
+            "Ic_fraction": 0.05375,
+            "unassigned_fraction": 0.5395833333333333,
+            "strict_ice_fraction": 0.46041666666666664,
+            "morphology": "stacking-disordered Ih/Ic",
+            "largest_crystal_sites": 2204,
+            "Ic_fraction_in_largest_crystal": 0.11660617059891107,
+            "non_Ih_flag": true
+          }
+        }
+      },
+      "integrated_ns": 2.55,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 3180.464163713157,
+          "seed": 950700411,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 2615.666772313416,
+          "seed": 950700410,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 1600000,
+          "wall_s": 21028.087543709204,
+          "seed": 950700412,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "c36",
+      "temperature_K": 290,
+      "replica": 2,
+      "phase": null,
+      "id": "coexistence-c36-290-r2",
+      "status": "complete",
+      "outcome": "growth",
+      "stages": {
+        "solid": {
+          "seed": 950700414,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9966666666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0033333333333332993,
+            "strict_ice_fraction": 0.9966666666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2392,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9162428300000001,
+          "enthalpy_kJ_mol": -46.583490058666676,
+          "volume_cm3_mol": 19.662276533428365,
+          "mean_lengths_A": [
+            45.174717000000015,
+            46.946703333333325,
+            36.94837466666668
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9929166666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.00708333333333333,
+            "strict_ice_fraction": 0.9929166666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2383,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950700415,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 1.0,
+            "strict_ice_fraction": 0.0,
+            "morphology": "unassigned",
+            "largest_crystal_sites": 0
+          },
+          "production_ps": 100,
+          "density_g_cm3": 0.9991503499999999,
+          "enthalpy_kJ_mol": -41.27421483439999,
+          "volume_cm3_mol": 18.031087369090695,
+          "mean_lengths_A": [
+            43.95557199999999,
+            45.679972,
+            35.788082
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 1.0,
+            "strict_ice_fraction": 0.0,
+            "morphology": "unassigned",
+            "largest_crystal_sites": 0
+          }
+        },
+        "slab": {
+          "seed": 950700416,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.39916666666666667,
+            "Ic_fraction": 0.0077083333333333335,
+            "unassigned_fraction": 0.593125,
+            "strict_ice_fraction": 0.406875,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1948,
+            "Ic_fraction_in_largest_crystal": 0.018993839835728953,
+            "non_Ih_flag": false
+          },
+          "outcome": "growth",
+          "threshold_crossing_ps": 420,
+          "production_ps": 520,
+          "final_crystal": {
+            "Ih_fraction": 0.4422916666666667,
+            "Ic_fraction": 0.09458333333333334,
+            "unassigned_fraction": 0.463125,
+            "strict_ice_fraction": 0.536875,
+            "morphology": "stacking-disordered Ih/Ic",
+            "largest_crystal_sites": 2572,
+            "Ic_fraction_in_largest_crystal": 0.1761275272161742,
+            "non_Ih_flag": true
+          }
+        }
+      },
+      "integrated_ns": 1.57,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 3058.0056690545753,
+          "seed": 950700415,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 3783.4092478118837,
+          "seed": 950700414,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 620000,
+          "wall_s": 7918.752038999461,
+          "seed": 950700416,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "c36",
+      "temperature_K": 292.5,
+      "replica": 0,
+      "phase": null,
+      "id": "coexistence-c36-292.5-r0",
+      "status": "complete",
+      "outcome": "unresolved",
+      "stages": {
+        "solid": {
+          "seed": 950700438,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9966666666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0033333333333332993,
+            "strict_ice_fraction": 0.9966666666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2392,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9162855166666668,
+          "enthalpy_kJ_mol": -46.50851696266667,
+          "volume_cm3_mol": 19.661350328179456,
+          "mean_lengths_A": [
+            45.17389866666667,
+            46.94723266666665,
+            36.94692566666664
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.995,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0050000000000000044,
+            "strict_ice_fraction": 0.995,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2388,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950700439,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0004166666666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9995833333333334,
+            "strict_ice_fraction": 0.0004166666666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 100,
+          "density_g_cm3": 0.9990250300000001,
+          "enthalpy_kJ_mol": -41.197858507999996,
+          "volume_cm3_mol": 18.03336132944167,
+          "mean_lengths_A": [
+            43.95742100000001,
+            45.68188799999998,
+            35.789592999999996
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.00125,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.99875,
+            "strict_ice_fraction": 0.00125,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "slab": {
+          "seed": 950700440,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.3754166666666667,
+            "Ic_fraction": 0.009375,
+            "unassigned_fraction": 0.6152083333333334,
+            "strict_ice_fraction": 0.38479166666666664,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1839,
+            "Ic_fraction_in_largest_crystal": 0.02392604676454595,
+            "non_Ih_flag": false
+          },
+          "outcome": "unresolved",
+          "production_ps": 1500,
+          "final_crystal": {
+            "Ih_fraction": 0.36895833333333333,
+            "Ic_fraction": 0.00625,
+            "unassigned_fraction": 0.6247916666666666,
+            "strict_ice_fraction": 0.3752083333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1797,
+            "Ic_fraction_in_largest_crystal": 0.015581524763494713,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 2.55,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 3049.5692941788584,
+          "seed": 950700439,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 2530.856802054681,
+          "seed": 950700438,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 1600000,
+          "wall_s": 20465.128768116236,
+          "seed": 950700440,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "c36",
+      "temperature_K": 292.5,
+      "replica": 1,
+      "phase": null,
+      "id": "coexistence-c36-292.5-r1",
+      "status": "complete",
+      "outcome": "growth",
+      "stages": {
+        "solid": {
+          "seed": 950700442,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 1.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0,
+            "strict_ice_fraction": 1.0,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2400,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9162230699999998,
+          "enthalpy_kJ_mol": -46.51549169066665,
+          "volume_cm3_mol": 19.662688849332387,
+          "mean_lengths_A": [
+            45.175246333333355,
+            46.94890766666666,
+            36.947010999999996
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9958333333333333,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.004166666666666652,
+            "strict_ice_fraction": 0.9958333333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2390,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950700443,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0016666666666666668,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9983333333333333,
+            "strict_ice_fraction": 0.0016666666666666668,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 100,
+          "density_g_cm3": 1.0002693299999998,
+          "enthalpy_kJ_mol": -41.172996761600025,
+          "volume_cm3_mol": 18.01094933038926,
+          "mean_lengths_A": [
+            43.939199,
+            45.66295,
+            35.774752
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 1.0,
+            "strict_ice_fraction": 0.0,
+            "morphology": "unassigned",
+            "largest_crystal_sites": 0
+          }
+        },
+        "slab": {
+          "seed": 950700444,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.36875,
+            "Ic_fraction": 0.004791666666666666,
+            "unassigned_fraction": 0.6264583333333333,
+            "strict_ice_fraction": 0.37354166666666666,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1789,
+            "Ic_fraction_in_largest_crystal": 0.012297372833985467,
+            "non_Ih_flag": false
+          },
+          "outcome": "growth",
+          "threshold_crossing_ps": 520,
+          "production_ps": 620,
+          "final_crystal": {
+            "Ih_fraction": 0.40375,
+            "Ic_fraction": 0.04666666666666667,
+            "unassigned_fraction": 0.5495833333333333,
+            "strict_ice_fraction": 0.4504166666666667,
+            "morphology": "stacking-disordered Ih/Ic",
+            "largest_crystal_sites": 2157,
+            "Ic_fraction_in_largest_crystal": 0.10384793694946685,
+            "non_Ih_flag": true
+          }
+        }
+      },
+      "integrated_ns": 1.67,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 3058.4361954489723,
+          "seed": 950700443,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 2527.923556962982,
+          "seed": 950700442,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 720000,
+          "wall_s": 9259.757048368454,
+          "seed": 950700444,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "c36",
+      "temperature_K": 292.5,
+      "replica": 2,
+      "phase": null,
+      "id": "coexistence-c36-292.5-r2",
+      "status": "complete",
+      "outcome": "growth",
+      "stages": {
+        "solid": {
+          "seed": 950700446,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9975,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0024999999999999467,
+            "strict_ice_fraction": 0.9975,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2394,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9163575400000008,
+          "enthalpy_kJ_mol": -46.50951275466667,
+          "volume_cm3_mol": 19.65979962693376,
+          "mean_lengths_A": [
+            45.174220999999996,
+            46.946145,
+            36.94461766666665
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9933333333333333,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.00666666666666671,
+            "strict_ice_fraction": 0.9933333333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2384,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950700447,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0,
+            "Ic_fraction": 0.0004166666666666667,
+            "unassigned_fraction": 0.9995833333333334,
+            "strict_ice_fraction": 0.0004166666666666667,
+            "morphology": "Ic",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 1.0,
+            "non_Ih_flag": true
+          },
+          "production_ps": 100,
+          "density_g_cm3": 0.9994449800000004,
+          "enthalpy_kJ_mol": -41.153126527200016,
+          "volume_cm3_mol": 18.025799327289345,
+          "mean_lengths_A": [
+            43.951273,
+            45.675503,
+            35.784585
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.0008333333333333334,
+            "Ic_fraction": 0.0004166666666666667,
+            "unassigned_fraction": 0.99875,
+            "strict_ice_fraction": 0.00125,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "slab": {
+          "seed": 950700448,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.38416666666666666,
+            "Ic_fraction": 0.005833333333333334,
+            "unassigned_fraction": 0.61,
+            "strict_ice_fraction": 0.39,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1867,
+            "Ic_fraction_in_largest_crystal": 0.0144617032672737,
+            "non_Ih_flag": false
+          },
+          "outcome": "growth",
+          "threshold_crossing_ps": 380,
+          "production_ps": 480,
+          "final_crystal": {
+            "Ih_fraction": 0.4014583333333333,
+            "Ic_fraction": 0.048125,
+            "unassigned_fraction": 0.5504166666666667,
+            "strict_ice_fraction": 0.44958333333333333,
+            "morphology": "stacking-disordered Ih/Ic",
+            "largest_crystal_sites": 2146,
+            "Ic_fraction_in_largest_crystal": 0.10717614165890028,
+            "non_Ih_flag": true
+          }
+        }
+      },
+      "integrated_ns": 1.53,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 2910.6108098076656,
+          "seed": 950700447,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 2428.26605436299,
+          "seed": 950700446,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 580000,
+          "wall_s": 7090.3102386295795,
+          "seed": 950700448,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "c36",
+      "temperature_K": 295,
+      "replica": 0,
+      "phase": null,
+      "id": "coexistence-c36-295-r0",
+      "status": "complete",
+      "outcome": "melt",
+      "stages": {
+        "solid": {
+          "seed": 950700470,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.995,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0050000000000000044,
+            "strict_ice_fraction": 0.995,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2388,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.916332176666667,
+          "enthalpy_kJ_mol": -46.44265243466668,
+          "volume_cm3_mol": 19.660353262407654,
+          "mean_lengths_A": [
+            45.176449333333345,
+            46.94702933333335,
+            36.94312799999997
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9908333333333333,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.009166666666666656,
+            "strict_ice_fraction": 0.9908333333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2378,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950700471,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0004166666666666667,
+            "Ic_fraction": 0.0004166666666666667,
+            "unassigned_fraction": 0.9991666666666666,
+            "strict_ice_fraction": 0.0008333333333333334,
+            "morphology": "Ic",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 1.0,
+            "non_Ih_flag": true
+          },
+          "production_ps": 100,
+          "density_g_cm3": 0.99820203,
+          "enthalpy_kJ_mol": -41.07749068560001,
+          "volume_cm3_mol": 18.048172784640894,
+          "mean_lengths_A": [
+            43.96947099999998,
+            45.69440600000001,
+            35.799396000000016
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.0008333333333333334,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9991666666666666,
+            "strict_ice_fraction": 0.0008333333333333334,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "slab": {
+          "seed": 950700472,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.33729166666666666,
+            "Ic_fraction": 0.0077083333333333335,
+            "unassigned_fraction": 0.655,
+            "strict_ice_fraction": 0.345,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1651,
+            "Ic_fraction_in_largest_crystal": 0.021804966686856452,
+            "non_Ih_flag": false
+          },
+          "outcome": "melt",
+          "threshold_crossing_ps": 270,
+          "production_ps": 370,
+          "final_crystal": {
+            "Ih_fraction": 0.23604166666666668,
+            "Ic_fraction": 0.010416666666666666,
+            "unassigned_fraction": 0.7535416666666667,
+            "strict_ice_fraction": 0.24645833333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1181,
+            "Ic_fraction_in_largest_crystal": 0.04233700254022015,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 1.42,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 3178.034446406178,
+          "seed": 950700471,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 2651.250336945057,
+          "seed": 950700470,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 470000,
+          "wall_s": 6380.238796108402,
+          "seed": 950700472,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "c36",
+      "temperature_K": 295,
+      "replica": 1,
+      "phase": null,
+      "id": "coexistence-c36-295-r1",
+      "status": "complete",
+      "outcome": "melt",
+      "stages": {
+        "solid": {
+          "seed": 950700474,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9941666666666666,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.005833333333333357,
+            "strict_ice_fraction": 0.9941666666666666,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2386,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9162556133333342,
+          "enthalpy_kJ_mol": -46.44061901066665,
+          "volume_cm3_mol": 19.66197823672271,
+          "mean_lengths_A": [
+            45.175483,
+            46.94726433333331,
+            36.946814333333336
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9958333333333333,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.004166666666666652,
+            "strict_ice_fraction": 0.9958333333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2390,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950700475,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.00125,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.99875,
+            "strict_ice_fraction": 0.00125,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 100,
+          "density_g_cm3": 0.9988258800000003,
+          "enthalpy_kJ_mol": -41.07241591199999,
+          "volume_cm3_mol": 18.03692161905898,
+          "mean_lengths_A": [
+            43.96032399999999,
+            45.684906,
+            35.791956000000006
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.0004166666666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9995833333333334,
+            "strict_ice_fraction": 0.0004166666666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "slab": {
+          "seed": 950700476,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.38875,
+            "Ic_fraction": 0.008541666666666666,
+            "unassigned_fraction": 0.6027083333333334,
+            "strict_ice_fraction": 0.39729166666666665,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1901,
+            "Ic_fraction_in_largest_crystal": 0.019989479221462388,
+            "non_Ih_flag": false
+          },
+          "outcome": "melt",
+          "threshold_crossing_ps": 830,
+          "production_ps": 930,
+          "final_crystal": {
+            "Ih_fraction": 0.2995833333333333,
+            "Ic_fraction": 0.003125,
+            "unassigned_fraction": 0.6972916666666666,
+            "strict_ice_fraction": 0.30270833333333336,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1446,
+            "Ic_fraction_in_largest_crystal": 0.008990318118948824,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 1.98,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 3174.7737039141357,
+          "seed": 950700475,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 2646.7204307960346,
+          "seed": 950700474,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 1030000,
+          "wall_s": 13771.01820647996,
+          "seed": 950700476,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "c36",
+      "temperature_K": 300,
+      "replica": 0,
+      "phase": null,
+      "id": "coexistence-c36-300-r0",
+      "status": "complete",
+      "outcome": "melt",
+      "stages": {
+        "solid": {
+          "seed": 950700534,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9983333333333333,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0016666666666667052,
+            "strict_ice_fraction": 0.9983333333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2396,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9164946066666672,
+          "enthalpy_kJ_mol": -46.29162119200001,
+          "volume_cm3_mol": 19.656835930727738,
+          "mean_lengths_A": [
+            45.176410666666655,
+            46.9484536666667,
+            36.93547066666669
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9929166666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.00708333333333333,
+            "strict_ice_fraction": 0.9929166666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2383,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950700535,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0004166666666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9995833333333334,
+            "strict_ice_fraction": 0.0004166666666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 100,
+          "density_g_cm3": 0.9967077299999998,
+          "enthalpy_kJ_mol": -40.8735675464,
+          "volume_cm3_mol": 18.075271213632753,
+          "mean_lengths_A": [
+            43.991455,
+            45.71725800000002,
+            35.817296999999996
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.00125,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.99875,
+            "strict_ice_fraction": 0.00125,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "slab": {
+          "seed": 950700536,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.32645833333333335,
+            "Ic_fraction": 0.004166666666666667,
+            "unassigned_fraction": 0.669375,
+            "strict_ice_fraction": 0.330625,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1575,
+            "Ic_fraction_in_largest_crystal": 0.011428571428571429,
+            "non_Ih_flag": false
+          },
+          "outcome": "melt",
+          "threshold_crossing_ps": 70,
+          "production_ps": 170,
+          "final_crystal": {
+            "Ih_fraction": 0.23541666666666666,
+            "Ic_fraction": 0.004583333333333333,
+            "unassigned_fraction": 0.76,
+            "strict_ice_fraction": 0.24,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1147,
+            "Ic_fraction_in_largest_crystal": 0.018308631211857017,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 1.22,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 3297.1611102530733,
+          "seed": 950700535,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 2669.3323763273656,
+          "seed": 950700534,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 270000,
+          "wall_s": 3673.4167978176847,
+          "seed": 950700536,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "c36",
+      "temperature_K": 300,
+      "replica": 1,
+      "phase": null,
+      "id": "coexistence-c36-300-r1",
+      "status": "complete",
+      "outcome": "melt",
+      "stages": {
+        "solid": {
+          "seed": 950700538,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9908333333333333,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.009166666666666656,
+            "strict_ice_fraction": 0.9908333333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2378,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9164120633333335,
+          "enthalpy_kJ_mol": -46.291333890666685,
+          "volume_cm3_mol": 19.65863534638682,
+          "mean_lengths_A": [
+            45.175528666666665,
+            46.94421933333335,
+            36.94285866666667
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9958333333333333,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.004166666666666652,
+            "strict_ice_fraction": 0.9958333333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2390,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950700539,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0025,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9975,
+            "strict_ice_fraction": 0.0025,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 100,
+          "density_g_cm3": 0.9977545800000002,
+          "enthalpy_kJ_mol": -40.876931064000004,
+          "volume_cm3_mol": 18.056320741089174,
+          "mean_lengths_A": [
+            43.976066,
+            45.70126600000001,
+            35.804771
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.0004166666666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9995833333333334,
+            "strict_ice_fraction": 0.0004166666666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "slab": {
+          "seed": 950700540,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.31916666666666665,
+            "Ic_fraction": 0.004166666666666667,
+            "unassigned_fraction": 0.6766666666666667,
+            "strict_ice_fraction": 0.3233333333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1540,
+            "Ic_fraction_in_largest_crystal": 0.012337662337662338,
+            "non_Ih_flag": false
+          },
+          "outcome": "melt",
+          "threshold_crossing_ps": 280,
+          "production_ps": 380,
+          "final_crystal": {
+            "Ih_fraction": 0.22125,
+            "Ic_fraction": 0.005625,
+            "unassigned_fraction": 0.7731250000000001,
+            "strict_ice_fraction": 0.226875,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1084,
+            "Ic_fraction_in_largest_crystal": 0.024907749077490774,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 1.43,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 3185.3212379822508,
+          "seed": 950700539,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 2651.3509286474437,
+          "seed": 950700538,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 480000,
+          "wall_s": 6527.359091156162,
+          "seed": 950700540,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "c36",
+      "temperature_K": 305,
+      "replica": 0,
+      "phase": null,
+      "id": "coexistence-c36-305-r0",
+      "status": "complete",
+      "outcome": "melt",
+      "stages": {
+        "solid": {
+          "seed": 950700598,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.99125,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.008750000000000036,
+            "strict_ice_fraction": 0.99125,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2379,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9165857866666668,
+          "enthalpy_kJ_mol": -46.14613374933334,
+          "volume_cm3_mol": 19.65490904642257,
+          "mean_lengths_A": [
+            45.175240666666646,
+            46.94716433333332,
+            36.933804333333335
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.99375,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.006249999999999978,
+            "strict_ice_fraction": 0.99375,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2385,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950700599,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0004166666666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9995833333333334,
+            "strict_ice_fraction": 0.0004166666666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 100,
+          "density_g_cm3": 0.9949444700000001,
+          "enthalpy_kJ_mol": -40.6884456296,
+          "volume_cm3_mol": 18.107281300628454,
+          "mean_lengths_A": [
+            44.01740900000001,
+            45.74423099999997,
+            35.838433
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.0008333333333333334,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9991666666666666,
+            "strict_ice_fraction": 0.0008333333333333334,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "slab": {
+          "seed": 950700600,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.25416666666666665,
+            "Ic_fraction": 0.0016666666666666668,
+            "unassigned_fraction": 0.7441666666666666,
+            "strict_ice_fraction": 0.25583333333333336,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1217,
+            "Ic_fraction_in_largest_crystal": 0.005751848808545604,
+            "non_Ih_flag": false
+          },
+          "outcome": "melt",
+          "threshold_crossing_ps": 40,
+          "production_ps": 140,
+          "final_crystal": {
+            "Ih_fraction": 0.0008333333333333334,
+            "Ic_fraction": 0.000625,
+            "unassigned_fraction": 0.9985416666666667,
+            "strict_ice_fraction": 0.0014583333333333334,
+            "morphology": "Ic",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 1.0,
+            "non_Ih_flag": true
+          }
+        }
+      },
+      "integrated_ns": 1.19,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 3176.369102789089,
+          "seed": 950700599,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 2667.607784469612,
+          "seed": 950700598,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 240000,
+          "wall_s": 3320.346953481436,
+          "seed": 950700600,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "c36",
+      "temperature_K": 305,
+      "replica": 1,
+      "phase": null,
+      "id": "coexistence-c36-305-r1",
+      "status": "complete",
+      "outcome": "melt",
+      "stages": {
+        "solid": {
+          "seed": 950700602,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9941666666666666,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.005833333333333357,
+            "strict_ice_fraction": 0.9941666666666666,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2386,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9165477433333334,
+          "enthalpy_kJ_mol": -46.13928035733336,
+          "volume_cm3_mol": 19.655718622878755,
+          "mean_lengths_A": [
+            45.17707166666669,
+            46.949422666666685,
+            36.93205933333334
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9920833333333333,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.007916666666666683,
+            "strict_ice_fraction": 0.9920833333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2381,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950700603,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0004166666666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9995833333333334,
+            "strict_ice_fraction": 0.0004166666666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 100,
+          "density_g_cm3": 0.9964456399999996,
+          "enthalpy_kJ_mol": -40.68987195519999,
+          "volume_cm3_mol": 18.08001244505309,
+          "mean_lengths_A": [
+            43.995299999999986,
+            45.72125200000002,
+            35.820432000000004
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.00125,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.99875,
+            "strict_ice_fraction": 0.00125,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "slab": {
+          "seed": 950700604,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.25833333333333336,
+            "Ic_fraction": 0.00375,
+            "unassigned_fraction": 0.7379166666666667,
+            "strict_ice_fraction": 0.26208333333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1253,
+            "Ic_fraction_in_largest_crystal": 0.014365522745411013,
+            "non_Ih_flag": false
+          },
+          "outcome": "melt",
+          "threshold_crossing_ps": 40,
+          "production_ps": 140,
+          "final_crystal": {
+            "Ih_fraction": 0.025208333333333333,
+            "Ic_fraction": 0.00125,
+            "unassigned_fraction": 0.9735416666666666,
+            "strict_ice_fraction": 0.026458333333333334,
+            "morphology": "Ih",
+            "largest_crystal_sites": 106,
+            "Ic_fraction_in_largest_crystal": 0.03773584905660377,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 1.19,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 3172.557475644164,
+          "seed": 950700603,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 2658.4326271498576,
+          "seed": 950700602,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 240000,
+          "wall_s": 3264.7209476660937,
+          "seed": 950700604,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "mW",
+      "temperature_K": 270,
+      "replica": 0,
+      "phase": null,
+      "id": "coexistence-mW-270-r0",
+      "status": "complete",
+      "outcome": "growth",
+      "stages": {
+        "solid": {
+          "seed": 950900342,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9991666666666666,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0008333333333333526,
+            "strict_ice_fraction": 0.9991666666666666,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2398,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9792134866666669,
+          "enthalpy_kJ_mol": -44.67100597333334,
+          "volume_cm3_mol": 18.39781506535809,
+          "mean_lengths_A": [
+            44.26145999999996,
+            45.99688333333333,
+            36.01431133333332
+          ],
+          "final_crystal": {
+            "Ih_fraction": 1.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0,
+            "strict_ice_fraction": 1.0,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2400,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950900343,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0008333333333333334,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9991666666666666,
+            "strict_ice_fraction": 0.0008333333333333334,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 100,
+          "density_g_cm3": 1.0021565900000002,
+          "enthalpy_kJ_mol": -39.43733507120001,
+          "volume_cm3_mol": 17.976711653526426,
+          "mean_lengths_A": [
+            43.91142600000001,
+            45.63409699999999,
+            35.752140999999995
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.0008333333333333334,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9991666666666666,
+            "strict_ice_fraction": 0.0008333333333333334,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "slab": {
+          "seed": 950900344,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.39416666666666667,
+            "Ic_fraction": 0.016875,
+            "unassigned_fraction": 0.5889583333333333,
+            "strict_ice_fraction": 0.4110416666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1968,
+            "Ic_fraction_in_largest_crystal": 0.04065040650406504,
+            "non_Ih_flag": false
+          },
+          "outcome": "growth",
+          "threshold_crossing_ps": 130,
+          "production_ps": 230,
+          "final_crystal": {
+            "Ih_fraction": 0.46,
+            "Ic_fraction": 0.05875,
+            "unassigned_fraction": 0.48124999999999996,
+            "strict_ice_fraction": 0.51875,
+            "morphology": "stacking-disordered Ih/Ic",
+            "largest_crystal_sites": 2484,
+            "Ic_fraction_in_largest_crystal": 0.11272141706924316,
+            "non_Ih_flag": true
+          }
+        }
+      },
+      "integrated_ns": 1.28,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 2231.8259073728696,
+          "seed": 950900343,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 1879.4985039941967,
+          "seed": 950900342,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 330000,
+          "wall_s": 2768.2272438844666,
+          "seed": 950900344,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "mW",
+      "temperature_K": 270,
+      "replica": 1,
+      "phase": null,
+      "id": "coexistence-mW-270-r1",
+      "status": "complete",
+      "outcome": "growth",
+      "stages": {
+        "solid": {
+          "seed": 950900346,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9975,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0024999999999999467,
+            "strict_ice_fraction": 0.9975,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2394,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9792913433333332,
+          "enthalpy_kJ_mol": -44.6671357733333,
+          "volume_cm3_mol": 18.396374569288295,
+          "mean_lengths_A": [
+            44.259333666666635,
+            45.99803833333335,
+            36.01227666666666
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9954166666666666,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.004583333333333384,
+            "strict_ice_fraction": 0.9954166666666666,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2389,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950900347,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0008333333333333334,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9991666666666666,
+            "strict_ice_fraction": 0.0008333333333333334,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 100,
+          "density_g_cm3": 1.0020565799999999,
+          "enthalpy_kJ_mol": -39.432432678400005,
+          "volume_cm3_mol": 17.978480958481715,
+          "mean_lengths_A": [
+            43.91287500000001,
+            45.635595,
+            35.75331999999999
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.0008333333333333334,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9991666666666666,
+            "strict_ice_fraction": 0.0008333333333333334,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "slab": {
+          "seed": 950900348,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.3925,
+            "Ic_fraction": 0.0175,
+            "unassigned_fraction": 0.5900000000000001,
+            "strict_ice_fraction": 0.41,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1957,
+            "Ic_fraction_in_largest_crystal": 0.040878896269800714,
+            "non_Ih_flag": false
+          },
+          "outcome": "growth",
+          "threshold_crossing_ps": 430,
+          "production_ps": 530,
+          "final_crystal": {
+            "Ih_fraction": 0.44666666666666666,
+            "Ic_fraction": 0.07375,
+            "unassigned_fraction": 0.47958333333333336,
+            "strict_ice_fraction": 0.5204166666666666,
+            "morphology": "mixed Ih/Ic, stacking unresolved",
+            "largest_crystal_sites": 2494,
+            "Ic_fraction_in_largest_crystal": 0.14153969526864474,
+            "non_Ih_flag": true
+          }
+        }
+      },
+      "integrated_ns": 1.58,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 2231.191695504822,
+          "seed": 950900347,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 1799.6738453544676,
+          "seed": 950900346,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 630000,
+          "wall_s": 5317.992062034085,
+          "seed": 950900348,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "mW",
+      "temperature_K": 274,
+      "replica": 0,
+      "phase": null,
+      "id": "coexistence-mW-274-r0",
+      "status": "complete",
+      "outcome": "unresolved",
+      "stages": {
+        "solid": {
+          "seed": 950900374,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9958333333333333,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.004166666666666652,
+            "strict_ice_fraction": 0.9958333333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2390,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9788599666666674,
+          "enthalpy_kJ_mol": -44.56103232266666,
+          "volume_cm3_mol": 18.40446732277961,
+          "mean_lengths_A": [
+            44.26794466666667,
+            46.004034333333365,
+            36.01644666666669
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9895833333333334,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.01041666666666663,
+            "strict_ice_fraction": 0.9895833333333334,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2375,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950900375,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0004166666666666667,
+            "Ic_fraction": 0.0008333333333333334,
+            "unassigned_fraction": 0.99875,
+            "strict_ice_fraction": 0.00125,
+            "morphology": "Ic",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 1.0,
+            "non_Ih_flag": true
+          },
+          "production_ps": 100,
+          "density_g_cm3": 1.0017541600000002,
+          "enthalpy_kJ_mol": -39.296235528800004,
+          "volume_cm3_mol": 17.983870774461916,
+          "mean_lengths_A": [
+            43.917269000000005,
+            45.640163999999984,
+            35.756895
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.0004166666666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9995833333333334,
+            "strict_ice_fraction": 0.0004166666666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "slab": {
+          "seed": 950900376,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.3927083333333333,
+            "Ic_fraction": 0.018333333333333333,
+            "unassigned_fraction": 0.5889583333333333,
+            "strict_ice_fraction": 0.4110416666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1968,
+            "Ic_fraction_in_largest_crystal": 0.04420731707317073,
+            "non_Ih_flag": false
+          },
+          "outcome": "unresolved",
+          "production_ps": 1500,
+          "final_crystal": {
+            "Ih_fraction": 0.40958333333333335,
+            "Ic_fraction": 0.08395833333333333,
+            "unassigned_fraction": 0.5064583333333333,
+            "strict_ice_fraction": 0.49354166666666666,
+            "morphology": "stacking-disordered Ih/Ic",
+            "largest_crystal_sites": 2363,
+            "Ic_fraction_in_largest_crystal": 0.17012272534913245,
+            "non_Ih_flag": true
+          }
+        }
+      },
+      "integrated_ns": 2.55,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 2240.402143054642,
+          "seed": 950900375,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 1635.4956343555823,
+          "seed": 950900374,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 1600000,
+          "wall_s": 13651.785254442133,
+          "seed": 950900376,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "mW",
+      "temperature_K": 274,
+      "replica": 1,
+      "phase": null,
+      "id": "coexistence-mW-274-r1",
+      "status": "complete",
+      "outcome": "growth",
+      "stages": {
+        "solid": {
+          "seed": 950900378,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9983333333333333,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0016666666666667052,
+            "strict_ice_fraction": 0.9983333333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2396,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9788710099999993,
+          "enthalpy_kJ_mol": -44.56451898933336,
+          "volume_cm3_mol": 18.404254540472763,
+          "mean_lengths_A": [
+            44.268225666666694,
+            46.00293733333337,
+            36.01665933333332
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9975,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0024999999999999467,
+            "strict_ice_fraction": 0.9975,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2394,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950900379,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0008333333333333334,
+            "Ic_fraction": 0.0004166666666666667,
+            "unassigned_fraction": 0.99875,
+            "strict_ice_fraction": 0.00125,
+            "morphology": "Ic",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 1.0,
+            "non_Ih_flag": true
+          },
+          "production_ps": 100,
+          "density_g_cm3": 1.00231068,
+          "enthalpy_kJ_mol": -39.2772740592,
+          "volume_cm3_mol": 17.973914369143415,
+          "mean_lengths_A": [
+            43.90915900000002,
+            45.631735,
+            35.75029399999999
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.0004166666666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9995833333333334,
+            "strict_ice_fraction": 0.0004166666666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "slab": {
+          "seed": 950900380,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.39625,
+            "Ic_fraction": 0.005833333333333334,
+            "unassigned_fraction": 0.5979166666666667,
+            "strict_ice_fraction": 0.40208333333333335,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1925,
+            "Ic_fraction_in_largest_crystal": 0.014025974025974027,
+            "non_Ih_flag": false
+          },
+          "outcome": "growth",
+          "threshold_crossing_ps": 600,
+          "production_ps": 700,
+          "final_crystal": {
+            "Ih_fraction": 0.44458333333333333,
+            "Ic_fraction": 0.050416666666666665,
+            "unassigned_fraction": 0.505,
+            "strict_ice_fraction": 0.495,
+            "morphology": "stacking-disordered Ih/Ic",
+            "largest_crystal_sites": 2366,
+            "Ic_fraction_in_largest_crystal": 0.10101437024513947,
+            "non_Ih_flag": true
+          }
+        }
+      },
+      "integrated_ns": 1.75,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 2230.3744018906727,
+          "seed": 950900379,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 1626.3115731040016,
+          "seed": 950900378,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 800000,
+          "wall_s": 6809.177297866903,
+          "seed": 950900380,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "mW",
+      "temperature_K": 274,
+      "replica": 2,
+      "phase": null,
+      "id": "coexistence-mW-274-r2",
+      "status": "complete",
+      "outcome": "growth",
+      "stages": {
+        "solid": {
+          "seed": 950900382,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9941666666666666,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.005833333333333357,
+            "strict_ice_fraction": 0.9941666666666666,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2386,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9788656899999996,
+          "enthalpy_kJ_mol": -44.56120805066667,
+          "volume_cm3_mol": 18.404363541220498,
+          "mean_lengths_A": [
+            44.267779666666655,
+            46.00316033333333,
+            36.01705600000001
+          ],
+          "final_crystal": {
+            "Ih_fraction": 1.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0,
+            "strict_ice_fraction": 1.0,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2400,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950900383,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0004166666666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9995833333333334,
+            "strict_ice_fraction": 0.0004166666666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 100,
+          "density_g_cm3": 1.0020786199999998,
+          "enthalpy_kJ_mol": -39.280379005600025,
+          "volume_cm3_mol": 17.978103972470148,
+          "mean_lengths_A": [
+            43.91255800000001,
+            45.635272000000015,
+            35.75306299999999
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.0008333333333333334,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9991666666666666,
+            "strict_ice_fraction": 0.0008333333333333334,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "slab": {
+          "seed": 950900384,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.3958333333333333,
+            "Ic_fraction": 0.005,
+            "unassigned_fraction": 0.5991666666666666,
+            "strict_ice_fraction": 0.4008333333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1920,
+            "Ic_fraction_in_largest_crystal": 0.011458333333333333,
+            "non_Ih_flag": false
+          },
+          "outcome": "growth",
+          "threshold_crossing_ps": 430,
+          "production_ps": 530,
+          "final_crystal": {
+            "Ih_fraction": 0.4972916666666667,
+            "Ic_fraction": 0.027291666666666665,
+            "unassigned_fraction": 0.4754166666666667,
+            "strict_ice_fraction": 0.5245833333333333,
+            "morphology": "mixed Ih/Ic, stacking unresolved",
+            "largest_crystal_sites": 2514,
+            "Ic_fraction_in_largest_crystal": 0.05171042163882259,
+            "non_Ih_flag": true
+          }
+        }
+      },
+      "integrated_ns": 1.58,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 2777.9985362142324,
+          "seed": 950900383,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 2369.365555054508,
+          "seed": 950900382,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 630000,
+          "wall_s": 5165.383520428091,
+          "seed": 950900384,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "mW",
+      "temperature_K": 278,
+      "replica": 0,
+      "phase": null,
+      "id": "coexistence-mW-278-r0",
+      "status": "complete",
+      "outcome": "melt",
+      "stages": {
+        "solid": {
+          "seed": 950900406,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9991666666666666,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0008333333333333526,
+            "strict_ice_fraction": 0.9991666666666666,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2398,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9784778833333335,
+          "enthalpy_kJ_mol": -44.44381616799998,
+          "volume_cm3_mol": 18.4116675950103,
+          "mean_lengths_A": [
+            44.276194999999994,
+            46.01217166666669,
+            36.01742699999997
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9845833333333334,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.015416666666666634,
+            "strict_ice_fraction": 0.9845833333333334,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2363,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950900407,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0,
+            "Ic_fraction": 0.0004166666666666667,
+            "unassigned_fraction": 0.9995833333333334,
+            "strict_ice_fraction": 0.0004166666666666667,
+            "morphology": "Ic",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 1.0,
+            "non_Ih_flag": true
+          },
+          "production_ps": 100,
+          "density_g_cm3": 1.0010187400000001,
+          "enthalpy_kJ_mol": -39.14660062640001,
+          "volume_cm3_mol": 17.997118881919842,
+          "mean_lengths_A": [
+            43.928047000000014,
+            45.65136100000001,
+            35.76567099999999
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.00125,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.99875,
+            "strict_ice_fraction": 0.00125,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "slab": {
+          "seed": 950900408,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.35791666666666666,
+            "Ic_fraction": 0.006875,
+            "unassigned_fraction": 0.6352083333333334,
+            "strict_ice_fraction": 0.3647916666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1743,
+            "Ic_fraction_in_largest_crystal": 0.01835915088927137,
+            "non_Ih_flag": false
+          },
+          "outcome": "melt",
+          "threshold_crossing_ps": 210,
+          "production_ps": 310,
+          "final_crystal": {
+            "Ih_fraction": 0.22729166666666667,
+            "Ic_fraction": 0.004583333333333333,
+            "unassigned_fraction": 0.768125,
+            "strict_ice_fraction": 0.231875,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1107,
+            "Ic_fraction_in_largest_crystal": 0.01987353206865402,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 1.36,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 2236.4164168890566,
+          "seed": 950900407,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 1623.6460297796875,
+          "seed": 950900406,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 410000,
+          "wall_s": 3637.5865008234978,
+          "seed": 950900408,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "mW",
+      "temperature_K": 278,
+      "replica": 1,
+      "phase": null,
+      "id": "coexistence-mW-278-r1",
+      "status": "complete",
+      "outcome": "unresolved",
+      "stages": {
+        "solid": {
+          "seed": 950900410,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.99625,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.003750000000000031,
+            "strict_ice_fraction": 0.99625,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2391,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9785150866666674,
+          "enthalpy_kJ_mol": -44.44467109866667,
+          "volume_cm3_mol": 18.410974848084862,
+          "mean_lengths_A": [
+            44.277342999999995,
+            46.01468733333331,
+            36.01315233333336
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9975,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0024999999999999467,
+            "strict_ice_fraction": 0.9975,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2394,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950900411,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0004166666666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9995833333333334,
+            "strict_ice_fraction": 0.0004166666666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 100,
+          "density_g_cm3": 1.00147789,
+          "enthalpy_kJ_mol": -39.13577787359999,
+          "volume_cm3_mol": 17.988860720295662,
+          "mean_lengths_A": [
+            43.921322,
+            45.64438400000001,
+            35.760202
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.00125,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.99875,
+            "strict_ice_fraction": 0.00125,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "slab": {
+          "seed": 950900412,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.386875,
+            "Ic_fraction": 0.005416666666666667,
+            "unassigned_fraction": 0.6077083333333333,
+            "strict_ice_fraction": 0.39229166666666665,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1875,
+            "Ic_fraction_in_largest_crystal": 0.0128,
+            "non_Ih_flag": false
+          },
+          "outcome": "unresolved",
+          "production_ps": 1500,
+          "final_crystal": {
+            "Ih_fraction": 0.33958333333333335,
+            "Ic_fraction": 0.00375,
+            "unassigned_fraction": 0.6566666666666667,
+            "strict_ice_fraction": 0.3433333333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1645,
+            "Ic_fraction_in_largest_crystal": 0.01094224924012158,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 2.55,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 2226.6539165060967,
+          "seed": 950900411,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 1641.7105300035328,
+          "seed": 950900410,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 1600000,
+          "wall_s": 14074.452953517437,
+          "seed": 950900412,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "coexistence",
+      "model": "mW",
+      "temperature_K": 278,
+      "replica": 2,
+      "phase": null,
+      "id": "coexistence-mW-278-r2",
+      "status": "complete",
+      "outcome": "unresolved",
+      "stages": {
+        "solid": {
+          "seed": 950900414,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.99125,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.008750000000000036,
+            "strict_ice_fraction": 0.99125,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2379,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9784040833333332,
+          "enthalpy_kJ_mol": -44.448786760000004,
+          "volume_cm3_mol": 18.413038234247274,
+          "mean_lengths_A": [
+            44.27820566666668,
+            46.01530600000003,
+            36.01607499999998
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9941666666666666,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.005833333333333357,
+            "strict_ice_fraction": 0.9941666666666666,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2386,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950900415,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.0016666666666666668,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9983333333333333,
+            "strict_ice_fraction": 0.0016666666666666668,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 100,
+          "density_g_cm3": 1.0018774400000003,
+          "enthalpy_kJ_mol": -39.143537938400016,
+          "volume_cm3_mol": 17.981712439213535,
+          "mean_lengths_A": [
+            43.91549600000003,
+            45.638325,
+            35.75545699999998
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.0020833333333333333,
+            "Ic_fraction": 0.0004166666666666667,
+            "unassigned_fraction": 0.9975,
+            "strict_ice_fraction": 0.0025,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "slab": {
+          "seed": 950900416,
+          "sites": 4800,
+          "initial_crystal": {
+            "Ih_fraction": 0.37895833333333334,
+            "Ic_fraction": 0.0077083333333333335,
+            "unassigned_fraction": 0.6133333333333333,
+            "strict_ice_fraction": 0.38666666666666666,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1850,
+            "Ic_fraction_in_largest_crystal": 0.01891891891891892,
+            "non_Ih_flag": false
+          },
+          "outcome": "unresolved",
+          "production_ps": 1500,
+          "final_crystal": {
+            "Ih_fraction": 0.35020833333333334,
+            "Ic_fraction": 0.004375,
+            "unassigned_fraction": 0.6454166666666667,
+            "strict_ice_fraction": 0.3545833333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1693,
+            "Ic_fraction_in_largest_crystal": 0.011222681630242174,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 2.55,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 2739.2720022769645,
+          "seed": 950900415,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 2428.69713140931,
+          "seed": 950900414,
+          "sites": 2400
+        },
+        {
+          "integrated_steps": 1600000,
+          "wall_s": 13367.182467823848,
+          "seed": 950900416,
+          "sites": 4800
+        }
+      ]
+    },
+    {
+      "purpose": "density",
+      "model": "ML-BOP",
+      "temperature_K": 273.15,
+      "replica": 0,
+      "phase": "solid",
+      "id": "density-ML-BOP-273.15-r0-solid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "solid": {
+          "seed": 951103342,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9966666666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0033333333333332993,
+            "strict_ice_fraction": 0.9966666666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2392,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.9294190180000006,
+          "enthalpy_kJ_mol": -37.72472223971533,
+          "volume_cm3_mol": 19.383470606795584,
+          "mean_lengths_A": [
+            44.985927600000025,
+            46.75051239999995,
+            36.730853399999994
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.99,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.010000000000000009,
+            "strict_ice_fraction": 0.99,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2376,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.75,
+      "stage_accounting": [
+        {
+          "integrated_steps": 750000,
+          "wall_s": 2414.4869083352387,
+          "seed": 951103342,
+          "sites": 2400
+        }
+      ]
+    },
+    {
+      "purpose": "density",
+      "model": "ML-BOP",
+      "temperature_K": 273.15,
+      "replica": 1,
+      "phase": "solid",
+      "id": "density-ML-BOP-273.15-r1-solid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "solid": {
+          "seed": 951103346,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.995,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0050000000000000044,
+            "strict_ice_fraction": 0.995,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2388,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.9294872779999988,
+          "enthalpy_kJ_mol": -37.72810636625418,
+          "volume_cm3_mol": 19.382036614637816,
+          "mean_lengths_A": [
+            44.98552019999993,
+            46.749973000000004,
+            36.728907000000014
+          ],
+          "final_crystal": {
+            "Ih_fraction": 1.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0,
+            "strict_ice_fraction": 1.0,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2400,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.75,
+      "stage_accounting": [
+        {
+          "integrated_steps": 750000,
+          "wall_s": 2413.482543900609,
+          "seed": 951103346,
+          "sites": 2400
+        }
+      ]
+    },
+    {
+      "purpose": "density",
+      "model": "ML-BOP",
+      "temperature_K": 273.15,
+      "replica": 2,
+      "phase": "solid",
+      "id": "density-ML-BOP-273.15-r2-solid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "solid": {
+          "seed": 951103350,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.99625,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.003750000000000031,
+            "strict_ice_fraction": 0.99625,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2391,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.9293631559999996,
+          "enthalpy_kJ_mol": -37.73026551501643,
+          "volume_cm3_mol": 19.384634325276043,
+          "mean_lengths_A": [
+            44.98724159999999,
+            46.7505036,
+            36.731988200000025
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9966666666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0033333333333332993,
+            "strict_ice_fraction": 0.9966666666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2392,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.75,
+      "stage_accounting": [
+        {
+          "integrated_steps": 750000,
+          "wall_s": 2375.1557407472283,
+          "seed": 951103350,
+          "sites": 2400
+        }
+      ]
+    },
+    {
+      "purpose": "density",
+      "model": "ML-mW",
+      "temperature_K": 273.15,
+      "replica": 0,
+      "phase": "solid",
+      "id": "density-ML-mW-273.15-r0-solid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "solid": {
+          "seed": 951003342,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 1.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0,
+            "strict_ice_fraction": 1.0,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2400,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.9288086640000012,
+          "enthalpy_kJ_mol": -43.71146226654488,
+          "volume_cm3_mol": 19.39619454712175,
+          "mean_lengths_A": [
+            44.998897800000044,
+            46.7643708,
+            36.73348859999997
+          ],
+          "final_crystal": {
+            "Ih_fraction": 1.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0,
+            "strict_ice_fraction": 1.0,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2400,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.75,
+      "stage_accounting": [
+        {
+          "integrated_steps": 750000,
+          "wall_s": 875.7642103405669,
+          "seed": 951003342,
+          "sites": 2400
+        }
+      ]
+    },
+    {
+      "purpose": "density",
+      "model": "ML-mW",
+      "temperature_K": 273.15,
+      "replica": 1,
+      "phase": "solid",
+      "id": "density-ML-mW-273.15-r1-solid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "solid": {
+          "seed": 951003346,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 1.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0,
+            "strict_ice_fraction": 1.0,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2400,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.9288302099999997,
+          "enthalpy_kJ_mol": -43.70949763221219,
+          "volume_cm3_mol": 19.395739152837493,
+          "mean_lengths_A": [
+            44.99806699999998,
+            46.76348959999998,
+            36.73399779999998
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9979166666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.002083333333333326,
+            "strict_ice_fraction": 0.9979166666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2395,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.75,
+      "stage_accounting": [
+        {
+          "integrated_steps": 750000,
+          "wall_s": 895.7940391041338,
+          "seed": 951003346,
+          "sites": 2400
+        }
+      ]
+    },
+    {
+      "purpose": "density",
+      "model": "ML-mW",
+      "temperature_K": 273.15,
+      "replica": 2,
+      "phase": "solid",
+      "id": "density-ML-mW-273.15-r2-solid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "solid": {
+          "seed": 951003350,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9983333333333333,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0016666666666667052,
+            "strict_ice_fraction": 0.9983333333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2396,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.9288383980000002,
+          "enthalpy_kJ_mol": -43.70527060981185,
+          "volume_cm3_mol": 19.395574146180664,
+          "mean_lengths_A": [
+            44.998859000000046,
+            46.76283539999997,
+            36.73354640000003
+          ],
+          "final_crystal": {
+            "Ih_fraction": 1.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0,
+            "strict_ice_fraction": 1.0,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2400,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.75,
+      "stage_accounting": [
+        {
+          "integrated_steps": 750000,
+          "wall_s": 887.7219385476783,
+          "seed": 951003350,
+          "sites": 2400
+        }
+      ]
+    },
+    {
+      "purpose": "density",
+      "model": "c35",
+      "temperature_K": 273.15,
+      "replica": 0,
+      "phase": "solid",
+      "id": "density-c35-273.15-r0-solid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "solid": {
+          "seed": 950803342,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9991666666666666,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0008333333333333526,
+            "strict_ice_fraction": 0.9991666666666666,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2398,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.9168085159999996,
+          "enthalpy_kJ_mol": -47.42711778879999,
+          "volume_cm3_mol": 19.650129433891777,
+          "mean_lengths_A": [
+            45.13887539999998,
+            46.91038540000002,
+            36.98349139999998
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9970833333333333,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0029166666666666785,
+            "strict_ice_fraction": 0.9970833333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2393,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.75,
+      "stage_accounting": [
+        {
+          "integrated_steps": 750000,
+          "wall_s": 3877.8453818699345,
+          "seed": 950803342,
+          "sites": 2400
+        }
+      ]
+    },
+    {
+      "purpose": "density",
+      "model": "c35",
+      "temperature_K": 273.15,
+      "replica": 1,
+      "phase": "solid",
+      "id": "density-c35-273.15-r1-solid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "solid": {
+          "seed": 950803346,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9979166666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.002083333333333326,
+            "strict_ice_fraction": 0.9979166666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2395,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.9168284720000004,
+          "enthalpy_kJ_mol": -47.42444839680003,
+          "volume_cm3_mol": 19.64966898100926,
+          "mean_lengths_A": [
+            45.13876079999997,
+            46.91054879999998,
+            36.982629
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9983333333333333,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0016666666666667052,
+            "strict_ice_fraction": 0.9983333333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2396,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.75,
+      "stage_accounting": [
+        {
+          "integrated_steps": 750000,
+          "wall_s": 3877.4161462998018,
+          "seed": 950803346,
+          "sites": 2400
+        }
+      ]
+    },
+    {
+      "purpose": "density",
+      "model": "c35",
+      "temperature_K": 273.15,
+      "replica": 2,
+      "phase": "solid",
+      "id": "density-c35-273.15-r2-solid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "solid": {
+          "seed": 950803350,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9983333333333333,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0016666666666667052,
+            "strict_ice_fraction": 0.9983333333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2396,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.9168370559999994,
+          "enthalpy_kJ_mol": -47.42984910400003,
+          "volume_cm3_mol": 19.649493857155967,
+          "mean_lengths_A": [
+            45.140789199999986,
+            46.91130899999999,
+            36.98002639999998
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9970833333333333,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0029166666666666785,
+            "strict_ice_fraction": 0.9970833333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2393,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.75,
+      "stage_accounting": [
+        {
+          "integrated_steps": 750000,
+          "wall_s": 3803.575883545913,
+          "seed": 950803350,
+          "sites": 2400
+        }
+      ]
+    },
+    {
+      "purpose": "density",
+      "model": "c36",
+      "temperature_K": 273.15,
+      "replica": 0,
+      "phase": "solid",
+      "id": "density-c36-273.15-r0-solid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "solid": {
+          "seed": 950703342,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9991666666666666,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0008333333333333526,
+            "strict_ice_fraction": 0.9991666666666666,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2398,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.9158015560000001,
+          "enthalpy_kJ_mol": -47.07652452959998,
+          "volume_cm3_mol": 19.671739524680586,
+          "mean_lengths_A": [
+            45.176299000000036,
+            46.94853800000001,
+            36.96341320000002
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9991666666666666,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0008333333333333526,
+            "strict_ice_fraction": 0.9991666666666666,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2398,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.75,
+      "stage_accounting": [
+        {
+          "integrated_steps": 750000,
+          "wall_s": 3889.705522720702,
+          "seed": 950703342,
+          "sites": 2400
+        }
+      ]
+    },
+    {
+      "purpose": "density",
+      "model": "c36",
+      "temperature_K": 273.15,
+      "replica": 1,
+      "phase": "solid",
+      "id": "density-c36-273.15-r1-solid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "solid": {
+          "seed": 950703346,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9983333333333333,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0016666666666667052,
+            "strict_ice_fraction": 0.9983333333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2396,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.9157523579999998,
+          "enthalpy_kJ_mol": -47.075409912000055,
+          "volume_cm3_mol": 19.672763168166966,
+          "mean_lengths_A": [
+            45.17686400000001,
+            46.9495998,
+            36.96410099999999
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9970833333333333,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0029166666666666785,
+            "strict_ice_fraction": 0.9970833333333333,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2393,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.75,
+      "stage_accounting": [
+        {
+          "integrated_steps": 750000,
+          "wall_s": 4043.2471575522795,
+          "seed": 950703346,
+          "sites": 2400
+        }
+      ]
+    },
+    {
+      "purpose": "density",
+      "model": "c36",
+      "temperature_K": 273.15,
+      "replica": 2,
+      "phase": "solid",
+      "id": "density-c36-273.15-r2-solid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "solid": {
+          "seed": 950703350,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 1.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0,
+            "strict_ice_fraction": 1.0,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2400,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.9158127979999985,
+          "enthalpy_kJ_mol": -47.07754709919998,
+          "volume_cm3_mol": 19.67149117159567,
+          "mean_lengths_A": [
+            45.17571820000006,
+            46.94846700000003,
+            36.96348940000004
+          ],
+          "final_crystal": {
+            "Ih_fraction": 1.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0,
+            "strict_ice_fraction": 1.0,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2400,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.75,
+      "stage_accounting": [
+        {
+          "integrated_steps": 750000,
+          "wall_s": 3823.6829949673265,
+          "seed": 950703350,
+          "sites": 2400
+        }
+      ]
+    },
+    {
+      "purpose": "density",
+      "model": "mW",
+      "temperature_K": 273.15,
+      "replica": 0,
+      "phase": "solid",
+      "id": "density-mW-273.15-r0-solid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "solid": {
+          "seed": 950903342,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9954166666666666,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.004583333333333384,
+            "strict_ice_fraction": 0.9954166666666666,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2389,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.9789358459999998,
+          "enthalpy_kJ_mol": -44.58172917599999,
+          "volume_cm3_mol": 18.403058744055862,
+          "mean_lengths_A": [
+            44.26477019999998,
+            46.0019684,
+            36.017854200000016
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.995,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0050000000000000044,
+            "strict_ice_fraction": 0.995,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2388,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.75,
+      "stage_accounting": [
+        {
+          "integrated_steps": 750000,
+          "wall_s": 2432.949391710572,
+          "seed": 950903342,
+          "sites": 2400
+        }
+      ]
+    },
+    {
+      "purpose": "density",
+      "model": "mW",
+      "temperature_K": 273.15,
+      "replica": 1,
+      "phase": "solid",
+      "id": "density-mW-273.15-r1-solid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "solid": {
+          "seed": 950903346,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9966666666666667,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0033333333333332993,
+            "strict_ice_fraction": 0.9966666666666667,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2392,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.9788538400000004,
+          "enthalpy_kJ_mol": -44.58438266880005,
+          "volume_cm3_mol": 18.404591981093343,
+          "mean_lengths_A": [
+            44.265363399999984,
+            46.003256199999996,
+            36.019371199999966
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9975,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0024999999999999467,
+            "strict_ice_fraction": 0.9975,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2394,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.75,
+      "stage_accounting": [
+        {
+          "integrated_steps": 750000,
+          "wall_s": 2438.342314559035,
+          "seed": 950903346,
+          "sites": 2400
+        }
+      ]
+    },
+    {
+      "purpose": "density",
+      "model": "mW",
+      "temperature_K": 273.15,
+      "replica": 2,
+      "phase": "solid",
+      "id": "density-mW-273.15-r2-solid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "solid": {
+          "seed": 950903350,
+          "sites": 2400,
+          "initial_crystal": {
+            "Ih_fraction": 0.9991666666666666,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0008333333333333526,
+            "strict_ice_fraction": 0.9991666666666666,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2398,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.9788825999999997,
+          "enthalpy_kJ_mol": -44.58244966079999,
+          "volume_cm3_mol": 18.404043725398562,
+          "mean_lengths_A": [
+            44.2683476,
+            46.00460679999997,
+            36.01483440000002
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9945833333333334,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.005416666666666625,
+            "strict_ice_fraction": 0.9945833333333334,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2387,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.75,
+      "stage_accounting": [
+        {
+          "integrated_steps": 750000,
+          "wall_s": 2416.2052845777944,
+          "seed": 950903350,
+          "sites": 2400
+        }
+      ]
+    },
+    {
+      "purpose": "fusion",
+      "model": "c36",
+      "temperature_K": 293.75,
+      "replica": 0,
+      "phase": "liquid",
+      "id": "fusion-c36-293.75-r0-liquid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "liquid": {
+          "seed": 950702343,
+          "sites": 1024,
+          "initial_crystal": {
+            "Ih_fraction": 0.001953125,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.998046875,
+            "strict_ice_fraction": 0.001953125,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.9973210979999999,
+          "enthalpy_kJ_mol": -41.129439396959995,
+          "volume_cm3_mol": 18.064858450487453,
+          "mean_lengths_A": [
+            35.18624659999999,
+            30.4721878,
+            28.648206800000036
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 1.0,
+            "strict_ice_fraction": 0.0,
+            "morphology": "unassigned",
+            "largest_crystal_sites": 0
+          }
+        }
+      },
+      "integrated_ns": 0.9,
+      "stage_accounting": [
+        {
+          "integrated_steps": 900000,
+          "wall_s": 2467.3937954977155,
+          "seed": 950702343,
+          "sites": 1024
+        }
+      ]
+    },
+    {
+      "purpose": "fusion",
+      "model": "c36",
+      "temperature_K": 293.75,
+      "replica": 0,
+      "phase": "solid",
+      "id": "fusion-c36-293.75-r0-solid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "solid": {
+          "seed": 950702342,
+          "sites": 1024,
+          "initial_crystal": {
+            "Ih_fraction": 0.9951171875,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0048828125,
+            "strict_ice_fraction": 0.9951171875,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1019,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.9163633680000003,
+          "enthalpy_kJ_mol": -46.48104091360001,
+          "volume_cm3_mol": 19.65987891845379,
+          "mean_lengths_A": [
+            36.13910479999997,
+            31.29602059999998,
+            29.55752920000001
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9931640625,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0068359375,
+            "strict_ice_fraction": 0.9931640625,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1017,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.75,
+      "stage_accounting": [
+        {
+          "integrated_steps": 750000,
+          "wall_s": 1591.8608829248697,
+          "seed": 950702342,
+          "sites": 1024
+        }
+      ]
+    },
+    {
+      "purpose": "fusion",
+      "model": "c36",
+      "temperature_K": 293.75,
+      "replica": 1,
+      "phase": "liquid",
+      "id": "fusion-c36-293.75-r1-liquid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "liquid": {
+          "seed": 950702347,
+          "sites": 1024,
+          "initial_crystal": {
+            "Ih_fraction": 0.0009765625,
+            "Ic_fraction": 0.0009765625,
+            "unassigned_fraction": 0.998046875,
+            "strict_ice_fraction": 0.001953125,
+            "morphology": "Ic",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 1.0,
+            "non_Ih_flag": true
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.9987839079999998,
+          "enthalpy_kJ_mol": -41.12240835232001,
+          "volume_cm3_mol": 18.038243960727083,
+          "mean_lengths_A": [
+            35.16899480000004,
+            30.4572438,
+            28.634162200000002
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.0009765625,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9990234375,
+            "strict_ice_fraction": 0.0009765625,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.9,
+      "stage_accounting": [
+        {
+          "integrated_steps": 900000,
+          "wall_s": 2475.201134266332,
+          "seed": 950702347,
+          "sites": 1024
+        }
+      ]
+    },
+    {
+      "purpose": "fusion",
+      "model": "c36",
+      "temperature_K": 293.75,
+      "replica": 1,
+      "phase": "solid",
+      "id": "fusion-c36-293.75-r1-solid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "solid": {
+          "seed": 950702346,
+          "sites": 1024,
+          "initial_crystal": {
+            "Ih_fraction": 0.998046875,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.001953125,
+            "strict_ice_fraction": 0.998046875,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1022,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.916158852,
+          "enthalpy_kJ_mol": -46.480594062399966,
+          "volume_cm3_mol": 19.664240152792154,
+          "mean_lengths_A": [
+            36.14091020000001,
+            31.299775199999992,
+            29.559108399999992
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9912109375,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0087890625,
+            "strict_ice_fraction": 0.9912109375,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1015,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.75,
+      "stage_accounting": [
+        {
+          "integrated_steps": 750000,
+          "wall_s": 1591.5974156074226,
+          "seed": 950702346,
+          "sites": 1024
+        }
+      ]
+    },
+    {
+      "purpose": "fusion",
+      "model": "mW",
+      "temperature_K": 274.6,
+      "replica": 0,
+      "phase": "liquid",
+      "id": "fusion-mW-274.6-r0-liquid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "liquid": {
+          "seed": 950902343,
+          "sites": 1024,
+          "initial_crystal": {
+            "Ih_fraction": 0.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 1.0,
+            "strict_ice_fraction": 0.0,
+            "morphology": "unassigned",
+            "largest_crystal_sites": 0
+          },
+          "production_ps": 500,
+          "density_g_cm3": 1.0015158080000002,
+          "enthalpy_kJ_mol": -39.267213463839965,
+          "volume_cm3_mol": 17.988447962767957,
+          "mean_lengths_A": [
+            35.136732000000016,
+            30.429303200000017,
+            28.60789659999996
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 1.0,
+            "strict_ice_fraction": 0.0,
+            "morphology": "unassigned",
+            "largest_crystal_sites": 0
+          }
+        }
+      },
+      "integrated_ns": 0.9,
+      "stage_accounting": [
+        {
+          "integrated_steps": 900000,
+          "wall_s": 1976.259738214314,
+          "seed": 950902343,
+          "sites": 1024
+        }
+      ]
+    },
+    {
+      "purpose": "fusion",
+      "model": "mW",
+      "temperature_K": 274.6,
+      "replica": 0,
+      "phase": "solid",
+      "id": "fusion-mW-274.6-r0-solid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "solid": {
+          "seed": 950902342,
+          "sites": 1024,
+          "initial_crystal": {
+            "Ih_fraction": 0.998046875,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.001953125,
+            "strict_ice_fraction": 0.998046875,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1022,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.9788099240000012,
+          "enthalpy_kJ_mol": -44.545638828799966,
+          "volume_cm3_mol": 18.405584189004973,
+          "mean_lengths_A": [
+            35.41606480000001,
+            30.67081199999999,
+            28.81235
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.99609375,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.00390625,
+            "strict_ice_fraction": 0.99609375,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1020,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.75,
+      "stage_accounting": [
+        {
+          "integrated_steps": 750000,
+          "wall_s": 1026.0189537052065,
+          "seed": 950902342,
+          "sites": 1024
+        }
+      ]
+    },
+    {
+      "purpose": "fusion",
+      "model": "mW",
+      "temperature_K": 274.6,
+      "replica": 1,
+      "phase": "liquid",
+      "id": "fusion-mW-274.6-r1-liquid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "liquid": {
+          "seed": 950902347,
+          "sites": 1024,
+          "initial_crystal": {
+            "Ih_fraction": 0.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 1.0,
+            "strict_ice_fraction": 0.0,
+            "morphology": "unassigned",
+            "largest_crystal_sites": 0
+          },
+          "production_ps": 500,
+          "density_g_cm3": 1.0017445459999996,
+          "enthalpy_kJ_mol": -39.26425813728001,
+          "volume_cm3_mol": 17.984313522250602,
+          "mean_lengths_A": [
+            35.13404420000004,
+            30.426974199999986,
+            28.605704799999977
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.0009765625,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9990234375,
+            "strict_ice_fraction": 0.0009765625,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.9,
+      "stage_accounting": [
+        {
+          "integrated_steps": 900000,
+          "wall_s": 1897.9400385143235,
+          "seed": 950902347,
+          "sites": 1024
+        }
+      ]
+    },
+    {
+      "purpose": "fusion",
+      "model": "mW",
+      "temperature_K": 274.6,
+      "replica": 1,
+      "phase": "solid",
+      "id": "fusion-mW-274.6-r1-solid",
+      "status": "complete",
+      "outcome": null,
+      "stages": {
+        "solid": {
+          "seed": 950902346,
+          "sites": 1024,
+          "initial_crystal": {
+            "Ih_fraction": 0.986328125,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.013671875,
+            "strict_ice_fraction": 0.986328125,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1010,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 500,
+          "density_g_cm3": 0.9787676079999992,
+          "enthalpy_kJ_mol": -44.543768580800034,
+          "volume_cm3_mol": 18.406394889594065,
+          "mean_lengths_A": [
+            35.4153208,
+            30.669847399999973,
+            28.815092799999984
+          ],
+          "final_crystal": {
+            "Ih_fraction": 1.0,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0,
+            "strict_ice_fraction": 1.0,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1024,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 0.75,
+      "stage_accounting": [
+        {
+          "integrated_steps": 750000,
+          "wall_s": 1023.1230377629399,
+          "seed": 950902346,
+          "sites": 1024
+        }
+      ]
+    },
+    {
+      "purpose": "size_check",
+      "model": "c36",
+      "temperature_K": 295,
+      "replica": 0,
+      "phase": null,
+      "id": "size_check-c36-295-r0",
+      "status": "complete",
+      "outcome": "melt",
+      "stages": {
+        "solid": {
+          "seed": 950701342,
+          "sites": 4608,
+          "initial_crystal": {
+            "Ih_fraction": 0.9967447916666666,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.0032552083333333703,
+            "strict_ice_fraction": 0.9967447916666666,
+            "morphology": "Ih",
+            "largest_crystal_sites": 4593,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 300,
+          "density_g_cm3": 0.9163141899999997,
+          "enthalpy_kJ_mol": -46.43684643733337,
+          "volume_cm3_mol": 19.660666614465185,
+          "mean_lengths_A": [
+            54.21166033333333,
+            62.597378666666664,
+            44.331459999999964
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.9950086805555556,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.00499131944444442,
+            "strict_ice_fraction": 0.9950086805555556,
+            "morphology": "Ih",
+            "largest_crystal_sites": 4585,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          }
+        },
+        "liquid": {
+          "seed": 950701343,
+          "sites": 4608,
+          "initial_crystal": {
+            "Ih_fraction": 0.00043402777777777775,
+            "Ic_fraction": 0.0,
+            "unassigned_fraction": 0.9995659722222222,
+            "strict_ice_fraction": 0.00043402777777777775,
+            "morphology": "Ih",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 0.0,
+            "non_Ih_flag": false
+          },
+          "production_ps": 100,
+          "density_g_cm3": 0.9980877500000002,
+          "enthalpy_kJ_mol": -41.0720209424,
+          "volume_cm3_mol": 18.050049885915783,
+          "mean_lengths_A": [
+            52.765254,
+            60.92806599999999,
+            42.960814
+          ],
+          "final_crystal": {
+            "Ih_fraction": 0.00043402777777777775,
+            "Ic_fraction": 0.0006510416666666666,
+            "unassigned_fraction": 0.9989149305555556,
+            "strict_ice_fraction": 0.0010850694444444445,
+            "morphology": "Ic",
+            "largest_crystal_sites": 1,
+            "Ic_fraction_in_largest_crystal": 1.0,
+            "non_Ih_flag": true
+          }
+        },
+        "slab": {
+          "seed": 950701344,
+          "sites": 9216,
+          "initial_crystal": {
+            "Ih_fraction": 0.4086371527777778,
+            "Ic_fraction": 0.01171875,
+            "unassigned_fraction": 0.5796440972222222,
+            "strict_ice_fraction": 0.4203559027777778,
+            "morphology": "Ih",
+            "largest_crystal_sites": 3862,
+            "Ic_fraction_in_largest_crystal": 0.027705851890212324,
+            "non_Ih_flag": false
+          },
+          "outcome": "melt",
+          "threshold_crossing_ps": 820,
+          "production_ps": 920,
+          "final_crystal": {
+            "Ih_fraction": 0.3184678819444444,
+            "Ic_fraction": 0.004014756944444444,
+            "unassigned_fraction": 0.6775173611111112,
+            "strict_ice_fraction": 0.3224826388888889,
+            "morphology": "Ih",
+            "largest_crystal_sites": 2965,
+            "Ic_fraction_in_largest_crystal": 0.011804384485666104,
+            "non_Ih_flag": false
+          }
+        }
+      },
+      "integrated_ns": 1.97,
+      "stage_accounting": [
+        {
+          "integrated_steps": 450000,
+          "wall_s": 6256.702050591819,
+          "seed": 950701343,
+          "sites": 4608
+        },
+        {
+          "integrated_steps": 500000,
+          "wall_s": 5093.914811762981,
+          "seed": 950701342,
+          "sites": 4608
+        },
+        {
+          "integrated_steps": 1020000,
+          "wall_s": 28711.112847601064,
+          "seed": 950701344,
+          "sites": 9216
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "references": {
+    "experimental_Ih_eos": "https://iapws.org/technical-guidance/release/Ice-2009",
+    "experimental_melting_curve": "https://iapws.org/technical-guidance/release/MeltSub",
+    "experimental_and_mW_fusion": "https://doi.org/10.1021/jp903439a",
+    "mW_original": "https://doi.org/10.1021/jp805227c",
+    "experimental": {
+      "fusion_enthalpy_kJ_mol": 6.01,
+      "fusion_entropy_J_mol_K": 22.0,
+      "melting_slope_K_bar": -0.0074,
+      "ice_Ih_density_273_15_K_g_cm3": 0.9167
+    }
+  },
+  "scout_report": "reports/c36-ice-coexistence-v1.md"
+}
