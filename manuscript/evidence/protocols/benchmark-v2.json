@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "protocol_version": 2,
+  "kind": "benchmark",
+  "name": "baseline-v0-one-core-v2",
+  "models": ["native-mw", "frozen-c34"],
+  "conditional_models": ["optimized-alias"],
+  "model_execution": {
+    "native-mw": {
+      "implementation_status": "ready",
+      "pair_style": "sw",
+      "pair_coeff": ["*", "*", "potentials/mW.sw", "MW"],
+      "parameter_file": "potentials/mW.sw",
+      "parameter_sha256": "cfc95a5407b1358a3100e3eaf38f59a4a88a4f844f252675866612b70570fa6c",
+      "plugin": null
+    },
+    "frozen-c34": {
+      "implementation_status": "ready",
+      "pair_style": "cg/joint",
+      "pair_coeff": ["*", "*", "frozen_model.params"],
+      "parameter_file": "frozen_model.params",
+      "parameter_sha256": "0cb50d1276ed4212c3d8e04acf2a2e905c9ec49375db82a97461f48d7de24b0d",
+      "model_sha256": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+      "plugin": "build/cg_joint_rebuilt.so",
+      "plugin_source": "cg_moment.cpp",
+      "plugin_source_sha256": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734"
+    },
+    "optimized-alias": {
+      "implementation_status": "not-implemented",
+      "pair_style": null,
+      "pair_coeff": null,
+      "plugin": null,
+      "conditional_on_equivalence": true
+    }
+  },
+  "equivalence_reference": {
+    "optimized-alias": "frozen-c34"
+  },
+  "sites": [512, 4096, 32768],
+  "large_size_gate": {
+    "sites": [32768],
+    "source_protocol": "baseline-v0-convergence-v2",
+    "required_ensemble": "nvt",
+    "required_model": "frozen-c34",
+    "required_status": "complete",
+    "requires_job_ids": ["conv-feas-b28936d17008c2b9"]
+  },
+  "repetitions": 7,
+  "interleaved": true,
+  "physical_core_affinity_required": true,
+  "initial_configuration": {
+    "coordinate_source": "frozen_start512.data",
+    "coordinate_source_sha256": "b81053ebf22244febe05d9a57cc8b358eff4cc362d8a1668d3bc99e274d51cc5",
+    "source_sites": 512,
+    "replication_factors": {
+      "512": [1, 1, 1],
+      "4096": [2, 2, 2],
+      "32768": [4, 4, 4]
+    },
+    "per_size_snapshot_required": true,
+    "reload_before_each_slot": true,
+    "coordinate_policy": "same-coordinates-all-models-and-repetitions-within-size",
+    "velocity_distribution": "gaussian",
+    "velocity_temperature_K": 298.15,
+    "remove_linear_momentum": true,
+    "remove_angular_momentum": false,
+    "velocity_seed_base": 927119,
+    "velocity_seed_stride": 101,
+    "velocity_policy": "same-seed-across-models-within-repetition"
+  },
+  "execution": {
+    "lammps": {
+      "source_tag": "stable_22Jul2025_update3",
+      "version": "22 Jul 2025 - Update 3",
+      "build_type": "Release",
+      "shared_library": true,
+      "mpi": false,
+      "openmp": false,
+      "packages": ["MANYBODY", "PLUGIN"],
+      "ranks": 1,
+      "threads": 1
+    },
+    "system": {
+      "units": "real",
+      "atom_style": "atomic",
+      "boundary": ["p", "p", "p"],
+      "orthogonal_cell_required": true,
+      "density_g_cm3": 0.99705,
+      "mass_g_mol": 18.01528,
+      "atom_map": "array",
+      "atom_sort": false
+    },
+    "neighbor": {
+      "skin_A": 1.0,
+      "style": "bin",
+      "every": 1,
+      "delay": 0,
+      "check": true
+    },
+    "integration": {
+      "timestep_fs": 1.0,
+      "preparation": {
+        "ensemble": "nvt",
+        "temperature_start_K": 298.15,
+        "temperature_stop_K": 298.15,
+        "thermostat": "nose-hoover",
+        "thermostat_damping_fs": 100.0,
+        "steps": 3000,
+        "timed": false
+      },
+      "measurement": {
+        "ensemble": "nve",
+        "steps": 10000,
+        "reset_timestep_to": 0,
+        "timed": true
+      }
+    },
+    "output": {
+      "trajectory": false,
+      "periodic_thermo": false,
+      "restart": false,
+      "start_end_state_diagnostics": true
+    },
+    "timing": {
+      "clock": "monotonic",
+      "time_only_measured_run": true,
+      "record_lammps_loop_time": true,
+      "record_external_wall_time": true,
+      "model_order_policy": "alternating-forward-reverse"
+    }
+  },
+  "validity": {
+    "require_finite_state": true,
+    "temperature_range_K": [100.0, 700.0],
+    "minimum_pair_distance_A": 1.5,
+    "maximum_dangerous_neighbor_builds": 0,
+    "require_exact_measured_steps": true,
+    "reject_affinity_change": true
+  },
+  "equivalence_required": ["energy", "force", "virial"],
+  "equivalence_tolerances": {
+    "energy_absolute_kJ_mol": 1e-10,
+    "force_max_absolute_kJ_mol_A": 1e-8,
+    "virial_max_absolute_kJ_mol": 1e-6
+  },
+  "record": [
+    "cpu_affinity",
+    "cpu_frequency_samples_MHz",
+    "frequency_governor",
+    "build_flags",
+    "system_load_before",
+    "system_load_after",
+    "wall_seconds",
+    "lammps_loop_seconds",
+    "atom_steps_per_second",
+    "ns_per_day",
+    "peak_rss_bytes",
+    "lammps_memory_mib",
+    "neighbor_builds",
+    "dangerous_neighbor_builds",
+    "temperature_start_K",
+    "temperature_end_K",
+    "energy_start_kJ_mol",
+    "energy_end_kJ_mol",
+    "minimum_pair_distance_A"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "candidate_id": "b5c2204c78e95b1802e532a3188efa69c586c00596fa04e5937d06e82de2cccf",
+  "frames": 720,
+  "improvement_95_percentile": [
+    -5.525597315082418e-05,
+    1.9424863151257858e-05
+  ],
+  "interpretation": "Second estimator on the same held-out frames. This is a diagnostic after the candidate freeze.",
+  "maximum_energy_error_kJ_mol_box": 7.295497539416829e-11,
+  "report_sha256": "dfb6e7ea1958cc73be32cbd941663511ec2447a0ce724949597485ba59488c58",
+  "run0_reweighted_virial": {
+    "alpha_K_inverse": 0.00016456143241207525,
+    "expansion_improvement": -1.7427816407355898e-05,
+    "kappa_bar_inverse": 4.9046903335134624e-05,
+    "pressure_bar": 4.748027003972815,
+    "slope_bar_K": 3.355184960152053
+  },
+  "screen_sha256": "16e0b36a2c5dfb9b1226b49c11e518f093c357566e99fec0f6feecd4e232a864"
+}

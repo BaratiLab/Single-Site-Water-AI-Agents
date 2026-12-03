@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "eos",
+  "name": "baseline-v0-eos-3x3",
+  "model": "frozen-c34",
+  "temperatures_K": [288.15, 298.15, 308.15],
+  "densities_g_cm3": [0.98, 0.99705, 1.015],
+  "replicas": 3,
+  "central_replicas": 5,
+  "central_state": {"temperature_K": 298.15, "density_g_cm3": 0.99705},
+  "sites": 512,
+  "timestep_fs": 1.0,
+  "equilibration_ps": 100.0,
+  "production_ps": 200.0,
+  "maximum_production_ps": 2000.0,
+  "adaptive_target_relative_se": 0.05,
+  "seed_base": 340000,
+  "estimators": ["direct", "global-linear", "anchored-linear", "quadratic", "local-slope"]
+}

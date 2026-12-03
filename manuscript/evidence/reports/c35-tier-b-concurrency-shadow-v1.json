@@ -1,0 +1,216 @@
+{
+  "active_campaign_workers_during_benchmark": 4,
+  "budget_accounting": {
+    "allocation": "recovery-contingency",
+    "authoritative_record": "this benchmark report",
+    "charged_ps": 4800.0,
+    "registry_recorded": false
+  },
+  "campaign_artifact_store_mutated_by_benchmark": false,
+  "campaign_registry_mutated": false,
+  "candidate_id": "9f17706bacfc8b179ddc9ce676655a6b0d014ddc6ad89fb11a982dd739046c48",
+  "comparison": {
+    "efficiency": 0.9773919235027008,
+    "speedup": 1.9547838470054015
+  },
+  "duplicate_md_ps": 4800.0,
+  "equivalence": {
+    "all_exactly_equal": true,
+    "items": [
+      {
+        "eight_worker_observables_sha256": "f58ab776b9c9d61b3bd0c9b2ccf1658faffa26e1cfc9509792a5aeee35f7103c",
+        "exactly_equal": true,
+        "four_worker_observables_sha256": "f58ab776b9c9d61b3bd0c9b2ccf1658faffa26e1cfc9509792a5aeee35f7103c",
+        "logical_job_id": "192240980f6b983f4603fc59745e5b9f9a15ac2de17267643a949e13e49cacc0",
+        "purpose": "eos",
+        "replica": 0
+      },
+      {
+        "eight_worker_observables_sha256": "30488f277831c5311ae6407d2eacf0db0d50da518de5f7cf97327d6f52a86bf4",
+        "exactly_equal": true,
+        "four_worker_observables_sha256": "30488f277831c5311ae6407d2eacf0db0d50da518de5f7cf97327d6f52a86bf4",
+        "logical_job_id": "2b4e63db3d46effb2515b443e678956721391519e734335426f65d8f09291b52",
+        "purpose": "density",
+        "replica": 0
+      },
+      {
+        "eight_worker_observables_sha256": "be58a9ecc796cd75bc7d4d11d9709f9d88381f637eac02ecce1c0d7404cdaeca",
+        "exactly_equal": true,
+        "four_worker_observables_sha256": "be58a9ecc796cd75bc7d4d11d9709f9d88381f637eac02ecce1c0d7404cdaeca",
+        "logical_job_id": "2dc36bf59deb14ec35ee6917c1f9d2ea093f80424c4d2b9a7d19dd05b36bbd92",
+        "purpose": "eos",
+        "replica": 2
+      },
+      {
+        "eight_worker_observables_sha256": "f1e654de296f6736401f45f1e204501d7d2c0e4db13cbc210929eeb8146847c6",
+        "exactly_equal": true,
+        "four_worker_observables_sha256": "f1e654de296f6736401f45f1e204501d7d2c0e4db13cbc210929eeb8146847c6",
+        "logical_job_id": "5e46aa734c7ea9c62ff7e8f523b7b8c36811e0f63d0d22caad1a661eed77229c",
+        "purpose": "eos",
+        "replica": 0
+      },
+      {
+        "eight_worker_observables_sha256": "6d6737e98fe06a3ebaff8db4090a940345af01f61b82086ce846b1adb377d4fa",
+        "exactly_equal": true,
+        "four_worker_observables_sha256": "6d6737e98fe06a3ebaff8db4090a940345af01f61b82086ce846b1adb377d4fa",
+        "logical_job_id": "63550f1bc4cf6c86c8cac7ec76b55b7ac72f7c1f8c2f8e88902ec104b5fc57ce",
+        "purpose": "eos",
+        "replica": 2
+      },
+      {
+        "eight_worker_observables_sha256": "a0c5982dcb898934ddb6f0ad5d470d0ae20d10235c9df0ad4936058915026715",
+        "exactly_equal": true,
+        "four_worker_observables_sha256": "a0c5982dcb898934ddb6f0ad5d470d0ae20d10235c9df0ad4936058915026715",
+        "logical_job_id": "761c525545a18e5fe8861d41f8d18637876334f81496a967c9e670023312f0a4",
+        "purpose": "eos",
+        "replica": 1
+      },
+      {
+        "eight_worker_observables_sha256": "eadc03d161712eb1caf95e35c2b37567e16be64efece1d8017b7f19b5c21dc30",
+        "exactly_equal": true,
+        "four_worker_observables_sha256": "eadc03d161712eb1caf95e35c2b37567e16be64efece1d8017b7f19b5c21dc30",
+        "logical_job_id": "83f42ae349d8fad65233deefd8af8cc55fb4184e9e74549873f08430903cd4ce",
+        "purpose": "structure",
+        "replica": 0
+      },
+      {
+        "eight_worker_observables_sha256": "e212ce3736d35dd5e739c7b9bbf9e7eb9ec02b21579d575ddfb48af4a00beb57",
+        "exactly_equal": true,
+        "four_worker_observables_sha256": "e212ce3736d35dd5e739c7b9bbf9e7eb9ec02b21579d575ddfb48af4a00beb57",
+        "logical_job_id": "a6810d417a6d7f8320fb8f1a331cd81536c5a4bd54460b090474780b7b3d943e",
+        "purpose": "eos",
+        "replica": 1
+      }
+    ]
+  },
+  "host": {
+    "filesystem_free_bytes_after": 22238072832,
+    "filesystem_free_bytes_before": 22307688448,
+    "load_average_after": [
+      9.8623046875,
+      10.99755859375,
+      9.12744140625
+    ],
+    "load_average_before": [
+      5.3896484375,
+      5.1376953125,
+      5.03271484375
+    ]
+  },
+  "job_mix": {
+    "density": 1,
+    "eos": 6,
+    "structure": 1
+  },
+  "kind": "c35-tier-b-shadow-concurrency-benchmark",
+  "live_campaign": {
+    "after": {
+      "runs": 78,
+      "statuses": {
+        "complete": 71,
+        "planned": 3,
+        "running": 4
+      }
+    },
+    "before": {
+      "runs": 78,
+      "statuses": {
+        "complete": 55,
+        "planned": 19,
+        "running": 4
+      }
+    }
+  },
+  "modes": {
+    "4": {
+      "analysis_seconds": 5.426914763636887,
+      "cores": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "evaluation_id": "8550ed00ccbe8af9bbe38c493f8cd7d1e25f71c916e405dca4a0f4b667da58b1",
+      "execution_seconds": 834.7883958248422,
+      "failures": 0,
+      "filesystem_free_bytes_after": 22222835712,
+      "filesystem_free_bytes_before": 22306693120,
+      "implementation_sha256": "f9ce1e90f738d43f1907a6f6af2b64dee037bcbe58aff0e93c4c9af87af114f9",
+      "integrated_md_ps": 2400.0,
+      "jobs": 8,
+      "peak_worker_rss_bytes": {
+        "maximum": 80523264,
+        "median": 68048896,
+        "minimum": 55050240
+      },
+      "plan_sha256": "0512415ed9ffe7128688413fe5dff4a1db7a22a8b0b37955394c7ebe84a59b47",
+      "purposes": {
+        "density": 1,
+        "eos": 6,
+        "structure": 1
+      },
+      "registration": {
+        "candidate_id": "9f17706bacfc8b179ddc9ce676655a6b0d014ddc6ad89fb11a982dd739046c48",
+        "evaluation_id": "8550ed00ccbe8af9bbe38c493f8cd7d1e25f71c916e405dca4a0f4b667da58b1",
+        "jobs": 39,
+        "plan_sha256": "0512415ed9ffe7128688413fe5dff4a1db7a22a8b0b37955394c7ebe84a59b47",
+        "reused": false
+      },
+      "retained_bytes": 33642457,
+      "throughput_ns_per_day": 248.39827797930832,
+      "throughput_ps_per_second": 2.874980069204957,
+      "workers": 4
+    },
+    "8": {
+      "analysis_seconds": 5.463239889591932,
+      "cores": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "evaluation_id": "743e60adb065233ca5df1a232b7c80e9ff0bb4d162fe6f3cb4ef2fd0e6bcb04c",
+      "execution_seconds": 427.04895331710577,
+      "failures": 0,
+      "filesystem_free_bytes_after": 22167068672,
+      "filesystem_free_bytes_before": 22221844480,
+      "implementation_sha256": "f9ce1e90f738d43f1907a6f6af2b64dee037bcbe58aff0e93c4c9af87af114f9",
+      "integrated_md_ps": 2400.0,
+      "jobs": 8,
+      "peak_worker_rss_bytes": {
+        "maximum": 122957824,
+        "median": 122957824,
+        "minimum": 122957824
+      },
+      "plan_sha256": "ff51d668f27d0ff54b650068a5e39c723855d3f5c838a56f8df8ac5cac884e2a",
+      "purposes": {
+        "density": 1,
+        "eos": 6,
+        "structure": 1
+      },
+      "registration": {
+        "candidate_id": "9f17706bacfc8b179ddc9ce676655a6b0d014ddc6ad89fb11a982dd739046c48",
+        "evaluation_id": "743e60adb065233ca5df1a232b7c80e9ff0bb4d162fe6f3cb4ef2fd0e6bcb04c",
+        "jobs": 39,
+        "plan_sha256": "ff51d668f27d0ff54b650068a5e39c723855d3f5c838a56f8df8ac5cac884e2a",
+        "reused": false
+      },
+      "retained_bytes": 33642439,
+      "throughput_ns_per_day": 485.5649414179095,
+      "throughput_ps_per_second": 5.619964599744322,
+      "workers": 8
+    }
+  },
+  "provisional": true,
+  "recommendation": {
+    "action": "prepare-versioned-eight-worker-protocol",
+    "reason": "Eight workers achieved at least 1.6x speedup with exact matched observables; a versioned execution-only protocol may be prepared after c34 finishes."
+  },
+  "report_sha256": "f6f3b8b8b6cb3147620eac048f90b310a2781d79a185a1e655fff5905772bb90",
+  "schema_version": 1,
+  "temporary_artifacts_retained": false
+}

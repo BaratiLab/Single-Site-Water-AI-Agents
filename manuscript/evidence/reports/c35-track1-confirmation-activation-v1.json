@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "c35-track1-confirmation-activation",
+  "generated_at": "2026-11-20T11:39:04-05:00",
+  "source_commit": "8a5575f21876496793687eaf13e1527e1c95273c",
+  "report_sha256": "13a6294a6fc482730a1aae38f0755a209e86071c6930526c9b9acceec6c9dcff",
+  "authorization": {
+    "status": "active",
+    "basis": "User explicitly selected Track 1 on 2026-11-20.",
+    "automatic_initial_launch": true,
+    "automatic_extensions_to_three_replica_ceiling": true,
+    "additional_replica_batches_authorized": false
+  },
+  "scope": {
+    "models": ["786c9e00", "0eed4e87", "67306bca", "mlbop"],
+    "observables": ["pressure", "compressibility", "expansion", "pressure_temperature_slope"],
+    "eos_states_per_model": 9,
+    "replicas_per_state": 3,
+    "initial_jobs": 108,
+    "initial_production_ps": 600.0,
+    "extension_ps": 200.0,
+    "maximum_production_ps": 2000.0,
+    "initial_integrated_ps": 75600.0,
+    "maximum_integrated_ps": 226800.0,
+    "density_or_structure_md": false
+  },
+  "isolation": {
+    "registry_namespace": "track1-confirmation",
+    "signed_candidate_evaluations_immutable": true,
+    "counts_toward_coefficient_tier_b": false,
+    "counts_toward_symbolic_unlock": false
+  },
+  "adaptive_rule": {
+    "replica_gates_first": true,
+    "pressure_standard_error_limit_bar": 15.0,
+    "minimum_effective_samples": 100,
+    "maximum_replica_compatibility_z": 3.0,
+    "aggregate_expansion_half_width_limit_K_inverse": 0.00001929655725,
+    "aggregate_allocation": "Extend one non-ceiling EOS state group per unresolved model, selected by maximum propagated contribution to expansion variance.",
+    "terminal_conditions": ["all replica and aggregate gates pass", "three-replica 2000 ps ceiling", "safety rejection"]
+  },
+  "identities": {
+    "seed_manifest_canonical_sha256": "451083c47cd17418b00c4d80c1190c565ae80839042becec641ac665fb8032cc",
+    "scientific_protocol_canonical_sha256": "5e2c49e414c70e526e20c2abeadbfb32f850f8af5fb99b2c789515e6fd4f49c9",
+    "execution_protocol_canonical_sha256": "9248a46930e0248a51d5160b46acc27e3622126cf5f4b8e06509fdb17d65688b",
+    "authorization_canonical_sha256": "37e1d13df957fbf08150dc3c7bebe186f882765210456b8838c896f00fa19fee",
+    "implementation_sha256": "3543fcb8513aadf7c3521d78143d73fec0b9488af9009459c9d408d0146cb3fa",
+    "initial_plan_sha256": "f2af36325e39a35850a6094af2b98c69ac9b6aad7c9876e8da04acf3b6429c95"
+  },
+  "verification": {
+    "prepare_only_status": "passed",
+    "prepare_only_jobs": 108,
+    "targeted_tests": "32 passed",
+    "full_tests": "195 passed",
+    "full_test_seconds": 77.80,
+    "worktree_preservation": "Only Track 1 implementation, protocol, test, script, and report files are included."
+  }
+}

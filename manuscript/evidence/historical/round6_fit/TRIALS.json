@@ -1,0 +1,3946 @@
+[
+  {
+    "sequence": 0,
+    "trial_id": "r6_c01",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "exact_seed_control",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_01.json",
+    "model_sha256": "4d66b8eb70b24cceef677962782c1ff9d41cb1e72cb761017ae69cf032ff0116",
+    "objective_value": 2.563733016894048,
+    "fitness": -2.563733016894048,
+    "normalized_violations": {
+      "pressure_bar": 1.391077894392339,
+      "kappa_bar_inverse": 2.563733016894048,
+      "alpha_K_inverse": 0.50878286521149,
+      "P_T_bar_K": 2.1530360212611255,
+      "cohesion_proxy_kJ_mol": 0.373167861558791,
+      "peak_height": 0.48243939897915467,
+      "peak_position_A": 0.7500000000000018,
+      "experimental_RDF_RMSE": 0.8325650852164435
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": -207.66168415885085,
+      "kappa_bar_inverse": 1.6246450988483422e-05,
+      "alpha_K_inverse": 0.00019183570910841541,
+      "P_T_bar_K": 11.80785325018993,
+      "cohesion_proxy_kJ_mol": 44.73381572311758,
+      "peak_height": 2.1980392233870716,
+      "peak_position_A": 2.875,
+      "experimental_RDF_RMSE": 0.12488476278246652
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 297.2985946170433,
+        "P": -416.5172786597992,
+        "P_block_SE": 187.16968443831627
+      },
+      {
+        "rho": 0.977047039,
+        "T": 298.17023538210725,
+        "P": -1066.4440255360867,
+        "P_block_SE": 82.10622146830565
+      },
+      {
+        "rho": 1.017047039,
+        "T": 299.7261786093966,
+        "P": 1421.2964522567188,
+        "P_block_SE": 194.49431806102345
+      },
+      {
+        "rho": 0.997047039,
+        "T": 270.7849616502842,
+        "P": -765.8169171014476,
+        "P_block_SE": 422.50047374765245
+      },
+      {
+        "rho": 0.997047039,
+        "T": 320.8299266661514,
+        "P": -257.35081065415767,
+        "P_block_SE": 145.84013865330428
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088407.5960681,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": false
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        -366.85187628594633,
+        -33.22732681832103
+      ],
+      "kappa_bar_inverse": [
+        1.4010336171698e-05,
+        1.9643003606782612e-05
+      ],
+      "alpha_K_inverse": [
+        -4.359435686113516e-05,
+        0.00044042109601057067
+      ],
+      "P_T_bar_K": [
+        -2.8793852964690805,
+        25.68804163873137
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 1,
+    "trial_id": "r6_c00",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "exact_seed_control",
+    "seed_family": 0,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_00.json",
+    "model_sha256": "ee2b690057c727e25226d09ef03a7dbc1c2841fb2e7f6eb61d190865cb8f5a97",
+    "objective_value": 3.7727751065837327,
+    "fitness": -3.7727751065837327,
+    "normalized_violations": {
+      "pressure_bar": 0.8164375272286908,
+      "kappa_bar_inverse": 0.24072680815318004,
+      "alpha_K_inverse": 3.7727751065837327,
+      "P_T_bar_K": 3.4450808517369653,
+      "cohesion_proxy_kJ_mol": 0.014141514843270642,
+      "peak_height": 0.6280212811946098,
+      "peak_position_A": 0.24999999999999467,
+      "experimental_RDF_RMSE": 1.1825280121310864
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": -121.46562908430361,
+      "kappa_bar_inverse": 4.7969326771835937e-05,
+      "alpha_K_inverse": 0.0007426312240249021,
+      "P_T_bar_K": 15.481376829764486,
+      "cohesion_proxy_kJ_mol": 43.95919697031346,
+      "peak_height": 3.054204407801044,
+      "peak_position_A": 2.7750000000000004,
+      "experimental_RDF_RMSE": 0.17737920181966293
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 299.5779617310846,
+        "P": -80.11974340187804,
+        "P_block_SE": 40.95155591129153
+      },
+      {
+        "rho": 0.977047039,
+        "T": 294.2132236852803,
+        "P": -658.4815892984427,
+        "P_block_SE": 132.3702047018861
+      },
+      {
+        "rho": 1.017047039,
+        "T": 305.6184009167493,
+        "P": 354.4221195845413,
+        "P_block_SE": 173.26085031399236
+      },
+      {
+        "rho": 0.997047039,
+        "T": 276.99703752900643,
+        "P": -414.3916920816133,
+        "P_block_SE": 87.66888422947228
+      },
+      {
+        "rho": 0.997047039,
+        "T": 312.7900393360263,
+        "P": 167.19496740281832,
+        "P_block_SE": 168.08770469743018
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088411.9202502,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 38,
+      "generalL": false
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        -222.5629867474309,
+        -38.671105991381935
+      ],
+      "kappa_bar_inverse": [
+        3.291907496006994e-05,
+        8.541988502179027e-05
+      ],
+      "alpha_K_inverse": [
+        0.00032150689087541277,
+        0.0015336002502687322
+      ],
+      "P_T_bar_K": [
+        7.5148679171036745,
+        23.5177255915746
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 2,
+    "trial_id": "r6_c03",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "joint_two_shell_generalL_stabilized_embedding",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_03.json",
+    "model_sha256": "968ef1bd0c68e1f4163944418341e03f480339b62f6d7d643782f63f94380c16",
+    "objective_value": 2.4251775520030856,
+    "fitness": -2.4251775520030856,
+    "normalized_violations": {
+      "pressure_bar": 2.1590134807908443,
+      "kappa_bar_inverse": 2.4251775520030856,
+      "alpha_K_inverse": 0.8845154359809394,
+      "P_T_bar_K": 0.8332960615146642,
+      "cohesion_proxy_kJ_mol": 0.543134622575927,
+      "peak_height": 1.1171194722890185,
+      "peak_position_A": 0.24999999999999467,
+      "experimental_RDF_RMSE": 1.6292963915130372
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": -322.8520221186266,
+      "kappa_bar_inverse": 1.781373241736488e-05,
+      "alpha_K_inverse": 0.00014350007610959816,
+      "P_T_bar_K": 8.055587270959222,
+      "cohesion_proxy_kJ_mol": 42.901210754848144,
+      "peak_height": 1.7087008868651665,
+      "peak_position_A": 2.7750000000000004,
+      "experimental_RDF_RMSE": 0.24439445872695556
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 294.7609016257666,
+        "P": -345.40493609993297,
+        "P_block_SE": 236.5186585914756
+      },
+      {
+        "rho": 0.977047039,
+        "T": 290.24689133341553,
+        "P": -1535.8762390424242,
+        "P_block_SE": 376.80338366365896
+      },
+      {
+        "rho": 1.017047039,
+        "T": 303.4890863378667,
+        "P": 822.9064842358677,
+        "P_block_SE": 182.14645980968854
+      },
+      {
+        "rho": 0.997047039,
+        "T": 277.06171920820145,
+        "P": -468.8190397692057,
+        "P_block_SE": 68.50980635069705
+      },
+      {
+        "rho": 0.997047039,
+        "T": 323.8076946682669,
+        "P": -98.2129510156446,
+        "P_block_SE": 252.43560373570872
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088414.2692869,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        -496.3072872980554,
+        -139.84184536067878
+      ],
+      "kappa_bar_inverse": [
+        1.3472983507812638e-05,
+        2.5272477170870418e-05
+      ],
+      "alpha_K_inverse": [
+        -4.774646292577671e-05,
+        0.0003374310333321725
+      ],
+      "P_T_bar_K": [
+        -3.056813323582719,
+        16.5064390849891
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 3,
+    "trial_id": "r6_c05",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "joint_two_shell_generalL_stabilized_embedding",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_05.json",
+    "model_sha256": "7fe983fd95b41c455d62c4f986c9f0d5d0a0b8c16562b448838c1f8e4fa48eff",
+    "objective_value": 13.619615616167195,
+    "fitness": -13.619615616167195,
+    "normalized_violations": {
+      "pressure_bar": 13.619615616167195,
+      "kappa_bar_inverse": 1.597159162833684,
+      "alpha_K_inverse": 6.234898771418893,
+      "P_T_bar_K": 5.026462984152065,
+      "cohesion_proxy_kJ_mol": 2.5703389652858775,
+      "peak_height": 0.6491790362888508,
+      "peak_position_A": 0.25000000000000355,
+      "experimental_RDF_RMSE": 1.2113691325198932
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": -2041.9423424250792,
+      "kappa_bar_inverse": 6.331272185695731e-05,
+      "alpha_K_inverse": -0.0005447931021344646,
+      "P_T_bar_K": -8.604796732089925,
+      "cohesion_proxy_kJ_mol": 49.12815793057175,
+      "peak_height": 3.070517036978704,
+      "peak_position_A": 2.825,
+      "experimental_RDF_RMSE": 0.18170536987798397
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 294.79260843363204,
+        "P": -1688.8746819653988,
+        "P_block_SE": 314.6130144995015
+      },
+      {
+        "rho": 0.977047039,
+        "T": 296.9891172302907,
+        "P": -2687.390186729172,
+        "P_block_SE": 178.07704642280268
+      },
+      {
+        "rho": 1.017047039,
+        "T": 298.14865908374264,
+        "P": -2063.7120899636775,
+        "P_block_SE": 287.54811243844034
+      },
+      {
+        "rho": 0.997047039,
+        "T": 280.462071178599,
+        "P": -1712.2644302013587,
+        "P_block_SE": 332.40361206048317
+      },
+      {
+        "rho": 0.997047039,
+        "T": 319.9885541724888,
+        "P": -2054.295240169373,
+        "P_block_SE": 322.7142583471246
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088421.705718,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        -2282.912176070741,
+        -1823.156746728463
+      ],
+      "kappa_bar_inverse": [
+        3.1348755992275913e-05,
+        0.0004515889756420649
+      ],
+      "alpha_K_inverse": [
+        -0.004294894797078683,
+        0.0011823071634315535
+      ],
+      "P_T_bar_K": [
+        -27.27240389697845,
+        10.127286856561541
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 4,
+    "trial_id": "r6_c02",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "joint_two_shell_generalL_stabilized_embedding",
+    "seed_family": 0,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_02.json",
+    "model_sha256": "9786ff33db8c4edd10db77c43eeea127460de9e4548e3106c0bf601490ac10fc",
+    "objective_value": 10.415666498871653,
+    "fitness": -10.415666498871653,
+    "normalized_violations": {
+      "pressure_bar": 10.415666498871653,
+      "kappa_bar_inverse": 0.47191143129276125,
+      "alpha_K_inverse": 3.27547192650062,
+      "P_T_bar_K": 3.9811105125727106,
+      "cohesion_proxy_kJ_mol": 0.04640009490623953,
+      "peak_height": 0.7007886717934149,
+      "peak_position_A": 0.24999999999999467,
+      "experimental_RDF_RMSE": 1.1898934108682526
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 1563.349974830748,
+      "kappa_bar_inverse": 3.99082612694874e-05,
+      "alpha_K_inverse": 0.0006786562964523028,
+      "P_T_bar_K": 17.005408776632976,
+      "cohesion_proxy_kJ_mol": 43.89467981018752,
+      "peak_height": 3.1103080659527227,
+      "peak_position_A": 2.7750000000000004,
+      "experimental_RDF_RMSE": 0.1784840116302379
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 298.11322437784537,
+        "P": 1624.798939194237,
+        "P_block_SE": 155.61947181384056
+      },
+      {
+        "rho": 0.977047039,
+        "T": 298.8996664926193,
+        "P": 1089.662160442253,
+        "P_block_SE": 145.2333260872468
+      },
+      {
+        "rho": 1.017047039,
+        "T": 299.1261657157708,
+        "P": 2098.781127670014,
+        "P_block_SE": 151.59480453309638
+      },
+      {
+        "rho": 0.997047039,
+        "T": 277.33669444653793,
+        "P": 1161.8622947041013,
+        "P_block_SE": 52.11746953932207
+      },
+      {
+        "rho": 0.997047039,
+        "T": 319.7892770161953,
+        "P": 1884.4144322005448,
+        "P_block_SE": 76.41886434315413
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088427.034115,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 38,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        1480.601586198269,
+        1644.4958089773022
+      ],
+      "kappa_bar_inverse": [
+        3.2422797585835893e-05,
+        5.814920214714607e-05
+      ],
+      "alpha_K_inverse": [
+        0.0004471408821902748,
+        0.0010383003999950547
+      ],
+      "P_T_bar_K": [
+        12.29522229638721,
+        22.213890652314056
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 5,
+    "trial_id": "r6_c07",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "joint_two_shell_generalL_stabilized_embedding",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_07.json",
+    "model_sha256": "a82ab7e12b4ec7966c99e9a7851e42087b891cf27e3ee6e308232b3b41ca4a0d",
+    "objective_value": 3.2500000000000018,
+    "fitness": -3.2500000000000018,
+    "normalized_violations": {
+      "pressure_bar": 1.5430328306162737,
+      "kappa_bar_inverse": 2.5991846854923653,
+      "alpha_K_inverse": 1.3730862991917545,
+      "P_T_bar_K": 0.20986052340861366,
+      "cohesion_proxy_kJ_mol": 0.6183808490823672,
+      "peak_height": 1.0834091206959517,
+      "peak_position_A": 3.2500000000000018,
+      "experimental_RDF_RMSE": 2.167332610563713
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 232.45492459244105,
+      "kappa_bar_inverse": 1.5845436550974743e-05,
+      "alpha_K_inverse": 8.06485062025438e-05,
+      "P_T_bar_K": 5.0896992293710355,
+      "cohesion_proxy_kJ_mol": 42.75071830183526,
+      "peak_height": 1.734691567943421,
+      "peak_position_A": 3.125,
+      "experimental_RDF_RMSE": 0.32509989158455693
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 301.2195388146597,
+        "P": 496.04677203333756,
+        "P_block_SE": 201.09085048398018
+      },
+      {
+        "rho": 0.977047039,
+        "T": 302.7142251672744,
+        "P": -1114.3115402389847,
+        "P_block_SE": 114.29613992195381
+      },
+      {
+        "rho": 1.017047039,
+        "T": 297.8527224762498,
+        "P": 1392.807478821001,
+        "P_block_SE": 242.64839312308365
+      },
+      {
+        "rho": 0.997047039,
+        "T": 268.8376041642985,
+        "P": 74.58722074986454,
+        "P_block_SE": 265.16078709390337
+      },
+      {
+        "rho": 0.997047039,
+        "T": 316.48810903193936,
+        "P": 294.6293819815731,
+        "P_block_SE": 249.63926123798376
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088428.2789178,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        81.75873736050248,
+        397.6306675079565
+      ],
+      "kappa_bar_inverse": [
+        1.3568257874559723e-05,
+        1.9246559814324337e-05
+      ],
+      "alpha_K_inverse": [
+        -0.00010288791543706504,
+        0.0002807370057009338
+      ],
+      "P_T_bar_K": [
+        -6.722314604990309,
+        17.595041745563854
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 6,
+    "trial_id": "r6_c04",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "joint_two_shell_generalL_stabilized_embedding",
+    "seed_family": 0,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_04.json",
+    "model_sha256": "1e1118174034c0b1062378353f42dc50dd6d89ec158710b60788dc869a47985e",
+    "objective_value": 22.497939709629122,
+    "fitness": -22.497939709629122,
+    "normalized_violations": {
+      "pressure_bar": 22.497939709629122,
+      "kappa_bar_inverse": 0.8159257616538685,
+      "alpha_K_inverse": 4.107257957098777,
+      "P_T_bar_K": 5.672255704157039,
+      "cohesion_proxy_kJ_mol": 0.49282043471719206,
+      "peak_height": 0.3590177333440077,
+      "peak_position_A": 0.7499999999999973,
+      "experimental_RDF_RMSE": 1.5710440167927047
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 3375.690956444368,
+      "kappa_bar_inverse": 3.6016915145620276e-05,
+      "alpha_K_inverse": 0.0007856603398499815,
+      "P_T_bar_K": 21.813648855641077,
+      "cohesion_proxy_kJ_mol": 44.97312086943438,
+      "peak_height": 2.84680267240823,
+      "peak_position_A": 2.725,
+      "experimental_RDF_RMSE": 0.2356566025189057
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 296.02976777797613,
+        "P": 3451.1214480362682,
+        "P_block_SE": 122.406100449442
+      },
+      {
+        "rho": 0.977047039,
+        "T": 292.9682021886549,
+        "P": 2737.9685163961385,
+        "P_block_SE": 151.55548956322787
+      },
+      {
+        "rho": 1.017047039,
+        "T": 295.7549876224524,
+        "P": 3912.636999028199,
+        "P_block_SE": 127.07401712745778
+      },
+      {
+        "rho": 0.997047039,
+        "T": 278.59190015405727,
+        "P": 2852.188345233995,
+        "P_block_SE": 98.65046137003607
+      },
+      {
+        "rho": 0.997047039,
+        "T": 313.73819540521583,
+        "P": 3626.413493976644,
+        "P_block_SE": 93.70826647487685
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088440.5633621,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 38,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        3291.4336988560212,
+        3451.1147260539183
+      ],
+      "kappa_bar_inverse": [
+        2.5119784975632636e-05,
+        5.1842450959103965e-05
+      ],
+      "alpha_K_inverse": [
+        0.0005119848104144704,
+        0.001215628637234155
+      ],
+      "P_T_bar_K": [
+        16.724762666815604,
+        25.52859882001452
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 7,
+    "trial_id": "r6_c06",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "joint_two_shell_generalL_stabilized_embedding",
+    "seed_family": 0,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_06.json",
+    "model_sha256": "5d4d5a762ad886f4969912d23c092a0a64193db806d270158dfc9e17389e0581",
+    "objective_value": 19.17017393902439,
+    "fitness": -19.17017393902439,
+    "normalized_violations": {
+      "pressure_bar": 19.17017393902439,
+      "kappa_bar_inverse": 2.161937657704869,
+      "alpha_K_inverse": 1.0577741851604727,
+      "P_T_bar_K": 4.654342681280015,
+      "cohesion_proxy_kJ_mol": 0.019453915288860202,
+      "peak_height": 0.36696112036446776,
+      "peak_position_A": 0.7499999999999973,
+      "experimental_RDF_RMSE": 1.5498502817041375
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 2876.5260908536584,
+      "kappa_bar_inverse": 2.079139192721525e-05,
+      "alpha_K_inverse": 0.00039336342469459273,
+      "P_T_bar_K": 18.919532952466398,
+      "cohesion_proxy_kJ_mol": 43.94857216942228,
+      "peak_height": 2.8529270238010045,
+      "peak_position_A": 2.725,
+      "experimental_RDF_RMSE": 0.23247754225562062
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 299.2487768124204,
+        "P": 2795.2513904664,
+        "P_block_SE": 147.60468378877835
+      },
+      {
+        "rho": 0.977047039,
+        "T": 301.3865806419201,
+        "P": 2155.1643950743874,
+        "P_block_SE": 119.8584474345013
+      },
+      {
+        "rho": 1.017047039,
+        "T": 294.8107639479574,
+        "P": 3960.324079845614,
+        "P_block_SE": 128.28984617714502
+      },
+      {
+        "rho": 0.997047039,
+        "T": 276.92064731940764,
+        "P": 2339.2547651943046,
+        "P_block_SE": 176.69085014193726
+      },
+      {
+        "rho": 0.997047039,
+        "T": 319.8426402967712,
+        "P": 3160.2471607037496,
+        "P_block_SE": 150.66834434308262
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088453.1150458,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 38,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        2789.606548975968,
+        2972.789322873571
+      ],
+      "kappa_bar_inverse": [
+        1.824882378248649e-05,
+        2.4285710195445955e-05
+      ],
+      "alpha_K_inverse": [
+        0.00023408283734919417,
+        0.0005237899595037274
+      ],
+      "P_T_bar_K": [
+        11.415556774471272,
+        23.925858405649336
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 8,
+    "trial_id": "r6_c08",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_joint_softK-5_h30_h41_Lscale1_positiveL0_IBI03",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_08.json",
+    "model_sha256": "dc507c5698ede35e518ed92462c96f9168ff25c65b454774126d5ec000c02be7",
+    "objective_value": 6.383027488951993,
+    "fitness": -6.383027488951993,
+    "normalized_violations": {
+      "pressure_bar": 6.383027488951993,
+      "kappa_bar_inverse": 2.32273985322008,
+      "alpha_K_inverse": 1.152920436857236,
+      "P_T_bar_K": 0.020150688302136992,
+      "cohesion_proxy_kJ_mol": 0.32269388456160186,
+      "peak_height": 0.29441146361604265,
+      "peak_position_A": 0.25000000000000355,
+      "experimental_RDF_RMSE": 0.8665060756714779
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 958.4541233427989,
+      "kappa_bar_inverse": 1.8972464792492076e-05,
+      "alpha_K_inverse": 0.00010897146020910311,
+      "P_T_bar_K": 5.743663851848396,
+      "cohesion_proxy_kJ_mol": 43.342092230876794,
+      "peak_height": 2.7969912384479687,
+      "peak_position_A": 2.825,
+      "experimental_RDF_RMSE": 0.12997591135072167
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 299.507067269368,
+        "P": 1277.6560220326473,
+        "P_block_SE": 354.4102851337387
+      },
+      {
+        "rho": 0.977047039,
+        "T": 297.66473598600396,
+        "P": -402.56095946905276,
+        "P_block_SE": 305.51300068472136
+      },
+      {
+        "rho": 1.017047039,
+        "T": 294.85960638180717,
+        "P": 1695.890118900967,
+        "P_block_SE": 254.59350192909125
+      },
+      {
+        "rho": 0.997047039,
+        "T": 276.18142677341706,
+        "P": 1013.8203165789919,
+        "P_block_SE": 237.89526920800532
+      },
+      {
+        "rho": 0.997047039,
+        "T": 320.45086684158844,
+        "P": 1195.482131455817,
+        "P_block_SE": 240.65981188305446
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088531.6853602,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        773.2813027012518,
+        1167.0144852719109
+      ],
+      "kappa_bar_inverse": [
+        1.4542681365650896e-05,
+        2.8393741908067906e-05
+      ],
+      "alpha_K_inverse": [
+        -0.0001385353318356813,
+        0.0004418400789745203
+      ],
+      "P_T_bar_K": [
+        -7.100210843773857,
+        20.896877896140342
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 9,
+    "trial_id": "r6_c09",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_joint_softK-10_h30_h42_Lscale1_positiveL0_IBI03",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_09.json",
+    "model_sha256": "ed66bf0db240bd9bc98988ee797f81f273433095ac1769e58dad6ddf1137ae22",
+    "objective_value": 7.8312740113491355,
+    "fitness": -7.8312740113491355,
+    "normalized_violations": {
+      "pressure_bar": 7.8312740113491355,
+      "kappa_bar_inverse": 2.488661839030334,
+      "alpha_K_inverse": 0.010501475888915134,
+      "P_T_bar_K": 3.2655284385624177,
+      "cohesion_proxy_kJ_mol": 1.9547528857832113,
+      "peak_height": 0.34491656944793536,
+      "peak_position_A": 0.25000000000000355,
+      "experimental_RDF_RMSE": 0.9306022033122152
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 1175.6911017023704,
+      "kappa_bar_inverse": 1.7095624732750003e-05,
+      "alpha_K_inverse": 0.00025593647714967,
+      "P_T_bar_K": 14.970875949293259,
+      "cohesion_proxy_kJ_mol": 40.077974228433575,
+      "peak_height": 2.835930675044358,
+      "peak_position_A": 2.825,
+      "experimental_RDF_RMSE": 0.13959033049683228
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 293.9463403594655,
+        "P": 1305.7118877940825,
+        "P_block_SE": 196.24823040092537
+      },
+      {
+        "rho": 0.977047039,
+        "T": 298.9777540418192,
+        "P": 187.70920590016732,
+        "P_block_SE": 237.9434255984572
+      },
+      {
+        "rho": 1.017047039,
+        "T": 296.15396643104475,
+        "P": 2492.144325103309,
+        "P_block_SE": 143.10977218674793
+      },
+      {
+        "rho": 0.997047039,
+        "T": 281.04635778293874,
+        "P": 609.9255378828225,
+        "P_block_SE": 300.15618913346304
+      },
+      {
+        "rho": 0.997047039,
+        "T": 316.84043144850614,
+        "P": 1226.2975416868449,
+        "P_block_SE": 220.74398901788055
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088534.9666638,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        1026.4460127022269,
+        1363.1127425293816
+      ],
+      "kappa_bar_inverse": [
+        1.4481506357513056e-05,
+        2.131123334464681e-05
+      ],
+      "alpha_K_inverse": [
+        -1.7240388761293368e-05,
+        0.0005573407242576514
+      ],
+      "P_T_bar_K": [
+        -0.9030456074409802,
+        32.49242996911756
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 10,
+    "trial_id": "r6_c10",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_joint_softK-6_h30_h41_Lscale1_positiveL150_IBI03",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_10.json",
+    "model_sha256": "bb43af5746dcf5899b56bc3f6b9eeaec0211109124ebe75ffb8288cd35c3d6f5",
+    "objective_value": 8.556706643867875,
+    "fitness": -8.556706643867875,
+    "normalized_violations": {
+      "pressure_bar": 8.556706643867875,
+      "kappa_bar_inverse": 2.079983298856699,
+      "alpha_K_inverse": 0.10654140596842948,
+      "P_T_bar_K": 1.9446710768036701,
+      "cohesion_proxy_kJ_mol": 0.5790195126949875,
+      "peak_height": 0.21095699807069287,
+      "peak_position_A": 0.7500000000000018,
+      "experimental_RDF_RMSE": 0.930548790528849
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 1284.505996580181,
+      "kappa_bar_inverse": 2.171842533394305e-05,
+      "alpha_K_inverse": 0.00024358154394798088,
+      "P_T_bar_K": 11.215432988472458,
+      "cohesion_proxy_kJ_mol": 42.82944097461002,
+      "peak_height": 2.732647845512504,
+      "peak_position_A": 2.875,
+      "experimental_RDF_RMSE": 0.13958231857932735
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 296.2918049208427,
+        "P": 1119.1633209041622,
+        "P_block_SE": 115.40962746371477
+      },
+      {
+        "rho": 0.977047039,
+        "T": 301.19751968965903,
+        "P": 447.0543627838394,
+        "P_block_SE": 267.7156982311288
+      },
+      {
+        "rho": 1.017047039,
+        "T": 298.5239963076235,
+        "P": 2264.2785266981546,
+        "P_block_SE": 362.9414806773117
+      },
+      {
+        "rho": 0.997047039,
+        "T": 277.49699019794986,
+        "P": 1084.7273471543792,
+        "P_block_SE": 287.2214894754166
+      },
+      {
+        "rho": 0.997047039,
+        "T": 322.4607454628222,
+        "P": 1565.8628355499648,
+        "P_block_SE": 130.91663112400718
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088537.500371,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        1115.7140874370323,
+        1480.6900963203884
+      ],
+      "kappa_bar_inverse": [
+        1.569313529367296e-05,
+        3.980087622218448e-05
+      ],
+      "alpha_K_inverse": [
+        7.893576876199454e-06,
+        0.0005233677834974138
+      ],
+      "P_T_bar_K": [
+        0.3242047210273086,
+        21.821460696102363
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 11,
+    "trial_id": "r6_c11",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_joint_softK-10_h30_h42_Lscale1_positiveL150_IBI03",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_11.json",
+    "model_sha256": "0c06cf075479e3d37be0f2558ff4323098379ddbb86d04c6fac2ab45f3a0c67e",
+    "objective_value": 13.343897771534053,
+    "fitness": -13.343897771534053,
+    "normalized_violations": {
+      "pressure_bar": 13.343897771534053,
+      "kappa_bar_inverse": 2.4580678223357566,
+      "alpha_K_inverse": 0.7432598361651449,
+      "P_T_bar_K": 5.1164215020820105,
+      "cohesion_proxy_kJ_mol": 2.0426522956738147,
+      "peak_height": 0.14911032114686454,
+      "peak_position_A": 0.7500000000000018,
+      "experimental_RDF_RMSE": 0.890895294629724
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 2002.5846657301079,
+      "kappa_bar_inverse": 1.7441691445008774e-05,
+      "alpha_K_inverse": 0.00035290313104805593,
+      "P_T_bar_K": 20.233308917355316,
+      "cohesion_proxy_kJ_mol": 39.90217540865237,
+      "peak_height": 2.6849640576042324,
+      "peak_position_A": 2.875,
+      "experimental_RDF_RMSE": 0.1336342941944586
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 292.8482678166131,
+        "P": 1814.3433536233397,
+        "P_block_SE": 197.92864821243396
+      },
+      {
+        "rho": 0.977047039,
+        "T": 293.16003458758206,
+        "P": 949.8947722817538,
+        "P_block_SE": 188.2214502519799
+      },
+      {
+        "rho": 1.017047039,
+        "T": 299.6347182544008,
+        "P": 3381.046850877201,
+        "P_block_SE": 337.0287794564268
+      },
+      {
+        "rho": 0.997047039,
+        "T": 277.04778564847476,
+        "P": 1413.159854323127,
+        "P_block_SE": 70.78508083012623
+      },
+      {
+        "rho": 0.997047039,
+        "T": 318.7820080720811,
+        "P": 2266.7703349945605,
+        "P_block_SE": 134.6182898383999
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088540.986589,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        1849.2982756354088,
+        2139.135231111123
+      ],
+      "kappa_bar_inverse": [
+        1.4084280054279484e-05,
+        2.4769904427012093e-05
+      ],
+      "alpha_K_inverse": [
+        0.00022611839886631414,
+        0.0005612451276761899
+      ],
+      "P_T_bar_K": [
+        13.650908050013301,
+        29.71567866391489
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 12,
+    "trial_id": "r6_c12",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_joint_softK-6_h30_h41_Lscale1_positiveL75_IBI03",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_12.json",
+    "model_sha256": "586260c050af5d813fff82a2621df7aff9ce078d6bfb97ac6a289adfc43f0f32",
+    "objective_value": 4.903098669024966,
+    "fitness": -4.903098669024966,
+    "normalized_violations": {
+      "pressure_bar": 4.522689280518256,
+      "kappa_bar_inverse": 2.2148974260090664,
+      "alpha_K_inverse": 1.080684812096076,
+      "P_T_bar_K": 4.903098669024966,
+      "cohesion_proxy_kJ_mol": 0.21485938415102268,
+      "peak_height": 0.3399892420497023,
+      "peak_position_A": 0.25000000000000355,
+      "experimental_RDF_RMSE": 0.874885810231299
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 679.4033920777384,
+      "kappa_bar_inverse": 2.0192333193542394e-05,
+      "alpha_K_inverse": 0.0003963107328107465,
+      "P_T_bar_K": 19.626792456925614,
+      "cohesion_proxy_kJ_mol": 44.41719876830204,
+      "peak_height": 2.8321317056203203,
+      "peak_position_A": 2.825,
+      "experimental_RDF_RMSE": 0.13123287153469484
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 296.3630508416869,
+        "P": 798.4735425578432,
+        "P_block_SE": 366.7843179312812
+      },
+      {
+        "rho": 0.977047039,
+        "T": 299.1292040941435,
+        "P": -83.94241846663051,
+        "P_block_SE": 217.876749140415
+      },
+      {
+        "rho": 1.017047039,
+        "T": 297.23014065768854,
+        "P": 1865.6019295149756,
+        "P_block_SE": 213.28510990400412
+      },
+      {
+        "rho": 0.997047039,
+        "T": 281.01717012992975,
+        "P": 51.81415113405843,
+        "P_block_SE": 143.08521833211225
+      },
+      {
+        "rho": 0.997047039,
+        "T": 314.7695504899186,
+        "P": 721.0883946481574,
+        "P_block_SE": 210.76780125954846
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088543.3886878,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        497.386580963778,
+        850.224336586601
+      ],
+      "kappa_bar_inverse": [
+        1.589288309760592e-05,
+        2.765602347386869e-05
+      ],
+      "alpha_K_inverse": [
+        0.0001603943099470889,
+        0.000601293206518695
+      ],
+      "P_T_bar_K": [
+        7.695484585657868,
+        26.781192579497514
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 13,
+    "trial_id": "r6_c13",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_joint_softK-6_h3-1_h42_Lscale1_positiveL0_IBI03",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_13.json",
+    "model_sha256": "4cb637a1f708ee7007edf105ab64afef42a166a33d9a807045dbee6b64d582bb",
+    "objective_value": 3.4995630878588697,
+    "fitness": -3.4995630878588697,
+    "normalized_violations": {
+      "pressure_bar": 3.4995630878588697,
+      "kappa_bar_inverse": 2.2328163515772546,
+      "alpha_K_inverse": 2.4984558765848135,
+      "P_T_bar_K": 3.1282491781254502,
+      "cohesion_proxy_kJ_mol": 0.16700736677367445,
+      "peak_height": 0.3179993235157815,
+      "peak_position_A": 0.7500000000000018,
+      "experimental_RDF_RMSE": 0.9720028665051739
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 525.9344631788305,
+      "kappa_bar_inverse": 1.9989641807167763e-05,
+      "alpha_K_inverse": -6.41232147305402e-05,
+      "P_T_bar_K": -3.20782209852041,
+      "cohesion_proxy_kJ_mol": 43.65346526645265,
+      "peak_height": 2.8151774784306673,
+      "peak_position_A": 2.875,
+      "experimental_RDF_RMSE": 0.14580042997577608
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 299.720411147551,
+        "P": 386.1833439912548,
+        "P_block_SE": 168.0920345000679
+      },
+      {
+        "rho": 0.977047039,
+        "T": 302.34121203765045,
+        "P": -552.5391677050715,
+        "P_block_SE": 124.15593984031251
+      },
+      {
+        "rho": 1.017047039,
+        "T": 297.56541708818827,
+        "P": 1469.7435718858778,
+        "P_block_SE": 84.45749552392226
+      },
+      {
+        "rho": 0.997047039,
+        "T": 272.9431726972467,
+        "P": 707.4537898476232,
+        "P_block_SE": 313.6387854151597
+      },
+      {
+        "rho": 0.997047039,
+        "T": 317.054828536566,
+        "P": 622.439444587604,
+        "P_block_SE": 212.01778611070787
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088546.627145,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        385.29179451691624,
+        684.8604580675833
+      ],
+      "kappa_bar_inverse": [
+        1.7745913922852186e-05,
+        2.2617790808106862e-05
+      ],
+      "alpha_K_inverse": [
+        -0.0003633488817109499,
+        0.00024168610782955498
+      ],
+      "P_T_bar_K": [
+        -17.826270462590582,
+        12.389493695388358
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 14,
+    "trial_id": "r6_c14",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_joint_softK-8_h30_h42_Lscale1.3_positiveL0_IBI03",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_14.json",
+    "model_sha256": "81989b9d745e0ef5156d3df861e35f06ad9a5b057aa4861e81f5b15f2b747ca8",
+    "objective_value": 8.484137396562264,
+    "fitness": -8.484137396562264,
+    "normalized_violations": {
+      "pressure_bar": 8.484137396562264,
+      "kappa_bar_inverse": 1.1689789698606234,
+      "alpha_K_inverse": 0.4699882566691727,
+      "P_T_bar_K": 1.4898903557328398,
+      "cohesion_proxy_kJ_mol": 1.1247177062823965,
+      "peak_height": 0.5501017086796882,
+      "peak_position_A": 1.7499999999999982,
+      "experimental_RDF_RMSE": 4.751220102621594
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 1273.6206094843396,
+      "kappa_bar_inverse": 3.202332501862733e-05,
+      "alpha_K_inverse": 0.0003177484604043194,
+      "P_T_bar_K": 9.922406877471076,
+      "cohesion_proxy_kJ_mol": 41.738044587435205,
+      "peak_height": 2.9941284173920395,
+      "peak_position_A": 2.625,
+      "experimental_RDF_RMSE": 0.7126830153932391
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 299.90781964832473,
+        "P": 1307.0118913326348,
+        "P_block_SE": 175.44613237627698
+      },
+      {
+        "rho": 0.977047039,
+        "T": 301.1418381072829,
+        "P": 723.7750220988828,
+        "P_block_SE": 238.47802406898782
+      },
+      {
+        "rho": 1.017047039,
+        "T": 294.79317401058256,
+        "P": 1913.5699608716093,
+        "P_block_SE": 346.0764381778799
+      },
+      {
+        "rho": 0.997047039,
+        "T": 276.00684028392664,
+        "P": 996.9922154897146,
+        "P_block_SE": 271.2947495311421
+      },
+      {
+        "rho": 0.997047039,
+        "T": 322.2442487566674,
+        "P": 1459.9337004397664,
+        "P_block_SE": 111.00489256391118
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088549.513684,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        1095.7766153328134,
+        1455.5672486060935
+      ],
+      "kappa_bar_inverse": [
+        2.048694241815216e-05,
+        6.98537828225738e-05
+      ],
+      "alpha_K_inverse": [
+        9.359666722462326e-06,
+        0.0008973828398582685
+      ],
+      "P_T_bar_K": [
+        0.25256000639028614,
+        19.859666843216196
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 15,
+    "trial_id": "r6_c15",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_joint_softK-6_h30_h41_Lscale0.8_positiveL0_IBI03",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_15.json",
+    "model_sha256": "c98bd6f47b20237d326450a780aa84c201e9c8a4a67e3ad77cd39e6171e957ae",
+    "objective_value": 26.11459649604939,
+    "fitness": -26.11459649604939,
+    "normalized_violations": {
+      "pressure_bar": 26.11459649604939,
+      "kappa_bar_inverse": 5.570172042066103,
+      "alpha_K_inverse": 16.227624656705085,
+      "P_T_bar_K": 7.946653640621489,
+      "cohesion_proxy_kJ_mol": 0.15935252468334937,
+      "peak_height": 0.39411831049895496,
+      "peak_position_A": 0.7500000000000018,
+      "experimental_RDF_RMSE": 1.7285698574601969
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": -3916.189474407409,
+      "kappa_bar_inverse": 0.00010825378071182156,
+      "alpha_K_inverse": -0.0018302944630088928,
+      "P_T_bar_K": -16.907441485866002,
+      "cohesion_proxy_kJ_mol": 44.3061850493667,
+      "peak_height": 2.873865217394694,
+      "peak_position_A": 2.875,
+      "experimental_RDF_RMSE": 0.2592854786190295
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 300.3560077181656,
+        "P": -4192.325420505163,
+        "P_block_SE": 99.18438654303618
+      },
+      {
+        "rho": 0.977047039,
+        "T": 298.1530118705576,
+        "P": -3725.380065954744,
+        "P_block_SE": 539.8575388472339
+      },
+      {
+        "rho": 1.017047039,
+        "T": 301.31750962378726,
+        "P": -3408.287163235468,
+        "P_block_SE": 208.62173087543607
+      },
+      {
+        "rho": 0.997047039,
+        "T": 277.9256845731525,
+        "P": -3830.807280980847,
+        "P_block_SE": 118.2915144823117
+      },
+      {
+        "rho": 0.997047039,
+        "T": 320.9371623747808,
+        "P": -4558.381979227789,
+        "P_block_SE": 252.9549679190817
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088552.5195572,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        -4149.489990376547,
+        -3696.160725024011
+      ],
+      "kappa_bar_inverse": [
+        -0.0014648134764754807,
+        0.0011705735561349905
+      ],
+      "alpha_K_inverse": [
+        -0.019547981805758872,
+        0.02132626912418764
+      ],
+      "P_T_bar_K": [
+        -28.633503877259148,
+        -4.675124388937696
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 16,
+    "trial_id": "r6_c16",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_sparse_underA4_softK-12_quartic2_radialAngularScale1_L10",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_16.json",
+    "model_sha256": "1fa5fda76ed524ac36badfad227a5f8f5dac27557b09e44a0744802d5fb66a93",
+    "objective_value": 1.9559102725930837,
+    "fitness": -1.9559102725930837,
+    "normalized_violations": {
+      "pressure_bar": 0.7598352126296193,
+      "kappa_bar_inverse": 1.9559102725930837,
+      "alpha_K_inverse": 1.6221273430878838,
+      "P_T_bar_K": 1.2605556391358514,
+      "cohesion_proxy_kJ_mol": 0.22822529552187376,
+      "peak_height": 0.20976763889908112,
+      "peak_position_A": 0.7500000000000018,
+      "experimental_RDF_RMSE": 0.8159602439117005
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 114.97528189444289,
+      "kappa_bar_inverse": 2.31218874784432e-05,
+      "alpha_K_inverse": 4.8610941626349725e-05,
+      "P_T_bar_K": 2.1023777436712408,
+      "cohesion_proxy_kJ_mol": 44.443930591043745,
+      "peak_height": 2.7317308495911914,
+      "peak_position_A": 2.875,
+      "experimental_RDF_RMSE": 0.12239403658675507
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 297.7753467237104,
+        "P": 34.35759415745646,
+        "P_block_SE": 329.957014819511
+      },
+      {
+        "rho": 0.977047039,
+        "T": 298.5402432023026,
+        "P": -827.5588021472395,
+        "P_block_SE": 155.1328219379778
+      },
+      {
+        "rho": 1.017047039,
+        "T": 292.87087549218404,
+        "P": 895.6082622422188,
+        "P_block_SE": 228.96806927384233
+      },
+      {
+        "rho": 0.997047039,
+        "T": 277.48560859639724,
+        "P": 196.2144004241159,
+        "P_block_SE": 219.85214164766475
+      },
+      {
+        "rho": 0.997047039,
+        "T": 318.53006194427496,
+        "P": 264.59124891078284,
+        "P_block_SE": 353.93083288997866
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088625.8017879,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        -85.60432548705865,
+        319.4414759565174
+      ],
+      "kappa_bar_inverse": [
+        1.8446533467350975e-05,
+        3.114107198575364e-05
+      ],
+      "alpha_K_inverse": [
+        -0.00043863963096780513,
+        0.0004280316626516663
+      ],
+      "P_T_bar_K": [
+        -16.655097086138266,
+        19.077668820585963
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 17,
+    "trial_id": "r6_c17",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_sparse_underA4_softK-12_quartic2_radialAngularScale1_L1150",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_17.json",
+    "model_sha256": "6fb853560b31f43e2254508f19e070db79a048f2c7e07ac556b762589cf895ff",
+    "objective_value": 4.853303237171234,
+    "fitness": -4.853303237171234,
+    "normalized_violations": {
+      "pressure_bar": 4.853303237171234,
+      "kappa_bar_inverse": 2.0739768349135326,
+      "alpha_K_inverse": 0.8951555096669697,
+      "P_T_bar_K": 0.29456115846362513,
+      "cohesion_proxy_kJ_mol": 0.17536951895807817,
+      "peak_height": 0.2537610125806165,
+      "peak_position_A": 0.25000000000000355,
+      "experimental_RDF_RMSE": 0.7491962810828041
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 728.9954855756852,
+      "kappa_bar_inverse": 2.178636794016778e-05,
+      "alpha_K_inverse": 0.00014213129752403363,
+      "P_T_bar_K": 6.523863817703386,
+      "cohesion_proxy_kJ_mol": 44.338219037916154,
+      "peak_height": 2.765649740699655,
+      "peak_position_A": 2.825,
+      "experimental_RDF_RMSE": 0.11237944216242061
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 298.0339645890623,
+        "P": 725.543606334854,
+        "P_block_SE": 256.61979949433623
+      },
+      {
+        "rho": 0.977047039,
+        "T": 298.16059227895255,
+        "P": 7.163223344233847,
+        "P_block_SE": 286.83393630243137
+      },
+      {
+        "rho": 1.017047039,
+        "T": 298.85566061643914,
+        "P": 1853.1459657321136,
+        "P_block_SE": 305.15794783079775
+      },
+      {
+        "rho": 0.997047039,
+        "T": 278.18419769991414,
+        "P": 422.4079677497971,
+        "P_block_SE": 415.7210482334593
+      },
+      {
+        "rho": 0.997047039,
+        "T": 314.90694197420146,
+        "P": 619.6982340708914,
+        "P_block_SE": 323.0299283034282
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088629.0616891,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        483.47735998169776,
+        975.1200824937157
+      ],
+      "kappa_bar_inverse": [
+        1.5219708975281809e-05,
+        3.338314929980584e-05
+      ],
+      "alpha_K_inverse": [
+        -0.00037909661062001564,
+        0.000824886278960217
+      ],
+      "P_T_bar_K": [
+        -18.013996035984565,
+        34.750652368278764
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 18,
+    "trial_id": "r6_c18",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_sparse_underA4_softK-20_quartic4_radialAngularScale1_L10",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_18.json",
+    "model_sha256": "76eeae6bf5527f83ad93899402389d12c6c917329f5ecbb82e2e855f72c2cd9a",
+    "objective_value": 3.6748129576836965,
+    "fitness": -3.6748129576836965,
+    "normalized_violations": {
+      "pressure_bar": 0.24016241568214405,
+      "kappa_bar_inverse": 2.15954355631379,
+      "alpha_K_inverse": 2.770605077848295,
+      "P_T_bar_K": 3.6748129576836965,
+      "cohesion_proxy_kJ_mol": 0.33941531024304084,
+      "peak_height": 0.39665350712938696,
+      "peak_position_A": 0.25000000000000355,
+      "experimental_RDF_RMSE": 0.8946948356200803
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": -35.02436235232161,
+      "kappa_bar_inverse": 2.0818473000141892e-05,
+      "alpha_K_inverse": -9.913349847105877e-05,
+      "P_T_bar_K": -4.761804502682935,
+      "cohesion_proxy_kJ_mol": 44.66631062048608,
+      "peak_height": 2.875819853996757,
+      "peak_position_A": 2.825,
+      "experimental_RDF_RMSE": 0.13420422534301205
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 297.5359161237327,
+        "P": -261.2415715831578,
+        "P_block_SE": 329.55474070015276
+      },
+      {
+        "rho": 0.977047039,
+        "T": 295.7931808017208,
+        "P": -931.6248541993243,
+        "P_block_SE": 190.41327001463083
+      },
+      {
+        "rho": 1.017047039,
+        "T": 294.8554618531203,
+        "P": 999.9014220972433,
+        "P_block_SE": 171.39706079555916
+      },
+      {
+        "rho": 0.997047039,
+        "T": 281.2850317570823,
+        "P": 102.31527133733765,
+        "P_block_SE": 177.97885460427435
+      },
+      {
+        "rho": 0.997047039,
+        "T": 316.86581331325726,
+        "P": -63.45063558391921,
+        "P_block_SE": 98.9587431789811
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088631.5657291,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        -178.48223327799235,
+        100.34341574894178
+      ],
+      "kappa_bar_inverse": [
+        1.7367617164359055e-05,
+        2.660553349804375e-05
+      ],
+      "alpha_K_inverse": [
+        -0.00032866874297815974,
+        8.05857105020515e-05
+      ],
+      "P_T_bar_K": [
+        -14.684510273947327,
+        3.7849603872301154
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 19,
+    "trial_id": "r6_c19",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_sparse_underA4_softK-20_quartic4_radialAngularScale1_L1150",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_19.json",
+    "model_sha256": "3392f64a88f48bc12fd6e1215c0ffa418e9e853edbb5a3b25fec1c0ce515cf9f",
+    "objective_value": 4.2004606227555605,
+    "fitness": -4.2004606227555605,
+    "normalized_violations": {
+      "pressure_bar": 3.744195968496483,
+      "kappa_bar_inverse": 2.180012120440819,
+      "alpha_K_inverse": 3.001202919436318,
+      "P_T_bar_K": 4.2004606227555605,
+      "cohesion_proxy_kJ_mol": 0.06307347972843047,
+      "peak_height": 0.17408686375071847,
+      "peak_position_A": 0.7500000000000018,
+      "experimental_RDF_RMSE": 0.7228938821719353
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 562.6293952744725,
+      "kappa_bar_inverse": 2.058694116949625e-05,
+      "alpha_K_inverse": -0.0001287984610227278,
+      "P_T_bar_K": -6.256318506100797,
+      "cohesion_proxy_kJ_mol": 44.11362695945686,
+      "peak_height": 2.7042209719518038,
+      "peak_position_A": 2.875,
+      "experimental_RDF_RMSE": 0.10843408232579028
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 296.9459240951468,
+        "P": 420.9988503501856,
+        "P_block_SE": 191.3200210732973
+      },
+      {
+        "rho": 0.977047039,
+        "T": 294.12060900616876,
+        "P": -316.8738866259115,
+        "P_block_SE": 390.5105275320161
+      },
+      {
+        "rho": 1.017047039,
+        "T": 300.9318373966503,
+        "P": 1589.24670772264,
+        "P_block_SE": 356.3490562981732
+      },
+      {
+        "rho": 0.997047039,
+        "T": 277.28333858138535,
+        "P": 700.1885012122053,
+        "P_block_SE": 110.60416420341167
+      },
+      {
+        "rho": 0.997047039,
+        "T": 316.9898439482957,
+        "P": 447.60539438484193,
+        "P_block_SE": 41.5962896740024
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088634.9332411,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        338.5554046282653,
+        759.9307980083215
+      ],
+      "kappa_bar_inverse": [
+        1.3982136355127392e-05,
+        3.398990717274163e-05
+      ],
+      "alpha_K_inverse": [
+        -0.00027615570879886816,
+        -1.3247511775910172e-05
+      ],
+      "P_T_bar_K": [
+        -10.789162451786503,
+        -0.7837641063282567
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 20,
+    "trial_id": "r6_c20",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_sparse_underA4_softK-5_quartic1_radialAngularScale0.8_L10.0",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_20.json",
+    "model_sha256": "0367da72b5a8219495810a4dde0df741e50ae170ae0e09c428a2b5177109abb0",
+    "objective_value": 3.3345944504792415,
+    "fitness": -3.3345944504792415,
+    "normalized_violations": {
+      "pressure_bar": 3.3345944504792415,
+      "kappa_bar_inverse": 1.928954956981794,
+      "alpha_K_inverse": 0.5192125418267567,
+      "P_T_bar_K": 2.865587141056832,
+      "cohesion_proxy_kJ_mol": 0.29688079957992386,
+      "peak_height": 0.10422318240651054,
+      "peak_position_A": 0.7500000000000018,
+      "experimental_RDF_RMSE": 0.7287856849465668
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 501.18916757188623,
+      "kappa_bar_inverse": 2.3426794726962477e-05,
+      "alpha_K_inverse": 0.0003240808552167618,
+      "P_T_bar_K": 13.833768511394737,
+      "cohesion_proxy_kJ_mol": 43.39371840084015,
+      "peak_height": 2.48964392636458,
+      "peak_position_A": 2.875,
+      "experimental_RDF_RMSE": 0.10931785274198502
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 301.897817243786,
+        "P": 113.41191734228036,
+        "P_block_SE": 217.67582927616607
+      },
+      {
+        "rho": 0.977047039,
+        "T": 298.4298100251202,
+        "P": -233.2793895771879,
+        "P_block_SE": 75.93800799789197
+      },
+      {
+        "rho": 1.017047039,
+        "T": 298.11413792394836,
+        "P": 1474.8571888176373,
+        "P_block_SE": 316.5101505494512
+      },
+      {
+        "rho": 0.997047039,
+        "T": 277.6983066659158,
+        "P": 286.3333588456041,
+        "P_block_SE": 115.07975211713396
+      },
+      {
+        "rho": 0.997047039,
+        "T": 320.3334340493911,
+        "P": 943.8004182381826,
+        "P_block_SE": 117.78187001684795
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088637.448149,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        380.6247173890465,
+        626.8652426305166
+      ],
+      "kappa_bar_inverse": [
+        1.8813454097212324e-05,
+        3.138302759640202e-05
+      ],
+      "alpha_K_inverse": [
+        0.00018456964539431851,
+        0.0005159271333379126
+      ],
+      "P_T_bar_K": [
+        7.951290696760043,
+        19.84583009683774
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 21,
+    "trial_id": "r6_c21",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_sparse_underA4_softK-5_quartic1_radialAngularScale0.65_L10.0",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_21.json",
+    "model_sha256": "231fbec81e7914bdeb45f66e6d04baf5faf0edb4a72505478d3a68ae0fdc87bc",
+    "objective_value": 6.803413989562155,
+    "fitness": -6.803413989562155,
+    "normalized_violations": {
+      "pressure_bar": 6.803413989562155,
+      "kappa_bar_inverse": 1.9276679578155638,
+      "alpha_K_inverse": 0.47916041737755327,
+      "P_T_bar_K": 2.785257106869973,
+      "cohesion_proxy_kJ_mol": 0.7593334007681172,
+      "peak_height": 0.3991842569663088,
+      "peak_position_A": 0.7500000000000018,
+      "experimental_RDF_RMSE": 0.9990401695458239
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 1021.5120984343232,
+      "kappa_bar_inverse": 2.3441352722879897e-05,
+      "alpha_K_inverse": 0.0003189284012140782,
+      "P_T_bar_K": 13.605375294864643,
+      "cohesion_proxy_kJ_mol": 42.468813198463764,
+      "peak_height": 2.2622289378789757,
+      "peak_position_A": 2.875,
+      "experimental_RDF_RMSE": 0.14985602543187357
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 301.8889983507594,
+        "P": 1117.3606623171684,
+        "P_block_SE": 176.91262001344876
+      },
+      {
+        "rho": 0.977047039,
+        "T": 297.40049187902935,
+        "P": 56.318076627500886,
+        "P_block_SE": 82.88195104647421
+      },
+      {
+        "rho": 1.017047039,
+        "T": 296.3504640263455,
+        "P": 1753.472035198756,
+        "P_block_SE": 245.98812143698268
+      },
+      {
+        "rho": 0.997047039,
+        "T": 276.62811644969355,
+        "P": 822.4776562953906,
+        "P_block_SE": 302.42745525515016
+      },
+      {
+        "rho": 0.997047039,
+        "T": 324.8583491083646,
+        "P": 1444.6856463424635,
+        "P_block_SE": 91.85204508055791
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088640.8415732,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        870.7631303971867,
+        1175.1294251082827
+      ],
+      "kappa_bar_inverse": [
+        1.909688441820156e-05,
+        3.033407697454532e-05
+      ],
+      "alpha_K_inverse": [
+        5.2554033026204254e-05,
+        0.000633770669492881
+      ],
+      "P_T_bar_K": [
+        2.4043075698073157,
+        27.05195262796738
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 22,
+    "trial_id": "r6_c22",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_sparse_underA4_softK-12_quartic2_radialAngularScale1_L1150",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_22.json",
+    "model_sha256": "fd35f7ee6c0756ef176f66425d53945a58b1d4fd849f35106dd5dc92b3b9427b",
+    "objective_value": 6.419094401290661,
+    "fitness": -6.419094401290661,
+    "normalized_violations": {
+      "pressure_bar": 0.08413794141360235,
+      "kappa_bar_inverse": 2.143599842470893,
+      "alpha_K_inverse": 4.05090189329467,
+      "P_T_bar_K": 6.419094401290661,
+      "cohesion_proxy_kJ_mol": 0.38823984495457253,
+      "peak_height": 0.3412210738992606,
+      "peak_position_A": 0.25000000000000355,
+      "experimental_RDF_RMSE": 0.893912942375912
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": -11.620691212040354,
+      "kappa_bar_inverse": 2.0998821618170324e-05,
+      "alpha_K_inverse": -0.0002638356345521561,
+      "P_T_bar_K": -12.564306671563827,
+      "cohesion_proxy_kJ_mol": 44.76395968990914,
+      "peak_height": 2.8330814479763298,
+      "peak_position_A": 2.825,
+      "experimental_RDF_RMSE": 0.1340869413563868
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 296.42903185712987,
+        "P": -405.74648753007716,
+        "P_block_SE": 109.50881703228073
+      },
+      {
+        "rho": 0.977047039,
+        "T": 297.9807108444508,
+        "P": -1061.7515551188478,
+        "P_block_SE": 218.74268097747603
+      },
+      {
+        "rho": 1.017047039,
+        "T": 300.33662530074116,
+        "P": 819.1584694934179,
+        "P_block_SE": 431.99090800746734
+      },
+      {
+        "rho": 0.997047039,
+        "T": 274.8414015224159,
+        "P": 554.8026053501987,
+        "P_block_SE": 721.2936722956655
+      },
+      {
+        "rho": 0.997047039,
+        "T": 315.5708391189772,
+        "P": 105.68546746614719,
+        "P_block_SE": 231.00049727469164
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088643.242641,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        -287.42287760371767,
+        327.4910524413138
+      ],
+      "kappa_bar_inverse": [
+        1.4199561356002613e-05,
+        3.78106903634532e-05
+      ],
+      "alpha_K_inverse": [
+        -0.0011733329874780776,
+        0.0004924931898837578
+      ],
+      "P_T_bar_K": [
+        -53.4248711838117,
+        19.730465645644728
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 23,
+    "trial_id": "r6_c23",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_sparse_underA4_softK-20_quartic4_radialAngularScale1.15_L10.0",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_23.json",
+    "model_sha256": "5ede3529a78412dddc2a072e83495117a37e93d54f1922adf83710fb1735c2db",
+    "objective_value": 2.259853220689847,
+    "fitness": -2.259853220689847,
+    "normalized_violations": {
+      "pressure_bar": 0.5634251673235693,
+      "kappa_bar_inverse": 2.259853220689847,
+      "alpha_K_inverse": 1.5490844505013193,
+      "P_T_bar_K": 0.9634999686596093,
+      "cohesion_proxy_kJ_mol": 0.25747704039639174,
+      "peak_height": 0.38817151464089444,
+      "peak_position_A": 0.7500000000000018,
+      "experimental_RDF_RMSE": 0.9269164834428528
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": -83.51377509853539,
+      "kappa_bar_inverse": 1.968381205957454e-05,
+      "alpha_K_inverse": 5.800745053694559e-05,
+      "P_T_bar_K": 2.946962222631555,
+      "cohesion_proxy_kJ_mol": 44.50243408079278,
+      "peak_height": 2.8692802377881295,
+      "peak_position_A": 2.875,
+      "experimental_RDF_RMSE": 0.13903747251642792
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 289.94792115409115,
+        "P": -554.4355441810761,
+        "P_block_SE": 192.47881825687546
+      },
+      {
+        "rho": 0.977047039,
+        "T": 295.3522446316123,
+        "P": -1112.7381798512267,
+        "P_block_SE": 169.00357401583767
+      },
+      {
+        "rho": 1.017047039,
+        "T": 303.1410955258148,
+        "P": 948.3605307228917,
+        "P_block_SE": 318.97261213883183
+      },
+      {
+        "rho": 0.997047039,
+        "T": 280.80014004092635,
+        "P": 203.84361329994078,
+        "P_block_SE": 288.2190900266307
+      },
+      {
+        "rho": 0.997047039,
+        "T": 317.8916596219834,
+        "P": 86.74172184674568,
+        "P_block_SE": 63.41303820634988
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088646.9271822,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        -240.97610337205305,
+        82.49192882038042
+      ],
+      "kappa_bar_inverse": [
+        1.5160267962968943e-05,
+        2.7805864868120987e-05
+      ],
+      "alpha_K_inverse": [
+        -0.00015427013394751288,
+        0.0003069496069372598
+      ],
+      "P_T_bar_K": [
+        -7.689981187548684,
+        14.797482296085068
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 24,
+    "trial_id": "r6_c24",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_radial_coordinate_warp_softness1.2_parentc16_actual_pressure_secant_sparseA4",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_24.json",
+    "model_sha256": "5ff436bcb33bf32bac0126795d5f75f004304e18108f98b33b173945357b4c16",
+    "objective_value": 26.8455140539362,
+    "fitness": -26.8455140539362,
+    "normalized_violations": {
+      "pressure_bar": 26.8455140539362,
+      "kappa_bar_inverse": 0.11858542387584044,
+      "alpha_K_inverse": 4.598897854433853,
+      "P_T_bar_K": 4.800508114235077,
+      "cohesion_proxy_kJ_mol": 0.20166149615601725,
+      "peak_height": 0.6094960054466212,
+      "peak_position_A": 5.750000000000002,
+      "experimental_RDF_RMSE": 3.5907931890088607
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": -4025.82710809043,
+      "kappa_bar_inverse": 4.390493718697041e-05,
+      "alpha_K_inverse": 0.0008489067217021044,
+      "P_T_bar_K": 19.335108443203353,
+      "cohesion_proxy_kJ_mol": 44.39080299231203,
+      "peak_height": 2.100078579800655,
+      "peak_position_A": 3.375,
+      "experimental_RDF_RMSE": 0.5386189783513291
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 298.63813972780235,
+        "P": -4294.449541813218,
+        "P_block_SE": 276.1235493105911
+      },
+      {
+        "rho": 0.977047039,
+        "T": 296.90958644003626,
+        "P": -4337.535763400126,
+        "P_block_SE": 268.5963986472773
+      },
+      {
+        "rho": 1.017047039,
+        "T": 299.20146531871956,
+        "P": -3379.464476827094,
+        "P_block_SE": 368.4002099228773
+      },
+      {
+        "rho": 0.997047039,
+        "T": 280.03280079395796,
+        "P": -4413.670017124028,
+        "P_block_SE": 472.80007581682287
+      },
+      {
+        "rho": 0.997047039,
+        "T": 320.7260025507167,
+        "P": -3612.0193952535624,
+        "P_block_SE": 436.5995487476779
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088801.654256,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        -4329.314194138455,
+        -3783.0382629865453
+      ],
+      "kappa_bar_inverse": [
+        2.581938904673173e-05,
+        0.0001274355945478435
+      ],
+      "alpha_K_inverse": [
+        -0.00031053928027735946,
+        0.0037007165983083375
+      ],
+      "P_T_bar_K": [
+        -5.580345404560558,
+        41.92815088279063
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 25,
+    "trial_id": "r6_c25",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_radial_coordinate_warp_softness1.5_parentc16_actual_pressure_secant_sparseA4",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_25.json",
+    "model_sha256": "cb2f63c56e626413c24f83dfcc302f0761f8ba4dd35e186b9b68d936dfdac1e6",
+    "objective_value": 57.57924100278306,
+    "fitness": -57.57924100278306,
+    "normalized_violations": {
+      "pressure_bar": 57.57924100278306,
+      "kappa_bar_inverse": 4.903549299687935,
+      "alpha_K_inverse": 0.684028020407875,
+      "P_T_bar_K": 0.794176156006722,
+      "cohesion_proxy_kJ_mol": 4.417946085652137,
+      "peak_height": 1.888217944776491,
+      "peak_position_A": 5.750000000000002,
+      "experimental_RDF_RMSE": 7.166242012168026
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": -8635.886150417458,
+      "kappa_bar_inverse": 0.00010071322325332264,
+      "alpha_K_inverse": 0.0003452833303413088,
+      "P_T_bar_K": 3.428381290834295,
+      "cohesion_proxy_kJ_mol": 52.82337217130427,
+      "peak_height": 4.025816035422674,
+      "peak_position_A": 3.375,
+      "experimental_RDF_RMSE": 1.0749363018252038
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 299.1424742414708,
+        "P": -8715.273111510149,
+        "P_block_SE": 649.7161611803438
+      },
+      {
+        "rho": 0.977047039,
+        "T": 296.5455303939628,
+        "P": -8694.564449600706,
+        "P_block_SE": 428.05783558054304
+      },
+      {
+        "rho": 1.017047039,
+        "T": 295.343091940412,
+        "P": -8300.343263584746,
+        "P_block_SE": 543.2423793395693
+      },
+      {
+        "rho": 0.997047039,
+        "T": 282.59052973426805,
+        "P": -8827.803250249315,
+        "P_block_SE": 756.2321494840154
+      },
+      {
+        "rho": 0.997047039,
+        "T": 318.39654547197404,
+        "P": -8637.098900731124,
+        "P_block_SE": 419.68409381864103
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088805.432265,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        -9094.850213777341,
+        -8192.362062608236
+      ],
+      "kappa_bar_inverse": [
+        -0.0007549620406670113,
+        0.0006044485005089589
+      ],
+      "alpha_K_inverse": [
+        -0.012432205931014288,
+        0.013731390541307878
+      ],
+      "P_T_bar_K": [
+        -31.500550287467174,
+        44.806235037023114
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 26,
+    "trial_id": "r6_c26",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_radial_coordinate_warp_softness1.2_parentc20_actual_pressure_secant_sparseA4",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_26.json",
+    "model_sha256": "3f1c511fdb4be80b932576aa1758d86c56f247510dcafee8c07666322029b0a8",
+    "objective_value": 8.30417986642854,
+    "fitness": -8.30417986642854,
+    "normalized_violations": {
+      "pressure_bar": 8.30417986642854,
+      "kappa_bar_inverse": 1.9977331835567569,
+      "alpha_K_inverse": 0.9613401003601638,
+      "P_T_bar_K": 3.915974964046976,
+      "cohesion_proxy_kJ_mol": 0.16556448698900184,
+      "peak_height": 0.7495618221918235,
+      "peak_position_A": 2.2500000000000053,
+      "experimental_RDF_RMSE": 3.3063428956630254
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": -1244.6269799642807,
+      "kappa_bar_inverse": 2.2648804213869612e-05,
+      "alpha_K_inverse": 0.0003809577859661241,
+      "P_T_bar_K": 16.82021630673262,
+      "cohesion_proxy_kJ_mol": 44.318608973978,
+      "peak_height": 1.992087835090104,
+      "peak_position_A": 3.0250000000000004,
+      "experimental_RDF_RMSE": 0.49595143434945377
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 302.8408591706588,
+        "P": -1280.3883315729938,
+        "P_block_SE": 132.26453319784255
+      },
+      {
+        "rho": 0.977047039,
+        "T": 297.1996979988238,
+        "P": -2101.8427442071998,
+        "P_block_SE": 185.91601872500146
+      },
+      {
+        "rho": 1.017047039,
+        "T": 297.90370483607416,
+        "P": -318.67287895314263,
+        "P_block_SE": 127.86198545380324
+      },
+      {
+        "rho": 0.997047039,
+        "T": 277.735290900101,
+        "P": -1590.8574251886544,
+        "P_block_SE": 160.81739786371426
+      },
+      {
+        "rho": 0.997047039,
+        "T": 316.74961664097117,
+        "P": -903.1295249094261,
+        "P_block_SE": 151.2516796103391
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088807.843523,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        -1360.0882868900842,
+        -1126.6127478556584
+      ],
+      "kappa_bar_inverse": [
+        1.8431660141314626e-05,
+        2.745365146764534e-05
+      ],
+      "alpha_K_inverse": [
+        0.00017442344214132515,
+        0.0006552395042683179
+      ],
+      "P_T_bar_K": [
+        7.86838016806305,
+        26.316754404820852
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 27,
+    "trial_id": "r6_c27",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_radial_coordinate_warp_softness1.5_parentc20_actual_pressure_secant_sparseA4",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_27.json",
+    "model_sha256": "215f519d379bd94e17b73e19c93e77faa37c9f4b7f54164de4ff5be7d0a7bcfe",
+    "objective_value": 1000000.0,
+    "fitness": -1000000.0,
+    "normalized_violations": {
+      "pressure_bar": 40.189967369876975,
+      "kappa_bar_inverse": 10.745820593774763,
+      "alpha_K_inverse": 14.466150272754,
+      "P_T_bar_K": 5.391925150177117,
+      "cohesion_proxy_kJ_mol": 0.7025489275606631,
+      "peak_height": 0.8861979391755813,
+      "peak_position_A": 5.750000000000002,
+      "experimental_RDF_RMSE": 5.90142436561407
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": -6027.4951054815465,
+      "kappa_bar_inverse": -7.630589921162246e-05,
+      "alpha_K_inverse": -0.0016036918579030374,
+      "P_T_bar_K": 21.0166169912427,
+      "cohesion_proxy_kJ_mol": 45.392577855121324,
+      "peak_height": 3.253258611104373,
+      "peak_position_A": 3.375,
+      "experimental_RDF_RMSE": 0.8852136548421105
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 299.0065220228046,
+        "P": -5665.223684968384,
+        "P_block_SE": 270.18802443759444
+      },
+      {
+        "rho": 0.977047039,
+        "T": 298.1706092526811,
+        "P": -5953.834689504039,
+        "P_block_SE": 325.30201694712713
+      },
+      {
+        "rho": 1.017047039,
+        "T": 297.8495032649527,
+        "P": -6486.341661442617,
+        "P_block_SE": 308.9944446909997
+      },
+      {
+        "rho": 0.997047039,
+        "T": 278.72475343068095,
+        "P": -6409.904015670798,
+        "P_block_SE": 636.574045497821
+      },
+      {
+        "rho": 0.997047039,
+        "T": 314.9158498739669,
+        "P": -5665.94409031556,
+        "P_block_SE": 421.67423367252957
+      }
+    ],
+    "positive_bulk": false,
+    "completed_utc": 1794088811.6706161,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        -6343.750810465199,
+        -5747.911339918374
+      ],
+      "kappa_bar_inverse": [
+        -0.0010745121234910012,
+        0.0006205672298254795
+      ],
+      "alpha_K_inverse": [
+        -0.03374577708200501,
+        0.016452510504923402
+      ],
+      "P_T_bar_K": [
+        -12.304307121164015,
+        52.45270114101947
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "trial_id": "r6_N512_c16",
+    "stage": "N512_six_state_30ps_exact_RDF295",
+    "structure_label": "feedback_sparse_underA4_softK-12_quartic2_radialAngularScale1_L10",
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_16.json",
+    "model_sha256": "1fa5fda76ed524ac36badfad227a5f8f5dac27557b09e44a0744802d5fb66a93",
+    "objective_value": 1.8225926845771911,
+    "fitness": -1.8225926845771911,
+    "normalized_violations": {
+      "pressure_bar": 0.7948345415679979,
+      "kappa_bar_inverse": 1.8225926845771911,
+      "alpha_K_inverse": 1.0804693934308869,
+      "P_T_bar_K": 0.3107788852572165,
+      "cohesion_proxy_kJ_mol": 0.3176076906693943,
+      "peak_height": 0.2963420349575594,
+      "peak_position_A": 0.25000000000000355,
+      "experimental_RDF_RMSE": 0.8069213962373762
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 120.22518123519968,
+      "kappa_bar_inverse": 2.462992023633557e-05,
+      "alpha_K_inverse": 0.00011829183144619288,
+      "P_T_bar_K": 4.802769570957908,
+      "cohesion_proxy_kJ_mol": 44.62269538133879,
+      "peak_height": 2.798479708952278,
+      "peak_position_A": 2.825,
+      "experimental_RDF_RMSE": 0.12103820943560643
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 298.12068380595116,
+        "P": 143.9025096948123,
+        "P_block_SE": 78.78443377914894
+      },
+      {
+        "rho": 0.977047039,
+        "T": 299.5512021543686,
+        "P": -722.392293344444,
+        "P_block_SE": 69.6322259880184
+      },
+      {
+        "rho": 1.017047039,
+        "T": 298.63058543116944,
+        "P": 902.0371181205423,
+        "P_block_SE": 84.61550924753239
+      },
+      {
+        "rho": 0.997047039,
+        "T": 277.54850257521406,
+        "P": 42.122139919346225,
+        "P_block_SE": 101.58938544123383
+      },
+      {
+        "rho": 0.997047039,
+        "T": 317.83604821727386,
+        "P": 239.95673341825557,
+        "P_block_SE": 23.427513061355356
+      },
+      {
+        "rho": 0.997772886443,
+        "T": 295.91639273693727,
+        "P": 52.09041257288647,
+        "P_block_SE": 86.98976635383615
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088831.222275,
+    "elapsed_wall_s_concurrent_not_benchmark": 131.42865085601807,
+    "N": 512,
+    "equilibration_ps_per_state": 10,
+    "production_ps_per_state": 30,
+    "RDF_comparison": "295.15K thermostat vs295.15K experimental; actual meanT stated. Exact r\u00b2 shell averages. Unknown source-error correlations; notchi\u00b2.",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true,
+      "underA4": 3.4409857125696615
+    },
+    "scope": "Samebudget TRAINING refinement; no heldout data.",
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        65.22036090869878,
+        178.825943382454
+      ],
+      "kappa_bar_inverse": [
+        2.2186731590701072e-05,
+        2.754437413281586e-05
+      ],
+      "alpha_K_inverse": [
+        1.7207810893977318e-05,
+        0.0002531485134654204
+      ],
+      "P_T_bar_K": [
+        0.7116769319479715,
+        10.144978539471747
+      ]
+    },
+    "uncertainty_caveat": "Five6psblocksperstate; diagnosticbootstrapmayunderestimateslowcorrelation. Feasibilitynotconfidencequalified.",
+    "EOS_root_density_g_cm3": 0.9941192036857875,
+    "EOS_root_density_relative_error": -0.0029365067039855974,
+    "EOS_root_density_block_bootstrap_95": [
+      0.9926055494818664,
+      0.9955157157818862
+    ],
+    "density_status": "LinearEOSrootTRAININGpredictiononly; imposedNVTdensityisnotameasuredNPTsuccess. FreshNPTrequired.",
+    "central_pressure_at_reference_T_bar": 144.04330861952624,
+    "central_pressure_block_bootstrap_95": [
+      14.172755858893144,
+      279.7650087794794
+    ],
+    "central_anchored_EOS_root_density_g_cm3": 0.9935342974289736,
+    "central_anchored_EOS_root_density_block_bootstrap_95": [
+      0.9899362802466125,
+      0.9967328586963621
+    ],
+    "linear_EOS_pressure_residuals_bar": [
+      23.818127384326573,
+      -34.92166492456124,
+      -34.921664924563856,
+      20.84120363207606,
+      25.18399883272272
+    ],
+    "linear_EOS_pressure_residual_RMS_bar": 28.547988091433314,
+    "quadratic_axis_EOS_diagnostic": {
+      "P0_bar": 144.04642012174287,
+      "kappa": 2.4628492642196617e-05,
+      "P_T": 4.908850638676865,
+      "alpha": 0.00012089759183629535,
+      "scope": "Fiveparameters/fivestates,saturateddiagnosticnoconvergenceorfitnessclaim; notusedselection."
+    },
+    "sequence": 28
+  },
+  {
+    "trial_id": "r6_N512_c23",
+    "stage": "N512_six_state_30ps_exact_RDF295",
+    "structure_label": "feedback_sparse_underA4_softK-12_quartic2_radialAngularScale1_L10",
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_23.json",
+    "model_sha256": "5ede3529a78412dddc2a072e83495117a37e93d54f1922adf83710fb1735c2db",
+    "objective_value": 2.244937495064629,
+    "fitness": -2.244937495064629,
+    "normalized_violations": {
+      "pressure_bar": 0.48854275291500737,
+      "kappa_bar_inverse": 2.244937495064629,
+      "alpha_K_inverse": 1.0031422470757894,
+      "P_T_bar_K": 0.2719595374327505,
+      "cohesion_proxy_kJ_mol": 0.2572212321485168,
+      "peak_height": 0.27266759978696975,
+      "peak_position_A": 0.25000000000000355,
+      "experimental_RDF_RMSE": 0.7874579399907691
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 74.2814129372511,
+      "kappa_bar_inverse": 1.985253250513107e-05,
+      "alpha_K_inverse": 0.00012823948266900707,
+      "P_T_bar_K": 6.459603208601341,
+      "cohesion_proxy_kJ_mol": 44.50192246429703,
+      "peak_height": 2.7802267194357535,
+      "peak_position_A": 2.825,
+      "experimental_RDF_RMSE": 0.11811869099861536
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 299.5968226629493,
+        "P": 59.1230997193442,
+        "P_block_SE": 65.04256145799192
+      },
+      {
+        "rho": 0.977047039,
+        "T": 298.256552347929,
+        "P": -889.3392329521369,
+        "P_block_SE": 60.27147869970041
+      },
+      {
+        "rho": 1.017047039,
+        "T": 297.3650416095875,
+        "P": 1125.7256654918847,
+        "P_block_SE": 61.81479573993106
+      },
+      {
+        "rho": 0.997047039,
+        "T": 278.08132740099586,
+        "P": -90.69051765506663,
+        "P_block_SE": 105.86607081410642
+      },
+      {
+        "rho": 0.997047039,
+        "T": 317.9990697945227,
+        "P": 170.13316956888121,
+        "P_block_SE": 63.06958064375253
+      },
+      {
+        "rho": 0.997772886443,
+        "T": 294.3397924776104,
+        "P": 133.49688319554207,
+        "P_block_SE": 136.98294697607818
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088835.603263,
+    "elapsed_wall_s_concurrent_not_benchmark": 131.79399299621582,
+    "N": 512,
+    "equilibration_ps_per_state": 10,
+    "production_ps_per_state": 30,
+    "RDF_comparison": "295.15K thermostat vs295.15K experimental; actual meanT stated. Exact r\u00b2 shell averages. Unknown source-error correlations; notchi\u00b2.",
+    "complexity": {
+      "pair_intervals": 27,
+      "generalL": true,
+      "underA4": 3.4796420772165466
+    },
+    "scope": "Samebudget TRAINING refinement; no heldout data.",
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        16.78266322944049,
+        127.12315446051294
+      ],
+      "kappa_bar_inverse": [
+        1.8495288789864382e-05,
+        2.146171792677931e-05
+      ],
+      "alpha_K_inverse": [
+        1.4818824804186743e-05,
+        0.00023788034563621777
+      ],
+      "P_T_bar_K": [
+        0.7782459946917533,
+        11.94111841986761
+      ]
+    },
+    "uncertainty_caveat": "Five6psblocksperstate; diagnosticbootstrapmayunderestimateslowcorrelation. Feasibilitynotconfidencequalified.",
+    "EOS_root_density_g_cm3": 0.9955965133991836,
+    "EOS_root_density_relative_error": -0.0014548216323586605,
+    "EOS_root_density_block_bootstrap_95": [
+      0.9945219031449496,
+      0.9967468190342074
+    ],
+    "density_status": "LinearEOSrootTRAININGpredictiononly; imposedNVTdensityisnotameasuredNPTsuccess. FreshNPTrequired.",
+    "central_pressure_at_reference_T_bar": 49.77719940347957,
+    "central_pressure_block_bootstrap_95": [
+      -70.15233016257112,
+      159.13162953913223
+    ],
+    "central_anchored_EOS_root_density_g_cm3": 0.9960815475658835,
+    "central_anchored_EOS_root_density_block_bootstrap_95": [
+      0.993932753499027,
+      0.9984660996433297
+    ],
+    "linear_EOS_pressure_residuals_bar": [
+      -24.504213533771534,
+      46.102920257007895,
+      46.10292025700437,
+      -35.336268679420925,
+      -32.3653583008209
+    ],
+    "linear_EOS_pressure_residual_RMS_bar": 37.808949457717404,
+    "quadratic_axis_EOS_diagnostic": {
+      "P0_bar": 49.725728743740646,
+      "kappa": 1.9851787016380133e-05,
+      "P_T": 6.52890922589273,
+      "alpha": 0.00012961051540170176,
+      "scope": "Fiveparameters/fivestates,saturateddiagnosticnoconvergenceorfitnessclaim; notusedselection."
+    },
+    "sequence": 29
+  },
+  {
+    "sequence": 30,
+    "trial_id": "r6_c28",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_broad_coordination_rd5.0_K2-2_h4p2_constantL_sparseA4_actual_pressure_secant",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_28.json",
+    "model_sha256": "35109c96bcbb66de75d994144be0d0efa89572970affa7801655a23596636393",
+    "objective_value": 2.287474444909536,
+    "fitness": -2.287474444909536,
+    "normalized_violations": {
+      "pressure_bar": 0.08892400402003563,
+      "kappa_bar_inverse": 1.8095470420002575,
+      "alpha_K_inverse": 0.34787777877541276,
+      "P_T_bar_K": 2.287474444909536,
+      "cohesion_proxy_kJ_mol": 0.015284531970692683,
+      "peak_height": 0.3252072598550015,
+      "peak_position_A": 0.25000000000000355,
+      "experimental_RDF_RMSE": 0.849553686777763
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": -12.338600603005345,
+      "kappa_bar_inverse": 2.477748708514044e-05,
+      "alpha_K_inverse": 0.0003020397151318617,
+      "P_T_bar_K": 12.190086674003396,
+      "cohesion_proxy_kJ_mol": 43.95691093605861,
+      "peak_height": 2.820734797348206,
+      "peak_position_A": 2.825,
+      "experimental_RDF_RMSE": 0.12743305301666444
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 299.79668499423167,
+        "P": 103.29878149203431,
+        "P_block_SE": 190.68404187338288
+      },
+      {
+        "rho": 0.977047039,
+        "T": 297.372662894072,
+        "P": -744.858152954653,
+        "P_block_SE": 265.6096226273157
+      },
+      {
+        "rho": 1.017047039,
+        "T": 296.1590187475682,
+        "P": 859.4974220602929,
+        "P_block_SE": 401.27708331234584
+      },
+      {
+        "rho": 0.997047039,
+        "T": 285.1608709788113,
+        "P": -331.4352288154483,
+        "P_block_SE": 354.64828384866036
+      },
+      {
+        "rho": 0.997047039,
+        "T": 316.7459944644403,
+        "P": 106.47954300025296,
+        "P_block_SE": 239.99921986936045
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088950.3567722,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 30,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        -236.55983138172485,
+        223.76910502722947
+      ],
+      "kappa_bar_inverse": [
+        1.7123573508501552e-05,
+        5.9085064608024776e-05
+      ],
+      "alpha_K_inverse": [
+        -0.00025826357974418615,
+        0.0011512416835519573
+      ],
+      "P_T_bar_K": [
+        -9.914382322688652,
+        37.13289188638027
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 31,
+    "trial_id": "r6_c29",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_broad_coordination_rd5.0_K2-4_h4p2_constantL_sparseA4_actual_pressure_secant",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_29.json",
+    "model_sha256": "a5d07bef18da9f5722bad37551eb77c23aed6cc593c5fcb05ed63ab373057b97",
+    "objective_value": 3.9035387906234855,
+    "fitness": -3.9035387906234855,
+    "normalized_violations": {
+      "pressure_bar": 0.8442917492539007,
+      "kappa_bar_inverse": 2.3734244038015446,
+      "alpha_K_inverse": 2.7740624386879347,
+      "P_T_bar_K": 3.9035387906234855,
+      "cohesion_proxy_kJ_mol": 0.27993563784842124,
+      "peak_height": 0.2783976495717841,
+      "peak_position_A": 0.25000000000000355,
+      "experimental_RDF_RMSE": 0.8399670142923031
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 127.64376238808511,
+      "kappa_bar_inverse": 1.839914236944621e-05,
+      "alpha_K_inverse": -9.957826620665076e-05,
+      "P_T_bar_K": -5.4121145544268074,
+      "cohesion_proxy_kJ_mol": 43.427608724303155,
+      "peak_height": 2.7846445878198454,
+      "peak_position_A": 2.825,
+      "experimental_RDF_RMSE": 0.12599505214384546
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 298.0126846129611,
+        "P": -470.8651048418917,
+        "P_block_SE": 156.44137891009584
+      },
+      {
+        "rho": 0.977047039,
+        "T": 295.27223270201443,
+        "P": -655.6632415176928,
+        "P_block_SE": 612.9623581713798
+      },
+      {
+        "rho": 1.017047039,
+        "T": 298.1158117090644,
+        "P": 1509.4001513823523,
+        "P_block_SE": 388.0142449638361
+      },
+      {
+        "rho": 0.997047039,
+        "T": 272.44173702784525,
+        "P": 257.5837764346232,
+        "P_block_SE": 207.38983410634697
+      },
+      {
+        "rho": 0.997047039,
+        "T": 318.71335963982494,
+        "P": 42.111040518319186,
+        "P_block_SE": 185.12129376376015
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088953.6619241,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 30,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        -118.09716459478189,
+        397.3796910016653
+      ],
+      "kappa_bar_inverse": [
+        1.1901674840979144e-05,
+        4.7067569832239285e-05
+      ],
+      "alpha_K_inverse": [
+        -0.0003926724092985835,
+        0.00011035023741951519
+      ],
+      "P_T_bar_K": [
+        -13.755531110182165,
+        6.611311016901883
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 32,
+    "trial_id": "r6_c30",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_broad_coordination_rd5.5_K2-2_h4p2_constantL_sparseA4_actual_pressure_secant",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_30.json",
+    "model_sha256": "5c00c79cc2d0eb85ed0bd84a0efd3a584440da3fe27d44c442f5d696386f422c",
+    "objective_value": 4.359752721863002,
+    "fitness": -4.359752721863002,
+    "normalized_violations": {
+      "pressure_bar": 3.194967556610632,
+      "kappa_bar_inverse": 1.8343394850307846,
+      "alpha_K_inverse": 1.4432663514727324,
+      "P_T_bar_K": 4.359752721863002,
+      "cohesion_proxy_kJ_mol": 0.07917604123529642,
+      "peak_height": 0.42005831227099566,
+      "peak_position_A": 0.25000000000000355,
+      "experimental_RDF_RMSE": 0.9464544802220362
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 480.2451334915948,
+      "kappa_bar_inverse": 2.4497045346022282e-05,
+      "alpha_K_inverse": 0.00044295456830141533,
+      "P_T_bar_K": 18.08195894829987,
+      "cohesion_proxy_kJ_mol": 44.14583208247059,
+      "peak_height": 2.8938649587609375,
+      "peak_position_A": 2.825,
+      "experimental_RDF_RMSE": 0.14196817203330542
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 295.9905212850822,
+        "P": 468.43095997882557,
+        "P_block_SE": 331.8075537984188
+      },
+      {
+        "rho": 0.977047039,
+        "T": 293.6388312795865,
+        "P": -364.44346705809534,
+        "P_block_SE": 347.6550591147166
+      },
+      {
+        "rho": 1.017047039,
+        "T": 292.5339044508852,
+        "P": 1253.263294145665,
+        "P_block_SE": 469.7661188712758
+      },
+      {
+        "rho": 0.997047039,
+        "T": 276.22126421479487,
+        "P": 1.0363001149663251,
+        "P_block_SE": 317.5959590643973
+      },
+      {
+        "rho": 0.997047039,
+        "T": 319.4080934708082,
+        "P": 808.6436712257022,
+        "P_block_SE": 152.80664680220002
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088968.727881,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 30,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        250.73591267681638,
+        721.0611734617773
+      ],
+      "kappa_bar_inverse": [
+        1.58146086286866e-05,
+        6.883523706684981e-05
+      ],
+      "alpha_K_inverse": [
+        0.0001220448498657681,
+        0.0012899334686546618
+      ],
+      "P_T_bar_K": [
+        5.265000477224385,
+        29.77558650909843
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "sequence": 33,
+    "trial_id": "r6_c31",
+    "stage": "N64_five_state_EOS_20ps",
+    "structure_label": "feedback_broad_coordination_rd5.5_K2-4_h4p2_constantL_sparseA4_actual_pressure_secant",
+    "seed_family": 1,
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_31.json",
+    "model_sha256": "0c9d1ea34723532113954328bc6bd7d736d898603616f5ba3a616b3519ca9fa0",
+    "objective_value": 8.220123952135086,
+    "fitness": -8.220123952135086,
+    "normalized_violations": {
+      "pressure_bar": 0.3391010205126432,
+      "kappa_bar_inverse": 1.4400366791798382,
+      "alpha_K_inverse": 8.220123952135086,
+      "P_T_bar_K": 6.573589698632168,
+      "cohesion_proxy_kJ_mol": 0.03813759461295163,
+      "peak_height": 0.36200561286542876,
+      "peak_position_A": 0.7500000000000018,
+      "experimental_RDF_RMSE": 0.8576428452975821
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 51.865153076896476,
+      "kappa_bar_inverse": 6.15354180827309e-05,
+      "alpha_K_inverse": -0.0008001798405228917,
+      "P_T_bar_K": -13.003565514856746,
+      "cohesion_proxy_kJ_mol": 43.911204810774095,
+      "peak_height": 2.8491063275192454,
+      "peak_position_A": 2.875,
+      "experimental_RDF_RMSE": 0.1286464267946373
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 293.8301100030727,
+        "P": 342.368014902036,
+        "P_block_SE": 292.93883291001833
+      },
+      {
+        "rho": 0.977047039,
+        "T": 294.8400233586806,
+        "P": -130.03469405180186,
+        "P_block_SE": 185.13702114280414
+      },
+      {
+        "rho": 1.017047039,
+        "T": 297.7760607848293,
+        "P": 483.74370365054534,
+        "P_block_SE": 52.449368773310276
+      },
+      {
+        "rho": 0.997047039,
+        "T": 279.8717050800279,
+        "P": 50.06912938449037,
+        "P_block_SE": 179.01786988134603
+      },
+      {
+        "rho": 0.997047039,
+        "T": 313.34760076984094,
+        "P": -342.68236650528996,
+        "P_block_SE": 259.3419008114604
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794088971.8412821,
+    "RDF_comparison": "298.15 nominal vs295.15 experiment; 3K-offset screening only; exact-state test required",
+    "complexity": {
+      "pair_intervals": 30,
+      "generalL": true
+    },
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        -129.83603923956747,
+        237.84599789506996
+      ],
+      "kappa_bar_inverse": [
+        4.1760730333340963e-05,
+        0.0001190263623025156
+      ],
+      "alpha_K_inverse": [
+        -0.002316003465112655,
+        0.00023408883838951292
+      ],
+      "P_T_bar_K": [
+        -30.951275006316198,
+        3.815648705111329
+      ]
+    },
+    "uncertainty_caveat": "Four 5ps blocks per state; diagnostic bootstrap may underestimate slow correlation. No score replacement or confidence-qualified feasibility."
+  },
+  {
+    "trial_id": "r6_N512_c28",
+    "stage": "N512_six_state_30ps_exact_RDF295",
+    "structure_label": "feedback_broad_coordination_rd5.0_K2-2_h4p2_constantL_sparseA4_actual_pressure_secant",
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_28.json",
+    "model_sha256": "35109c96bcbb66de75d994144be0d0efa89572970affa7801655a23596636393",
+    "objective_value": 2.056343134054871,
+    "fitness": -2.056343134054871,
+    "normalized_violations": {
+      "pressure_bar": 0.3285375336041953,
+      "kappa_bar_inverse": 2.056343134054871,
+      "alpha_K_inverse": 1.5831151037597226,
+      "P_T_bar_K": 1.1420607165898893,
+      "cohesion_proxy_kJ_mol": 0.005517808235943278,
+      "peak_height": 0.26558550379576806,
+      "peak_position_A": 0.25000000000000355,
+      "experimental_RDF_RMSE": 0.858522346005311
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 50.2806300406293,
+      "kappa_bar_inverse": 2.1985832984004056e-05,
+      "alpha_K_inverse": 5.362962094596901e-05,
+      "P_T_bar_K": 2.439280830750766,
+      "cohesion_proxy_kJ_mol": 43.97644438352811,
+      "peak_height": 2.774766423426537,
+      "peak_position_A": 2.825,
+      "experimental_RDF_RMSE": 0.12877835190079664
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 297.9545867006026,
+        "P": 84.33959812237018,
+        "P_block_SE": 93.45196176720589
+      },
+      {
+        "rho": 0.977047039,
+        "T": 298.8034669473048,
+        "P": -867.5164478840206,
+        "P_block_SE": 36.140568822050476
+      },
+      {
+        "rho": 1.017047039,
+        "T": 299.5021636866162,
+        "P": 958.929661421396,
+        "P_block_SE": 98.71212748686145
+      },
+      {
+        "rho": 0.997047039,
+        "T": 277.5157748635218,
+        "P": -10.593732392726238,
+        "P_block_SE": 54.46986790007829
+      },
+      {
+        "rho": 0.997047039,
+        "T": 317.9107956101667,
+        "P": 88.52915947918099,
+        "P_block_SE": 111.02557888923212
+      },
+      {
+        "rho": 0.997772886443,
+        "T": 295.47623690598743,
+        "P": -23.415050060912943,
+        "P_block_SE": 61.98366415515391
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794089269.446968,
+    "elapsed_wall_s_concurrent_not_benchmark": 276.06506299972534,
+    "N": 512,
+    "equilibration_ps_per_state": 10,
+    "production_ps_per_state": 30,
+    "RDF_comparison": "295.15K thermostat vs295.15K experimental; actual meanT stated. Exact r\u00b2 shell averages. Unknown source-error correlations; notchi\u00b2.",
+    "complexity": {
+      "pair_intervals": 30,
+      "generalL": true,
+      "underA4": 0.2743396184932422
+    },
+    "scope": "Samebudget TRAINING refinement; no heldout data.",
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        -13.216618322299087,
+        107.57953663481209
+      ],
+      "kappa_bar_inverse": [
+        2.0215289583036358e-05,
+        2.4601096573749005e-05
+      ],
+      "alpha_K_inverse": [
+        -6.412938439831141e-05,
+        0.00016915553007358874
+      ],
+      "P_T_bar_K": [
+        -2.835711824664426,
+        7.391597170912243
+      ]
+    },
+    "uncertainty_caveat": "Five6psblocksperstate; diagnosticbootstrapmayunderestimateslowcorrelation. Feasibilitynotconfidencequalified.",
+    "EOS_root_density_g_cm3": 0.995966762760071,
+    "EOS_root_density_relative_error": -0.001083475701419756,
+    "EOS_root_density_block_bootstrap_95": [
+      0.994756975189359,
+      0.9973598606006053
+    ],
+    "density_status": "LinearEOSrootTRAININGpredictiononly; imposedNVTdensityisnotameasuredNPTsuccess. FreshNPTrequired.",
+    "central_pressure_at_reference_T_bar": 84.81626603766398,
+    "central_pressure_block_bootstrap_95": [
+      -107.71186342661323,
+      218.30171757043328
+    ],
+    "central_anchored_EOS_root_density_g_cm3": 0.9952097102027543,
+    "central_anchored_EOS_root_density_block_bootstrap_95": [
+      0.9922530535098117,
+      0.9994113129710849
+    ],
+    "linear_EOS_pressure_residuals_bar": [
+      34.53563599703469,
+      -7.020171451384613,
+      -7.02017145138359,
+      -10.541692600548743,
+      -9.953600493711889
+    ],
+    "linear_EOS_pressure_residual_RMS_bar": 17.329034674823756,
+    "quadratic_axis_EOS_diagnostic": {
+      "P0_bar": 84.80456500852598,
+      "kappa": 2.198329493321726e-05,
+      "P_T": 2.3579487603503275,
+      "alpha": 5.1835483036195265e-05,
+      "scope": "Fiveparameters/fivestates,saturateddiagnosticnoconvergenceorfitnessclaim; notusedselection."
+    },
+    "sequence": 34
+  },
+  {
+    "trial_id": "r6_N512_c30",
+    "stage": "N512_six_state_30ps_exact_RDF295",
+    "structure_label": "feedback_broad_coordination_rd5.5_K2-2_h4p2_constantL_sparseA4_actual_pressure_secant",
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_30.json",
+    "model_sha256": "5c00c79cc2d0eb85ed0bd84a0efd3a584440da3fe27d44c442f5d696386f422c",
+    "objective_value": 2.052168053973308,
+    "fitness": -2.052168053973308,
+    "normalized_violations": {
+      "pressure_bar": 2.052168053973308,
+      "kappa_bar_inverse": 1.14047303906504,
+      "alpha_K_inverse": 1.0959900125890605,
+      "P_T_bar_K": 0.7354412161152283,
+      "cohesion_proxy_kJ_mol": 0.008513750994467273,
+      "peak_height": 0.308482770942477,
+      "peak_position_A": 0.25000000000000355,
+      "experimental_RDF_RMSE": 0.8561444368679976
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 308.82520809599623,
+      "kappa_bar_inverse": 3.234577217712849e-05,
+      "alpha_K_inverse": 0.00011629520136962654,
+      "P_T_bar_K": 3.5953756408343907,
+      "cohesion_proxy_kJ_mol": 43.97045249801106,
+      "peak_height": 2.8078402163966496,
+      "peak_position_A": 2.825,
+      "experimental_RDF_RMSE": 0.12842166553019962
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 298.3590570242195,
+        "P": 250.55032125314895,
+        "P_block_SE": 34.326850364365455
+      },
+      {
+        "rho": 0.977047039,
+        "T": 299.55214080391573,
+        "P": -259.85718365104896,
+        "P_block_SE": 97.15541870443828
+      },
+      {
+        "rho": 1.017047039,
+        "T": 296.5222782037353,
+        "P": 969.5495398370949,
+        "P_block_SE": 73.278870078884
+      },
+      {
+        "rho": 0.997047039,
+        "T": 279.10943213604867,
+        "P": 222.15009562914923,
+        "P_block_SE": 55.63593400827449
+      },
+      {
+        "rho": 0.997047039,
+        "T": 318.9100927409141,
+        "P": 367.85619539555773,
+        "P_block_SE": 99.15351408213027
+      },
+      {
+        "rho": 0.997772886443,
+        "T": 296.41952325649356,
+        "P": 405.0160941458774,
+        "P_block_SE": 28.375567449917725
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794089284.875365,
+    "elapsed_wall_s_concurrent_not_benchmark": 286.7694408893585,
+    "N": 512,
+    "equilibration_ps_per_state": 10,
+    "production_ps_per_state": 30,
+    "RDF_comparison": "295.15K thermostat vs295.15K experimental; actual meanT stated. Exact r\u00b2 shell averages. Unknown source-error correlations; notchi\u00b2.",
+    "complexity": {
+      "pair_intervals": 30,
+      "generalL": true,
+      "underA4": 1.308124796020342
+    },
+    "scope": "Samebudget TRAINING refinement; no heldout data.",
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        248.35953496422786,
+        370.633153181717
+      ],
+      "kappa_bar_inverse": [
+        2.8115604423381074e-05,
+        4.019268231523312e-05
+      ],
+      "alpha_K_inverse": [
+        -5.7067143042762294e-05,
+        0.0002681712079601162
+      ],
+      "P_T_bar_K": [
+        -1.5829958380061726,
+        8.024726651165292
+      ]
+    },
+    "uncertainty_caveat": "Five6psblocksperstate; diagnosticbootstrapmayunderestimateslowcorrelation. Feasibilitynotconfidencequalified.",
+    "EOS_root_density_g_cm3": 0.9871195971207167,
+    "EOS_root_density_relative_error": -0.009956844051450253,
+    "EOS_root_density_block_bootstrap_95": [
+      0.9834609055284242,
+      0.9894002280981715
+    ],
+    "density_status": "LinearEOSrootTRAININGpredictiononly; imposedNVTdensityisnotameasuredNPTsuccess. FreshNPTrequired.",
+    "central_pressure_at_reference_T_bar": 249.7986827207247,
+    "central_pressure_block_bootstrap_95": [
+      187.26598072318154,
+      306.32066840810376
+    ],
+    "central_anchored_EOS_root_density_g_cm3": 0.9890232176968988,
+    "central_anchored_EOS_root_density_block_bootstrap_95": [
+      0.9861854402502828,
+      0.9911574289855654
+    ],
+    "linear_EOS_pressure_residuals_bar": [
+      -59.02652537527152,
+      46.42649419948617,
+      46.426494199497256,
+      -18.21711858114236,
+      -15.609344442583904
+    ],
+    "linear_EOS_pressure_residual_RMS_bar": 40.91572917232461,
+    "quadratic_axis_EOS_diagnostic": {
+      "P0_bar": 249.81856658201679,
+      "kappa": 3.235694367604144e-05,
+      "P_T": 3.478031009773755,
+      "alpha": 0.0001125384534867749,
+      "scope": "Fiveparameters/fivestates,saturateddiagnosticnoconvergenceorfitnessclaim; notusedselection."
+    },
+    "sequence": 35
+  },
+  {
+    "trial_id": "r6_N512_c31",
+    "stage": "N512_six_state_30ps_exact_RDF295",
+    "structure_label": "feedback_broad_coordination_rd5.5_K2-4_h4p2_constantL_sparseA4_actual_pressure_secant",
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_31.json",
+    "model_sha256": "0c9d1ea34723532113954328bc6bd7d736d898603616f5ba3a616b3519ca9fa0",
+    "objective_value": 8.857989086572825,
+    "fitness": -8.857989086572825,
+    "normalized_violations": {
+      "pressure_bar": 0.2644019253371184,
+      "kappa_bar_inverse": 8.857989086572825,
+      "alpha_K_inverse": 1.0638835781552909,
+      "P_T_bar_K": 1.0468545132088722,
+      "cohesion_proxy_kJ_mol": 0.08380452915769254,
+      "peak_height": 0.28986697576560316,
+      "peak_position_A": 0.25000000000000355,
+      "experimental_RDF_RMSE": 0.8087338579046296
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 40.66028880056776,
+      "kappa_bar_inverse": 0.00014544419106099442,
+      "alpha_K_inverse": 0.0003941493596936223,
+      "P_T_bar_K": 2.709969761035896,
+      "cohesion_proxy_kJ_mol": 43.81987094168461,
+      "peak_height": 2.79348743831528,
+      "peak_position_A": 2.825,
+      "experimental_RDF_RMSE": 0.12131007868569443
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 297.88262974797834,
+        "P": -78.45291704569796,
+        "P_block_SE": 100.2830149016397
+      },
+      {
+        "rho": 0.977047039,
+        "T": 299.35736405421784,
+        "P": 26.589015051926655,
+        "P_block_SE": 73.12050518119152
+      },
+      {
+        "rho": 1.017047039,
+        "T": 299.22236771547193,
+        "P": 302.0572840796516,
+        "P_block_SE": 50.599996727453316
+      },
+      {
+        "rho": 0.997047039,
+        "T": 277.2933465998159,
+        "P": -64.9110308341355,
+        "P_block_SE": 97.16955530500195
+      },
+      {
+        "rho": 0.997047039,
+        "T": 316.18800676703967,
+        "P": 15.83408446937908,
+        "P_block_SE": 19.0963372479566
+      },
+      {
+        "rho": 0.997772886443,
+        "T": 294.9843225423954,
+        "P": 22.70756162420898,
+        "P_block_SE": 108.18547269044424
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794089329.504818,
+    "elapsed_wall_s_concurrent_not_benchmark": 282.5574150085449,
+    "N": 512,
+    "equilibration_ps_per_state": 10,
+    "production_ps_per_state": 30,
+    "RDF_comparison": "295.15K thermostat vs295.15K experimental; actual meanT stated. Exact r\u00b2 shell averages. Unknown source-error correlations; notchi\u00b2.",
+    "complexity": {
+      "pair_intervals": 30,
+      "generalL": true,
+      "underA4": 13.553852733724364
+    },
+    "scope": "Samebudget TRAINING refinement; no heldout data.",
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        -16.549405783023083,
+        97.7488382933043
+      ],
+      "kappa_bar_inverse": [
+        9.290760269762389e-05,
+        0.00032317556765588755
+      ],
+      "alpha_K_inverse": [
+        -0.0002963474696034632,
+        0.0013622509784299967
+      ],
+      "P_T_bar_K": [
+        -1.5574533975213622,
+        7.068296165424908
+      ]
+    },
+    "uncertainty_caveat": "Five6psblocksperstate; diagnosticbootstrapmayunderestimateslowcorrelation. Feasibilitynotconfidencequalified.",
+    "EOS_root_density_g_cm3": 0.9912957141162003,
+    "EOS_root_density_relative_error": -0.005768358621843994,
+    "EOS_root_density_block_bootstrap_95": [
+      0.973824864913848,
+      0.9997172425167796
+    ],
+    "density_status": "LinearEOSrootTRAININGpredictiononly; imposedNVTdensityisnotameasuredNPTsuccess. FreshNPTrequired.",
+    "central_pressure_at_reference_T_bar": -77.72835174771878,
+    "central_pressure_block_bootstrap_95": [
+      -259.0763824997872,
+      90.2122544755657
+    ],
+    "central_anchored_EOS_root_density_g_cm3": 1.008463807313112,
+    "central_anchored_EOS_root_density_block_bootstrap_95": [
+      0.9848037186723674,
+      1.0437821561701794
+    ],
+    "linear_EOS_pressure_residuals_bar": [
+      -118.38864054828655,
+      120.57385868565528,
+      120.57385868565592,
+      -49.050419603797884,
+      -73.7086572192271
+    ],
+    "linear_EOS_pressure_residual_RMS_bar": 100.92659790158237,
+    "quadratic_axis_EOS_diagnostic": {
+      "P0_bar": -77.79598822295505,
+      "kappa": 0.0001454351221229279,
+      "P_T": 2.4969292812584007,
+      "alpha": 0.00036314121495213003,
+      "scope": "Fiveparameters/fivestates,saturateddiagnosticnoconvergenceorfitnessclaim; notusedselection."
+    },
+    "sequence": 36
+  },
+  {
+    "trial_id": "r6_N512_c32",
+    "stage": "N512_six_state_30ps_exact_RDF295",
+    "structure_label": "last_bounded_samefunction_rd5p5_interpolation_actual512pressure_innerloop",
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_32.json",
+    "model_sha256": "a0722541c21cf66d8199f7c18cedafc9d2ba287e26f5e1735c6a206a21c45193",
+    "objective_value": 1.805302170403452,
+    "fitness": -1.805302170403452,
+    "normalized_violations": {
+      "pressure_bar": 0.6088966461838765,
+      "kappa_bar_inverse": 1.805302170403452,
+      "alpha_K_inverse": 0.7127337856822258,
+      "P_T_bar_K": 1.1130410292186375,
+      "cohesion_proxy_kJ_mol": 0.026767545525032688,
+      "peak_height": 0.3082804253427287,
+      "peak_position_A": 0.25000000000000355,
+      "experimental_RDF_RMSE": 0.835293888300072
+    },
+    "feasible": false,
+    "properties": {
+      "pressure_bar": 92.33449692758147,
+      "kappa_bar_inverse": 6.566714844397321e-05,
+      "alpha_K_inverse": 0.00016559870542929225,
+      "P_T_bar_K": 2.521789195256133,
+      "cohesion_proxy_kJ_mol": 44.04101509105006,
+      "peak_height": 2.8076842079392437,
+      "peak_position_A": 2.825,
+      "experimental_RDF_RMSE": 0.1252940832450108
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 297.50949255086755,
+        "P": -71.86927450339577,
+        "P_block_SE": 87.49685939764223
+      },
+      {
+        "rho": 0.977047039,
+        "T": 298.8995318136738,
+        "P": -194.62630224039697,
+        "P_block_SE": 46.11418543550408
+      },
+      {
+        "rho": 1.017047039,
+        "T": 296.6980464776188,
+        "P": 410.7586747611982,
+        "P_block_SE": 107.009873427085
+      },
+      {
+        "rho": 0.997047039,
+        "T": 277.56088104930285,
+        "P": 106.7592745453114,
+        "P_block_SE": 128.18164404312787
+      },
+      {
+        "rho": 0.997047039,
+        "T": 318.3625246201753,
+        "P": 206.31383632125642,
+        "P_block_SE": 48.57817352589105
+      },
+      {
+        "rho": 0.997772886443,
+        "T": 296.03329979604354,
+        "P": 137.37147448243897,
+        "P_block_SE": 44.04005609945737
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794089680.189997,
+    "elapsed_wall_s_concurrent_not_benchmark": 275.7692940235138,
+    "N": 512,
+    "equilibration_ps_per_state": 10,
+    "production_ps_per_state": 30,
+    "RDF_comparison": "295.15K thermostat vs295.15K experimental; actual meanT stated. Exact r\u00b2 shell averages. Unknown source-error correlations; notchi\u00b2.",
+    "complexity": {
+      "pair_intervals": 30,
+      "generalL": true,
+      "underA4": 8.048476929375237
+    },
+    "scope": "Samebudget TRAINING refinement; no heldout data.",
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        22.352064448882253,
+        164.95056596287966
+      ],
+      "kappa_bar_inverse": [
+        4.9675809642365495e-05,
+        0.00010278249611767046
+      ],
+      "alpha_K_inverse": [
+        -0.00021466385162039522,
+        0.0005894636875829789
+      ],
+      "P_T_bar_K": [
+        -3.1999367952245845,
+        8.586195900009596
+      ]
+    },
+    "EOS_root_density_g_cm3": 0.9910670739354245,
+    "EOS_root_density_relative_error": -0.005997675967799099,
+    "EOS_root_density_block_bootstrap_95": [
+      0.9862702335254037,
+      0.9954850537523883
+    ],
+    "density_status": "LinearEOSrootTRAININGpredictiononly; imposedNVTdensityisnotameasuredNPTsuccess. FreshNPTrequired.",
+    "uncertainty_caveat": "Five6psblocksperstate; diagnosticbootstrapmayunderestimateslowcorrelation. Feasibilitynotconfidencequalified.",
+    "central_pressure_at_reference_T_bar": -70.25404973869254,
+    "central_pressure_block_bootstrap_95": [
+      -205.84646023719458,
+      90.93645787701735
+    ],
+    "central_anchored_EOS_root_density_g_cm3": 1.001712272208486,
+    "central_anchored_EOS_root_density_block_bootstrap_95": [
+      0.9905826693999215,
+      1.01163619718513
+    ],
+    "linear_EOS_pressure_residuals_bar": [
+      -162.588546666274,
+      16.617369070586534,
+      16.61736907058514,
+      66.34619532744124,
+      63.00761319766826
+    ],
+    "linear_EOS_pressure_residual_RMS_bar": 84.09409773818999,
+    "quadratic_axis_EOS_diagnostic": {
+      "P0_bar": -70.39882405991482,
+      "kappa": 6.572869681908589e-05,
+      "P_T": 2.645741111864873,
+      "alpha": 0.00017390111540355744,
+      "scope": "Fiveparameters/fivestates,saturateddiagnosticnoconvergenceorfitnessclaim; notusedselection."
+    },
+    "sequence": 37
+  },
+  {
+    "trial_id": "r6_N512_c33",
+    "stage": "N512_six_state_30ps_exact_RDF295",
+    "structure_label": "last_robust_centered_control_w040_samefunction_rd5p5_actual512pressure_innerloop",
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_33.json",
+    "model_sha256": "67730de3d5c31abf8a2d84bd6f6dd3b995e81cf0fde6532be530b6d89affb206",
+    "objective_value": 0.9352910358472803,
+    "fitness": -0.9352910358472803,
+    "normalized_violations": {
+      "pressure_bar": 0.9352910358472803,
+      "kappa_bar_inverse": 0.4055523747598863,
+      "alpha_K_inverse": 0.3148808839120133,
+      "P_T_bar_K": 0.47000424329991386,
+      "cohesion_proxy_kJ_mol": 0.02808744773528815,
+      "peak_height": 0.3479401628934598,
+      "peak_position_A": 0.25000000000000355,
+      "experimental_RDF_RMSE": 0.8463885642019237
+    },
+    "feasible": true,
+    "properties": {
+      "pressure_bar": -139.29365537709205,
+      "kappa_bar_inverse": 4.983376459643454e-05,
+      "alpha_K_inverse": 0.00021677997994083665,
+      "P_T_bar_K": 4.350062286009727,
+      "cohesion_proxy_kJ_mol": 44.043654895470574,
+      "peak_height": 2.8382618655908574,
+      "peak_position_A": 2.825,
+      "experimental_RDF_RMSE": 0.12695828463028855
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 296.4697861407373,
+        "P": -120.31470293170801,
+        "P_block_SE": 54.16970095646599
+      },
+      {
+        "rho": 0.977047039,
+        "T": 298.8158052849733,
+        "P": -499.83457922389044,
+        "P_block_SE": 80.05643925861857
+      },
+      {
+        "rho": 1.017047039,
+        "T": 297.09231818462456,
+        "P": 297.7140526125519,
+        "P_block_SE": 81.55441960629268
+      },
+      {
+        "rho": 0.997047039,
+        "T": 277.28708120193636,
+        "P": -282.1210356646395,
+        "P_block_SE": 98.20351660738167
+      },
+      {
+        "rho": 0.997047039,
+        "T": 317.75208125267886,
+        "P": -106.41045579002007,
+        "P_block_SE": 82.41717307804676
+      },
+      {
+        "rho": 0.997772886443,
+        "T": 295.64230446158285,
+        "P": -52.38968919250063,
+        "P_block_SE": 54.2295066172069
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794089763.4423301,
+    "elapsed_wall_s_concurrent_not_benchmark": 279.46438217163086,
+    "N": 512,
+    "equilibration_ps_per_state": 10,
+    "production_ps_per_state": 30,
+    "RDF_comparison": "295.15K thermostat vs295.15K experimental; actual meanT stated. Exact r\u00b2 shell averages. Unknown source-error correlations; notchi\u00b2.",
+    "complexity": {
+      "pair_intervals": 30,
+      "generalL": true,
+      "underA4": 5.781778403280971
+    },
+    "scope": "Samebudget TRAINING refinement; no heldout data.",
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        -199.82064721280514,
+        -77.88824678199292
+      ],
+      "kappa_bar_inverse": [
+        4.113942081343882e-05,
+        6.620522015591362e-05
+      ],
+      "alpha_K_inverse": [
+        -9.36503990329715e-05,
+        0.00048146923385892446
+      ],
+      "P_T_bar_K": [
+        -1.7020651043915676,
+        9.125211334818772
+      ]
+    },
+    "EOS_root_density_g_cm3": 1.004017754780076,
+    "EOS_root_density_relative_error": 0.006991360996435381,
+    "EOS_root_density_block_bootstrap_95": [
+      1.0010155570073802,
+      1.008155258345324
+    ],
+    "central_pressure_at_reference_T_bar": -113.00566799009864,
+    "central_pressure_block_bootstrap_95": [
+      -199.35763897585016,
+      -10.42781800784796
+    ],
+    "central_anchored_EOS_root_density_g_cm3": 1.0027115938705722,
+    "central_anchored_EOS_root_density_block_bootstrap_95": [
+      0.9975991992072067,
+      1.0077702952178742
+    ],
+    "linear_EOS_pressure_residuals_bar": [
+      26.28798738699342,
+      39.08573572925951,
+      39.08573572926281,
+      -52.072384048007535,
+      -52.38707479750475
+    ],
+    "linear_EOS_pressure_residual_RMS_bar": 42.90078447333232,
+    "quadratic_axis_EOS_diagnostic": {
+      "P0_bar": -112.8832274938011,
+      "kappa": 4.985242939497695e-05,
+      "P_T": 4.099818038631,
+      "alpha": 0.0002043858893031048,
+      "scope": "Fiveparameters/fivestates,saturateddiagnosticnoconvergenceorfitnessclaim; notusedselection."
+    },
+    "density_status": "LinearEOSrootTRAININGpredictiononly; imposedNVTdensityisnotameasuredNPTsuccess. FreshNPTrequired.",
+    "uncertainty_caveat": "Five6psblocksperstate; diagnosticbootstrapmayunderestimateslowcorrelation. Feasibilitynotconfidencequalified.",
+    "sequence": 38
+  },
+  {
+    "trial_id": "r6_N512_c34",
+    "stage": "N512_six_state_30ps_exact_RDF295",
+    "structure_label": "final_small_pressure_polish_c33_deltaK1p085_sparseA4_frozen_cohesion_conservation",
+    "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_34.json",
+    "model_sha256": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+    "objective_value": 0.9729969872223823,
+    "fitness": -0.9729969872223823,
+    "normalized_violations": {
+      "pressure_bar": 0.45526913079125536,
+      "kappa_bar_inverse": 0.9729969872223823,
+      "alpha_K_inverse": 0.26497595529766876,
+      "P_T_bar_K": 0.17818031846786322,
+      "cohesion_proxy_kJ_mol": 0.04353050853454832,
+      "peak_height": 0.27610747498269644,
+      "peak_position_A": 0.25000000000000355,
+      "experimental_RDF_RMSE": 0.8326939766308127
+    },
+    "feasible": true,
+    "properties": {
+      "pressure_bar": 69.2903696186883,
+      "kappa_bar_inverse": 5.625246055859803e-05,
+      "alpha_K_inverse": 0.00029137491674521414,
+      "P_T_bar_K": 5.179771939783677,
+      "cohesion_proxy_kJ_mol": 44.074541017069095,
+      "peak_height": 2.782878863211659,
+      "peak_position_A": 2.825,
+      "experimental_RDF_RMSE": 0.1249040964946219
+    },
+    "states": [
+      {
+        "rho": 0.997047039,
+        "T": 295.65317516781295,
+        "P": 48.696336279001066,
+        "P_block_SE": 74.70619730373474
+      },
+      {
+        "rho": 0.977047039,
+        "T": 298.59374492262197,
+        "P": -285.4433808940572,
+        "P_block_SE": 58.271282129095916
+      },
+      {
+        "rho": 1.017047039,
+        "T": 297.69666859897296,
+        "P": 423.09598498045517,
+        "P_block_SE": 96.76404915856331
+      },
+      {
+        "rho": 0.997047039,
+        "T": 276.4422347001761,
+        "P": -38.78183273051689,
+        "P_block_SE": 49.97145990580646
+      },
+      {
+        "rho": 0.997047039,
+        "T": 316.3039429345191,
+        "P": 167.49411211563094,
+        "P_block_SE": 138.67996836781325
+      },
+      {
+        "rho": 0.997772886443,
+        "T": 295.2336194340735,
+        "P": -43.808033493054126,
+        "P_block_SE": 49.12015633710751
+      }
+    ],
+    "positive_bulk": true,
+    "completed_utc": 1794090186.21255,
+    "elapsed_wall_s_concurrent_not_benchmark": 290.8453550338745,
+    "N": 512,
+    "equilibration_ps_per_state": 10,
+    "production_ps_per_state": 30,
+    "RDF_comparison": "295.15K thermostat vs295.15K experimental; actual meanT stated. Exact r\u00b2 shell averages. Unknown source-error correlations; notchi\u00b2.",
+    "complexity": {
+      "pair_intervals": 30,
+      "generalL": true,
+      "underA4": 5.999564839230267
+    },
+    "scope": "Samebudget TRAINING refinement; no heldout data.",
+    "diagnostic_block_bootstrap_95_percentiles": {
+      "pressure_bar": [
+        -0.9457613665925702,
+        147.031940966882
+      ],
+      "kappa_bar_inverse": [
+        4.442292023620568e-05,
+        7.883958623739128e-05
+      ],
+      "alpha_K_inverse": [
+        -3.106661351003917e-05,
+        0.0007603390455584278
+      ],
+      "P_T_bar_K": [
+        -0.5081503844829057,
+        12.222668338583478
+      ]
+    },
+    "EOS_root_density_g_cm3": 0.9932168814800825,
+    "EOS_root_density_relative_error": -0.003841501323507357,
+    "EOS_root_density_block_bootstrap_95": [
+      0.9886265394291448,
+      0.997164167728711
+    ],
+    "central_pressure_at_reference_T_bar": 61.62931948331854,
+    "central_pressure_block_bootstrap_95": [
+      -60.71701150476369,
+      185.2497527805179
+    ],
+    "central_anchored_EOS_root_density_g_cm3": 0.9936465618134925,
+    "central_anchored_EOS_root_density_block_bootstrap_95": [
+      0.9865269218027244,
+      1.0006543095580454
+    ],
+    "linear_EOS_pressure_residuals_bar": [
+      -7.66105013536977,
+      -0.4392396895661932,
+      -0.43923968956681847,
+      4.369071226232471,
+      4.170458288286255
+    ],
+    "linear_EOS_pressure_residual_RMS_bar": 4.371705797527051,
+    "quadratic_axis_EOS_diagnostic": {
+      "P0_bar": 61.69627113745493,
+      "kappa": 5.6245269942511724e-05,
+      "P_T": 5.281697720338781,
+      "alpha": 0.00029707051403520354,
+      "scope": "Fiveparameters/fivestates,saturateddiagnosticnoconvergenceorfitnessclaim; notusedselection."
+    },
+    "density_status": "LinearEOSrootTRAININGpredictiononly; imposedNVTdensityisnotameasuredNPTsuccess. FreshNPTrequired.",
+    "uncertainty_caveat": "Five6psblocksperstate; diagnosticbootstrapmayunderestimateslowcorrelation. Feasibilitynotconfidencequalified.",
+    "sequence": 39
+  }
+]

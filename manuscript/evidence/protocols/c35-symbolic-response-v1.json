@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "c35-symbolic-response-protocol",
+  "name": "c35-symbolic-response-v1",
+  "status": "active",
+  "campaign_namespace": "symbolic-response-v1",
+  "purpose": "response-characterization-not-model-selection",
+  "parent": {
+    "label": "786c9e00",
+    "candidate_id": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac",
+    "evaluation_id": "786c9e00912738370b5cdc5a77334bb5b3f2ff91dbc364765624dc20a2d91f0f",
+    "source_campaign": "c35-track1-confirmation-v1",
+    "source_production_ps": 2000.0,
+    "new_parent_md_authorized": false
+  },
+  "amplitudes_kJ_mol_per_coordination": [-1.0, 1.0],
+  "conditional_future_amplitudes": [-2.0, 2.0],
+  "sites": 512,
+  "initial_configuration": "frozen_start512.data",
+  "timestep_fs": 1.0,
+  "equilibration_ps": 100.0,
+  "initial_production_ps": 200.0,
+  "extension_ps": 200.0,
+  "decision_checkpoint_ps": 2000.0,
+  "normal_maximum_production_ps": 4000.0,
+  "exceptional_maximum_production_ps": 6000.0,
+  "replicas": 3,
+  "states": [
+    {"temperature_K": 288.15, "density_g_cm3": 0.99705, "seeds": [35400010, 35400011, 35400012]},
+    {"temperature_K": 298.15, "density_g_cm3": 0.98000, "seeds": [35400030, 35400031, 35400032]},
+    {"temperature_K": 298.15, "density_g_cm3": 0.99705, "seeds": [35400040, 35400041, 35400042]},
+    {"temperature_K": 298.15, "density_g_cm3": 1.01500, "seeds": [35400050, 35400051, 35400052]},
+    {"temperature_K": 308.15, "density_g_cm3": 0.99705, "seeds": [35400070, 35400071, 35400072]}
+  ],
+  "precision": {
+    "confidence_multiplier": 1.96,
+    "minimum_effective_samples": 100,
+    "replica_compatibility_z": 3.0,
+    "minimum_expansion_response_K_inverse": 0.000009648,
+    "target_expansion_K_inverse": 0.00025728743,
+    "pressure_target_bar": 1.0,
+    "pressure_tolerance_bar": 50.0,
+    "compressibility_target_bar_inverse": 0.000045246326,
+    "compressibility_relative_tolerance": 0.10
+  },
+  "extension_policy": {
+    "allocation": "largest-propagated-expansion-difference-variance",
+    "groups_per_amplitude_per_round": 1,
+    "stop_when_both_signs_resolved": true,
+    "at_2000_ps_extend_only_if_central_response_qualifies_and_4000_ps_can_resolve": true,
+    "at_4000_ps_exception_requires_predicted_resolution_by_6000_ps": true
+  },
+  "handoff": {
+    "coefficient_recalibration_authorized": false,
+    "tier_b_authorized": false,
+    "plus_minus_2_automatic_launch": false
+  }
+}

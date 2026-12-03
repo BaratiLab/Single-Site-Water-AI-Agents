@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "c35-tail-restoring-protocol",
+  "name": "c35-tail-restoring-v1",
+  "status": "active",
+  "purpose": "archive design and holdout check of a pressure-neutral radial_tail plus l0 coefficient move",
+  "decision_record": "reports/c35-tail-restoring-decisions-v1.md",
+  "exploration_record": "reports/c35-tail-restoring-exploration-v1.json",
+  "parent_id": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac",
+  "parent_evaluation_id": "786c9e00912738370b5cdc5a77334bb5b3f2ff91dbc364765624dc20a2d91f0f",
+  "archive": {
+    "source_campaign": "c35-track1-confirmation-v1",
+    "temperatures_K": [288.15, 298.15, 308.15],
+    "densities_g_cm3": [0.98, 0.99705, 1.015],
+    "replicas": 3,
+    "frames_per_run": 80
+  },
+  "family": {
+    "coefficients": ["radial_tail", "l0"],
+    "form": "existing c35 coefficients only; no symbolic term, no plugin change",
+    "energy_change": "d_tail * sum_pairs tail_mode(r) + d_l0 * sum_i A_i",
+    "tail_mode": "protocols/c35-radial-modes-v1.json radial_tail lobe on frozen-c34 knots",
+    "bounds": {"radial_tail": [-1.0, 1.0], "l0": [450.0, 750.0]}
+  },
+  "implementation_validation": {
+    "required_before_design": true,
+    "probe": {"d_radial_tail": 0.03, "d_l0": -1.0},
+    "method": "materialize the probe through candidate_model; on one replica-0 frame per state compare LAMMPS energy and virial-pressure differences with the numpy energy change and its isotropic scaling derivative",
+    "energy_tolerance_kJ_mol_box": 1e-6,
+    "pressure_tolerance_bar": 0.01
+  },
+  "design": {
+    "fit_replicas": [0, 1],
+    "estimator": "free-energy reweighting (coordination_response.estimate), averaged over fit replicas",
+    "equations": "mean predicted pressure equals the locked parent pressure; mean predicted dP/dT equals parent slope plus target increase",
+    "slope_increase_bar_K": 1.2,
+    "fallback": "if any fit replica fails overlap, pressure or compressibility gates, lower the slope increase by 0.1 bar/K down to 0.8; if none passes, no nominee",
+    "solver": "scipy.optimize.root from the linear-response solution"
+  },
+  "gates": {
+    "minimum_state_weight_ess_fraction": 0.35,
+    "pressure_gate_bar": [-49.0, 51.0],
+    "compressibility_target_bar_inverse": 0.000045246326,
+    "compressibility_relative_tolerance": 0.10,
+    "cohesion_target_kJ_mol": 43.98748,
+    "cohesion_absolute_tolerance_kJ_mol": 2.0,
+    "rdf_rmse_maximum": 0.15
+  },
+  "holdout": {
+    "replica": 2,
+    "requirements": [
+      "overlap passes",
+      "free-energy pressure and compressibility within gates",
+      "free-energy expansion improvement toward target at least 36.71e-6 K^-1",
+      "virial ambient pressure within gate",
+      "reweighted cohesion within gate (locked parent cohesion plus reweighted change at 298.15 K, central density)",
+      "reweighted RDF RMSE within gate (locked parent RMSE plus reweighted change, Tier A reference and bins, central state)"
+    ],
+    "virial_rule": "virial estimator gates ambient pressure only; its slope and expansion are reported without a gate (decision 3)",
+    "uncertainty": "1000 stratified moving-block bootstrap draws of four consecutive frames per block, seed 8843, for both estimators"
+  },
+  "handoff": {
+    "new_md_authorized": false,
+    "tier0_authorized": false,
+    "terminal_status": "holdout-complete-paused"
+  }
+}

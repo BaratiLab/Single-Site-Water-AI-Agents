@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "c35-agent-review-record",
+  "checkpoint_id": "coeff-tier-b-leader-final",
+  "role": "numerical",
+  "resolved_model": "gpt-6.1-terra",
+  "reasoning_effort": "high",
+  "task_path": "/root/numerical_review",
+  "request": {
+    "task_kind": "tier_b_numerical_review",
+    "role": "numerical",
+    "checkpoint_id": "coeff-tier-b-leader-final",
+    "allowed_evidence": [
+      "dd0001b3394facc338ad4ec84f042dde4b9dddad96437a09a15ac2d837893970",
+      "8d454b68e8c4ee31d968e639c9501ed8f67e78231d0e991a01c91c0449cddd52",
+      "ca38393bce1b4b938656b2bdf08b483a13ad6c836344ef127b2b83128b0f201a",
+      "a21d505c2fee567392145debb7a566dd86de7cc28b2e9e26ec201561156a1100",
+      "de438007c08ed7c77451b618cb440caee00a746ba7f2309403e4397fb2f9d202"
+    ],
+    "questions": [
+      "Is the inconclusive outcome caused by instability, estimator behavior, or gate/cap design?",
+      "Is the diagnostic aggregation scientifically usable without reclassifying the signed result?",
+      "Are the proposed correction and its [-40,40] bound numerically safe?",
+      "Which static and MD safety tests are required?"
+    ],
+    "prohibitions": [
+      "Do not change targets or tolerances",
+      "Do not infer blind results",
+      "Do not promote a candidate",
+      "Do not launch MD",
+      "Do not edit files"
+    ]
+  },
+  "response": {
+    "findings": [
+      "The signed outcome is inconclusive because all nine EOS state groups failed the per-replica pressure half-width gate at the 2000 ps production cap. The protocol permits a pressure standard error of 15 bar, but its generic scalar rule also requires a half-width no greater than 15 bar, equivalent to a standard error of about 7.65 bar at the 1.96 multiplier. Observed standard errors were 8.43-10.74 bar and half-widths were 16.52-21.05 bar.",
+      "The recorded 321 jobs had no job failures, and the reported runs had no safety failure or dangerous neighbor build. This supports a gate-and-cap explanation; it does not prove absence of slow dynamics, estimator bias, or instability outside the sampled conditions.",
+      "The diagnostic aggregate is useful as exploratory evidence, not as a signed reclassification. Its expansion estimate is 0.00017529 +/- 0.00002411 K^-1, below the lowest zero-uncertainty passing mean of 0.00021869 K^-1. The 600 ps and 2000 ps estimates share sampling history, so their close means are not independent confirmation. The 3.53-standard-error comparison depends on the uncertainty model.",
+      "The aggregation combines replicas using the larger of within-replica and between-replica standard errors, then propagates EOS state uncertainties by linear finite differences without cross-state covariance. Its reliability depends on autocorrelation estimates, replica independence, fit conditioning, linear propagation, and the adaptive stopping history; these assumptions require audit.",
+      "The proposed correction is finite for a fixed finite system with finite parameters and noncoincident coordinates, but the coefficient bound [-40, 40] alone establishes neither positive angular stiffness nor a safe force or thermodynamic stability bound. Coordination multiplies a weighted sum over neighbor pairs, producing an effective many-body contribution that can grow roughly cubically with local occupancy. Depending on sign and coordination, it can favor dense, angularly distorted configurations.",
+      "The implementation includes coordination, radial-weight, and angular derivative contributions, including an angular force term proportional to 1/r. The existing coincident-bead guard at 1e-10 does not establish a practical force bound. The baseline positivity checks for the angular polynomial do not constrain the added symbolic correction. The stated execution scope introduces no new neighbor pass, but its explicit neighbor-pair loop has quadratic per-center cost.",
+      "The formal symbolic unlock is not eligible under the recorded frozen prerequisites. The present diagnostic does not establish a coefficient-form barrier or authorize promotion."
+    ],
+    "hypotheses": [
+      "Pressure autocorrelation and finite sampling, together with the stricter implicit half-width gate and production cap, explain the inconclusive signed disposition; an estimator defect is not established.",
+      "The low expansion estimate may reflect a real limitation of this selected coefficient candidate, but the evidence does not establish that the entire coefficient form cannot pass or that further sampling cannot change the conclusion.",
+      "A coordination-dependent angular correction may alter thermal response, but neither its beneficial sign nor preservation of other mandatory properties is established. A positive quadratic stabilizer might help only if its combined energy and forces are independently shown safe."
+    ],
+    "falsifying_tests": [
+      "Read-only audit of the immutable trajectory-derived estimates: reproduce block means, autocorrelation times, effective sample sizes, replica compatibility, and aggregation; inspect stationarity, block-size sensitivity, outliers, and independently initialized replica consistency. Check the EOS fit conditioning, nonlinear uncertainty propagation and plausible cross-state covariance, including the effect of adaptive stopping.",
+      "Static analysis across both coupling signs and proposed endpoints: bound or explicitly characterize the total energy and forces over coordination, angle, short-distance and high-occupancy configurations, including competition with the actual pair and embedding terms. Reject any claimed global stability that is not demonstrated; verify whether the effective angular coefficient can become negative.",
+      "Static implementation checks: compare analytic forces and virial with finite differences for all coordinates and box strain, including coordination-only neighbors, near both cutoffs, near the tetrahedral angle, near collinearity, and short separations. Check translation and rotation invariance, permutation symmetry, zero net force and torque, continuity, finite outputs, units, and equivalence to the baseline at zero coupling.",
+      "Only if a future authorized protocol permits these simulations, reject a correction showing nonfinite values, excessive forces or energy drift, dangerous neighbor builds, collapse, runaway coordination, pathological pressure or density, or sensitivity to timestep and initial configuration. Exercise both signs and bound endpoints before relying on production behavior.",
+      "Within any authorized frozen sensitivity grammar, reject the proposed mechanism if both symmetric signs fail hard safety or property gates, produce no material pressure or structural response after permitted recalibration, or fail to improve expansion while preserving all previously passing mandatory properties."
+    ],
+    "recommended_action": "audit",
+    "evidence_ids": [
+      "dd0001b3394facc338ad4ec84f042dde4b9dddad96437a09a15ac2d837893970",
+      "8d454b68e8c4ee31d968e639c9501ed8f67e78231d0e991a01c91c0449cddd52",
+      "ca38393bce1b4b938656b2bdf08b483a13ad6c836344ef127b2b83128b0f201a",
+      "f2bb9ca1d4e253903c260f92b569f5a72025bd647578d4524cacc926cb7448be",
+      "bec09c31583ef5a77a7aabe9636dcba21501819804bb96f968ccab88956a48a4",
+      "338e1a017db6cfce5aba75d24743ab45a6ca20ca1790bc1ac528748df82a395f",
+      "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734",
+      "00279a8fa22aafa7e43c18569f41ae5b59bad7a1a55b24c82ba286f18a4e2f83",
+      "50a24634a22a8d3171a72dfc1f0dd9a9f28bc2b935ec72896e6900c4b4e5cae5",
+      "a21d505c2fee567392145debb7a566dd86de7cc28b2e9e26ec201561156a1100",
+      "de438007c08ed7c77451b618cb440caee00a746ba7f2309403e4397fb2f9d202"
+    ]
+  }
+}

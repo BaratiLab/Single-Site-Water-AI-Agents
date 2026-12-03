@@ -1,0 +1,93 @@
+{
+  "locked_constraints_SHA256": "376d25cf6af5510af667782a6651ce8bb8619adf04ccf8a60cb6412f8fd91bec",
+  "primary_estimator_lock": "EOScentral kappa/alpha/P_T;NPTfluctuationandcanonicalcovarianceconsistencychecks,notcherry-selectedalternatives",
+  "gates": [
+    {
+      "property": "density",
+      "value": 0.9954243771119262,
+      "target": 0.997047039,
+      "absolute_tolerance": 0.004985235195,
+      "normalized_violation": 0.3254935473658844,
+      "central_research_gate_pass": true,
+      "scope": "UnrestrainedNPT298.15K"
+    },
+    {
+      "property": "pressure",
+      "value": 66.44728629035369,
+      "target": 1,
+      "absolute_tolerance": 150,
+      "normalized_violation": 0.43631524193569127,
+      "central_research_gate_pass": true,
+      "scope": "Reference-densityEOSintercept,notbarostatpressure"
+    },
+    {
+      "property": "kappa",
+      "value": 4.4351761120792514e-05,
+      "target": 4.524632587e-05,
+      "absolute_tolerance": 1.13115814675e-05,
+      "normalized_violation": 0.0790839682123771,
+      "central_research_gate_pass": true,
+      "scope": "EOScentralprimary,NPTindependentconsistencycheck"
+    },
+    {
+      "property": "alpha",
+      "value": 0.00013660312956934948,
+      "target": 0.000257287426,
+      "absolute_tolerance": 0.000128643713,
+      "normalized_violation": 0.9381282117583976,
+      "central_research_gate_pass": true,
+      "scope": "EOScentralprimary,NPTindependentconsistencycheck"
+    },
+    {
+      "property": "P_T",
+      "value": 3.079993355783761,
+      "target": 5.6863717,
+      "absolute_tolerance": 2.84318585,
+      "normalized_violation": 0.9167105077623535,
+      "central_research_gate_pass": true,
+      "scope": "EOScentralprimary,canonicalcovariancereported"
+    },
+    {
+      "property": "cohesion_proxy",
+      "value": 43.967905201449625,
+      "target": 43.98748,
+      "absolute_tolerance": 2,
+      "normalized_violation": 0.00978739927518646,
+      "central_research_gate_pass": true,
+      "scope": "Ideal-vaporproxy,notcoexistenceHvap"
+    },
+    {
+      "property": "peak_height",
+      "value": 2.7668737504700216,
+      "target": 2.57,
+      "absolute_tolerance": 0.771,
+      "normalized_violation": 0.2553485738910788,
+      "central_research_gate_pass": true,
+      "scope": "295.15Kmatchedcurve,experimentalpublishedpointbounds"
+    },
+    {
+      "property": "peak_position",
+      "value": 2.875,
+      "target": 2.8,
+      "absolute_tolerance": 0.1,
+      "normalized_violation": 0.7500000000000018,
+      "central_research_gate_pass": true,
+      "scope": "295.15Kmatchedcurve,0.05Abinresolution"
+    },
+    {
+      "property": "experimental_RDF_RMSE",
+      "value": 0.12370728578222939,
+      "target": 0,
+      "absolute_tolerance": 0.15,
+      "normalized_violation": 0.824715238548196,
+      "central_research_gate_pass": true,
+      "scope": "Sharedexactr\u00b2shellaverageexperimentalcurve,notchi-square"
+    }
+  ],
+  "positive_EOS_slope": true,
+  "all_mean_research_gates_pass": true,
+  "worst_normalized_violation": 0.9381282117583976,
+  "failed_mean_research_gates": [],
+  "experimental_accuracy_certified": false,
+  "qualification": "Meanresearchgatepassaloneisnotcertifiedaccuracy. Finite-durationblockuncertainty/drift/phaseconstraintsallretained. No rawCGCp/Cv ortransport/dielectric/phaseclaimfromthese gates."
+}

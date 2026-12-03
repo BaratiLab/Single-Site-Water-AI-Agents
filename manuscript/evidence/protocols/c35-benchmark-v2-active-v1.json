@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "kind": "c35-benchmark-v2-authorization",
+  "scope": "benchmark v2: rho(T) 253-333 K, 1000 bar density, diffusion (512 and 4096 sites) and 4096-site finite size for parent, K2, mW, ML-mW and ML-BOP",
+  "authorized_at": "2026-11-22",
+  "user_approval": "go",
+  "authorization": {
+    "explicit_user_permission": true,
+    "automatic_initial_launch": true,
+    "automatic_extensions": false,
+    "additional_replica_batches": false,
+    "maximum_concurrent_jobs": 16,
+    "scaling_smoke_ps_per_job": 20.0,
+    "scaling_smoke_jobs": 25
+  },
+  "protocols": {
+    "scientific_canonical_sha256": "deb28ba6a1ef213efe0a00aa65c2f41f9e07c183ecb832e4276f197724f84558",
+    "execution_canonical_sha256": "b8ed2efd389c58dec48ac5a9759c44c752e52b054b43722abecbc2f3871119a9",
+    "seed_manifest_canonical_sha256": "5cfcba70bc4b468debca9ca62d5b8bc1c319f5bbd8b757d97260e1193c1b853f"
+  },
+  "plan_sha256": "916d628a112316b6e94450012209e83a567dc644dba265361523484e03bd7d82",
+  "constraints": {
+    "registry_namespace": "benchmark-v2",
+    "smoke_namespace": "benchmark-v2-smoke",
+    "signed_candidate_evaluations_immutable": true,
+    "coefficient_campaign_accounting_forbidden": true,
+    "symbolic_unlock_accounting_forbidden": true,
+    "pause_after_report": true
+  }
+}

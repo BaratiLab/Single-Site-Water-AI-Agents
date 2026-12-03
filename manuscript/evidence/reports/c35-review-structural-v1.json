@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "kind": "c35-agent-review-record",
+  "checkpoint_id": "coeff-tier-b-leader-final",
+  "role": "structural",
+  "resolved_model": "gpt-6.2-sol",
+  "reasoning_effort": "high",
+  "task_path": "/root/structural_review",
+  "request": {
+    "task_kind": "tier_b_structural_review",
+    "role": "structural",
+    "checkpoint_id": "coeff-tier-b-leader-final",
+    "allowed_evidence": [
+      "dd0001b3394facc338ad4ec84f042dde4b9dddad96437a09a15ac2d837893970",
+      "8d454b68e8c4ee31d968e639c9501ed8f67e78231d0e991a01c91c0449cddd52",
+      "ca38393bce1b4b938656b2bdf08b483a13ad6c836344ef127b2b83128b0f201a",
+      "a21d505c2fee567392145debb7a566dd86de7cc28b2e9e26ec201561156a1100",
+      "de438007c08ed7c77451b618cb440caee00a746ba7f2309403e4397fb2f9d202"
+    ],
+    "questions": [
+      "What do RDF, coordination, tetrahedral order, cohesion, and energy establish?",
+      "Could the good RDF and cohesion be compensatory while expansion fails?",
+      "What structural effect and risk follows from the proposed angular-coordination correction?",
+      "What frozen-funnel tests falsify the mechanism?"
+    ],
+    "prohibitions": [
+      "Do not change targets or tolerances",
+      "Do not infer blind results",
+      "Do not promote a candidate",
+      "Do not launch MD",
+      "Do not edit files"
+    ]
+  },
+  "response": {
+    "findings": [
+      "The three 600 ps structure replicas at 295.15 K and 0.99705 g/cm3 give diagnostic RDF RMSE 0.12645 +/- 0.00098 against a maximum of 0.15 and cohesion 44.3966 +/- 0.0094 kJ/mol against 43.98748 +/- 2.0 kJ/mol. Both clear their diagnostic accuracy gates.",
+      "The replica means span 4.64994-4.65348 neighbors within 3.4 A, 0.73060-0.73200 for tetrahedral order, and -45.04694 to -45.03078 for reported energy. Their arithmetic means are 4.65199, 0.73113, and -45.03703, respectively. Per-replica effective sample sizes exceed 100 for all five structure observables. The frozen protocol supplies precision tolerances for coordination, tetrahedral order, and energy without mandatory accuracy targets for those quantities. The 3.4 A neighbor count and the proposed smooth coordination variable are different observables.",
+      "The signed Tier B disposition is inconclusive because of the per-replica EOS pressure half-width rule. The diagnostic aggregate estimates expansion at (1.75286 +/- 0.24109) x 10^-4 K^-1, 31.9% below target, with its upper bound below the lowest passing value of 2.18694 x 10^-4 K^-1. The mean shifted by 0.32% between the 600 ps and final estimates. This diagnoses a persistent deficit for this leader within the tested window. It does not establish a barrier across the coefficient form.",
+      "The diagnostic expansion is numerically the product of the reported compressibility and EOS pressure-temperature slope. A higher EOS slope can therefore improve the expansion estimate without providing independent evidence that the 1 bar NPT density response improved."
+    ],
+    "hypotheses": [
+      "The RDF and cohesion passes could be compensatory. A radial average and a mean cohesion at one state can be reproduced by different mixtures of open and compact environments or by offsetting energetic contributions. The recorded scalar means do not resolve the joint distribution of coordination and tetrahedral order or how that distribution changes with temperature.",
+      "At fixed smooth coordination and positive pair weight, positive coupling raises tetrahedral angular stiffness above the pivot 2.53692 and lowers it below the pivot. Negative coupling reverses those effects. This can change the relative thermal populations of open and compact environments, but the sign of the net expansion response remains undetermined.",
+      "The pivot does not ensure a negligible ambient perturbation because coordination covaries with pair weights and angular distortion. The coupling also changes radial forces through the coordination dependence. Excessive softening can weaken tetrahedral order in a populated coordination range, while excessive stiffening can redistribute shell populations and degrade RDF or cohesion."
+    ],
+    "falsifying_tests": [
+      "For eligible coefficient candidates already in the frozen funnel, compare expansion with RDF, cohesion, and the recorded coordination, tetrahedral order, and energy summaries at matching states. A coefficient-only candidate that clears the existing expansion gate and retains the other mandatory gates falsifies the proposed need for a symbolic correction.",
+      "If symbolic eligibility is established, compare the documented -5 and +5 Tier A sensitivities with the zero-coupling parent using the frozen states, observables, hard gates, and permitted coefficient recalibration. Reject the form if neither sign survives the hard gates with a material pressure or structural response relative to replica uncertainty. Inspect RDF shell residuals and coordination-conditioned order if the existing analysis artifacts contain the necessary data.",
+      "For an eligible Tier B sensitivity survivor, require a resolvable expansion gain toward the frozen passing interval and retention of previously passing mandatory properties. Check whether the 288.15-308.15 K NPT density response at 1 bar corroborates the EOS response using the existing replicas and their uncertainty. An EOS slope gain alone leaves the proposed structural mechanism unconfirmed."
+    ],
+    "recommended_action": "continue",
+    "evidence_ids": [
+      "dd0001b3394facc338ad4ec84f042dde4b9dddad96437a09a15ac2d837893970",
+      "8d454b68e8c4ee31d968e639c9501ed8f67e78231d0e991a01c91c0449cddd52",
+      "ca38393bce1b4b938656b2bdf08b483a13ad6c836344ef127b2b83128b0f201a",
+      "a21d505c2fee567392145debb7a566dd86de7cc28b2e9e26ec201561156a1100",
+      "de438007c08ed7c77451b618cb440caee00a746ba7f2309403e4397fb2f9d202",
+      "50a24634a22a8d3171a72dfc1f0dd9a9f28bc2b935ec72896e6900c4b4e5cae5"
+    ]
+  }
+}

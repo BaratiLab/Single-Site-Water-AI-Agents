@@ -1,0 +1,22 @@
+The controlled timing used one pinned hardware thread of an AMD Ryzen Threadripper PRO 5975WX, serial LAMMPS (22 July 2025, Update 3), and each model's ambient density. The host passed the idle check before launch. We prepared each case with 2,000 NVT steps and measured NVE throughput over 5,000 integration steps at 512 sites or 1,000 at 4096 sites. All runs used a 1 fs step and suppressed trajectory and thermo output within the timed interval. We rotated the case order across seven repeats. c36 throughput was 26\% lower than mW at 512 sites and 26\% lower at 4096 sites. These rates characterize this implementation and workload.
+\begin{figure*}[t]
+\fig{timing}
+\caption{Controlled single-core throughput relative to mW. Points show medians and bars show the observed range, each scaled by the mW median at that size.}
+\label{fig:runtime}
+\end{figure*}
+\begin{table}[t]
+\caption{Controlled throughput in ns/day, median (minimum--maximum).}
+\resizebox{\linewidth}{!}{% 
+\begin{tabular}{lrr}
+\toprule
+Model & 512 sites & 4096 sites \\
+\midrule
+c35 & 67.26 (66.70--67.61) & 8.05 (8.03--8.07) \\
+c36 & 67.29 (67.00--67.68) & 8.06 (8.02--8.07) \\
+mW & 90.88 (89.36--91.19) & 10.91 (10.81--10.95) \\
+ML-mW & 148.64 (146.58--150.65) & 17.55 (17.44--17.62) \\
+ML-BOP & 69.53 (68.83--69.79) & 8.49 (8.23--8.53) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

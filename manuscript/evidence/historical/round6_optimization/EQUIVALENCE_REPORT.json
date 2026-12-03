@@ -1,0 +1,143 @@
+{
+  "primary_sha256": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+  "optimized_alias_sha256": "8b8c18324246b64b0d9e147d2ec383f5d6240a9868c9ea0aef7030e184d4eb35",
+  "old_cutoff_A": 6.0,
+  "new_cutoff_A": 5.5,
+  "true_radial_support_A": 4.306500000000001,
+  "angular_support_A": 4.3065,
+  "coordination_support_A": 5.5,
+  "removed_intervals_all_coefficients_exact_zero": true,
+  "parity_rows": [
+    {
+      "frame": 0,
+      "energy_abs_error_kJ_mol": 0.0,
+      "force_max_abs_error_kJ_mol_A": 0.0,
+      "six_virial_max_abs_error_kJ_mol": 0.0
+    },
+    {
+      "frame": 15,
+      "energy_abs_error_kJ_mol": 0.0,
+      "force_max_abs_error_kJ_mol_A": 0.0,
+      "six_virial_max_abs_error_kJ_mol": 0.0
+    },
+    {
+      "frame": 31,
+      "energy_abs_error_kJ_mol": 0.0,
+      "force_max_abs_error_kJ_mol_A": 0.0,
+      "six_virial_max_abs_error_kJ_mol": 0.0
+    },
+    {
+      "frame": 47,
+      "energy_abs_error_kJ_mol": 0.0,
+      "force_max_abs_error_kJ_mol_A": 0.0,
+      "six_virial_max_abs_error_kJ_mol": 0.0
+    },
+    {
+      "frame": 62,
+      "energy_abs_error_kJ_mol": 0.0,
+      "force_max_abs_error_kJ_mol_A": 0.0,
+      "six_virial_max_abs_error_kJ_mol": 0.0
+    },
+    {
+      "frame": 78,
+      "energy_abs_error_kJ_mol": 0.0,
+      "force_max_abs_error_kJ_mol_A": 0.0,
+      "six_virial_max_abs_error_kJ_mol": 0.0
+    },
+    {
+      "frame": 94,
+      "energy_abs_error_kJ_mol": 0.0,
+      "force_max_abs_error_kJ_mol_A": 0.0,
+      "six_virial_max_abs_error_kJ_mol": 0.0
+    },
+    {
+      "frame": 110,
+      "energy_abs_error_kJ_mol": 0.0,
+      "force_max_abs_error_kJ_mol_A": 0.0,
+      "six_virial_max_abs_error_kJ_mol": 0.0
+    },
+    {
+      "frame": 125,
+      "energy_abs_error_kJ_mol": 0.0,
+      "force_max_abs_error_kJ_mol_A": 0.0,
+      "six_virial_max_abs_error_kJ_mol": 0.0
+    },
+    {
+      "frame": 141,
+      "energy_abs_error_kJ_mol": 0.0,
+      "force_max_abs_error_kJ_mol_A": 0.0,
+      "six_virial_max_abs_error_kJ_mol": 0.0
+    },
+    {
+      "frame": 157,
+      "energy_abs_error_kJ_mol": 0.0,
+      "force_max_abs_error_kJ_mol_A": 0.0,
+      "six_virial_max_abs_error_kJ_mol": 0.0
+    },
+    {
+      "frame": 173,
+      "energy_abs_error_kJ_mol": 0.0,
+      "force_max_abs_error_kJ_mol_A": 0.0,
+      "six_virial_max_abs_error_kJ_mol": 0.0
+    },
+    {
+      "frame": 188,
+      "energy_abs_error_kJ_mol": 0.0,
+      "force_max_abs_error_kJ_mol_A": 0.0,
+      "six_virial_max_abs_error_kJ_mol": 0.0
+    },
+    {
+      "frame": 204,
+      "energy_abs_error_kJ_mol": 0.0,
+      "force_max_abs_error_kJ_mol_A": 0.0,
+      "six_virial_max_abs_error_kJ_mol": 0.0
+    },
+    {
+      "frame": 220,
+      "energy_abs_error_kJ_mol": 0.0,
+      "force_max_abs_error_kJ_mol_A": 0.0,
+      "six_virial_max_abs_error_kJ_mol": 0.0
+    },
+    {
+      "frame": 236,
+      "energy_abs_error_kJ_mol": 0.0,
+      "force_max_abs_error_kJ_mol_A": 0.0,
+      "six_virial_max_abs_error_kJ_mol": 0.0
+    },
+    {
+      "frame": 251,
+      "energy_abs_error_kJ_mol": 0.0,
+      "force_max_abs_error_kJ_mol_A": 0.0,
+      "six_virial_max_abs_error_kJ_mol": 0.0
+    },
+    {
+      "frame": 267,
+      "energy_abs_error_kJ_mol": 0.0,
+      "force_max_abs_error_kJ_mol_A": 0.0,
+      "six_virial_max_abs_error_kJ_mol": 0.0
+    },
+    {
+      "frame": 283,
+      "energy_abs_error_kJ_mol": 0.0,
+      "force_max_abs_error_kJ_mol_A": 0.0,
+      "six_virial_max_abs_error_kJ_mol": 0.0
+    },
+    {
+      "frame": 299,
+      "energy_abs_error_kJ_mol": 0.0,
+      "force_max_abs_error_kJ_mol_A": 0.0,
+      "six_virial_max_abs_error_kJ_mol": 0.0
+    }
+  ],
+  "twenty_frame_parity_passed": true,
+  "status": "passed",
+  "source_trajectory": "outputs/cg_water/round6_fit/N512_q34_s0/trajectory.npz",
+  "source_trajectory_sha256": "064489985aae161c5cb99858461b0777e35bbb1d5ca3cf0ffca30311aad80598",
+  "engine_source_sha256": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734",
+  "engine_binary_sha256": "d188346e38e4c45a40ab12035b876a96f8a040ba08288a6821c38840cb4a92fe",
+  "scope": "Exactrepresentationoptimizationofafrozenpotential, notnewfit. Neighborcutoffonly; sourcekernelandprimaryJSONunchanged.",
+  "NVE_2ps_1fs_drift_kJ_mol_bead": 5.930174302903879e-05,
+  "NVE_energy_range_kJ_mol_bead": 0.00010561326227787049,
+  "NVE_mean_temperature_K": 299.3382920014498,
+  "NVE_smoke_passed": true
+}

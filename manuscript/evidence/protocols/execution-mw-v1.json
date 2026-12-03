@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "kind": "execution-profile",
+  "name": "mw-serial-python-v1",
+  "backend": "lammps-python-library",
+  "lammps": {
+    "source_tag": "stable_22Jul2025_update3",
+    "source_commit": "9f06a79b033159c606ca880ee63f0ec82b37dc3a",
+    "version": "22 Jul 2025 - Update 3",
+    "shared_library": true,
+    "mpi": false,
+    "openmp": false,
+    "threads": 1,
+    "packages": [
+      "MANYBODY"
+    ]
+  },
+  "system": {
+    "units": "real",
+    "atom_style": "atomic",
+    "boundary": [
+      "p",
+      "p",
+      "p"
+    ],
+    "orthogonal_cell_required": true,
+    "mass_g_mol": 18.01528,
+    "atom_map": "array",
+    "atom_sort": false
+  },
+  "model": {
+    "name": "mW",
+    "variant": "published",
+    "source": "Molinero & Moore, J. Phys. Chem. B 113, 4008 (2009); matches Chan et al. 2019 Supplementary Table 1",
+    "pair_style": "sw",
+    "pair_coeff": [
+      "*",
+      "*",
+      "potentials/mW.sw",
+      "MW"
+    ],
+    "parameter_file": "potentials/mW.sw",
+    "parameter_sha256": "cfc95a5407b1358a3100e3eaf38f59a4a88a4f844f252675866612b70570fa6c",
+    "isolated_site_energy_kJ_mol": 0.0,
+    "plugin": null
+  },
+  "neighbor": {
+    "skin_A": 2.0,
+    "style": "bin",
+    "every": 1,
+    "delay": 0,
+    "check": true
+  },
+  "output": {
+    "thermo_interval_steps": 100,
+    "coordinate_interval_steps": 1000,
+    "coordinate_scope": [],
+    "trajectory_policy": "content-addressed-chunks",
+    "checkpoint_interval_steps": 25000
+  },
+  "unit_contract": {
+    "canonical_timestep_unit": "fs",
+    "lammps_time_unit": "fs",
+    "time_fs_to_lammps": 1.0,
+    "canonical_pressure_unit": "bar",
+    "lammps_pressure_unit": "atm",
+    "pressure_to_bar": 1.01325,
+    "canonical_runtime_energy_field": "potential_energy_kcal_mol",
+    "lammps_energy_unit": "kcal/mol"
+  },
+  "limits": {
+    "artifact_cap_bytes": 26843545600,
+    "scientific_workers": 16,
+    "maximum_wall_seconds": 7200,
+    "maximum_dangerous_neighbor_builds": 0
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "kind": "c35-published-baselines-seed-manifest",
+  "name": "c35-published-baselines-seeds-v1",
+  "status": "frozen",
+  "policy": {
+    "fresh_relative_to": [
+      "track1-confirmation (354000xx)",
+      "k2-confirmation EOS (355000xx)",
+      "ML-BOP benchmark (353xxxxx)",
+      "tier-a (351001)"
+    ],
+    "layout": "EOS seeds follow the Track 1 state x replica layout; NPT density seeds are offset by 100"
+  },
+  "arms": {
+    "mW": {
+      "eos": [
+        {
+          "group_index": 0,
+          "temperature_K": 288.15,
+          "density_g_cm3": 0.98,
+          "seeds": [
+            35600000,
+            35600001,
+            35600002
+          ]
+        },
+        {
+          "group_index": 1,
+          "temperature_K": 288.15,
+          "density_g_cm3": 0.99705,
+          "seeds": [
+            35600003,
+            35600004,
+            35600005
+          ]
+        },
+        {
+          "group_index": 2,
+          "temperature_K": 288.15,
+          "density_g_cm3": 1.015,
+          "seeds": [
+            35600006,
+            35600007,
+            35600008
+          ]
+        },
+        {
+          "group_index": 3,
+          "temperature_K": 298.15,
+          "density_g_cm3": 0.98,
+          "seeds": [
+            35600009,
+            35600010,
+            35600011
+          ]
+        },
+        {
+          "group_index": 4,
+          "temperature_K": 298.15,
+          "density_g_cm3": 0.99705,
+          "seeds": [
+            35600012,
+            35600013,
+            35600014
+          ]
+        },
+        {
+          "group_index": 5,
+          "temperature_K": 298.15,
+          "density_g_cm3": 1.015,
+          "seeds": [
+            35600015,
+            35600016,
+            35600017
+          ]
+        },
+        {
+          "group_index": 6,
+          "temperature_K": 308.15,
+          "density_g_cm3": 0.98,
+          "seeds": [
+            35600018,
+            35600019,
+            35600020
+          ]
+        },
+        {
+          "group_index": 7,
+          "temperature_K": 308.15,
+          "density_g_cm3": 0.99705,
+          "seeds": [
+            35600021,
+            35600022,
+            35600023
+          ]
+        },
+        {
+          "group_index": 8,
+          "temperature_K": 308.15,
+          "density_g_cm3": 1.015,
+          "seeds": [
+            35600024,
+            35600025,
+            35600026
+          ]
+        }
+      ],
+      "density": [
+        {
+          "group_index": 0,
+          "temperature_K": 288.15,
+          "pressure_bar": 1.0,
+          "seeds": [
+            35600100,
+            35600101,
+            35600102
+          ]
+        },
+        {
+          "group_index": 1,
+          "temperature_K": 298.15,
+          "pressure_bar": 1.0,
+          "seeds": [
+            35600103,
+            35600104,
+            35600105
+          ]
+        },
+        {
+          "group_index": 2,
+          "temperature_K": 308.15,
+          "pressure_bar": 1.0,
+          "seeds": [
+            35600106,
+            35600107,
+            35600108
+          ]
+        }
+      ]
+    },
+    "ML-mW": {
+      "eos": [
+        {
+          "group_index": 0,
+          "temperature_K": 288.15,
+          "density_g_cm3": 0.98,
+          "seeds": [
+            35700000,
+            35700001,
+            35700002
+          ]
+        },
+        {
+          "group_index": 1,
+          "temperature_K": 288.15,
+          "density_g_cm3": 0.99705,
+          "seeds": [
+            35700003,
+            35700004,
+            35700005
+          ]
+        },
+        {
+          "group_index": 2,
+          "temperature_K": 288.15,
+          "density_g_cm3": 1.015,
+          "seeds": [
+            35700006,
+            35700007,
+            35700008
+          ]
+        },
+        {
+          "group_index": 3,
+          "temperature_K": 298.15,
+          "density_g_cm3": 0.98,
+          "seeds": [
+            35700009,
+            35700010,
+            35700011
+          ]
+        },
+        {
+          "group_index": 4,
+          "temperature_K": 298.15,
+          "density_g_cm3": 0.99705,
+          "seeds": [
+            35700012,
+            35700013,
+            35700014
+          ]
+        },
+        {
+          "group_index": 5,
+          "temperature_K": 298.15,
+          "density_g_cm3": 1.015,
+          "seeds": [
+            35700015,
+            35700016,
+            35700017
+          ]
+        },
+        {
+          "group_index": 6,
+          "temperature_K": 308.15,
+          "density_g_cm3": 0.98,
+          "seeds": [
+            35700018,
+            35700019,
+            35700020
+          ]
+        },
+        {
+          "group_index": 7,
+          "temperature_K": 308.15,
+          "density_g_cm3": 0.99705,
+          "seeds": [
+            35700021,
+            35700022,
+            35700023
+          ]
+        },
+        {
+          "group_index": 8,
+          "temperature_K": 308.15,
+          "density_g_cm3": 1.015,
+          "seeds": [
+            35700024,
+            35700025,
+            35700026
+          ]
+        }
+      ],
+      "density": [
+        {
+          "group_index": 0,
+          "temperature_K": 288.15,
+          "pressure_bar": 1.0,
+          "seeds": [
+            35700100,
+            35700101,
+            35700102
+          ]
+        },
+        {
+          "group_index": 1,
+          "temperature_K": 298.15,
+          "pressure_bar": 1.0,
+          "seeds": [
+            35700103,
+            35700104,
+            35700105
+          ]
+        },
+        {
+          "group_index": 2,
+          "temperature_K": 308.15,
+          "pressure_bar": 1.0,
+          "seeds": [
+            35700106,
+            35700107,
+            35700108
+          ]
+        }
+      ]
+    },
+    "886c4b43": {
+      "eos": [],
+      "density": [
+        {
+          "group_index": 0,
+          "temperature_K": 298.15,
+          "pressure_bar": 1.0,
+          "seeds": [
+            35500100,
+            35500101,
+            35500102
+          ]
+        }
+      ]
+    }
+  }
+}

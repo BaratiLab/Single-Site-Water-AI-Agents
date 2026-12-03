@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "execution-profile",
+  "name": "mlbop-serial-python-v1",
+  "backend": "lammps-python-library",
+  "lammps": {
+    "source_tag": "stable_22Jul2025_update3",
+    "source_commit": "9f06a79b033159c606ca880ee63f0ec82b37dc3a",
+    "version": "22 Jul 2025 - Update 3",
+    "shared_library": true,
+    "mpi": false,
+    "openmp": false,
+    "threads": 1,
+    "packages": ["MANYBODY"]
+  },
+  "system": {
+    "units": "metal",
+    "atom_style": "atomic",
+    "boundary": ["p", "p", "p"],
+    "orthogonal_cell_required": true,
+    "mass_g_mol": 18.01528,
+    "atom_map": "array",
+    "atom_sort": false
+  },
+  "model": {
+    "name": "ML-BOP",
+    "variant": "plain-without-dihedral-extension",
+    "pair_style": "tersoff",
+    "pair_coeff": ["*", "*", "potentials/WT_ML-BOP.tersoff", "WT"],
+    "parameter_file": "potentials/WT_ML-BOP.tersoff",
+    "parameter_sha256": "6c1fb1677b0f17bcc1ba451307b0c4d3cfaf280ed6adc5d1dd50bec1a27482a1",
+    "isolated_site_energy_kJ_mol": 0.0,
+    "plugin": null
+  },
+  "neighbor": {
+    "skin_A": 2.0,
+    "style": "bin",
+    "every": 1,
+    "delay": 0,
+    "check": true
+  },
+  "output": {
+    "thermo_interval_steps": 100,
+    "coordinate_interval_steps": 1000,
+    "coordinate_scope": ["rdf-295.15K"],
+    "trajectory_policy": "content-addressed-chunks",
+    "checkpoint_interval_steps": 25000
+  },
+  "unit_contract": {
+    "canonical_timestep_unit": "fs",
+    "lammps_time_unit": "ps",
+    "time_fs_to_lammps": 0.001,
+    "canonical_pressure_unit": "bar",
+    "lammps_pressure_unit": "bar",
+    "pressure_to_bar": 1.0,
+    "canonical_runtime_energy_field": "potential_energy_kcal_mol",
+    "lammps_energy_unit": "eV",
+    "energy_eV_to_kJ_mol": 96.48533212331002,
+    "energy_eV_to_kcal_mol": 23.06054783061903
+  },
+  "qualification": {
+    "status": "pending",
+    "production_executable": false
+  },
+  "limits": {
+    "artifact_cap_bytes": 26843545600,
+    "scientific_workers": 8,
+    "maximum_wall_seconds": 7200,
+    "maximum_dangerous_neighbor_builds": 0
+  }
+}

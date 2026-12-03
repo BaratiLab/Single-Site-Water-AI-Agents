@@ -1,0 +1,1078 @@
+{
+  "environment": {
+    "compiler": {
+      "path": "/usr/bin/c++",
+      "version": "c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+    },
+    "conda_prefix": "/home/arz2/miniforge3",
+    "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  64\nOn-line CPU(s) list:                     0-63\nVendor ID:                               AuthenticAMD\nModel name:                              AMD Ryzen Threadripper PRO 5975WX 32-Cores\nCPU family:                              25\nModel:                                   8\nThread(s) per core:                      2\nCore(s) per socket:                      32\nSocket(s):                               1\nStepping:                                2\nFrequency boost:                         enabled\nCPU max MHz:                             7006.6401\nCPU min MHz:                             1800.0000\nBogoMIPS:                                7187.14\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd amd_ppin brs arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap ibpb_exit_to_user\nVirtualization:                          AMD-V\nL1d cache:                               1 MiB (32 instances)\nL1i cache:                               1 MiB (32 instances)\nL2 cache:                                16 MiB (32 instances)\nL3 cache:                                128 MiB (4 instances)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-63\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP always-on; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace",
+    "cpu_count": 64,
+    "environment_sha256": "1115334a06717a005536b926ace1b2a7d62194b6d987fbcfc38e49250838a4db",
+    "input_hashes": {
+      "cg_moment.cpp": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734",
+      "frozen-c34.json": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+      "frozen_model.params": "0cb50d1276ed4212c3d8e04acf2a2e905c9ec49375db82a97461f48d7de24b0d",
+      "frozen_start512.data": "b81053ebf22244febe05d9a57cc8b358eff4cc362d8a1668d3bc99e274d51cc5",
+      "protocols/execution-c34-v1.json": "228615cdbb8bad0b723b973fa48a7c65ed42db072213178adc237d4021d122eb"
+    },
+    "lammps": {
+      "build": {
+        "manybody": true,
+        "mpi": false,
+        "openmp": false,
+        "plugin": true,
+        "shared": true
+      },
+      "help_available": true,
+      "path": "/home/arz2/Single-site_water_potential/build/lammps-install/bin/lmp",
+      "pinned_source": "stable_22Jul2025_update3",
+      "python_interface": {
+        "available": true,
+        "version_integer": 20250722
+      },
+      "version": "Large-scale Atomic/Molecular Massively Parallel Simulator - 22 Jul 2025 - Update 3"
+    },
+    "limitations": [
+      "c34 is serial",
+      "orthogonal cells only",
+      "GPU and MPI execution are out of scope"
+    ],
+    "machine": "x86_64",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "plugin": {
+      "built": true,
+      "path": "/home/arz2/Single-site_water_potential/build/cg_joint_rebuilt.so",
+      "sha256": "a05cd111cdfcc88c7e37c5396b53d6bc51501e549120537da7dcb8c890178582"
+    },
+    "python": "3.13.13",
+    "python_executable": "/home/arz2/miniforge3/bin/python",
+    "schema_version": 1,
+    "source_code_hashes": {
+      "waterpot/__init__.py": "a279a031a58a7007f9073308c68a4ae6e37bb0d1f6dec1e84b03be27db780c4e",
+      "waterpot/adaptive.py": "55dec8ff8c1586243ebb08728806ee027040ad476edce5ae29b4c3002874b7eb",
+      "waterpot/campaigns.py": "2180cabe274b031121bb74adcc0e41509e3338287b1678bf1a4ba5ccb44d63d1",
+      "waterpot/cli.py": "e6d6cf3b233ad23ecc7027dc750cf274e6b24b703042c6f11a71c4a7a51b03c6",
+      "waterpot/commands.py": "1d240ba6d16b2ecc605b53cad91d6d0a5e9d62747f52bb99485d8fef06e63a05",
+      "waterpot/environment.py": "91e52b5e8b329ea17489d05990d4e2aa9646799cce775dd68feb8caf3b9b83a7",
+      "waterpot/eos.py": "ab8422feaf1ab39e703d5bd7ab61353a25cd7ba6953bd62b229cdb409ca35946",
+      "waterpot/execution.py": "be6aeed17e42252cb3716b99437b4cb24691d0f4b8dd8a7988d2051ae74eb085",
+      "waterpot/profile.py": "ebf560f3c01ce4862a73ade461c86036539ca78fe926977b2c9bbc4efd968db5",
+      "waterpot/release.py": "8d0b07949726de8501b5d485c27395e457c77bca2615869f9a24a91f65885b09",
+      "waterpot/runtime.py": "14752b562a567e74b03857b4706aa108dd9ac30acce9e16f77d5c044a6a045a3",
+      "waterpot/schemas.py": "6057d1304b6695bf664ea6efb6f16cee3556637fd5543e614585364166a3e319",
+      "waterpot/snapshots.py": "80e39b681fb3834628395e9a3165fd4f2a8f4d681407db3b1578ff4935e0f539",
+      "waterpot/stats.py": "f56aa8a7e23de7b4dfd3bd9a556c02cf63e12af176fde99c65863a7384f9b91b",
+      "waterpot/store.py": "512ac823be28aee89ee6f7de3cd6e41d118ca3b4191a971bd8a6bfbc9ac1eba4"
+    },
+    "source_commit": "ca880ecc6f68824a2c729e97163c479868ff17bd"
+  },
+  "feasibility_dispositions": [
+    {
+      "artifacts": [
+        {
+          "bytes": 1912399,
+          "path": "/home/arz2/Single-site_water_potential/.waterpot/objects/0c/9e34bda8aa55531cc08bd47193244168504be0f90db238335f9059f712a96a",
+          "role": "raw-evidence",
+          "sha256": "0c9e34bda8aa55531cc08bd47193244168504be0f90db238335f9059f712a96a"
+        },
+        {
+          "bytes": 497,
+          "path": "/home/arz2/Single-site_water_potential/.waterpot/objects/38/eb5b0368e29586108634a99feafb3a28a4f212d040ae93847b6ca0b03e89bd",
+          "role": "result",
+          "sha256": "38eb5b0368e29586108634a99feafb3a28a4f212d040ae93847b6ca0b03e89bd"
+        },
+        {
+          "bytes": 3840,
+          "path": "/home/arz2/Single-site_water_potential/.waterpot/objects/5f/b4721f22c1dbe5df409417a39e4c322ba43d3f012104c07082d6fef53d5c9a",
+          "role": "raw-evidence",
+          "sha256": "5fb4721f22c1dbe5df409417a39e4c322ba43d3f012104c07082d6fef53d5c9a"
+        },
+        {
+          "bytes": 2884584,
+          "path": "/home/arz2/Single-site_water_potential/.waterpot/objects/8b/47397aaecf0906e03d2ebd1496d3f9fb942231b8691cfd87e44622f9d5a474",
+          "role": "checkpoint",
+          "sha256": "8b47397aaecf0906e03d2ebd1496d3f9fb942231b8691cfd87e44622f9d5a474"
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "details": {
+            "error": "name 'resource' is not defined",
+            "failure_class": "runtime-error",
+            "traceback": "Traceback (most recent call last):\n  File \"/home/arz2/Single-site_water_potential/waterpot/execution.py\", line 171, in _child\n    usage = resource.getrusage(resource.RUSAGE_SELF)\n            ^^^^^^^^\nNameError: name 'resource' is not defined. Did you forget to import 'resource'?\n"
+          },
+          "environment_sha256": "532a45ef8656bb80e5ae6f1c908af7cca03e362623bf2fa2f7b7624dc6f19b8e",
+          "exit_code": 1,
+          "failure_class": "runtime-error",
+          "finished_at": "2026-11-14T02:34:54.941867+00:00",
+          "started_at": "2026-11-14T02:33:24.007329+00:00",
+          "status": "failed"
+        },
+        {
+          "attempt": 2,
+          "details": {
+            "checkpoint": "/home/arz2/Single-site_water_potential/.waterpot/work/conv-feas-b28936d17008c2b9/2/checkpoint-1000.restart",
+            "cpu_affinity": [
+              0
+            ],
+            "dangerous_neighbor_builds": 0,
+            "finite_state": true,
+            "job_id": "conv-feas-b28936d17008c2b9",
+            "neighbor_builds": 35,
+            "peak_rss_bytes": 49934336,
+            "pressure_bar": 155.81776624055846,
+            "snapshot_sha256": "0c9e34bda8aa55531cc08bd47193244168504be0f90db238335f9059f712a96a",
+            "steps": 1000,
+            "temperature_K": 298.3270237016754
+          },
+          "environment_sha256": "532a45ef8656bb80e5ae6f1c908af7cca03e362623bf2fa2f7b7624dc6f19b8e",
+          "exit_code": 0,
+          "failure_class": null,
+          "finished_at": "2026-11-14T02:38:11.701534+00:00",
+          "started_at": "2026-11-14T02:36:40.343240+00:00",
+          "status": "complete"
+        }
+      ],
+      "failure": null,
+      "job_id": "conv-feas-b28936d17008c2b9",
+      "status": "complete"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 497,
+          "path": "/home/arz2/Single-site_water_potential/.waterpot/objects/55/9ddb7f44c9e5926e7dfec60e99a17de49fcc491f19244760823154480d0f2a",
+          "role": "result",
+          "sha256": "559ddb7f44c9e5926e7dfec60e99a17de49fcc491f19244760823154480d0f2a"
+        },
+        {
+          "bytes": 1912655,
+          "path": "/home/arz2/Single-site_water_potential/.waterpot/objects/64/913ab71c7327e9f28cde4c59994b70f7d9bddaf6df8e5bc1fe5d25313a99fe",
+          "role": "raw-evidence",
+          "sha256": "64913ab71c7327e9f28cde4c59994b70f7d9bddaf6df8e5bc1fe5d25313a99fe"
+        },
+        {
+          "bytes": 4067,
+          "path": "/home/arz2/Single-site_water_potential/.waterpot/objects/65/c43d90186273a19cb52519d3004dee666395265ce5f4d3d7ec8f9a1e509630",
+          "role": "raw-evidence",
+          "sha256": "65c43d90186273a19cb52519d3004dee666395265ce5f4d3d7ec8f9a1e509630"
+        },
+        {
+          "bytes": 2884760,
+          "path": "/home/arz2/Single-site_water_potential/.waterpot/objects/c5/46ea0d2fa0a5276f2ae4760966e3cbeeb95ad78bbbdc9032c99e42499314bb",
+          "role": "checkpoint",
+          "sha256": "c546ea0d2fa0a5276f2ae4760966e3cbeeb95ad78bbbdc9032c99e42499314bb"
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "details": {
+            "error": "name 'resource' is not defined",
+            "failure_class": "runtime-error",
+            "traceback": "Traceback (most recent call last):\n  File \"/home/arz2/Single-site_water_potential/waterpot/execution.py\", line 171, in _child\n    usage = resource.getrusage(resource.RUSAGE_SELF)\n            ^^^^^^^^\nNameError: name 'resource' is not defined. Did you forget to import 'resource'?\n"
+          },
+          "environment_sha256": "532a45ef8656bb80e5ae6f1c908af7cca03e362623bf2fa2f7b7624dc6f19b8e",
+          "exit_code": 1,
+          "failure_class": "runtime-error",
+          "finished_at": "2026-11-14T02:36:29.854302+00:00",
+          "started_at": "2026-11-14T02:34:54.976682+00:00",
+          "status": "failed"
+        },
+        {
+          "attempt": 2,
+          "details": {
+            "checkpoint": "/home/arz2/Single-site_water_potential/.waterpot/work/conv-feas-246a13991f0ae999/2/checkpoint-1000.restart",
+            "cpu_affinity": [
+              1
+            ],
+            "dangerous_neighbor_builds": 0,
+            "finite_state": true,
+            "job_id": "conv-feas-246a13991f0ae999",
+            "neighbor_builds": 35,
+            "peak_rss_bytes": 52170752,
+            "pressure_bar": 82.18187426959751,
+            "snapshot_sha256": "64913ab71c7327e9f28cde4c59994b70f7d9bddaf6df8e5bc1fe5d25313a99fe",
+            "steps": 1000,
+            "temperature_K": 297.66019880265145
+          },
+          "environment_sha256": "532a45ef8656bb80e5ae6f1c908af7cca03e362623bf2fa2f7b7624dc6f19b8e",
+          "exit_code": 0,
+          "failure_class": null,
+          "finished_at": "2026-11-14T02:39:46.716280+00:00",
+          "started_at": "2026-11-14T02:38:11.738057+00:00",
+          "status": "complete"
+        }
+      ],
+      "failure": null,
+      "job_id": "conv-feas-246a13991f0ae999",
+      "status": "complete"
+    }
+  ],
+  "pilot_results": [
+    {
+      "adaptive_precision": {
+        "minimum_effective_samples": 100,
+        "pressure_absolute_se_bar": 15.0,
+        "replica_compatibility_z": 3.0
+      },
+      "central_state": true,
+      "checkpoint_interval_steps": 25000,
+      "density_g_cm3": 0.99705,
+      "ensemble": "nvt",
+      "equilibration_ps": 100.0,
+      "execution_profile": {
+        "adaptive": {
+          "eos_pressure_absolute_se_bar": 15.0,
+          "extension_chunk_ps": 200.0,
+          "initial_production_ps": 200.0,
+          "maximum_production_ps": 2000.0,
+          "minimum_effective_samples": 100,
+          "replica_compatibility_z": 3.0
+        },
+        "backend": "lammps-python-library",
+        "kind": "execution-profile",
+        "lammps": {
+          "mpi": false,
+          "openmp": false,
+          "shared_library": true,
+          "source_commit": "9f06a79b033159c606ca880ee63f0ec82b37dc3a",
+          "source_tag": "stable_22Jul2025_update3",
+          "threads": 1,
+          "version": "22 Jul 2025 - Update 3"
+        },
+        "limits": {
+          "artifact_cap_bytes": 26843545600,
+          "feasibility_address_space_bytes": 17179869184,
+          "feasibility_wall_seconds": 1800,
+          "scientific_workers": 4
+        },
+        "model": {
+          "model_file": "frozen-c34.json",
+          "model_sha256": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+          "name": "frozen-c34",
+          "pair_coeff": [
+            "*",
+            "*",
+            "frozen_model.params"
+          ],
+          "pair_style": "cg/joint",
+          "parameter_file": "frozen_model.params",
+          "parameter_sha256": "0cb50d1276ed4212c3d8e04acf2a2e905c9ec49375db82a97461f48d7de24b0d",
+          "plugin": "build/cg_joint_rebuilt.so",
+          "plugin_source": "cg_moment.cpp",
+          "plugin_source_sha256": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734"
+        },
+        "name": "c34-serial-python-v1",
+        "neighbor": {
+          "check": true,
+          "delay": 0,
+          "every": 1,
+          "skin_A": 1.0,
+          "style": "bin"
+        },
+        "output": {
+          "checkpoint_interval_steps": 25000,
+          "coordinate_interval_steps": 1000,
+          "coordinate_scope": [
+            "rdf",
+            "finite-size-structural"
+          ],
+          "thermo_interval_steps": 100,
+          "trajectory_policy": "content-addressed-chunks"
+        },
+        "schema_version": 1,
+        "sha256": "fd5bfe04bbd7afcaabdd617affce7c8e874e557041a11abf5481a239d1bec438",
+        "system": {
+          "atom_map": "array",
+          "atom_sort": false,
+          "atom_style": "atomic",
+          "boundary": [
+            "p",
+            "p",
+            "p"
+          ],
+          "mass_g_mol": 18.01528,
+          "orthogonal_cell_required": true,
+          "units": "real"
+        }
+      },
+      "extension_chunk_ps": 200.0,
+      "id": "pilot-native-mw-short-nvt",
+      "initial_configuration": {
+        "path": "frozen_start512.data",
+        "sites": 512,
+        "velocity_initialization": "independent-seeded-gaussian"
+      },
+      "kind": "run",
+      "maximum_production_ps": 2000.0,
+      "model": "native-mw",
+      "model_execution": {
+        "implementation_status": "ready",
+        "pair_coeff": [
+          "*",
+          "*",
+          "potentials/mW.sw",
+          "MW"
+        ],
+        "pair_style": "sw",
+        "parameter_file": "potentials/mW.sw",
+        "parameter_sha256": "cfc95a5407b1358a3100e3eaf38f59a4a88a4f844f252675866612b70570fa6c",
+        "plugin": null
+      },
+      "pilot_name": "native-mw-short-nvt",
+      "production_ps": 200.0,
+      "protocol": "stage1-pilot",
+      "qualification_pilot": true,
+      "replica": 0,
+      "schema_version": 1,
+      "seed": 340004,
+      "sites": 512,
+      "stage": "replica-round",
+      "status": "complete",
+      "steps": 10,
+      "temperature_K": 298.15,
+      "thermo_interval_steps": 100,
+      "thermostat_damping_fs": 100.0,
+      "timestep_fs": 1.0
+    },
+    {
+      "adaptive_precision": {
+        "minimum_effective_samples": 100,
+        "pressure_absolute_se_bar": 15.0,
+        "replica_compatibility_z": 3.0
+      },
+      "central_state": true,
+      "checkpoint_interval_steps": 25000,
+      "density_g_cm3": 0.99705,
+      "ensemble": "nvt",
+      "equilibration_ps": 100.0,
+      "execution_profile": {
+        "adaptive": {
+          "eos_pressure_absolute_se_bar": 15.0,
+          "extension_chunk_ps": 200.0,
+          "initial_production_ps": 200.0,
+          "maximum_production_ps": 2000.0,
+          "minimum_effective_samples": 100,
+          "replica_compatibility_z": 3.0
+        },
+        "backend": "lammps-python-library",
+        "kind": "execution-profile",
+        "lammps": {
+          "mpi": false,
+          "openmp": false,
+          "shared_library": true,
+          "source_commit": "9f06a79b033159c606ca880ee63f0ec82b37dc3a",
+          "source_tag": "stable_22Jul2025_update3",
+          "threads": 1,
+          "version": "22 Jul 2025 - Update 3"
+        },
+        "limits": {
+          "artifact_cap_bytes": 26843545600,
+          "feasibility_address_space_bytes": 17179869184,
+          "feasibility_wall_seconds": 1800,
+          "scientific_workers": 4
+        },
+        "model": {
+          "model_file": "frozen-c34.json",
+          "model_sha256": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+          "name": "frozen-c34",
+          "pair_coeff": [
+            "*",
+            "*",
+            "frozen_model.params"
+          ],
+          "pair_style": "cg/joint",
+          "parameter_file": "frozen_model.params",
+          "parameter_sha256": "0cb50d1276ed4212c3d8e04acf2a2e905c9ec49375db82a97461f48d7de24b0d",
+          "plugin": "build/cg_joint_rebuilt.so",
+          "plugin_source": "cg_moment.cpp",
+          "plugin_source_sha256": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734"
+        },
+        "name": "c34-serial-python-v1",
+        "neighbor": {
+          "check": true,
+          "delay": 0,
+          "every": 1,
+          "skin_A": 1.0,
+          "style": "bin"
+        },
+        "output": {
+          "checkpoint_interval_steps": 25000,
+          "coordinate_interval_steps": 1000,
+          "coordinate_scope": [
+            "rdf",
+            "finite-size-structural"
+          ],
+          "thermo_interval_steps": 100,
+          "trajectory_policy": "content-addressed-chunks"
+        },
+        "schema_version": 1,
+        "sha256": "fd5bfe04bbd7afcaabdd617affce7c8e874e557041a11abf5481a239d1bec438",
+        "system": {
+          "atom_map": "array",
+          "atom_sort": false,
+          "atom_style": "atomic",
+          "boundary": [
+            "p",
+            "p",
+            "p"
+          ],
+          "mass_g_mol": 18.01528,
+          "orthogonal_cell_required": true,
+          "units": "real"
+        }
+      },
+      "extension_chunk_ps": 200.0,
+      "id": "pilot-c34-short-nvt",
+      "initial_configuration": {
+        "path": "frozen_start512.data",
+        "sites": 512,
+        "velocity_initialization": "independent-seeded-gaussian"
+      },
+      "kind": "run",
+      "maximum_production_ps": 2000.0,
+      "model": "frozen-c34",
+      "pilot_name": "c34-short-nvt",
+      "production_ps": 200.0,
+      "protocol": "stage1-pilot",
+      "qualification_pilot": true,
+      "replica": 0,
+      "schema_version": 1,
+      "seed": 340004,
+      "sites": 512,
+      "stage": "replica-round",
+      "status": "complete",
+      "steps": 10,
+      "temperature_K": 298.15,
+      "thermo_interval_steps": 100,
+      "thermostat_damping_fs": 100.0,
+      "timestep_fs": 1.0
+    },
+    {
+      "barostat_damping_fs": 1000.0,
+      "conditional": false,
+      "density_g_cm3": null,
+      "ensemble": "npt",
+      "execution_profile": {
+        "adaptive": {
+          "eos_pressure_absolute_se_bar": 15.0,
+          "extension_chunk_ps": 200.0,
+          "initial_production_ps": 200.0,
+          "maximum_production_ps": 2000.0,
+          "minimum_effective_samples": 100,
+          "replica_compatibility_z": 3.0
+        },
+        "backend": "lammps-python-library",
+        "kind": "execution-profile",
+        "lammps": {
+          "mpi": false,
+          "openmp": false,
+          "shared_library": true,
+          "source_commit": "9f06a79b033159c606ca880ee63f0ec82b37dc3a",
+          "source_tag": "stable_22Jul2025_update3",
+          "threads": 1,
+          "version": "22 Jul 2025 - Update 3"
+        },
+        "limits": {
+          "artifact_cap_bytes": 26843545600,
+          "feasibility_address_space_bytes": 17179869184,
+          "feasibility_wall_seconds": 1800,
+          "scientific_workers": 4
+        },
+        "model": {
+          "model_file": "frozen-c34.json",
+          "model_sha256": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+          "name": "frozen-c34",
+          "pair_coeff": [
+            "*",
+            "*",
+            "frozen_model.params"
+          ],
+          "pair_style": "cg/joint",
+          "parameter_file": "frozen_model.params",
+          "parameter_sha256": "0cb50d1276ed4212c3d8e04acf2a2e905c9ec49375db82a97461f48d7de24b0d",
+          "plugin": "build/cg_joint_rebuilt.so",
+          "plugin_source": "cg_moment.cpp",
+          "plugin_source_sha256": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734"
+        },
+        "name": "c34-serial-python-v1",
+        "neighbor": {
+          "check": true,
+          "delay": 0,
+          "every": 1,
+          "skin_A": 1.0,
+          "style": "bin"
+        },
+        "output": {
+          "checkpoint_interval_steps": 25000,
+          "coordinate_interval_steps": 1000,
+          "coordinate_scope": [
+            "rdf",
+            "finite-size-structural"
+          ],
+          "thermo_interval_steps": 100,
+          "trajectory_policy": "content-addressed-chunks"
+        },
+        "schema_version": 1,
+        "sha256": "fd5bfe04bbd7afcaabdd617affce7c8e874e557041a11abf5481a239d1bec438",
+        "system": {
+          "atom_map": "array",
+          "atom_sort": false,
+          "atom_style": "atomic",
+          "boundary": [
+            "p",
+            "p",
+            "p"
+          ],
+          "mass_g_mol": 18.01528,
+          "orthogonal_cell_required": true,
+          "units": "real"
+        }
+      },
+      "id": "pilot-c34-npt-pressure",
+      "initial_configuration": {
+        "replication_factors": [
+          1,
+          1,
+          1
+        ],
+        "source": "frozen_start512.data",
+        "velocity_initialization": "independent-seeded-gaussian"
+      },
+      "kind": "run",
+      "maximum_memory_gib": 16.0,
+      "maximum_wall_seconds": 1800,
+      "model": "frozen-c34",
+      "pilot_name": "c34-npt-pressure-conversion",
+      "protocol": "stage1-pilot",
+      "purposes": [
+        "large-system-feasibility"
+      ],
+      "qualification_pilot": true,
+      "replica": 0,
+      "schema_version": 1,
+      "seed": 350001,
+      "sites": 512,
+      "stage": "pilot",
+      "status": "complete",
+      "steps": 10,
+      "target_pressure_bar": 1.0,
+      "temperature_K": 298.15,
+      "thermostat_damping_fs": 100.0,
+      "timestep_fs": 1.0
+    },
+    {
+      "adaptive_precision": {
+        "minimum_effective_samples": 100,
+        "pressure_absolute_se_bar": 15.0,
+        "replica_compatibility_z": 3.0
+      },
+      "central_state": true,
+      "checkpoint_interval_steps": 25000,
+      "density_g_cm3": 0.99705,
+      "ensemble": "nvt",
+      "equilibration_ps": 100.0,
+      "execution_profile": {
+        "adaptive": {
+          "eos_pressure_absolute_se_bar": 15.0,
+          "extension_chunk_ps": 200.0,
+          "initial_production_ps": 200.0,
+          "maximum_production_ps": 2000.0,
+          "minimum_effective_samples": 100,
+          "replica_compatibility_z": 3.0
+        },
+        "backend": "lammps-python-library",
+        "kind": "execution-profile",
+        "lammps": {
+          "mpi": false,
+          "openmp": false,
+          "shared_library": true,
+          "source_commit": "9f06a79b033159c606ca880ee63f0ec82b37dc3a",
+          "source_tag": "stable_22Jul2025_update3",
+          "threads": 1,
+          "version": "22 Jul 2025 - Update 3"
+        },
+        "limits": {
+          "artifact_cap_bytes": 26843545600,
+          "feasibility_address_space_bytes": 17179869184,
+          "feasibility_wall_seconds": 1800,
+          "scientific_workers": 4
+        },
+        "model": {
+          "model_file": "frozen-c34.json",
+          "model_sha256": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+          "name": "frozen-c34",
+          "pair_coeff": [
+            "*",
+            "*",
+            "frozen_model.params"
+          ],
+          "pair_style": "cg/joint",
+          "parameter_file": "frozen_model.params",
+          "parameter_sha256": "0cb50d1276ed4212c3d8e04acf2a2e905c9ec49375db82a97461f48d7de24b0d",
+          "plugin": "build/cg_joint_rebuilt.so",
+          "plugin_source": "cg_moment.cpp",
+          "plugin_source_sha256": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734"
+        },
+        "name": "c34-serial-python-v1",
+        "neighbor": {
+          "check": true,
+          "delay": 0,
+          "every": 1,
+          "skin_A": 1.0,
+          "style": "bin"
+        },
+        "output": {
+          "checkpoint_interval_steps": 25000,
+          "coordinate_interval_steps": 1000,
+          "coordinate_scope": [
+            "rdf",
+            "finite-size-structural"
+          ],
+          "thermo_interval_steps": 100,
+          "trajectory_policy": "content-addressed-chunks"
+        },
+        "schema_version": 1,
+        "sha256": "fd5bfe04bbd7afcaabdd617affce7c8e874e557041a11abf5481a239d1bec438",
+        "system": {
+          "atom_map": "array",
+          "atom_sort": false,
+          "atom_style": "atomic",
+          "boundary": [
+            "p",
+            "p",
+            "p"
+          ],
+          "mass_g_mol": 18.01528,
+          "orthogonal_cell_required": true,
+          "units": "real"
+        }
+      },
+      "extension_chunk_ps": 200.0,
+      "id": "pilot-eos-central-extraction",
+      "initial_configuration": {
+        "path": "frozen_start512.data",
+        "sites": 512,
+        "velocity_initialization": "independent-seeded-gaussian"
+      },
+      "kind": "run",
+      "maximum_production_ps": 2000.0,
+      "model": "frozen-c34",
+      "pilot_name": "eos-central-extraction",
+      "production_ps": 200.0,
+      "protocol": "stage1-pilot",
+      "qualification_pilot": true,
+      "replica": 0,
+      "schema_version": 1,
+      "seed": 340004,
+      "sites": 512,
+      "stage": "replica-round",
+      "status": "complete",
+      "steps": 1000,
+      "temperature_K": 298.15,
+      "thermo_interval_steps": 100,
+      "thermostat_damping_fs": 100.0,
+      "timestep_fs": 1.0
+    },
+    {
+      "adaptive_precision": {
+        "minimum_effective_samples": 100,
+        "pressure_absolute_se_bar": 15.0,
+        "replica_compatibility_z": 3.0
+      },
+      "central_state": true,
+      "checkpoint_interval_steps": 25000,
+      "density_g_cm3": 0.99705,
+      "ensemble": "nvt",
+      "equilibration_ps": 100.0,
+      "execution_profile": {
+        "adaptive": {
+          "eos_pressure_absolute_se_bar": 15.0,
+          "extension_chunk_ps": 200.0,
+          "initial_production_ps": 200.0,
+          "maximum_production_ps": 2000.0,
+          "minimum_effective_samples": 100,
+          "replica_compatibility_z": 3.0
+        },
+        "backend": "lammps-python-library",
+        "kind": "execution-profile",
+        "lammps": {
+          "mpi": false,
+          "openmp": false,
+          "shared_library": true,
+          "source_commit": "9f06a79b033159c606ca880ee63f0ec82b37dc3a",
+          "source_tag": "stable_22Jul2025_update3",
+          "threads": 1,
+          "version": "22 Jul 2025 - Update 3"
+        },
+        "limits": {
+          "artifact_cap_bytes": 26843545600,
+          "feasibility_address_space_bytes": 17179869184,
+          "feasibility_wall_seconds": 1800,
+          "scientific_workers": 4
+        },
+        "model": {
+          "model_file": "frozen-c34.json",
+          "model_sha256": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+          "name": "frozen-c34",
+          "pair_coeff": [
+            "*",
+            "*",
+            "frozen_model.params"
+          ],
+          "pair_style": "cg/joint",
+          "parameter_file": "frozen_model.params",
+          "parameter_sha256": "0cb50d1276ed4212c3d8e04acf2a2e905c9ec49375db82a97461f48d7de24b0d",
+          "plugin": "build/cg_joint_rebuilt.so",
+          "plugin_source": "cg_moment.cpp",
+          "plugin_source_sha256": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734"
+        },
+        "name": "c34-serial-python-v1",
+        "neighbor": {
+          "check": true,
+          "delay": 0,
+          "every": 1,
+          "skin_A": 1.0,
+          "style": "bin"
+        },
+        "output": {
+          "checkpoint_interval_steps": 25000,
+          "coordinate_interval_steps": 1000,
+          "coordinate_scope": [
+            "rdf",
+            "finite-size-structural"
+          ],
+          "thermo_interval_steps": 100,
+          "trajectory_policy": "content-addressed-chunks"
+        },
+        "schema_version": 1,
+        "sha256": "fd5bfe04bbd7afcaabdd617affce7c8e874e557041a11abf5481a239d1bec438",
+        "system": {
+          "atom_map": "array",
+          "atom_sort": false,
+          "atom_style": "atomic",
+          "boundary": [
+            "p",
+            "p",
+            "p"
+          ],
+          "mass_g_mol": 18.01528,
+          "orthogonal_cell_required": true,
+          "units": "real"
+        }
+      },
+      "extension_chunk_ps": 200.0,
+      "id": "pilot-rdf-coordinate-chunks",
+      "initial_configuration": {
+        "path": "frozen_start512.data",
+        "sites": 512,
+        "velocity_initialization": "independent-seeded-gaussian"
+      },
+      "kind": "run",
+      "maximum_production_ps": 2000.0,
+      "model": "frozen-c34",
+      "pilot_name": "rdf-coordinate-chunks",
+      "production_ps": 200.0,
+      "protocol": "stage1-pilot",
+      "purposes": [
+        "rdf-295.15K"
+      ],
+      "qualification_pilot": true,
+      "replica": 0,
+      "schema_version": 1,
+      "seed": 340004,
+      "sites": 512,
+      "stage": "replica-round",
+      "status": "complete",
+      "steps": 1000,
+      "temperature_K": 295.15,
+      "thermo_interval_steps": 100,
+      "thermostat_damping_fs": 100.0,
+      "timestep_fs": 1.0
+    },
+    {
+      "adaptive_precision": {
+        "minimum_effective_samples": 100,
+        "pressure_absolute_se_bar": 15.0,
+        "replica_compatibility_z": 3.0
+      },
+      "central_state": true,
+      "checkpoint_interval_steps": 25000,
+      "density_g_cm3": 0.99705,
+      "ensemble": "nvt",
+      "equilibration_ps": 100.0,
+      "execution_profile": {
+        "adaptive": {
+          "eos_pressure_absolute_se_bar": 15.0,
+          "extension_chunk_ps": 200.0,
+          "initial_production_ps": 200.0,
+          "maximum_production_ps": 2000.0,
+          "minimum_effective_samples": 100,
+          "replica_compatibility_z": 3.0
+        },
+        "backend": "lammps-python-library",
+        "kind": "execution-profile",
+        "lammps": {
+          "mpi": false,
+          "openmp": false,
+          "shared_library": true,
+          "source_commit": "9f06a79b033159c606ca880ee63f0ec82b37dc3a",
+          "source_tag": "stable_22Jul2025_update3",
+          "threads": 1,
+          "version": "22 Jul 2025 - Update 3"
+        },
+        "limits": {
+          "artifact_cap_bytes": 26843545600,
+          "feasibility_address_space_bytes": 17179869184,
+          "feasibility_wall_seconds": 1800,
+          "scientific_workers": 4
+        },
+        "model": {
+          "model_file": "frozen-c34.json",
+          "model_sha256": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+          "name": "frozen-c34",
+          "pair_coeff": [
+            "*",
+            "*",
+            "frozen_model.params"
+          ],
+          "pair_style": "cg/joint",
+          "parameter_file": "frozen_model.params",
+          "parameter_sha256": "0cb50d1276ed4212c3d8e04acf2a2e905c9ec49375db82a97461f48d7de24b0d",
+          "plugin": "build/cg_joint_rebuilt.so",
+          "plugin_source": "cg_moment.cpp",
+          "plugin_source_sha256": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734"
+        },
+        "name": "c34-serial-python-v1",
+        "neighbor": {
+          "check": true,
+          "delay": 0,
+          "every": 1,
+          "skin_A": 1.0,
+          "style": "bin"
+        },
+        "output": {
+          "checkpoint_interval_steps": 25000,
+          "coordinate_interval_steps": 1000,
+          "coordinate_scope": [
+            "rdf",
+            "finite-size-structural"
+          ],
+          "thermo_interval_steps": 100,
+          "trajectory_policy": "content-addressed-chunks"
+        },
+        "schema_version": 1,
+        "sha256": "fd5bfe04bbd7afcaabdd617affce7c8e874e557041a11abf5481a239d1bec438",
+        "system": {
+          "atom_map": "array",
+          "atom_sort": false,
+          "atom_style": "atomic",
+          "boundary": [
+            "p",
+            "p",
+            "p"
+          ],
+          "mass_g_mol": 18.01528,
+          "orthogonal_cell_required": true,
+          "units": "real"
+        }
+      },
+      "extension_chunk_ps": 200.0,
+      "id": "pilot-interrupt-resume-parity",
+      "initial_configuration": {
+        "path": "frozen_start512.data",
+        "sites": 512,
+        "velocity_initialization": "independent-seeded-gaussian"
+      },
+      "kind": "run",
+      "maximum_production_ps": 2000.0,
+      "model": "frozen-c34",
+      "pilot_name": "interrupt-checkpoint-resume-parity",
+      "production_ps": 200.0,
+      "protocol": "stage1-pilot",
+      "qualification_pilot": true,
+      "replica": 0,
+      "schema_version": 1,
+      "seed": 340004,
+      "sites": 512,
+      "stage": "replica-round",
+      "status": "complete",
+      "steps": 1000,
+      "temperature_K": 298.15,
+      "thermo_interval_steps": 100,
+      "thermostat_damping_fs": 100.0,
+      "timestep_fs": 1.0
+    },
+    {
+      "adaptive_precision": {
+        "minimum_effective_samples": 100,
+        "pressure_absolute_se_bar": 15.0,
+        "replica_compatibility_z": 3.0
+      },
+      "central_state": true,
+      "checkpoint_interval_steps": 25000,
+      "density_g_cm3": 0.99705,
+      "ensemble": "nvt",
+      "equilibration_ps": 100.0,
+      "execution_profile": {
+        "adaptive": {
+          "eos_pressure_absolute_se_bar": 15.0,
+          "extension_chunk_ps": 200.0,
+          "initial_production_ps": 200.0,
+          "maximum_production_ps": 2000.0,
+          "minimum_effective_samples": 100,
+          "replica_compatibility_z": 3.0
+        },
+        "backend": "lammps-python-library",
+        "kind": "execution-profile",
+        "lammps": {
+          "mpi": false,
+          "openmp": false,
+          "shared_library": true,
+          "source_commit": "9f06a79b033159c606ca880ee63f0ec82b37dc3a",
+          "source_tag": "stable_22Jul2025_update3",
+          "threads": 1,
+          "version": "22 Jul 2025 - Update 3"
+        },
+        "limits": {
+          "artifact_cap_bytes": 26843545600,
+          "feasibility_address_space_bytes": 17179869184,
+          "feasibility_wall_seconds": 1800,
+          "scientific_workers": 4
+        },
+        "model": {
+          "model_file": "frozen-c34.json",
+          "model_sha256": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+          "name": "frozen-c34",
+          "pair_coeff": [
+            "*",
+            "*",
+            "frozen_model.params"
+          ],
+          "pair_style": "cg/joint",
+          "parameter_file": "frozen_model.params",
+          "parameter_sha256": "0cb50d1276ed4212c3d8e04acf2a2e905c9ec49375db82a97461f48d7de24b0d",
+          "plugin": "build/cg_joint_rebuilt.so",
+          "plugin_source": "cg_moment.cpp",
+          "plugin_source_sha256": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734"
+        },
+        "name": "c34-serial-python-v1",
+        "neighbor": {
+          "check": true,
+          "delay": 0,
+          "every": 1,
+          "skin_A": 1.0,
+          "style": "bin"
+        },
+        "output": {
+          "checkpoint_interval_steps": 25000,
+          "coordinate_interval_steps": 1000,
+          "coordinate_scope": [
+            "rdf",
+            "finite-size-structural"
+          ],
+          "thermo_interval_steps": 100,
+          "trajectory_policy": "content-addressed-chunks"
+        },
+        "schema_version": 1,
+        "sha256": "fd5bfe04bbd7afcaabdd617affce7c8e874e557041a11abf5481a239d1bec438",
+        "system": {
+          "atom_map": "array",
+          "atom_sort": false,
+          "atom_style": "atomic",
+          "boundary": [
+            "p",
+            "p",
+            "p"
+          ],
+          "mass_g_mol": 18.01528,
+          "orthogonal_cell_required": true,
+          "units": "real"
+        }
+      },
+      "extension_chunk_ps": 200.0,
+      "id": "pilot-conda-container-parity",
+      "initial_configuration": {
+        "path": "frozen_start512.data",
+        "sites": 512,
+        "velocity_initialization": "independent-seeded-gaussian"
+      },
+      "kind": "run",
+      "maximum_production_ps": 2000.0,
+      "model": "frozen-c34",
+      "pilot_name": "conda-container-parity",
+      "production_ps": 200.0,
+      "protocol": "stage1-pilot",
+      "qualification_pilot": true,
+      "replica": 0,
+      "schema_version": 1,
+      "seed": 340004,
+      "sites": 512,
+      "stage": "replica-round",
+      "status": "waived",
+      "steps": 10,
+      "temperature_K": 298.15,
+      "thermo_interval_steps": 100,
+      "thermostat_damping_fs": 100.0,
+      "timestep_fs": 1.0,
+      "waiver": {
+        "authority": "user-directive-2026-11-14",
+        "evidence": "not-collected",
+        "reason": "User-authorized workflow deviation: Docker parity is bypassed because supported daemon access is unavailable on this host.",
+        "recorded_at": "2026-11-15T01:42:26.099094+00:00"
+      }
+    },
+    {
+      "id": "pilot-exclusive-512-benchmark-pair",
+      "kind": "run",
+      "pilot_name": "exclusive-512-benchmark-pair",
+      "protocol": "stage1-pilot",
+      "qualification_pilot": true,
+      "schema_version": 1,
+      "status": "waived",
+      "waiver": {
+        "authority": "user-directive-2026-11-14",
+        "evidence": "not-collected",
+        "reason": "User-authorized workflow deviation: exclusive idle-host timing is bypassed; performance evidence is nonessential to the scientific EOS workflow and remains unestablished.",
+        "recorded_at": "2026-11-15T01:42:26.159902+00:00"
+      }
+    }
+  ],
+  "qualification_status": "complete-with-waivers",
+  "schema_version": 1,
+  "scope": "qualification only; convergence and performance are not established by feasibility",
+  "stage": 1,
+  "storage": {
+    "cap_bytes": 26843545600,
+    "used_bytes": 10093847
+  },
+  "unlocked_jobs": [
+    "conv-e5180f250383e99d",
+    "conv-fb79def1493c50c3",
+    "conv-b1e589cc5cb6614d",
+    "conv-2c5780c847a59fa3",
+    "conv-cf2d8b6e6b3945ac",
+    "conv-df3c5037d5e646c5",
+    "bench-71ef85dd106f7176",
+    "bench-cd170830074bdec0",
+    "bench-6dedd602b721ebc7",
+    "bench-b361559237a9d73c",
+    "bench-88677193a397388a",
+    "bench-a31f908b267fdcd3",
+    "bench-2e5ea6d19ae2cdea",
+    "bench-6e21f2dcee301872",
+    "bench-430a50884aad9672",
+    "bench-8c7a8e5b9ecccf8a",
+    "bench-801673186614fa8d",
+    "bench-ccf1f7d1b812350f",
+    "bench-6446e5158a17b390",
+    "bench-2c373217bd94b72c"
+  ],
+  "waiver_effects": [
+    "Conda-versus-container parity is not established.",
+    "Exclusive-host performance comparability is not established.",
+    "A final disposition cannot be 'trusted baseline' solely on waived qualification evidence."
+  ]
+}

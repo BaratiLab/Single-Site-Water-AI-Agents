@@ -1,0 +1,1153 @@
+{
+  "arms": {
+    "786c9e00": {
+      "ambient_density": {
+        "mean": 0.9974135388042976,
+        "standard_error": 0.0006024199996338096
+      },
+      "ambient_density_eos": {
+        "mean": 0.9971796470798914,
+        "standard_error": 0.00010878692539400657
+      },
+      "central_pressure_direct": {
+        "mean": -27.314836558678596,
+        "standard_error": 7.818446923850513
+      },
+      "cohesion": {
+        "mean": 44.35987354736005,
+        "standard_error": 0.014209584117356646
+      },
+      "compressibility": {
+        "mean": 4.71699333799503e-05,
+        "standard_error": 3.169061250740314e-07
+      },
+      "expansion": {
+        "mean": 0.00018198924881943115,
+        "standard_error": 1.3752604898052849e-05
+      },
+      "pressure": {
+        "mean": -1.7566430785814688,
+        "standard_error": 2.3130263532658657
+      },
+      "pressure_temperature_slope": {
+        "mean": 3.8581620913797208,
+        "standard_error": 0.29586423127873135
+      },
+      "rdf_rmse": {
+        "mean": 0.12521899660681965,
+        "standard_error": 0.000710907222553022
+      }
+    },
+    "886c4b43": {
+      "ambient_density": {
+        "mean": 0.9978643508721778,
+        "standard_error": 0.0006726530795772932
+      },
+      "ambient_density_eos": {
+        "mean": 0.9969908228604678,
+        "standard_error": 9.334087116216222e-05
+      },
+      "central_pressure_direct": {
+        "mean": -32.031443779359165,
+        "standard_error": 5.1333258132492
+      },
+      "cohesion": {
+        "mean": 44.48854444969521,
+        "standard_error": 0.0022845852215422403
+      },
+      "compressibility": {
+        "mean": 4.6387120529949324e-05,
+        "standard_error": 3.001874583996936e-07
+      },
+      "expansion": {
+        "mean": 0.00019900183424850955,
+        "standard_error": 1.2266676127519846e-05
+      },
+      "pressure": {
+        "mean": 2.2794980142873227,
+        "standard_error": 2.0181518586728435
+      },
+      "pressure_temperature_slope": {
+        "mean": 4.290023437001791,
+        "standard_error": 0.2606215595987996
+      },
+      "rdf_rmse": {
+        "mean": 0.12152355609074046,
+        "standard_error": 0.001968147733949093
+      }
+    },
+    "ML-mW": {
+      "ambient_density": {
+        "mean": 0.996897141545554,
+        "standard_error": 0.00019514329702206533
+      },
+      "ambient_density_eos": {
+        "mean": 0.9961292900637244,
+        "standard_error": 5.913430943918645e-05
+      },
+      "central_pressure_direct": {
+        "mean": -1.9591974751568053,
+        "standard_error": 6.6116230156252715
+      },
+      "cohesion": {
+        "mean": 43.28121432649247,
+        "standard_error": 0.022375822530273662
+      },
+      "compressibility": {
+        "mean": 2.702624817892353e-05,
+        "standard_error": 1.091569667399426e-07
+      },
+      "expansion": {
+        "mean": 0.00011403596287878983,
+        "standard_error": 7.409737097283932e-06
+      },
+      "npt_expansion": {
+        "mean": 0.0001244592003435188,
+        "standard_error": 1.5525602482119473e-05
+      },
+      "pressure": {
+        "mean": 35.16804510411946,
+        "standard_error": 2.1901628461288927
+      },
+      "pressure_temperature_slope": {
+        "mean": 4.2194522200725215,
+        "standard_error": 0.27579269215376173
+      },
+      "rdf_rmse": {
+        "mean": 0.19334831973951572,
+        "standard_error": 0.0013128282126626978
+      }
+    },
+    "mW": {
+      "ambient_density": {
+        "mean": 0.9978244230109325,
+        "standard_error": 0.00013458113213077831
+      },
+      "ambient_density_eos": {
+        "mean": 0.996832696976911,
+        "standard_error": 3.5936257852876566e-05
+      },
+      "central_pressure_direct": {
+        "mean": -42.609445664118034,
+        "standard_error": 5.0487309126998445
+      },
+      "cohesion": {
+        "mean": 44.65365885521186,
+        "standard_error": 0.00602001528272331
+      },
+      "compressibility": {
+        "mean": 1.9506273690700836e-05,
+        "standard_error": 4.678290414962401e-08
+      },
+      "expansion": {
+        "mean": 0.00021366617034597026,
+        "standard_error": 4.599054969779673e-06
+      },
+      "npt_expansion": {
+        "mean": 0.00021226549747247085,
+        "standard_error": 1.0641929536178811e-05
+      },
+      "pressure": {
+        "mean": 12.173121383286203,
+        "standard_error": 1.8475488200487395
+      },
+      "pressure_temperature_slope": {
+        "mean": 10.953715390952945,
+        "standard_error": 0.2384939948970245
+      },
+      "rdf_rmse": {
+        "mean": 0.1312538635337718,
+        "standard_error": 0.0016314568023156524
+      }
+    },
+    "mlbop": {
+      "ambient_density": {
+        "mean": 0.9951357820154915,
+        "standard_error": 0.00040010064190027433
+      },
+      "ambient_density_eos": {
+        "mean": 0.995047481331547,
+        "standard_error": 0.00013886771467581404
+      },
+      "central_pressure_direct": {
+        "mean": 30.936668533422587,
+        "standard_error": 13.891448688946205
+      },
+      "cohesion": {
+        "mean": 37.87991872497138,
+        "standard_error": 0.0025317069734137275
+      },
+      "compressibility": {
+        "mean": 5.319141362826959e-05,
+        "standard_error": 3.8834389887068306e-07
+      },
+      "expansion": {
+        "mean": 0.00018090715688892094,
+        "standard_error": 1.5075062471086791e-05
+      },
+      "pressure": {
+        "mean": 38.75879300823439,
+        "standard_error": 2.6038891849460084
+      },
+      "pressure_temperature_slope": {
+        "mean": 3.4010593919010716,
+        "standard_error": 0.2816258081729138
+      },
+      "rdf_rmse": {
+        "mean": 0.27849814135010936,
+        "standard_error": 0.0017943165697094719
+      }
+    }
+  },
+  "campaign_id": "c35-published-baselines-v1",
+  "density_summaries": {
+    "886c4b43": {
+      "ambient_density": {
+        "mean": 0.9978643508721778,
+        "standard_error": 0.0006726530795772932
+      },
+      "curve": {
+        "298.15": {
+          "mean": 0.9978643508721778,
+          "standard_error": 0.0006726530795772932
+        }
+      }
+    },
+    "ML-mW": {
+      "ambient_density": {
+        "mean": 0.996897141545554,
+        "standard_error": 0.00019514329702206533
+      },
+      "curve": {
+        "288.15": {
+          "mean": 0.9980578537494323,
+          "standard_error": 0.0002451941234824673
+        },
+        "298.15": {
+          "mean": 0.996897141545554,
+          "standard_error": 0.00019514329702206533
+        },
+        "308.15": {
+          "mean": 0.9955763933282024,
+          "standard_error": 0.00018894486473813196
+        }
+      },
+      "npt_expansion": {
+        "mean": 0.0001244592003435188,
+        "standard_error": 1.5525602482119473e-05
+      }
+    },
+    "mW": {
+      "ambient_density": {
+        "mean": 0.9978244230109325,
+        "standard_error": 0.00013458113213077831
+      },
+      "curve": {
+        "288.15": {
+          "mean": 0.9999134623112861,
+          "standard_error": 0.0001390746138350478
+        },
+        "298.15": {
+          "mean": 0.9978244230109325,
+          "standard_error": 0.00013458113213077831
+        },
+        "308.15": {
+          "mean": 0.9956773883604741,
+          "standard_error": 0.0001605042786619651
+        }
+      },
+      "npt_expansion": {
+        "mean": 0.00021226549747247085,
+        "standard_error": 1.0641929536178811e-05
+      }
+    }
+  },
+  "differences_vs_parent": {
+    "886c4b43": {
+      "ambient_density": {
+        "difference": 0.0004508120678802241,
+        "lower_95": -0.00131902779987645,
+        "standard_error": 0.00090297952436565,
+        "upper_95": 0.0022206519356368984
+      },
+      "cohesion": {
+        "difference": 0.1286709023351591,
+        "lower_95": 0.10046244979695818,
+        "standard_error": 0.014392067621531087,
+        "upper_95": 0.15687935487336002
+      },
+      "compressibility": {
+        "difference": -7.828128500009726e-07,
+        "lower_95": -1.63837474489631e-06,
+        "standard_error": 4.365111708649681e-07,
+        "upper_95": 7.274904489436492e-08
+      },
+      "expansion": {
+        "difference": 1.7012585429078403e-05,
+        "lower_95": -1.9107055073302884e-05,
+        "standard_error": 1.8428388011419026e-05,
+        "upper_95": 5.313222593145969e-05
+      },
+      "pressure": {
+        "difference": 4.0361410928687915,
+        "lower_95": -1.9804612484127349,
+        "standard_error": 3.0696950720824114,
+        "upper_95": 10.052743434150319
+      },
+      "pressure_temperature_slope": {
+        "difference": 0.4318613456220701,
+        "lower_95": -0.34093372358327056,
+        "standard_error": 0.3942831985741534,
+        "upper_95": 1.2046564148274108
+      },
+      "rdf_rmse": {
+        "difference": -0.0036954405160791876,
+        "lower_95": -0.007796945798918946,
+        "standard_error": 0.002092604736142734,
+        "upper_95": 0.0004060647667605711
+      }
+    },
+    "ML-mW": {
+      "ambient_density": {
+        "difference": -0.0005163972587436394,
+        "lower_95": -0.001757544354205118,
+        "standard_error": 0.0006332383140109585,
+        "upper_95": 0.0007247498367178391
+      },
+      "cohesion": {
+        "difference": -1.0786592208675856,
+        "lower_95": -1.130611782382592,
+        "standard_error": 0.026506408936227795,
+        "upper_95": -1.026706659352579
+      },
+      "compressibility": {
+        "difference": -2.0143685201026767e-05,
+        "lower_95": -2.080063537865551e-05,
+        "standard_error": 3.351786620554813e-07,
+        "upper_95": -1.9486735023398025e-05
+      },
+      "expansion": {
+        "difference": -6.795328594064131e-05,
+        "lower_95": -9.857187028790555e-05,
+        "standard_error": 1.5621726707787874e-05,
+        "upper_95": -3.733470159337708e-05
+      },
+      "pressure": {
+        "difference": 36.924688182700926,
+        "lower_95": 30.681263866827926,
+        "standard_error": 3.1854205693229587,
+        "upper_95": 43.168112498573926
+      },
+      "pressure_temperature_slope": {
+        "difference": 0.36129012869280075,
+        "lower_95": -0.431474152038135,
+        "standard_error": 0.40447157180149784,
+        "upper_95": 1.1540544094237366
+      },
+      "rdf_rmse": {
+        "difference": 0.06812932313269607,
+        "lower_95": 0.06520313634574104,
+        "standard_error": 0.0014929524423239963,
+        "upper_95": 0.0710555099196511
+      }
+    },
+    "mW": {
+      "ambient_density": {
+        "difference": 0.00041088420663493164,
+        "lower_95": -0.000798964491964788,
+        "standard_error": 0.0006172697441835305,
+        "upper_95": 0.0016207329052346513
+      },
+      "cohesion": {
+        "difference": 0.293785307851806,
+        "lower_95": 0.2635381915365818,
+        "standard_error": 0.01543220220164499,
+        "upper_95": 0.3240324241670302
+      },
+      "compressibility": {
+        "difference": -2.766365968924946e-05,
+        "lower_95": -2.8291527363823645e-05,
+        "standard_error": 3.203406502929507e-07,
+        "upper_95": -2.7035792014675277e-05
+      },
+      "expansion": {
+        "difference": 3.167692152653912e-05,
+        "lower_95": 3.25452582509544e-06,
+        "standard_error": 1.4501222296654937e-05,
+        "upper_95": 6.0099317227982796e-05
+      },
+      "pressure": {
+        "difference": 13.929764461867672,
+        "lower_95": 8.127526320511324,
+        "standard_error": 2.9603255823246672,
+        "upper_95": 19.732002603224018
+      },
+      "pressure_temperature_slope": {
+        "difference": 7.095553299573225,
+        "lower_95": 6.350714541705205,
+        "standard_error": 0.38001977442245893,
+        "upper_95": 7.840392057441244
+      },
+      "rdf_rmse": {
+        "difference": 0.006034866926952154,
+        "lower_95": 0.002546815563812658,
+        "standard_error": 0.00177961804241811,
+        "upper_95": 0.00952291829009165
+      }
+    },
+    "mlbop": {
+      "ambient_density": {
+        "difference": -0.002277756788806151,
+        "lower_95": -0.003695191035006435,
+        "standard_error": 0.0007231807378572874,
+        "upper_95": -0.0008603225426058677
+      },
+      "cohesion": {
+        "difference": -6.47995482238867,
+        "lower_95": -6.50824420392142,
+        "standard_error": 0.01443335792487202,
+        "upper_95": -6.451665440855921
+      },
+      "compressibility": {
+        "difference": 6.021480248319291e-06,
+        "lower_95": 5.039051924106476e-06,
+        "standard_error": 5.012389409249055e-07,
+        "upper_95": 7.003908572532106e-06
+      },
+      "expansion": {
+        "difference": -1.0820919305102022e-06,
+        "lower_95": -4.107721866612876e-05,
+        "standard_error": 2.0405676905927837e-05,
+        "upper_95": 3.891303480510836e-05
+      },
+      "pressure": {
+        "difference": 40.51543608681586,
+        "lower_95": 33.68902597948557,
+        "standard_error": 3.482862299658311,
+        "upper_95": 47.34184619414615
+      },
+      "pressure_temperature_slope": {
+        "difference": -0.4571026994786491,
+        "lower_95": -1.2577062945435356,
+        "standard_error": 0.4084712219718808,
+        "upper_95": 0.3435008955862372
+      },
+      "rdf_rmse": {
+        "difference": 0.1532791447432897,
+        "lower_95": 0.14949631375337324,
+        "standard_error": 0.0019300158111818717,
+        "upper_95": 0.15706197573320618
+      }
+    }
+  },
+  "eos_summaries": {
+    "786c9e00": {
+      "central_pressure_direct": {
+        "mean": -27.314836558678596,
+        "standard_error": 7.818446923850513
+      },
+      "disposition": "inconclusive",
+      "properties": {
+        "compressibility": {
+          "mean": 4.71699333799503e-05,
+          "standard_error": 3.169061250740314e-07
+        },
+        "expansion": {
+          "mean": 0.00018198924881943115,
+          "standard_error": 1.3752604898052849e-05
+        },
+        "pressure": {
+          "mean": -1.7566430785814688,
+          "standard_error": 2.3130263532658657
+        },
+        "pressure_temperature_slope": {
+          "mean": 3.8581620913797208,
+          "standard_error": 0.29586423127873135
+        }
+      },
+      "quadratic": {
+        "compressibility": 4.735590592352444e-05,
+        "expansion": 0.00018088092926881765,
+        "pressure": -29.299009658791658
+      },
+      "states": [
+        {
+          "density_g_cm3": 0.98,
+          "pressure_bar": -366.50622334793593,
+          "standard_error": 9.263952960218539,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": -51.45595681959204,
+          "standard_error": 10.609445334642226,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "pressure_bar": 333.06124022078103,
+          "standard_error": 5.85363119823518,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 0.98,
+          "pressure_bar": -367.5036584010982,
+          "standard_error": 5.116175238003021,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": -27.314836558678596,
+          "standard_error": 7.818446923850513,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "pressure_bar": 374.7300707129587,
+          "standard_error": 5.32196353476539,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 0.98,
+          "pressure_bar": -333.8837326213647,
+          "standard_error": 4.896092931581462,
+          "temperature_K": 308.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": 24.828662429537417,
+          "standard_error": 5.5921941553973475,
+          "temperature_K": 308.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "pressure_bar": 455.6438557278636,
+          "standard_error": 5.218984731781307,
+          "temperature_K": 308.15
+        }
+      ]
+    },
+    "886c4b43": {
+      "central_pressure_direct": {
+        "mean": -32.031443779359165,
+        "standard_error": 5.1333258132492
+      },
+      "disposition": "inconclusive",
+      "properties": {
+        "compressibility": {
+          "mean": 4.6387120529949324e-05,
+          "standard_error": 3.001874583996936e-07
+        },
+        "expansion": {
+          "mean": 0.00019900183424850955,
+          "standard_error": 1.2266676127519846e-05
+        },
+        "pressure": {
+          "mean": 2.2794980142873227,
+          "standard_error": 2.0181518586728435
+        },
+        "pressure_temperature_slope": {
+          "mean": 4.290023437001791,
+          "standard_error": 0.2606215595987996
+        }
+      },
+      "quadratic": {
+        "compressibility": 4.662201744039517e-05,
+        "expansion": 0.000198285218073922,
+        "pressure": -25.3135023838338
+      },
+      "states": [
+        {
+          "density_g_cm3": 0.98,
+          "pressure_bar": -374.01111017210104,
+          "standard_error": 5.596332342251654,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": -50.534342777397,
+          "standard_error": 5.34765716579383,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "pressure_bar": 331.7830608581302,
+          "standard_error": 5.482426107958428,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 0.98,
+          "pressure_bar": -365.95487058412874,
+          "standard_error": 5.14588066548906,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": -32.031443779359165,
+          "standard_error": 5.1333258132492,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "pressure_bar": 405.0032012719048,
+          "standard_error": 5.615789348729975,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 0.98,
+          "pressure_bar": -326.56938159907577,
+          "standard_error": 7.6636067200354,
+          "temperature_K": 308.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": 25.906228812100704,
+          "standard_error": 7.600334219003015,
+          "temperature_K": 308.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "pressure_bar": 465.3021669157147,
+          "standard_error": 6.168924809281725,
+          "temperature_K": 308.15
+        }
+      ]
+    },
+    "ML-mW": {
+      "central_pressure_direct": {
+        "mean": -1.9591974751568053,
+        "standard_error": 6.6116230156252715
+      },
+      "disposition": "complete",
+      "properties": {
+        "compressibility": {
+          "mean": 2.702624817892353e-05,
+          "standard_error": 1.091569667399426e-07
+        },
+        "expansion": {
+          "mean": 0.00011403596287878983,
+          "standard_error": 7.409737097283932e-06
+        },
+        "pressure": {
+          "mean": 35.16804510411946,
+          "standard_error": 2.1901628461288927
+        },
+        "pressure_temperature_slope": {
+          "mean": 4.2194522200725215,
+          "standard_error": 0.27579269215376173
+        }
+      },
+      "quadratic": {
+        "compressibility": 2.7158493665113033e-05,
+        "expansion": 0.00011377719887793374,
+        "pressure": -2.684448508226054
+      },
+      "states": [
+        {
+          "density_g_cm3": 0.98,
+          "pressure_bar": -604.792599294809,
+          "standard_error": 8.226272309272982,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": -41.07114456982171,
+          "standard_error": 8.046319969657025,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "pressure_bar": 662.2964609099627,
+          "standard_error": 6.56773687856827,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 0.98,
+          "pressure_bar": -578.4486852126729,
+          "standard_error": 5.746938286344029,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": -1.9591974751568053,
+          "standard_error": 6.6116230156252715,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "pressure_bar": 711.0861857390942,
+          "standard_error": 6.096545034120104,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 0.98,
+          "pressure_bar": -555.4384717451977,
+          "standard_error": 5.425634091518389,
+          "temperature_K": 308.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": 43.20231691779571,
+          "standard_error": 5.596850217963499,
+          "temperature_K": 308.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "pressure_bar": 781.8360050770852,
+          "standard_error": 6.124505371108999,
+          "temperature_K": 308.15
+        }
+      ]
+    },
+    "mW": {
+      "central_pressure_direct": {
+        "mean": -42.609445664118034,
+        "standard_error": 5.0487309126998445
+      },
+      "disposition": "complete",
+      "properties": {
+        "compressibility": {
+          "mean": 1.9506273690700836e-05,
+          "standard_error": 4.678290414962401e-08
+        },
+        "expansion": {
+          "mean": 0.00021366617034597026,
+          "standard_error": 4.599054969779673e-06
+        },
+        "pressure": {
+          "mean": 12.173121383286203,
+          "standard_error": 1.8475488200487395
+        },
+        "pressure_temperature_slope": {
+          "mean": 10.953715390952945,
+          "standard_error": 0.2384939948970245
+        }
+      },
+      "quadratic": {
+        "compressibility": 1.9612486135714164e-05,
+        "expansion": 0.0002140754694188856,
+        "pressure": -43.104047537861504
+      },
+      "states": [
+        {
+          "density_g_cm3": 0.98,
+          "pressure_bar": -921.8855923134691,
+          "standard_error": 5.06847174109435,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": -151.2876327688115,
+          "standard_error": 8.052750973959846,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "pressure_bar": 829.1183787408536,
+          "standard_error": 4.7734384291805,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 0.98,
+          "pressure_bar": -840.500161396802,
+          "standard_error": 4.72847710423728,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": -42.609445664118034,
+          "standard_error": 5.0487309126998445,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "pressure_bar": 962.3810129141713,
+          "standard_error": 5.003550875694841,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 0.98,
+          "pressure_bar": -747.8458012873716,
+          "standard_error": 4.793808606539539,
+          "temperature_K": 308.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": 68.10840884195164,
+          "standard_error": 4.478696821590657,
+          "temperature_K": 308.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "pressure_bar": 1092.9054695611696,
+          "standard_error": 6.957337386860493,
+          "temperature_K": 308.15
+        }
+      ]
+    },
+    "mlbop": {
+      "central_pressure_direct": {
+        "mean": 30.936668533422587,
+        "standard_error": 13.891448688946205
+      },
+      "disposition": "inconclusive",
+      "properties": {
+        "compressibility": {
+          "mean": 5.319141362826959e-05,
+          "standard_error": 3.8834389887068306e-07
+        },
+        "expansion": {
+          "mean": 0.00018090715688892094,
+          "standard_error": 1.5075062471086791e-05
+        },
+        "pressure": {
+          "mean": 38.75879300823439,
+          "standard_error": 2.6038891849460084
+        },
+        "pressure_temperature_slope": {
+          "mean": 3.4010593919010716,
+          "standard_error": 0.2816258081729138
+        }
+      },
+      "quadratic": {
+        "compressibility": 5.328413905698963e-05,
+        "expansion": 0.00018048076331335483,
+        "pressure": 31.662283821327748
+      },
+      "states": [
+        {
+          "density_g_cm3": 0.98,
+          "pressure_bar": -307.7410081474293,
+          "standard_error": 6.089750292565388,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": 0.9435196435695126,
+          "standard_error": 7.335941257876046,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "pressure_bar": 339.09378596183586,
+          "standard_error": 6.4449504720879505,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 0.98,
+          "pressure_bar": -276.57066927692773,
+          "standard_error": 6.068866424376775,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": 30.936668533422587,
+          "standard_error": 13.891448688946205,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "pressure_bar": 376.7172369189188,
+          "standard_error": 5.78791738771258,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 0.98,
+          "pressure_bar": -254.0694300148103,
+          "standard_error": 5.546867409707272,
+          "temperature_K": 308.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": 65.26989198005411,
+          "standard_error": 9.65000039973525,
+          "temperature_K": 308.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "pressure_bar": 425.15939900679655,
+          "standard_error": 5.403556223135342,
+          "temperature_K": 308.15
+        }
+      ]
+    }
+  },
+  "gates": {
+    "786c9e00": {
+      "ambient_density": true,
+      "cohesion": true,
+      "compressibility": true,
+      "expansion": false,
+      "pressure": true,
+      "pressure_temperature_slope": true,
+      "rdf_rmse": true
+    },
+    "886c4b43": {
+      "ambient_density": true,
+      "cohesion": true,
+      "compressibility": true,
+      "expansion": false,
+      "pressure": true,
+      "pressure_temperature_slope": true,
+      "rdf_rmse": true
+    },
+    "ML-mW": {
+      "ambient_density": true,
+      "cohesion": true,
+      "compressibility": false,
+      "expansion": false,
+      "pressure": true,
+      "pressure_temperature_slope": true,
+      "rdf_rmse": false
+    },
+    "mW": {
+      "ambient_density": true,
+      "cohesion": true,
+      "compressibility": false,
+      "expansion": false,
+      "pressure": true,
+      "pressure_temperature_slope": false,
+      "rdf_rmse": true
+    },
+    "mlbop": {
+      "ambient_density": true,
+      "cohesion": false,
+      "compressibility": false,
+      "expansion": false,
+      "pressure": true,
+      "pressure_temperature_slope": true,
+      "rdf_rmse": false
+    }
+  },
+  "interpretation": {
+    "fixed_potential_tradeoff": true,
+    "gates": {
+      "786c9e00": {
+        "compressibility": true,
+        "expansion": false
+      },
+      "886c4b43": {
+        "compressibility": true,
+        "expansion": false
+      },
+      "ML-mW": {
+        "compressibility": false,
+        "expansion": false
+      },
+      "mW": {
+        "compressibility": false,
+        "expansion": false
+      },
+      "mlbop": {
+        "compressibility": false,
+        "expansion": false
+      }
+    },
+    "models_meeting_both": [],
+    "rule": {
+      "statement": "descriptive only; triggers nothing",
+      "supports_temperature_dependent_term": "every fixed-potential model whose expansion lies in the band has compressibility outside +/-10%, or vice versa",
+      "weakens_it": "any published model with both expansion and compressibility inside their gates"
+    }
+  },
+  "kind": "c35-published-baselines-comparison",
+  "plan_sha256": "ba056d017797408689eed7a37b3b017f79b8fe189b2a988aef6e92fca31eb52d",
+  "report_sha256": "c929703a2f4e181b7de39ce548251148a5adf69fcf31f017c5cfcb74c0ade9cc",
+  "reproduction": [
+    {
+      "absolute_tolerance": 0.003,
+      "deviation": 0.0008244230109325512,
+      "measured": 0.9978244230109325,
+      "model": "mW",
+      "property": "ambient_density",
+      "published": 0.997,
+      "reproduced": true,
+      "source": "Molinero & Moore 2009 Table 1 (Chan 2019 Table 5: 0.9973)"
+    },
+    {
+      "deviation": 7.562736907008375e-07,
+      "measured": 1.9506273690700836e-05,
+      "model": "mW",
+      "property": "compressibility",
+      "published": 1.875e-05,
+      "relative_tolerance": 0.15,
+      "reproduced": true,
+      "source": "Molinero & Moore 2009: kappa_T ~ 1.9e-5 atm^-1 at 300 K (NVT finite difference)"
+    },
+    {
+      "absolute_tolerance": 0.5,
+      "deviation": 0.09365885521185646,
+      "measured": 44.65365885521186,
+      "model": "mW",
+      "property": "cohesion",
+      "published": 44.56,
+      "reproduced": true,
+      "source": "Molinero & Moore 2009 Table 1: dHvap 10.65 kcal/mol"
+    },
+    {
+      "absolute_tolerance": 0.003,
+      "deviation": -0.00010285845444601982,
+      "measured": 0.996897141545554,
+      "model": "ML-mW",
+      "property": "ambient_density",
+      "published": 0.997,
+      "reproduced": true,
+      "source": "Chan 2019 Table 5"
+    },
+    {
+      "absolute_tolerance": 0.5,
+      "deviation": 0.18121432649246572,
+      "measured": 43.28121432649247,
+      "model": "ML-mW",
+      "property": "cohesion",
+      "published": 43.1,
+      "reproduced": true,
+      "source": "Chan 2019 Table 5: dHvap 10.30 kcal/mol"
+    }
+  ],
+  "scientific_protocol_sha256": "a5b9e85c56734904f1112bb4a33e99522180e1715aac8a4e07d526b27b5ca88a",
+  "structure": {
+    "786c9e00": {
+      "cohesion_kJ_mol": {
+        "mean": 44.35987354736005,
+        "standard_error": 0.014209584117356646
+      },
+      "rdf_rmse": {
+        "mean": 0.12521899660681965,
+        "standard_error": 0.000710907222553022
+      },
+      "replicas": [
+        {
+          "cohesion_kJ_mol": 44.33659306643183,
+          "frames": 80,
+          "rdf_rmse": 0.12429195310741598
+        },
+        {
+          "cohesion_kJ_mol": 44.357398149398016,
+          "frames": 80,
+          "rdf_rmse": 0.12661611891344837
+        },
+        {
+          "cohesion_kJ_mol": 44.38562942625031,
+          "frames": 80,
+          "rdf_rmse": 0.12474891779959459
+        }
+      ]
+    },
+    "886c4b43": {
+      "cohesion_kJ_mol": {
+        "mean": 44.48854444969521,
+        "standard_error": 0.0022845852215422403
+      },
+      "rdf_rmse": {
+        "mean": 0.12152355609074046,
+        "standard_error": 0.001968147733949093
+      },
+      "replicas": [
+        {
+          "cohesion_kJ_mol": 44.48567821021486,
+          "frames": 80,
+          "rdf_rmse": 0.1190976878638033
+        },
+        {
+          "cohesion_kJ_mol": 44.49305920736584,
+          "frames": 80,
+          "rdf_rmse": 0.12005186937118634
+        },
+        {
+          "cohesion_kJ_mol": 44.486895931504925,
+          "frames": 80,
+          "rdf_rmse": 0.12542111103723172
+        }
+      ]
+    },
+    "ML-mW": {
+      "cohesion_kJ_mol": {
+        "mean": 43.28121432649247,
+        "standard_error": 0.022375822530273662
+      },
+      "rdf_rmse": {
+        "mean": 0.19334831973951572,
+        "standard_error": 0.0013128282126626978
+      },
+      "replicas": [
+        {
+          "cohesion_kJ_mol": 43.23657543527685,
+          "frames": 80,
+          "rdf_rmse": 0.1928959150973496
+        },
+        {
+          "cohesion_kJ_mol": 43.300784345796636,
+          "frames": 80,
+          "rdf_rmse": 0.19133464454660404
+        },
+        {
+          "cohesion_kJ_mol": 43.30628319840391,
+          "frames": 80,
+          "rdf_rmse": 0.19581439957459354
+        }
+      ]
+    },
+    "mW": {
+      "cohesion_kJ_mol": {
+        "mean": 44.65365885521186,
+        "standard_error": 0.00602001528272331
+      },
+      "rdf_rmse": {
+        "mean": 0.1312538635337718,
+        "standard_error": 0.0016314568023156524
+      },
+      "replicas": [
+        {
+          "cohesion_kJ_mol": 44.64605391348418,
+          "frames": 80,
+          "rdf_rmse": 0.13228104584466033
+        },
+        {
+          "cohesion_kJ_mol": 44.6493776760337,
+          "frames": 80,
+          "rdf_rmse": 0.12805817874300934
+        },
+        {
+          "cohesion_kJ_mol": 44.66554497611771,
+          "frames": 80,
+          "rdf_rmse": 0.1334223660136457
+        }
+      ]
+    },
+    "mlbop": {
+      "cohesion_kJ_mol": {
+        "mean": 37.87991872497138,
+        "standard_error": 0.0025317069734137275
+      },
+      "rdf_rmse": {
+        "mean": 0.27849814135010936,
+        "standard_error": 0.0017943165697094719
+      },
+      "replicas": [
+        {
+          "cohesion_kJ_mol": 37.88468488595224,
+          "frames": 80,
+          "rdf_rmse": 0.27565503392405555
+        },
+        {
+          "cohesion_kJ_mol": 37.879015983201015,
+          "frames": 80,
+          "rdf_rmse": 0.28181607872156095
+        },
+        {
+          "cohesion_kJ_mol": 37.87605530576089,
+          "frames": 80,
+          "rdf_rmse": 0.27802331140471165
+        }
+      ]
+    }
+  },
+  "tradeoff_score": {
+    "786c9e00": 0.6024135403260811,
+    "886c4b43": 0.5160060495742758,
+    "ML-mW": 1.5187473996030292,
+    "mW": 1.4803228508247024,
+    "mlbop": 1.549205244716619
+  }
+}

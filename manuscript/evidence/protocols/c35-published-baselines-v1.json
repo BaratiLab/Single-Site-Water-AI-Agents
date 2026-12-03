@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "kind": "c35-published-baselines-protocol",
+  "name": "c35-published-baselines-v1",
+  "status": "active",
+  "activation_basis": "User approved freezing and implementing the matched published-model benchmark (mW, ML-mW, plus K2 NPT density) on 2026-11-22; launch needs a separate go.",
+  "decision_record": "reports/c35-published-baselines-decisions-v1.md",
+  "campaign_namespace": "published-baselines",
+  "counts_toward_coefficient_tier_b": false,
+  "counts_toward_symbolic_unlock": false,
+  "may_modify_signed_evaluations": false,
+  "sites": 512,
+  "initial_configuration": "frozen_start512.data",
+  "timestep_fs": 1.0,
+  "equilibration_ps": 100.0,
+  "initial_production_ps": 2000.0,
+  "extension_ps": 0.0,
+  "maximum_production_ps": 2000.0,
+  "density_production_ps": 1200.0,
+  "replicas": 3,
+  "adaptive_extension_authorized": false,
+  "additional_replica_batches_authorized": false,
+  "seed_manifest": {
+    "path": "protocols/c35-published-baselines-seeds-v1.json",
+    "canonical_sha256": "49386290bf358ac14ae76406115db99492d61761567202db188e8b1b049469b8"
+  },
+  "models": [
+    {
+      "label": "mW",
+      "candidate_id": "mw",
+      "execution_profile_path": "protocols/execution-mw-v1.json",
+      "parameter_file": "potentials/mW.sw",
+      "parameter_sha256": "cfc95a5407b1358a3100e3eaf38f59a4a88a4f844f252675866612b70570fa6c",
+      "source": "Molinero & Moore, J. Phys. Chem. B 113, 4008 (2009)",
+      "blocks": [
+        "eos",
+        "density"
+      ]
+    },
+    {
+      "label": "ML-mW",
+      "candidate_id": "mlmw",
+      "execution_profile_path": "protocols/execution-mlmw-v1.json",
+      "parameter_file": "potentials/ML-mW.sw",
+      "parameter_sha256": "0477f86d8c3a13364558f30ca1d9d5882f243883b4d20dfac8da36aff54b8eae",
+      "source": "Chan et al., Nat. Commun. 10, 379 (2019), Supplementary Table 1 (verbatim, eV/A, metal units)",
+      "blocks": [
+        "eos",
+        "density"
+      ]
+    },
+    {
+      "label": "886c4b43",
+      "candidate_id": "886c4b43eb31cc522eb48dfd15c793edd2fbfd49d0272d8d9dd776c6afd5b2f1",
+      "execution_profile_path": ".waterpot/namespaces/c35-tail-restoring-k2-v1/886c4b43eb31cc522eb48dfd15c793edd2fbfd49d0272d8d9dd776c6afd5b2f1/profile.json",
+      "execution_profile_sha256": "11d16105e7073e92ffbf201e427e1d490e1037d19319458d8aa0a9c23f080734",
+      "source": "K2 nominee (c35-k2-confirmation-v1)",
+      "blocks": [
+        "density"
+      ]
+    }
+  ],
+  "eos": {
+    "ensemble": "nvt",
+    "temperatures_K": [
+      288.15,
+      298.15,
+      308.15
+    ],
+    "densities_g_cm3": [
+      0.98,
+      0.99705,
+      1.015
+    ],
+    "central_state": {
+      "temperature_K": 298.15,
+      "density_g_cm3": 0.99705
+    }
+  },
+  "density": {
+    "ensemble": "npt",
+    "pressure_bar": 1.0,
+    "barostat": "Nose-Hoover iso, 1000 fs damping (Track 1 frozen density settings)",
+    "temperatures_K": {
+      "mW": [
+        288.15,
+        298.15,
+        308.15
+      ],
+      "ML-mW": [
+        288.15,
+        298.15,
+        308.15
+      ],
+      "886c4b43": [
+        298.15
+      ]
+    },
+    "estimator": "replica-combined mean volume density (tier_b density estimate)"
+  },
+  "precision": {
+    "minimum_effective_samples": 100,
+    "replica_compatibility_z": 3.0,
+    "pressure_precision_policy": "standard-error-only",
+    "pressure_standard_error_bar": 15.0,
+    "confidence_multiplier": 1.96,
+    "scalar_tolerances": {},
+    "aggregate_expansion_half_width_K_inverse": 1.929655725e-05,
+    "note": "replica-level and aggregate precision are reported; none triggers an extension"
+  },
+  "mandatory_properties": {
+    "pressure": {
+      "target": 1.0,
+      "absolute_tolerance": 50.0
+    },
+    "compressibility": {
+      "target": 4.5246326e-05,
+      "relative_tolerance": 0.1
+    },
+    "expansion": {
+      "target": 0.00025728743,
+      "relative_tolerance": 0.15
+    },
+    "pressure_temperature_slope": {
+      "target": 5.6863717,
+      "relative_tolerance": 0.5
+    },
+    "ambient_density": {
+      "target": 0.99705,
+      "relative_tolerance": 0.003,
+      "estimator": "direct NPT density at 298.15 K and 1 bar (Track 1 frozen-density method); EOS-derived value reported as secondary"
+    },
+    "cohesion": {
+      "target": 43.98748,
+      "absolute_tolerance": 2.0
+    },
+    "rdf_rmse": {
+      "maximum": 0.15
+    }
+  },
+  "analysis": {
+    "eos_estimator": "track1_confirmation.model_assessment (global-linear fit; unchanged, fit-form sensitivity check A showed |delta alpha| <= 0.19 SE)",
+    "pressure_reporting": "report both the global-linear intercept (gated, as in Track 1) and the directly measured central-state pressure for every arm (check A: linear intercept is biased high by 25-35 bar)",
+    "fit_sensitivity": "also report alpha, kappa and P from the quadratic estimator (eos.fit 'quadratic') for every arm",
+    "npt_alpha_crosscheck": "alpha from the NPT density slope, -(rho308 - rho288)/(20 K * rho298), for mW and ML-mW (literature method)",
+    "structure_and_cohesion": {
+      "frames": "production checkpoints (every 25 ps, 80 per replica) of the three central-state (298.15 K, 0.99705 g/cm3) EOS replicas",
+      "method": "LAMMPS run 0 on each restart with the arm's own profile; cohesion = E_isolated - <PE>/512 + R*298.15; RDF RMSE of the frame-averaged histogram against the Tier A reference",
+      "applied_to": "all five arms with the same code (parent and ML-BOP from track1-confirmation, K2 from k2-confirmation, mW and ML-mW from this campaign)"
+    },
+    "difference": "each arm minus parent; SE in quadrature; 95% = +/- 1.96 SE"
+  },
+  "comparison_arms": {
+    "786c9e00": {
+      "source": "reports/c35-track1-terminal-comparison-v1.json",
+      "raw_sha256": "a4a8c56e5bd69afddb878ab2e974ac712d2709e1fb6b9335c88e1d35da0145cd",
+      "report_sha256": "338f72b83f47261e433e9491e99d30d8ce5421dfd521b9367e44ccaacae79484",
+      "density": "Track 1 frozen NPT ambient density"
+    },
+    "mlbop": {
+      "source": "reports/c35-track1-terminal-comparison-v1.json",
+      "raw_sha256": "a4a8c56e5bd69afddb878ab2e974ac712d2709e1fb6b9335c88e1d35da0145cd",
+      "report_sha256": "338f72b83f47261e433e9491e99d30d8ce5421dfd521b9367e44ccaacae79484",
+      "density": "Track 1 frozen NPT ambient density"
+    },
+    "886c4b43": {
+      "source": "reports/c35-k2-confirmation-v1.json",
+      "raw_sha256": "ba0f42142429cf4e5be828d1591c4bdc282853b956d43a6691f163f2a33f62cc",
+      "report_sha256": "6669571d6457eabceef508d3240814c04cdbd4d6be2f4777d87cb9e85416228c",
+      "density": "new NPT block in this campaign"
+    }
+  },
+  "reproduction_checks": [
+    {
+      "model": "mW",
+      "property": "ambient_density",
+      "published": 0.997,
+      "source": "Molinero & Moore 2009 Table 1 (Chan 2019 Table 5: 0.9973)",
+      "absolute_tolerance": 0.003
+    },
+    {
+      "model": "mW",
+      "property": "compressibility",
+      "published": 1.875e-05,
+      "source": "Molinero & Moore 2009: kappa_T ~ 1.9e-5 atm^-1 at 300 K (NVT finite difference)",
+      "relative_tolerance": 0.15
+    },
+    {
+      "model": "mW",
+      "property": "cohesion",
+      "published": 44.56,
+      "source": "Molinero & Moore 2009 Table 1: dHvap 10.65 kcal/mol",
+      "absolute_tolerance": 0.5
+    },
+    {
+      "model": "ML-mW",
+      "property": "ambient_density",
+      "published": 0.997,
+      "source": "Chan 2019 Table 5",
+      "absolute_tolerance": 0.003
+    },
+    {
+      "model": "ML-mW",
+      "property": "cohesion",
+      "published": 43.1,
+      "source": "Chan 2019 Table 5: dHvap 10.30 kcal/mol",
+      "absolute_tolerance": 0.5
+    }
+  ],
+  "reproduction_failure_policy": "mark the model 'not reproduced' and investigate before any paper use; never adjust published parameters",
+  "interpretation_rule": {
+    "statement": "descriptive only; triggers nothing",
+    "supports_temperature_dependent_term": "every fixed-potential model whose expansion lies in the band has compressibility outside +/-10%, or vice versa",
+    "weakens_it": "any published model with both expansion and compressibility inside their gates"
+  },
+  "resource_boundary": {
+    "eos_jobs": 54,
+    "density_jobs": 21,
+    "jobs": 75,
+    "integrated_ps": 140700.0,
+    "maximum_integrated_ps": 140700.0,
+    "extension_requires_new_approval": true
+  },
+  "handoff": {
+    "pause_after_report": true,
+    "launch_requires_user_go": true,
+    "temperature_dependent_decision_requires_user": true
+  }
+}

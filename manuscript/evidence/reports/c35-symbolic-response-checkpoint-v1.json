@@ -1,0 +1,1209 @@
+{
+  "assessment": {
+    "amplitudes": {
+      "-1.0": {
+        "amplitude": -1.0,
+        "compressibility_gate": true,
+        "difference_from_locked_parent": {
+          "compressibility": {
+            "half_width": 3.8238492441352475e-06,
+            "mean": 1.949045936486641e-06,
+            "standard_error": 1.9509434919057384e-06
+          },
+          "expansion": {
+            "half_width": 7.080125379110392e-05,
+            "mean": 6.934341563592756e-06,
+            "standard_error": 3.6123088668930576e-05
+          },
+          "pressure": {
+            "half_width": 18.14260121172052,
+            "mean": -46.620221243689286,
+            "standard_error": 9.256429189653327
+          },
+          "pressure_temperature_slope": {
+            "half_width": 1.4459595359047062,
+            "mean": -0.010153826229664542,
+            "standard_error": 0.7377344570942379
+          }
+        },
+        "expansion_response_resolved": false,
+        "maximum_production_ps": 2000.0,
+        "minimum_expansion_response_met": false,
+        "minimum_production_ps": 200.0,
+        "pressure_gate": false,
+        "properties": {
+          "compressibility": {
+            "effective_sample_size": 264.6801995000489,
+            "half_width": 3.711144296707624e-06,
+            "mean": 4.9219849079599386e-05,
+            "production_ps": 200.0,
+            "replica_z": 2.360618277468923,
+            "standard_error": 1.8934409677079715e-06
+          },
+          "expansion": {
+            "effective_sample_size": 264.6801995000489,
+            "half_width": 4.378849702826519e-05,
+            "mean": 0.00018723610253223815,
+            "production_ps": 200.0,
+            "replica_z": 2.360618277468923,
+            "standard_error": 2.23410699123802e-05
+          },
+          "pressure": {
+            "effective_sample_size": 264.6801995000489,
+            "half_width": 17.008403487883516,
+            "mean": -59.782478653945766,
+            "production_ps": 200.0,
+            "replica_z": 2.360618277468923,
+            "standard_error": 8.677756881573222
+          },
+          "pressure_temperature_slope": {
+            "effective_sample_size": 264.6801995000489,
+            "half_width": 0.8422750002926865,
+            "mean": 3.8040771362268084,
+            "production_ps": 200.0,
+            "replica_z": 2.360618277468923,
+            "standard_error": 0.4297321430064727
+          }
+        },
+        "states": [
+          {
+            "density_g_cm3": 0.99705,
+            "estimate": {
+              "effective_sample_size": 2684.326069026834,
+              "half_width": 12.713091061486226,
+              "mean": -106.0444462251819,
+              "replica_z": 0.7976743399403792,
+              "standard_error": 6.486270949737871
+            },
+            "production_ps": 1400.0,
+            "temperature_K": 288.15
+          },
+          {
+            "density_g_cm3": 0.98,
+            "estimate": {
+              "effective_sample_size": 383.5308977617121,
+              "half_width": 32.94979147455944,
+              "mean": -384.9918192340251,
+              "replica_z": 1.3371437230865535,
+              "standard_error": 16.81111809926502
+            },
+            "production_ps": 200.0,
+            "temperature_K": 298.15
+          },
+          {
+            "density_g_cm3": 0.99705,
+            "estimate": {
+              "effective_sample_size": 374.90080467349907,
+              "half_width": 64.1180339574819,
+              "mean": -86.66704559179841,
+              "replica_z": 2.360618277468923,
+              "standard_error": 32.713282631368315
+            },
+            "production_ps": 200.0,
+            "temperature_K": 298.15
+          },
+          {
+            "density_g_cm3": 1.015,
+            "estimate": {
+              "effective_sample_size": 264.6801995000489,
+              "half_width": 42.2561781250188,
+              "mean": 327.09322849878714,
+              "replica_z": 0.5574253448657186,
+              "standard_error": 21.55927455358102
+            },
+            "production_ps": 200.0,
+            "temperature_K": 298.15
+          },
+          {
+            "density_g_cm3": 0.99705,
+            "estimate": {
+              "effective_sample_size": 3995.6369378982754,
+              "half_width": 11.052067051430999,
+              "mean": -29.962903500645737,
+              "replica_z": 1.454175518651971,
+              "standard_error": 5.638809720117857
+            },
+            "production_ps": 2000.0,
+            "temperature_K": 308.15
+          }
+        ],
+        "variance_contributions": {
+          "eos-T288.15-rho0.99705": 2.542479960966833e-10,
+          "eos-T298.15-rho0.98000": 1.8866904549768587e-11,
+          "eos-T298.15-rho0.99705": 7.797047150276223e-15,
+          "eos-T298.15-rho1.01500": 3.3005023139810436e-11,
+          "eos-T308.15-rho0.99705": 1.9299568399644733e-10
+        }
+      },
+      "1.0": {
+        "amplitude": 1.0,
+        "compressibility_gate": true,
+        "difference_from_locked_parent": {
+          "compressibility": {
+            "half_width": 2.8353515737470907e-06,
+            "mean": -2.99735831525717e-06,
+            "standard_error": 1.446607945789332e-06
+          },
+          "expansion": {
+            "half_width": 6.520989144085765e-05,
+            "mean": -8.872563974379153e-06,
+            "standard_error": 3.327035277594778e-05
+          },
+          "pressure": {
+            "half_width": 15.289857539450836,
+            "mean": 48.08384240537286,
+            "standard_error": 7.80094772420961
+          },
+          "pressure_temperature_slope": {
+            "half_width": 1.3844300064695934,
+            "mean": 0.05782366669693628,
+            "standard_error": 0.7063418400355068
+          }
+        },
+        "expansion_response_resolved": false,
+        "maximum_production_ps": 2200.0,
+        "minimum_expansion_response_met": false,
+        "minimum_production_ps": 200.0,
+        "pressure_gate": true,
+        "properties": {
+          "compressibility": {
+            "effective_sample_size": 356.32818453841173,
+            "half_width": 2.6814152039290605e-06,
+            "mean": 4.4273444827855575e-05,
+            "production_ps": 200.0,
+            "replica_z": 1.8542741617414304,
+            "standard_error": 1.3680689815964595e-06
+          },
+          "expansion": {
+            "effective_sample_size": 356.32818453841173,
+            "half_width": 3.4013892387236746e-05,
+            "mean": 0.00017142919699426624,
+            "production_ps": 200.0,
+            "replica_z": 1.8542741617414304,
+            "standard_error": 1.7354026728182012e-05
+          },
+          "pressure": {
+            "effective_sample_size": 356.32818453841173,
+            "half_width": 13.92521289086191,
+            "mean": 34.92158499511638,
+            "production_ps": 200.0,
+            "replica_z": 1.8542741617414304,
+            "standard_error": 7.104700454521383
+          },
+          "pressure_temperature_slope": {
+            "effective_sample_size": 356.32818453841173,
+            "half_width": 0.7316246574970596,
+            "mean": 3.8720546291534093,
+            "production_ps": 200.0,
+            "replica_z": 1.8542741617414304,
+            "standard_error": 0.3732778864780916
+          }
+        },
+        "states": [
+          {
+            "density_g_cm3": 0.99705,
+            "estimate": {
+              "effective_sample_size": 3986.8770478387314,
+              "half_width": 10.505913205138018,
+              "mean": -17.668258332663765,
+              "replica_z": 1.0893171905508854,
+              "standard_error": 5.360159798539805
+            },
+            "production_ps": 2200.0,
+            "temperature_K": 288.15
+          },
+          {
+            "density_g_cm3": 0.98,
+            "estimate": {
+              "effective_sample_size": 356.32818453841173,
+              "half_width": 35.10259658692399,
+              "mean": -327.58401162239505,
+              "replica_z": 0.7568161343036439,
+              "standard_error": 17.909488054553055
+            },
+            "production_ps": 200.0,
+            "temperature_K": 298.15
+          },
+          {
+            "density_g_cm3": 0.99705,
+            "estimate": {
+              "effective_sample_size": 386.788216620109,
+              "half_width": 48.09460564506871,
+              "mean": 16.36946350498356,
+              "replica_z": 1.8542741617414304,
+              "standard_error": 24.538064104626894
+            },
+            "production_ps": 200.0,
+            "temperature_K": 298.15
+          },
+          {
+            "density_g_cm3": 1.015,
+            "estimate": {
+              "effective_sample_size": 417.67209323067283,
+              "half_width": 32.856041234554205,
+              "mean": 464.1062554548748,
+              "replica_z": 0.7416456364543804,
+              "standard_error": 16.76328634416031
+            },
+            "production_ps": 200.0,
+            "temperature_K": 298.15
+          },
+          {
+            "density_g_cm3": 0.99705,
+            "estimate": {
+              "effective_sample_size": 3903.261001574856,
+              "half_width": 10.18506963694162,
+              "mean": 59.77283425040442,
+              "replica_z": 1.1797803041072135,
+              "standard_error": 5.196464100480418
+            },
+            "production_ps": 2000.0,
+            "temperature_K": 308.15
+          }
+        ],
+        "variance_contributions": {
+          "eos-T288.15-rho0.99705": 1.405107093145713e-10,
+          "eos-T298.15-rho0.98000": 1.4523465873925354e-11,
+          "eos-T298.15-rho0.99705": 2.975493278764901e-15,
+          "eos-T298.15-rho1.01500": 1.3534011869631508e-11,
+          "eos-T308.15-rho0.99705": 1.3259108113104873e-10
+        }
+      }
+    },
+    "parent": {
+      "production_ps_per_replica": 2000.0,
+      "properties": {
+        "compressibility": {
+          "effective_sample_size": 3465.250680538224,
+          "half_width": 9.215373301652933e-07,
+          "mean": 4.7270803143112745e-05,
+          "production_ps": 2000.0,
+          "replica_z": 2.4260766733374837,
+          "standard_error": 4.7017210722719044e-07
+        },
+        "expansion": {
+          "effective_sample_size": 3465.250680538224,
+          "half_width": 5.563618486558831e-05,
+          "mean": 0.0001803017609686454,
+          "production_ps": 2000.0,
+          "replica_z": 2.4260766733374837,
+          "standard_error": 2.8385808604891998e-05
+        },
+        "pressure": {
+          "effective_sample_size": 3465.250680538224,
+          "half_width": 6.314126188228646,
+          "mean": -13.162257410256476,
+          "production_ps": 2000.0,
+          "replica_z": 2.4260766733374837,
+          "standard_error": 3.2214929531778806
+        },
+        "pressure_temperature_slope": {
+          "effective_sample_size": 3465.250680538224,
+          "half_width": 1.1753177456993102,
+          "mean": 3.814230962456473,
+          "production_ps": 2000.0,
+          "replica_z": 2.4260766733374837,
+          "standard_error": 0.5996519110710766
+        }
+      },
+      "runs": 15,
+      "source_analysis_sha256": "9e69a8dc25a31273f0eee20b26dbba1240bce4658c8d2eab9deb689cc9db541a",
+      "source_namespace": "track1-confirmation",
+      "states": [
+        {
+          "density_g_cm3": 0.99705,
+          "estimate": {
+            "effective_sample_size": 3465.250680538224,
+            "half_width": 20.794512855898763,
+            "mean": -51.45595681959204,
+            "replica_z": 2.4260766733374837,
+            "standard_error": 10.609445334642226
+          },
+          "production_ps": 2000.0,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 0.98,
+          "estimate": {
+            "effective_sample_size": 3936.946604454718,
+            "half_width": 10.02770346648592,
+            "mean": -367.5036584010982,
+            "replica_z": 1.0349732576135917,
+            "standard_error": 5.116175238003021
+          },
+          "production_ps": 2000.0,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "estimate": {
+            "effective_sample_size": 3873.0382999201756,
+            "half_width": 15.324155970747006,
+            "mean": -27.314836558678596,
+            "replica_z": 2.046536028141893,
+            "standard_error": 7.818446923850513
+          },
+          "production_ps": 2000.0,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "estimate": {
+            "effective_sample_size": 4126.373363855013,
+            "half_width": 10.431048528140165,
+            "mean": 374.7300707129587,
+            "replica_z": 0.6756901069589192,
+            "standard_error": 5.32196353476539
+          },
+          "production_ps": 2000.0,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "estimate": {
+            "effective_sample_size": 3566.729200111597,
+            "half_width": 10.9607005445788,
+            "mean": 24.828662429537417,
+            "replica_z": 0.4889419402560741,
+            "standard_error": 5.5921941553973475
+          },
+          "production_ps": 2000.0,
+          "temperature_K": 308.15
+        }
+      ]
+    }
+  },
+  "calibration_started": false,
+  "checkpoint_sha256": "c0a518fe7681316c49ddd962ab72103323302593b40a2dc801931df162bf9428",
+  "history": [
+    {
+      "amplitudes": {
+        "-1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 0.00017164561596117071,
+            "mean": -6.181056295184034e-05,
+            "standard_error": 8.757429385774016e-05
+          },
+          "pressure_gate": false,
+          "production_ps": 200.0
+        },
+        "1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 0.00011764073710273743,
+            "mean": -6.268889847254626e-05,
+            "standard_error": 6.002078423609053e-05
+          },
+          "pressure_gate": true,
+          "production_ps": 200.0
+        }
+      },
+      "assessment_sha256": "9673e7ed62cd8b955c132c16b91d9990d69212ea5e0b582d2f6387b873e2e8de",
+      "reason": "largest-expansion-variance",
+      "registrations": [
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": -1.0,
+          "jobs": 3,
+          "plan_sha256": "e17016d55e972109509bd9107aa1ac9c4c50a7bc2dcdf3ef2cdeba5109ffbd84",
+          "reused": false
+        },
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": 1.0,
+          "jobs": 3,
+          "plan_sha256": "fce10b84fe35b1582567593f39acf5181384866d0ef26e6c9aea9e16300731fb",
+          "reused": false
+        }
+      ],
+      "round": 0
+    },
+    {
+      "amplitudes": {
+        "-1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 0.000131296178338345,
+            "mean": -6.340698598343453e-05,
+            "standard_error": 6.698784609099235e-05
+          },
+          "pressure_gate": false,
+          "production_ps": 200.0
+        },
+        "1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 0.00010968496234071757,
+            "mean": -6.850215036097468e-05,
+            "standard_error": 5.596171547995795e-05
+          },
+          "pressure_gate": true,
+          "production_ps": 200.0
+        }
+      },
+      "assessment_sha256": "98f3b4874ef1579357bb88512db29189e8385c02896a4bf213a17c7a0ee8522e",
+      "reason": "largest-expansion-variance",
+      "registrations": [
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": -1.0,
+          "jobs": 3,
+          "plan_sha256": "a3acddd998399757e59127beb88734e6392a0f33d6e0f84927590e3c7afa4090",
+          "reused": false
+        },
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": 1.0,
+          "jobs": 3,
+          "plan_sha256": "edbd42bdace74bf09f3f412da61c0440b4823d7b7b4f8d715d56f0e8b30475d5",
+          "reused": false
+        }
+      ],
+      "round": 1
+    },
+    {
+      "amplitudes": {
+        "-1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 0.00010834373175212384,
+            "mean": -4.842714806586277e-05,
+            "standard_error": 5.5277414159246855e-05
+          },
+          "pressure_gate": false,
+          "production_ps": 200.0
+        },
+        "1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 9.789964077394972e-05,
+            "mean": -4.7415004577832585e-05,
+            "standard_error": 4.9948796313239656e-05
+          },
+          "pressure_gate": true,
+          "production_ps": 200.0
+        }
+      },
+      "assessment_sha256": "2f22643732993fed52d017c95d5028cd10414b684245c8cbec35d40fd20c3598",
+      "reason": "largest-expansion-variance",
+      "registrations": [
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": -1.0,
+          "jobs": 3,
+          "plan_sha256": "f6baf90ca94e695d7a76de05ac43f4afc6b591fa0244e0bea12f8cfe57b042ab",
+          "reused": false
+        },
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": 1.0,
+          "jobs": 3,
+          "plan_sha256": "be79805f94dea8a101d2a26c966222149224792362a86dc7be1b6620a159c0f3",
+          "reused": false
+        }
+      ],
+      "round": 2
+    },
+    {
+      "amplitudes": {
+        "-1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 0.00010025723739070384,
+            "mean": -1.8820747229345524e-05,
+            "standard_error": 5.1151651729950943e-05
+          },
+          "pressure_gate": false,
+          "production_ps": 200.0
+        },
+        "1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 8.849106326775818e-05,
+            "mean": -3.4185076638034215e-05,
+            "standard_error": 4.5148501667223566e-05
+          },
+          "pressure_gate": true,
+          "production_ps": 200.0
+        }
+      },
+      "assessment_sha256": "65dd3b8a1e437989021943f4d6833b9dc27ce863227281d464a69c7a8bb8c81b",
+      "reason": "largest-expansion-variance",
+      "registrations": [
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": -1.0,
+          "jobs": 3,
+          "plan_sha256": "cd8a16cdb7fe1edeebac76619dccba23d1595cf0967714297a0d796ac7386f99",
+          "reused": false
+        },
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": 1.0,
+          "jobs": 3,
+          "plan_sha256": "9e5ca87d8dd824ef05960ef3c468bb796425ebc2f09a9c89fed8e81895f0a81a",
+          "reused": false
+        }
+      ],
+      "round": 3
+    },
+    {
+      "amplitudes": {
+        "-1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 9.221079291882188e-05,
+            "mean": 2.163980972431364e-06,
+            "standard_error": 4.704632291776627e-05
+          },
+          "pressure_gate": false,
+          "production_ps": 200.0
+        },
+        "1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 8.304699178864862e-05,
+            "mean": -2.5835956666207745e-05,
+            "standard_error": 4.237091417788195e-05
+          },
+          "pressure_gate": true,
+          "production_ps": 200.0
+        }
+      },
+      "assessment_sha256": "b3c200a90dc694997d5356b5f39683502893eb22468b7f7ef97cb816537096f3",
+      "reason": "largest-expansion-variance",
+      "registrations": [
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": -1.0,
+          "jobs": 3,
+          "plan_sha256": "b49e231ba253e85c5253fbed65ba74680130d3b04ac5d45c77fafc3547e8636e",
+          "reused": false
+        },
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": 1.0,
+          "jobs": 3,
+          "plan_sha256": "eaf5db49c47b9be23e96ce2013012c485451341bace42d76fa8f14eb103fd7cb",
+          "reused": false
+        }
+      ],
+      "round": 4
+    },
+    {
+      "amplitudes": {
+        "-1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 9.248581381368158e-05,
+            "mean": -1.156334393056057e-05,
+            "standard_error": 4.718663970085795e-05
+          },
+          "pressure_gate": false,
+          "production_ps": 200.0
+        },
+        "1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 7.99429480923916e-05,
+            "mean": -2.438973606368373e-05,
+            "standard_error": 4.078721841448551e-05
+          },
+          "pressure_gate": true,
+          "production_ps": 200.0
+        }
+      },
+      "assessment_sha256": "8db9c6e6dbb581dbbe25e9b65152c0ad0f8264334c85ab9a7efabec7b41fd506",
+      "reason": "largest-expansion-variance",
+      "registrations": [
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": -1.0,
+          "jobs": 3,
+          "plan_sha256": "3f3130324b2ba0d625444eee0ef4b9d6a2de0b193fac6e83d9ba005508d4fb29",
+          "reused": false
+        },
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": 1.0,
+          "jobs": 3,
+          "plan_sha256": "52f325ed426320d0f5b30723b8c079bc7fbd3817bc09d551630686656eac347c",
+          "reused": false
+        }
+      ],
+      "round": 5
+    },
+    {
+      "amplitudes": {
+        "-1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 9.469489889664024e-05,
+            "mean": -2.929543124502199e-06,
+            "standard_error": 4.8313723926857265e-05
+          },
+          "pressure_gate": false,
+          "production_ps": 200.0
+        },
+        "1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 7.752918117573547e-05,
+            "mean": -2.8423443119177333e-05,
+            "standard_error": 3.9555704681497694e-05
+          },
+          "pressure_gate": true,
+          "production_ps": 200.0
+        }
+      },
+      "assessment_sha256": "3ccac45b10b9b60fab25dfa3d3d10ff25c9378818f9570c7904d68c86d40d3f2",
+      "reason": "largest-expansion-variance",
+      "registrations": [
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": -1.0,
+          "jobs": 3,
+          "plan_sha256": "1adf57e8460fb8be7caadc3792c460bf2b5dce39721ca684aacddfebb5426601",
+          "reused": false
+        },
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": 1.0,
+          "jobs": 3,
+          "plan_sha256": "265e3046bdc95b894da9cbe07987e90cf7e2723fc7cf290aad153730300c5f7c",
+          "reused": false
+        }
+      ],
+      "round": 6
+    },
+    {
+      "amplitudes": {
+        "-1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 9.27973169288807e-05,
+            "mean": -8.938946219494849e-06,
+            "standard_error": 4.734556986167382e-05
+          },
+          "pressure_gate": false,
+          "production_ps": 200.0
+        },
+        "1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 7.509946420071532e-05,
+            "mean": -2.7464543808339553e-05,
+            "standard_error": 3.831605316363027e-05
+          },
+          "pressure_gate": true,
+          "production_ps": 200.0
+        }
+      },
+      "assessment_sha256": "68150cf494cb31f4930784410a668aa54a1f7d9c179e0b344e125f64b187076b",
+      "reason": "largest-expansion-variance",
+      "registrations": [
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": -1.0,
+          "jobs": 3,
+          "plan_sha256": "6bb765c4a045d49b7b3434bc1de923b7d49190cddba9d9c0d7042ac95c6ab4d5",
+          "reused": false
+        },
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": 1.0,
+          "jobs": 3,
+          "plan_sha256": "4d6fa54464a9a734038d879b032816d5c5c1833a91943eaceb1775c0c0065f6f",
+          "reused": false
+        }
+      ],
+      "round": 7
+    },
+    {
+      "amplitudes": {
+        "-1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 8.722801818700827e-05,
+            "mean": -8.07822456047735e-06,
+            "standard_error": 4.450409091173891e-05
+          },
+          "pressure_gate": false,
+          "production_ps": 200.0
+        },
+        "1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 7.408133326500076e-05,
+            "mean": -2.0082081470387282e-05,
+            "standard_error": 3.779659860459223e-05
+          },
+          "pressure_gate": true,
+          "production_ps": 200.0
+        }
+      },
+      "assessment_sha256": "a5c1b8d718329b2b84021596d1b8534b794e84f0f90f1b70e2c1377db2fe1099",
+      "reason": "largest-expansion-variance",
+      "registrations": [
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": -1.0,
+          "jobs": 3,
+          "plan_sha256": "c93351620e9dcd68da5b3b584dd3e05e75c654a195b4ee3cafde130235b8e978",
+          "reused": false
+        },
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": 1.0,
+          "jobs": 3,
+          "plan_sha256": "6cdbf3d1f6c2b3bf3dd937d0fb17416dc9a405dcb66015b769b4ee7c6587f27c",
+          "reused": false
+        }
+      ],
+      "round": 8
+    },
+    {
+      "amplitudes": {
+        "-1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 8.38934387313473e-05,
+            "mean": 6.951304743579514e-06,
+            "standard_error": 4.2802774862932296e-05
+          },
+          "pressure_gate": false,
+          "production_ps": 200.0
+        },
+        "1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 7.198821129627346e-05,
+            "mean": -1.6261438763813394e-05,
+            "standard_error": 3.672867923279258e-05
+          },
+          "pressure_gate": true,
+          "production_ps": 200.0
+        }
+      },
+      "assessment_sha256": "96d7f607008c278d73bc39e7ac5894382c7d655280158a7d05faa8b8e984e46d",
+      "reason": "largest-expansion-variance",
+      "registrations": [
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": -1.0,
+          "jobs": 3,
+          "plan_sha256": "25ed94981bd2b2e8e5abeee2480e0eb9e99a69d3c8622852d7b946eed88adc4d",
+          "reused": false
+        },
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": 1.0,
+          "jobs": 3,
+          "plan_sha256": "277c86c28c7f5d927334ee4d94e9d46da12c201946c87e7182e679b26c587175",
+          "reused": false
+        }
+      ],
+      "round": 9
+    },
+    {
+      "amplitudes": {
+        "-1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 7.942285396362716e-05,
+            "mean": 9.692587413199626e-06,
+            "standard_error": 4.0521864267156716e-05
+          },
+          "pressure_gate": false,
+          "production_ps": 200.0
+        },
+        "1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 7.060971699398228e-05,
+            "mean": -7.007011398179339e-06,
+            "standard_error": 3.602536581325627e-05
+          },
+          "pressure_gate": true,
+          "production_ps": 200.0
+        }
+      },
+      "assessment_sha256": "034daa5474be920c64c7f103549b912be645afa245d56dc3b7d8733f26b61ffb",
+      "reason": "largest-expansion-variance",
+      "registrations": [
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": -1.0,
+          "jobs": 3,
+          "plan_sha256": "baf87b900208356476fbeb332775c49263dc3770693fc6899de1d9dff942bcc3",
+          "reused": false
+        },
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": 1.0,
+          "jobs": 3,
+          "plan_sha256": "32cb63cdc46c0d8f39366454f4dbcb562889bd41642983c17e427691b2d204b4",
+          "reused": false
+        }
+      ],
+      "round": 10
+    },
+    {
+      "amplitudes": {
+        "-1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 7.689491304146241e-05,
+            "mean": 9.256215987901739e-06,
+            "standard_error": 3.923209849054204e-05
+          },
+          "pressure_gate": false,
+          "production_ps": 200.0
+        },
+        "1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 6.998637601214752e-05,
+            "mean": 3.0586041001316364e-06,
+            "standard_error": 3.570733470007526e-05
+          },
+          "pressure_gate": true,
+          "production_ps": 200.0
+        }
+      },
+      "assessment_sha256": "b362b4f9d4a0806b2f5ea815b9490089e15a4f168a630c3b371a2cad18219f5e",
+      "reason": "largest-expansion-variance",
+      "registrations": [
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": -1.0,
+          "jobs": 3,
+          "plan_sha256": "1f24ffa7a860f1a3582c28c7cbc0988d3711eabbc412894322fceb2263d4d683",
+          "reused": false
+        },
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": 1.0,
+          "jobs": 3,
+          "plan_sha256": "1eea560c848294029a95337ab72bc5fa09ed33f679795481207a305afc648502",
+          "reused": false
+        }
+      ],
+      "round": 11
+    },
+    {
+      "amplitudes": {
+        "-1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 7.529558276256005e-05,
+            "mean": 1.2901315219355776e-06,
+            "standard_error": 3.841611365436738e-05
+          },
+          "pressure_gate": false,
+          "production_ps": 200.0
+        },
+        "1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 6.920831272401352e-05,
+            "mean": -7.771280017155327e-06,
+            "standard_error": 3.531036363470077e-05
+          },
+          "pressure_gate": true,
+          "production_ps": 200.0
+        }
+      },
+      "assessment_sha256": "75281f86ea1a1860f6aeeddce3728f1e91dea7dd723c515b8864c4a45253ccbf",
+      "reason": "largest-expansion-variance",
+      "registrations": [
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": -1.0,
+          "jobs": 3,
+          "plan_sha256": "21452a8379e734952676c3ccb385a92232e865a1ed3fd5d3b1578af09890f6a2",
+          "reused": false
+        },
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": 1.0,
+          "jobs": 3,
+          "plan_sha256": "d2a44af478571ae782d2d7a58d4a50612c4f9a21d76fb98321e60d3407238cb9",
+          "reused": false
+        }
+      ],
+      "round": 12
+    },
+    {
+      "amplitudes": {
+        "-1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 7.380657281468397e-05,
+            "mean": 9.385075449738192e-07,
+            "standard_error": 3.7656414701369375e-05
+          },
+          "pressure_gate": false,
+          "production_ps": 200.0
+        },
+        "1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 6.849241442807886e-05,
+            "mean": -1.563672753804711e-05,
+            "standard_error": 3.494510940208105e-05
+          },
+          "pressure_gate": true,
+          "production_ps": 200.0
+        }
+      },
+      "assessment_sha256": "f55333176ee630d9c6cbd0a4a46feacb8d6e75fce00e157341ffa74f20d00bea",
+      "reason": "largest-expansion-variance",
+      "registrations": [
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": -1.0,
+          "jobs": 3,
+          "plan_sha256": "fb307fde34a1737c048b7773ff1c04412938ead18847e80e040e4b70861c353d",
+          "reused": false
+        },
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": 1.0,
+          "jobs": 3,
+          "plan_sha256": "85d8fa53bdc587e5cfd4660fd523073bc5f50ada28077bfe67bcbb3c00f8c6cb",
+          "reused": false
+        }
+      ],
+      "round": 13
+    },
+    {
+      "amplitudes": {
+        "-1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 7.286271556965755e-05,
+            "mean": -8.637582616396024e-07,
+            "standard_error": 3.717485488247834e-05
+          },
+          "pressure_gate": false,
+          "production_ps": 200.0
+        },
+        "1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 6.782387524377915e-05,
+            "mean": -2.2749901700540022e-05,
+            "standard_error": 3.4604017981519976e-05
+          },
+          "pressure_gate": true,
+          "production_ps": 200.0
+        }
+      },
+      "assessment_sha256": "ab286d3795247747beb09a2800d4ad614207079951775a25fbe5d4bd3bf9a127",
+      "reason": "largest-expansion-variance",
+      "registrations": [
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": -1.0,
+          "jobs": 3,
+          "plan_sha256": "710e8c48f2fc481dd09947ce341afc8d9b350e6807d4279141e959dda42e4232",
+          "reused": false
+        },
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": 1.0,
+          "jobs": 3,
+          "plan_sha256": "55b03fb8bd180aab30785979df51afb331c7c46cdd6fec6e79d7a95f594cc255",
+          "reused": false
+        }
+      ],
+      "round": 14
+    },
+    {
+      "amplitudes": {
+        "-1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 7.080125379110392e-05,
+            "mean": 6.934341563592756e-06,
+            "standard_error": 3.6123088668930576e-05
+          },
+          "pressure_gate": false,
+          "production_ps": 200.0
+        },
+        "1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 6.71413308509909e-05,
+            "mean": -1.6162269957500756e-05,
+            "standard_error": 3.425578104642393e-05
+          },
+          "pressure_gate": true,
+          "production_ps": 200.0
+        }
+      },
+      "assessment_sha256": "81fee2815705d45fcc236a44558d463de76efa11890deda070ab4ad6ca5e064e",
+      "reason": "a=-1.0:stop-at-2ns-not-promising",
+      "registrations": [
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": 1.0,
+          "jobs": 3,
+          "plan_sha256": "b9c661a3b160b0c2e41cf723a76a4bea0eea0c8bc3173527863f4d51cde12dd9",
+          "reused": false
+        }
+      ],
+      "round": 15
+    },
+    {
+      "amplitudes": {
+        "-1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 7.080125379110392e-05,
+            "mean": 6.934341563592756e-06,
+            "standard_error": 3.6123088668930576e-05
+          },
+          "pressure_gate": false,
+          "production_ps": 200.0
+        },
+        "1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 6.64290271828399e-05,
+            "mean": -2.2049717863830993e-05,
+            "standard_error": 3.389236080757138e-05
+          },
+          "pressure_gate": true,
+          "production_ps": 200.0
+        }
+      },
+      "assessment_sha256": "af7bcf9fcf58f080fe674ba435abcc73c1a9a4a34f312e483fd7255e1a2a8308",
+      "reason": "a=-1.0:stop-at-2ns-not-promising",
+      "registrations": [
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": 1.0,
+          "jobs": 3,
+          "plan_sha256": "b3f4fb9d8be6eb180af0b778751518060a3a8f43062404349cf6e927e528c291",
+          "reused": false
+        }
+      ],
+      "round": 16
+    },
+    {
+      "amplitudes": {
+        "-1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 7.080125379110392e-05,
+            "mean": 6.934341563592756e-06,
+            "standard_error": 3.6123088668930576e-05
+          },
+          "pressure_gate": false,
+          "production_ps": 200.0
+        },
+        "1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 6.58866559901389e-05,
+            "mean": -1.8612279221685125e-05,
+            "standard_error": 3.361564081129536e-05
+          },
+          "pressure_gate": true,
+          "production_ps": 200.0
+        }
+      },
+      "assessment_sha256": "31fd6ac70cb8693af546091b91a774cf4910d8339edc37e2f60d4dd9fec16eeb",
+      "reason": "a=-1.0:stop-at-2ns-not-promising",
+      "registrations": [
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": 1.0,
+          "jobs": 3,
+          "plan_sha256": "e1945ff6cceb84a5eb8ccb8987a7a1ac771583a006f4034514b7ed0ad0dab69b",
+          "reused": false
+        }
+      ],
+      "round": 17
+    },
+    {
+      "amplitudes": {
+        "-1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 7.080125379110392e-05,
+            "mean": 6.934341563592756e-06,
+            "standard_error": 3.6123088668930576e-05
+          },
+          "pressure_gate": false,
+          "production_ps": 200.0
+        },
+        "1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 6.550352582013819e-05,
+            "mean": -1.4998237799067283e-05,
+            "standard_error": 3.3420166234764386e-05
+          },
+          "pressure_gate": true,
+          "production_ps": 200.0
+        }
+      },
+      "assessment_sha256": "b66400ada4697f87062d44505653b9c538331d0bcd85df21bb4cf8c36666992c",
+      "reason": "a=-1.0:stop-at-2ns-not-promising",
+      "registrations": [
+        {
+          "additional_reservation_ps": 600.0,
+          "amplitude": 1.0,
+          "jobs": 3,
+          "plan_sha256": "09b3d88915870e2f34e9b655a0eb435d1fdb725181b654e0e05a639b3304b120",
+          "reused": false
+        }
+      ],
+      "round": 18
+    },
+    {
+      "amplitudes": {
+        "-1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 7.080125379110392e-05,
+            "mean": 6.934341563592756e-06,
+            "standard_error": 3.6123088668930576e-05
+          },
+          "pressure_gate": false,
+          "production_ps": 200.0
+        },
+        "1.0": {
+          "compressibility_gate": true,
+          "expansion_response": {
+            "half_width": 6.520989144085765e-05,
+            "mean": -8.872563974379153e-06,
+            "standard_error": 3.327035277594778e-05
+          },
+          "pressure_gate": true,
+          "production_ps": 200.0
+        }
+      },
+      "assessment_sha256": "6548d081692fd83f070f8bafb4619d45a1b63d6f335b37e925513e4a35bac92d",
+      "reason": "a=-1.0:stop-at-2ns-not-promising;a=1.0:stop-at-2ns-not-promising",
+      "round": 19
+    }
+  ],
+  "kind": "c35-symbolic-response-checkpoint",
+  "plus_minus_2_launched": false,
+  "preparation": {
+    "jobs": 30,
+    "plan_sha256": "f4ab7d1a857b331c972a9a788a2e8efd27101594dfe73cca0649ddfac26977a0",
+    "reused": true
+  },
+  "protocol_sha256": "f27478ecb49c1d9be6b480f0a8a01d8f79c297ea322d304638cc4fafd7644c57",
+  "schema_version": 1,
+  "status": "response-complete-paused",
+  "terminal_reason": "a=-1.0:stop-at-2ns-not-promising;a=1.0:stop-at-2ns-not-promising",
+  "tier0_qualification_sha256": "6db269fc9372b1ff2a1fbcc7073fc496c8ee245cdce5f1f4ffe26edaf3a409bc",
+  "tier_b_started": false
+}

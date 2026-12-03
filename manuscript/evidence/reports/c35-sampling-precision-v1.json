@@ -1,0 +1,719 @@
+{
+  "archive_sha256": "7484438ab5c51c7881d9df6c0bbe7fe41cf83231b90ca5f5f6b200edcdf6e668",
+  "assumptions": [
+    "Balanced independent models with parent-like stationary variance for power planning",
+    "Three independent replicas per state and model; production durations exclude equilibration",
+    "Two-sided 5% significance and 80% power to exclude zero for a positive effect",
+    "Sampling beyond 2 ns is a projection; property accuracy and the minimum point-effect gate are separate"
+  ],
+  "designs": {
+    "five": {
+      "outer_temperatures_variance_fraction": 0.9960097132936487,
+      "projected_single_model_half_width_outer_4ns_middle_2ns": 3.941913583704876e-05,
+      "projection_per_state_per_replica": {
+        "both_models_minimum_detectable_gain_80_percent": {
+          "2": 0.00011246714956707747,
+          "4": 7.952628411960216e-05,
+          "6": 6.493293907754207e-05
+        },
+        "fixed_parent_80_percent_minimum_detectable_gain": 7.952628411960215e-05,
+        "gain_scenarios": [
+          {
+            "both_models_ns_each_80_percent_power": 271.7732967397536,
+            "both_models_ns_each_95_width_equals_gain": 133.01483643822752,
+            "candidate_ns_with_locked_parent_80_percent_power": null,
+            "delta_K_inverse": 9.648e-06,
+            "effect": "minimum_effect"
+          },
+          {
+            "both_models_ns_each_80_percent_power": 17.162768818559016,
+            "both_models_ns_each_95_width_equals_gain": 8.40002647285033,
+            "candidate_ns_with_locked_parent_80_percent_power": null,
+            "delta_K_inverse": 3.839255453135461e-05,
+            "effect": "parent_to_passing_edge"
+          },
+          {
+            "both_models_ns_each_80_percent_power": 4.268365447431068,
+            "both_models_ns_each_95_width_equals_gain": 2.0890791650965643,
+            "candidate_ns_with_locked_parent_80_percent_power": null,
+            "delta_K_inverse": 7.69856690313546e-05,
+            "effect": "parent_to_target"
+          }
+        ],
+        "single_model_ns_for_production_precision": 16.625894261105557
+      },
+      "terminal_variance_share": [
+        {
+          "density_g_cm3": 0.99705,
+          "fraction": 0.778737183070809,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 0.98,
+          "fraction": 0.0018549059531584146,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "fraction": 4.727663007931203e-07,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "fraction": 0.0021349079868921814,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "fraction": 0.21727253022283974,
+          "temperature_K": 308.15
+        }
+      ],
+      "windows_ps": {
+        "100": {
+          "1": {
+            "fraction_negative": 0.11666666666666667,
+            "median_alpha": 0.0001676863709452662,
+            "median_half_width": 0.0002908975297871702,
+            "point_p025_p975": [
+              -5.61811110458911e-05,
+              0.0005099413323625778
+            ],
+            "window_count": 60
+          },
+          "3": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.00019278761035061053,
+            "median_half_width": 0.0001891167722102915,
+            "point_p025_p975": [
+              5.408586468366036e-05,
+              0.00029662013779913163
+            ],
+            "window_count": 20
+          },
+          "single_replica_measured_temperature_fit": {
+            "fraction_negative": 0.11666666666666667,
+            "fraction_outside_compressibility_interval": 0.2,
+            "fraction_outside_pressure_interval": 0.38333333333333336,
+            "point_p025_p975": [
+              -6.079148310001261e-05,
+              0.0005087816102247526
+            ]
+          }
+        },
+        "1000": {
+          "1": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.00016645438243864902,
+            "median_half_width": 9.039712767116293e-05,
+            "point_p025_p975": [
+              0.0001278636860732431,
+              0.0002463267105176215
+            ],
+            "window_count": 6
+          },
+          "3": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.00018030197268056753,
+            "median_half_width": 7.208488597188458e-05,
+            "point_p025_p975": [
+              0.00017942538512253598,
+              0.00018117856023859908
+            ],
+            "window_count": 2
+          },
+          "single_replica_measured_temperature_fit": {
+            "fraction_negative": 0.0,
+            "fraction_outside_compressibility_interval": 0.0,
+            "fraction_outside_pressure_interval": 0.16666666666666666,
+            "point_p025_p975": [
+              0.00012740058677679141,
+              0.0002471343164055356
+            ]
+          }
+        },
+        "20": {
+          "1": {
+            "fraction_negative": 0.3,
+            "median_alpha": 0.00015529398540504357,
+            "median_half_width": 0.0005900739146914532,
+            "point_p025_p975": [
+              -0.00047190462108972353,
+              0.0008627825837499944
+            ],
+            "window_count": 300
+          },
+          "3": {
+            "fraction_negative": 0.14,
+            "median_alpha": 0.00017362288307735688,
+            "median_half_width": 0.00039492998619172597,
+            "point_p025_p975": [
+              -0.00012383684176041422,
+              0.0005325258764795198
+            ],
+            "window_count": 100
+          },
+          "single_replica_measured_temperature_fit": {
+            "fraction_negative": 0.3,
+            "fraction_outside_compressibility_interval": 0.5066666666666667,
+            "fraction_outside_pressure_interval": 0.6133333333333333,
+            "point_p025_p975": [
+              -0.00047745879753306763,
+              0.0008695043372881529
+            ]
+          }
+        },
+        "200": {
+          "1": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.00014172633319105006,
+            "median_half_width": 0.00020310179496514253,
+            "point_p025_p975": [
+              1.5103601343595593e-05,
+              0.0004424503190930917
+            ],
+            "window_count": 30
+          },
+          "3": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.00019308273348156107,
+            "median_half_width": 0.00012726968125927198,
+            "point_p025_p975": [
+              0.00013014561237339035,
+              0.00022609680084894587
+            ],
+            "window_count": 10
+          },
+          "single_replica_measured_temperature_fit": {
+            "fraction_negative": 0.03333333333333333,
+            "fraction_outside_compressibility_interval": 0.06666666666666667,
+            "fraction_outside_pressure_interval": 0.23333333333333334,
+            "point_p025_p975": [
+              1.2641789635413905e-05,
+              0.0004391736591399896
+            ]
+          }
+        },
+        "2000": {
+          "1": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.00018946752086241453,
+            "median_half_width": 6.384283956374925e-05,
+            "point_p025_p975": [
+              0.00013751009972314297,
+              0.0002145295523144278
+            ],
+            "window_count": 3
+          },
+          "3": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.0001803017609686455,
+            "median_half_width": 5.5636184865573696e-05,
+            "point_p025_p975": [
+              0.0001803017609686455,
+              0.0001803017609686455
+            ],
+            "window_count": 1
+          },
+          "single_replica_measured_temperature_fit": {
+            "fraction_negative": 0.0,
+            "fraction_outside_compressibility_interval": 0.0,
+            "fraction_outside_pressure_interval": 0.0,
+            "point_p025_p975": [
+              0.00013692464319935182,
+              0.00021458251014207667
+            ]
+          }
+        },
+        "400": {
+          "1": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.00017335101598510923,
+            "median_half_width": 0.0001433698454380247,
+            "point_p025_p975": [
+              7.652212675939245e-05,
+              0.0003695116520864394
+            ],
+            "window_count": 15
+          },
+          "3": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.0001830920767121572,
+            "median_half_width": 8.743014305751647e-05,
+            "point_p025_p975": [
+              0.00014080118246371219,
+              0.000209898864995589
+            ],
+            "window_count": 5
+          },
+          "single_replica_measured_temperature_fit": {
+            "fraction_negative": 0.0,
+            "fraction_outside_compressibility_interval": 0.0,
+            "fraction_outside_pressure_interval": 0.2,
+            "point_p025_p975": [
+              7.441134994989652e-05,
+              0.0003667719251548007
+            ]
+          }
+        },
+        "50": {
+          "1": {
+            "fraction_negative": 0.19166666666666668,
+            "median_alpha": 0.00016549092398742343,
+            "median_half_width": 0.0004009794225134697,
+            "point_p025_p975": [
+              -0.00016587322497391458,
+              0.0006769340526322897
+            ],
+            "window_count": 120
+          },
+          "3": {
+            "fraction_negative": 0.05,
+            "median_alpha": 0.0001651135226572837,
+            "median_half_width": 0.0002772915779362381,
+            "point_p025_p975": [
+              -1.9685963520372387e-05,
+              0.0004174919893638435
+            ],
+            "window_count": 40
+          },
+          "single_replica_measured_temperature_fit": {
+            "fraction_negative": 0.21666666666666667,
+            "fraction_outside_compressibility_interval": 0.35,
+            "fraction_outside_pressure_interval": 0.475,
+            "point_p025_p975": [
+              -0.00016575953635864776,
+              0.0006736009169256656
+            ]
+          }
+        },
+        "500": {
+          "1": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.00015827340022201136,
+            "median_half_width": 0.0001311220489861425,
+            "point_p025_p975": [
+              9.490121515418312e-05,
+              0.0003514381373434906
+            ],
+            "window_count": 12
+          },
+          "3": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.00018129159635397253,
+            "median_half_width": 9.014986950695977e-05,
+            "point_p025_p975": [
+              0.0001439083460069239,
+              0.00021517532710914686
+            ],
+            "window_count": 4
+          },
+          "single_replica_measured_temperature_fit": {
+            "fraction_negative": 0.0,
+            "fraction_outside_compressibility_interval": 0.0,
+            "fraction_outside_pressure_interval": 0.08333333333333333,
+            "point_p025_p975": [
+              9.368741763129179e-05,
+              0.0003495806476336743
+            ]
+          }
+        }
+      }
+    },
+    "nine": {
+      "outer_temperatures_variance_fraction": 0.9980841166005325,
+      "projected_single_model_half_width_outer_4ns_middle_2ns": 1.9078387721519193e-05,
+      "projection_per_state_per_replica": {
+        "both_models_minimum_detectable_gain_80_percent": {
+          "2": 5.448906858829703e-05,
+          "4": 3.852958989932373e-05,
+          "6": 3.145927841734527e-05
+        },
+        "fixed_parent_80_percent_minimum_detectable_gain": 3.852958989932373e-05,
+        "gain_scenarios": [
+          {
+            "both_models_ns_each_80_percent_power": 63.793168701221155,
+            "both_models_ns_each_95_width_equals_gain": 31.222485808805292,
+            "candidate_ns_with_locked_parent_80_percent_power": null,
+            "delta_K_inverse": 9.648e-06,
+            "effect": "minimum_effect"
+          },
+          {
+            "both_models_ns_each_80_percent_power": 4.4075447416565146,
+            "both_models_ns_each_95_width_equals_gain": 2.1571981130545503,
+            "candidate_ns_with_locked_parent_80_percent_power": null,
+            "delta_K_inverse": 3.670506668056886e-05,
+            "effect": "parent_to_passing_edge"
+          },
+          {
+            "both_models_ns_each_80_percent_power": 1.0473209532588224,
+            "both_models_ns_each_95_width_equals_gain": 0.512593499682389,
+            "candidate_ns_with_locked_parent_80_percent_power": 0.7094038577709504,
+            "delta_K_inverse": 7.529818118056885e-05,
+            "effect": "parent_to_target"
+          }
+        ],
+        "single_model_ns_for_production_precision": 3.902585316993101
+      },
+      "terminal_variance_share": [
+        {
+          "density_g_cm3": 0.98,
+          "fraction": 0.2257630444886317,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "fraction": 0.36652070049568986,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "fraction": 0.136609766628638,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 0.98,
+          "fraction": 0.0009035029946052182,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "fraction": 6.308459354538022e-07,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "fraction": 0.0010117495589268256,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 0.98,
+          "fraction": 0.0952646450694864,
+          "temperature_K": 308.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "fraction": 0.10255687416742516,
+          "temperature_K": 308.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "fraction": 0.0713690857506614,
+          "temperature_K": 308.15
+        }
+      ],
+      "windows_ps": {
+        "100": {
+          "1": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.0001717462901892593,
+            "median_half_width": 0.00016577888278348544,
+            "point_p025_p975": [
+              5.0934694203260595e-05,
+              0.00032262378551897736
+            ],
+            "window_count": 60
+          },
+          "3": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.0001692222820780535,
+            "median_half_width": 0.00010657273622618449,
+            "point_p025_p975": [
+              0.00011866348714175254,
+              0.0002732080951517706
+            ],
+            "window_count": 20
+          },
+          "single_replica_measured_temperature_fit": {
+            "fraction_negative": 0.0,
+            "fraction_outside_compressibility_interval": 0.13333333333333333,
+            "fraction_outside_pressure_interval": 0.38333333333333336,
+            "point_p025_p975": [
+              4.799773736280041e-05,
+              0.0003281135384840024
+            ]
+          }
+        },
+        "1000": {
+          "1": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.0001772365069149444,
+            "median_half_width": 5.1693341791875606e-05,
+            "point_p025_p975": [
+              0.00015143081795044328,
+              0.00022880708248561337
+            ],
+            "window_count": 6
+          },
+          "3": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.0001821169175037323,
+            "median_half_width": 3.678703644353673e-05,
+            "point_p025_p975": [
+              0.0001688670297774358,
+              0.0001953668052300288
+            ],
+            "window_count": 2
+          },
+          "single_replica_measured_temperature_fit": {
+            "fraction_negative": 0.0,
+            "fraction_outside_compressibility_interval": 0.0,
+            "fraction_outside_pressure_interval": 0.16666666666666666,
+            "point_p025_p975": [
+              0.00015143847339429942,
+              0.00023121508550481287
+            ]
+          }
+        },
+        "20": {
+          "1": {
+            "fraction_negative": 0.16333333333333333,
+            "median_alpha": 0.0001896199559747949,
+            "median_half_width": 0.0003444684891581474,
+            "point_p025_p975": [
+              -0.00015716283399542087,
+              0.0005081449140691123
+            ],
+            "window_count": 300
+          },
+          "3": {
+            "fraction_negative": 0.02,
+            "median_alpha": 0.00018375856824467732,
+            "median_half_width": 0.00023800947274070765,
+            "point_p025_p975": [
+              5.159098618759697e-06,
+              0.000357949467288048
+            ],
+            "window_count": 100
+          },
+          "single_replica_measured_temperature_fit": {
+            "fraction_negative": 0.15333333333333332,
+            "fraction_outside_compressibility_interval": 0.3466666666666667,
+            "fraction_outside_pressure_interval": 0.6133333333333333,
+            "point_p025_p975": [
+              -0.00015667427392391405,
+              0.0005168905471799161
+            ]
+          }
+        },
+        "200": {
+          "1": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.00018440069065374972,
+            "median_half_width": 0.00011647618076900712,
+            "point_p025_p975": [
+              9.626624567961323e-05,
+              0.00028254090988858593
+            ],
+            "window_count": 30
+          },
+          "3": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.0001862473669296717,
+            "median_half_width": 7.755412335691321e-05,
+            "point_p025_p975": [
+              0.0001283337190211281,
+              0.00022526512789709026
+            ],
+            "window_count": 10
+          },
+          "single_replica_measured_temperature_fit": {
+            "fraction_negative": 0.0,
+            "fraction_outside_compressibility_interval": 0.03333333333333333,
+            "fraction_outside_pressure_interval": 0.23333333333333334,
+            "point_p025_p975": [
+              9.494195639011012e-05,
+              0.0002816216771714477
+            ]
+          }
+        },
+        "2000": {
+          "1": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.00018376323796144814,
+            "median_half_width": 3.664136347461397e-05,
+            "point_p025_p975": [
+              0.00016021234027727347,
+              0.00020205356023447968
+            ],
+            "window_count": 3
+          },
+          "3": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.00018198924881943117,
+            "median_half_width": 2.695510559999474e-05,
+            "point_p025_p975": [
+              0.00018198924881943117,
+              0.00018198924881943117
+            ],
+            "window_count": 1
+          },
+          "single_replica_measured_temperature_fit": {
+            "fraction_negative": 0.0,
+            "fraction_outside_compressibility_interval": 0.0,
+            "fraction_outside_pressure_interval": 0.0,
+            "point_p025_p975": [
+              0.00016008134422106394,
+              0.00020307090937216453
+            ]
+          }
+        },
+        "400": {
+          "1": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.0001729100682592961,
+            "median_half_width": 8.055025166633432e-05,
+            "point_p025_p975": [
+              0.000123340861238216,
+              0.0002621893651615325
+            ],
+            "window_count": 15
+          },
+          "3": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.00017801109414458682,
+            "median_half_width": 5.5130062950950465e-05,
+            "point_p025_p975": [
+              0.00016304012263399287,
+              0.00020800691435316542
+            ],
+            "window_count": 5
+          },
+          "single_replica_measured_temperature_fit": {
+            "fraction_negative": 0.0,
+            "fraction_outside_compressibility_interval": 0.0,
+            "fraction_outside_pressure_interval": 0.2,
+            "point_p025_p975": [
+              0.00012156061775183659,
+              0.00026468687711836295
+            ]
+          }
+        },
+        "50": {
+          "1": {
+            "fraction_negative": 0.05,
+            "median_alpha": 0.00018326358385364314,
+            "median_half_width": 0.00022605300926346108,
+            "point_p025_p975": [
+              -1.9923965548047585e-05,
+              0.0004009381642213788
+            ],
+            "window_count": 120
+          },
+          "3": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.00017919291480471074,
+            "median_half_width": 0.00015258925397906782,
+            "point_p025_p975": [
+              7.754746483717546e-05,
+              0.00031037597207190354
+            ],
+            "window_count": 40
+          },
+          "single_replica_measured_temperature_fit": {
+            "fraction_negative": 0.05,
+            "fraction_outside_compressibility_interval": 0.19166666666666668,
+            "fraction_outside_pressure_interval": 0.475,
+            "point_p025_p975": [
+              -2.2405091728755278e-05,
+              0.0004050748913022596
+            ]
+          }
+        },
+        "500": {
+          "1": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.00016917787236818784,
+            "median_half_width": 7.373052163273702e-05,
+            "point_p025_p975": [
+              0.00013670178821072974,
+              0.0002464766326610812
+            ],
+            "window_count": 12
+          },
+          "3": {
+            "fraction_negative": 0.0,
+            "median_alpha": 0.00019083570758243225,
+            "median_half_width": 5.130958858791955e-05,
+            "point_p025_p975": [
+              0.00014699937263258113,
+              0.00020195547492806834
+            ],
+            "window_count": 4
+          },
+          "single_replica_measured_temperature_fit": {
+            "fraction_negative": 0.0,
+            "fraction_outside_compressibility_interval": 0.0,
+            "fraction_outside_pressure_interval": 0.08333333333333333,
+            "point_p025_p975": [
+              0.00013656170392117344,
+              0.0002489393852508627
+            ]
+          }
+        }
+      }
+    }
+  },
+  "kind": "c35-retrospective-sampling-precision",
+  "minimum_gain": 9.648e-06,
+  "nine_state_archived_model_sensitivity": {
+    "0eed4e87": {
+      "projected_ns_for_precision": 2.5352655709316627,
+      "width_2ns": 2.172583934792427e-05
+    },
+    "67306bca": {
+      "projected_ns_for_precision": 2.700389625583594,
+      "width_2ns": 2.242219111123702e-05
+    },
+    "786c9e00": {
+      "projected_ns_for_precision": 3.902585316993101,
+      "width_2ns": 2.6955105600183585e-05
+    },
+    "mlbop": {
+      "projected_ns_for_precision": 4.689221147104037,
+      "width_2ns": 2.954712244333011e-05
+    }
+  },
+  "parent_id": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac",
+  "precision_target": 1.929655725e-05,
+  "prior_five_state_difference_width": {
+    "-1.0": 7.080125379110392e-05,
+    "1.0": 6.575597719660821e-05
+  },
+  "production_ns": 54,
+  "raw_thermo_rows": 540000,
+  "report_sha256": "9a3a4490006cd9de1ea61bb538e1daafea440ebc734785d5f965b9b1290d5bf6",
+  "series": 27,
+  "short_window_matched_seed_pilot": {
+    "-1": {
+      "archive_sha256": "284019331e585e3a2cacbb9c932b49ea86faeed6bdeb298df4301c7a1006b669",
+      "windows_ps": {
+        "20": {
+          "matched_window_pairs": 30,
+          "paired_to_independent_sd_ratio": 1.1741326844341706,
+          "pearson_r": -0.37865815043997103
+        },
+        "50": {
+          "matched_window_pairs": 12,
+          "paired_to_independent_sd_ratio": 1.1827338561994856,
+          "pearson_r": -0.4011864537898444
+        }
+      }
+    },
+    "1": {
+      "archive_sha256": "94e9e79f84e2cca0721e457273da35b3da4269d2eef629b337be6ab0785a4976",
+      "windows_ps": {
+        "20": {
+          "matched_window_pairs": 30,
+          "paired_to_independent_sd_ratio": 1.0561793110376445,
+          "pearson_r": -0.1185244616403466
+        },
+        "50": {
+          "matched_window_pairs": 12,
+          "paired_to_independent_sd_ratio": 1.1429076528785573,
+          "pearson_r": -0.3065478853712259
+        }
+      }
+    }
+  }
+}

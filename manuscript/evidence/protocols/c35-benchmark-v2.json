@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "kind": "c35-benchmark-v2-protocol",
+  "name": "c35-benchmark-v2",
+  "status": "active",
+  "activation_basis": "User approved the benchmark-v2 plan on 2026-11-22 (parent + K2 + mW + ML-mW + ML-BOP; melting deferred; temperature-dependent term separate).",
+  "decision_record": "reports/c35-benchmark-v2-decisions-v1.md",
+  "campaign_namespace": "benchmark-v2",
+  "counts_toward_coefficient_tier_b": false,
+  "counts_toward_symbolic_unlock": false,
+  "may_modify_signed_evaluations": false,
+  "initial_configuration": "frozen_start512.data",
+  "replication_factors": {
+    "512": [
+      1,
+      1,
+      1
+    ],
+    "4096": [
+      2,
+      2,
+      2
+    ]
+  },
+  "timestep_fs": 1.0,
+  "replicas": 3,
+  "extension_ps": 0.0,
+  "adaptive_extension_authorized": false,
+  "additional_replica_batches_authorized": false,
+  "seed_manifest": {
+    "path": "protocols/c35-benchmark-v2-seeds-v1.json",
+    "canonical_sha256": "5cfcba70bc4b468debca9ca62d5b8bc1c319f5bbd8b757d97260e1193c1b853f"
+  },
+  "models": [
+    {
+      "label": "786c9e00",
+      "role": "ours (locked parent)",
+      "profile_source": "Track 1 legacy candidate profile (scripts/run_c35_published_baselines.py comparison_profiles)",
+      "execution_profile_sha256": "32be47013dea15cf4eee954052d747c1d83ba7bacefb33adb7ae72f808c1ba73"
+    },
+    {
+      "label": "886c4b43",
+      "role": "ours (K2 nominee)",
+      "profile_source": "k2_confirmation.nominee_profile",
+      "execution_profile_sha256": "11d16105e7073e92ffbf201e427e1d490e1037d19319458d8aa0a9c23f080734"
+    },
+    {
+      "label": "mlbop",
+      "role": "published (Chan 2019)",
+      "profile_source": "track1_confirmation.confirmation_profiles()['mlbop']",
+      "execution_profile_sha256": "ed42cdabd38878cada0bde4af5ebe2f08d08be365f8d05b5526519fdd9ff7e3a"
+    },
+    {
+      "label": "mW",
+      "role": "published (Molinero & Moore 2009)",
+      "profile_source": "protocols/execution-mw-v1.json",
+      "parameter_sha256": "cfc95a5407b1358a3100e3eaf38f59a4a88a4f844f252675866612b70570fa6c"
+    },
+    {
+      "label": "ML-mW",
+      "role": "published (Chan 2019)",
+      "profile_source": "protocols/execution-mlmw-v1.json",
+      "parameter_sha256": "0477f86d8c3a13364558f30ca1d9d5882f243883b4d20dfac8da36aff54b8eae"
+    }
+  ],
+  "blocks": {
+    "rho_t": {
+      "ensemble": "npt",
+      "pressure_bar": 1.0,
+      "sites": 512,
+      "temperatures_K": [
+        253.15,
+        263.15,
+        273.15,
+        278.15,
+        283.15,
+        293.15,
+        298.15,
+        303.15,
+        313.15,
+        323.15,
+        333.15
+      ],
+      "equilibration_ps": 100.0,
+      "production_ps": 2000.0,
+      "supercooled_production_ps": 4000.0,
+      "supercooled_temperatures_K": [
+        253.15,
+        263.15
+      ],
+      "observable": "density"
+    },
+    "high_pressure": {
+      "ensemble": "npt",
+      "pressure_bar": 1000.0,
+      "temperature_K": 298.15,
+      "sites": 512,
+      "equilibration_ps": 100.0,
+      "production_ps": 1200.0,
+      "observable": "density"
+    },
+    "diffusion": {
+      "ensemble": "nve",
+      "equilibration_ensemble": "nvt",
+      "temperature_K": 298.15,
+      "sites": [
+        512,
+        4096
+      ],
+      "equilibration_ps": 100.0,
+      "production_ps": {
+        "512": 1000.0,
+        "4096": 300.0
+      },
+      "density_g_cm3": {
+        "786c9e00": 0.997414,
+        "886c4b43": 0.997864,
+        "ML-mW": 0.996897,
+        "mW": 0.997824,
+        "mlbop": 0.995136
+      },
+      "density_source": {
+        "path": "reports/c35-published-baselines-v1.json",
+        "raw_sha256": "739ce33145a6ff8b300230dbbc357f6ca27b100bae194a7df6a8399f9b88add7",
+        "field": "arms[label].ambient_density.mean (direct NPT, 298.15 K, 1 bar)"
+      },
+      "msd": "LAMMPS compute msd (com yes) on all sites from the start of NVE production, written every thermo interval by fix ave/time"
+    },
+    "finite_size": {
+      "ensemble": "npt",
+      "pressure_bar": 1.0,
+      "sites": 4096,
+      "equilibration_ps": 100.0,
+      "production_ps": 600.0,
+      "temperatures_K": {
+        "all": [
+          298.15
+        ],
+        "786c9e00": [
+          288.15,
+          298.15,
+          308.15
+        ],
+        "mW": [
+          288.15,
+          298.15,
+          308.15
+        ]
+      },
+      "observable": "density"
+    }
+  },
+  "references": {
+    "source": "NIST Chemistry WebBook fluid data for water (fetched 2026-11-22; the page lists rows at T+0.01 K for the 273.15-start isobar, used as-is; the offset changes rho by < 3e-6 g/cm3)",
+    "density_1bar_g_cm3": {
+      "273.15": 0.9998431,
+      "283.15": 0.999701,
+      "293.15": 0.9982045,
+      "298.15": 0.997047,
+      "303.15": 0.9956458,
+      "313.15": 0.9922119,
+      "323.15": 0.9880299,
+      "333.15": 0.9831901
+    },
+    "density_298K_1000bar_g_cm3": 1.037872,
+    "tmd_K": 277.13,
+    "rho_max_g_cm3": 0.99997,
+    "tmd_source": "Molinero & Moore 2009 Table 1 experimental row (TMD 277 K, rho_max 0.99997)",
+    "diffusion_298K_cm2_s": 2.3e-05,
+    "diffusion_source": "Molinero & Moore 2009 Table 1 experimental row"
+  },
+  "analysis": {
+    "tmd": "weighted quartic least-squares fit to the 11 replica-mean densities (weights 1/SE^2); TMD = argmax on [253.15, 333.15]; uncertainty = 2.5/50/97.5 percentiles of 10000 parametric bootstrap refits (seed 35899999) drawing each state mean from N(mean, SE); a maximum within 0.5 K of 253.15 is reported as the bound 'TMD < 253 K'",
+    "expansion_curve": "alpha(T) = -d ln rho / dT from the same quartic, reported at 273.15, 298.15, 323.15 K; alpha(298.15) also compared with the published-baselines NVT EOS value",
+    "held_out_rmse": "RMSE of model rho(T) replica means against the 8 NIST 1 bar densities (273.15-333.15 K)",
+    "high_pressure": "rho(298.15 K, 1000 bar) and the secant compressibility ln(rho_1000/rho_1)/999 bar, against NIST",
+    "crystallization_guard": "a rho_t or finite_size replica is flagged and excluded from fits if its mean density differs by more than 0.01 g/cm3 between production halves, or its mean potential energy per site drops by more than 1 kJ/mol between halves; flagged replicas are always reported; a state with fewer than 2 unflagged replicas is dropped from the TMD fit and reported",
+    "diffusion": "D = slope/6 of a least-squares line to MSD over 20-200 ps of NVE production, per replica; state value = replica mean, SE = sample SD/sqrt(3); D_inf from linear extrapolation in 1/L between 512 and 4096 sites (L = cube root of box volume), SE propagated in quadrature; D reported at the measured mean NVE temperature; descriptive only (coarse-grained dynamics are accelerated), not a gate",
+    "finite_size": "report rho(4096) - rho(512) at each temperature, and alpha_NPT(4096) - alpha_NPT(512) for the parent and mW, each with SE in quadrature; a difference beyond 2 SE is flagged",
+    "timing": "matched one-core timing is a separate exclusive-host measurement (scripts/run_c35_timing.py); median and range of ns/day per model at 512 and 4096 sites, relative to mW",
+    "confidence_multiplier": 1.96
+  },
+  "reproduction_checks": [
+    {
+      "model": "mW",
+      "property": "tmd_K",
+      "published": 250.0,
+      "absolute_tolerance": 5.0,
+      "source": "Molinero & Moore 2009 Table 1 (Chan 2019 Table 5: 251)"
+    },
+    {
+      "model": "mW",
+      "property": "rho_max_g_cm3",
+      "published": 1.003,
+      "absolute_tolerance": 0.003,
+      "source": "Molinero & Moore 2009 Table 1"
+    },
+    {
+      "model": "mW",
+      "property": "diffusion_inf_cm2_s",
+      "published": 6.5e-05,
+      "relative_tolerance": 0.15,
+      "source": "Molinero & Moore 2009 Table 1 (Chan 2019 Table 5: 6.4)"
+    },
+    {
+      "model": "ML-mW",
+      "property": "tmd_K",
+      "published": 279.0,
+      "absolute_tolerance": 5.0,
+      "source": "Chan 2019 Table 5 (PMC6342926), as transcribed in this project 2026-11-22"
+    },
+    {
+      "model": "ML-mW",
+      "property": "diffusion_inf_cm2_s",
+      "published": 4.7e-05,
+      "relative_tolerance": 0.15,
+      "source": "Chan 2019 Table 5 (text gives 4.8 at 300 K)"
+    },
+    {
+      "model": "mlbop",
+      "property": "tmd_K",
+      "published": 276.0,
+      "absolute_tolerance": 5.0,
+      "source": "Chan 2019 Table 5"
+    },
+    {
+      "model": "mlbop",
+      "property": "diffusion_inf_cm2_s",
+      "published": 3e-05,
+      "relative_tolerance": 0.15,
+      "source": "Chan 2019 Table 5"
+    }
+  ],
+  "reproduction_failure_policy": "a failed check marks that model 'not reproduced' for that property; parameters are never adjusted; the result is reported as measured",
+  "interpretation": "descriptive only; no result here changes the published-baselines conclusions or triggers further MD",
+  "resource_boundary": {
+    "jobs": 237,
+    "maximum_integrated_ps": 467400.0,
+    "breakdown": {
+      "rho_t": 165,
+      "high_pressure": 15,
+      "diffusion": 30,
+      "finite_size": 27
+    }
+  },
+  "handoff": "pause after the report; the temperature-dependent term is a separate campaign"
+}

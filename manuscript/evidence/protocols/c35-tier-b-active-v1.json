@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "c35-tier-b-active-protocol-selection",
+  "name": "c35-tier-b-active-v1",
+  "activated_at": "2026-11-19T21:24:38-05:00",
+  "scope": "future-tier-b-evaluations-only",
+  "active_protocol": {
+    "name": "c35-tier-b-v2",
+    "path": "protocols/c35-tier-b-v2.json",
+    "canonical_sha256": "cbdee34a7bc03996c9e86ba2fe7d9c2449c58b4ec7b23ff0d48816dce905339a"
+  },
+  "superseded_default": {
+    "name": "c35-tier-b-v1",
+    "path": "protocols/c35-tier-b-v1.json",
+    "canonical_sha256": "f2bb9ca1d4e253903c260f92b569f5a72025bd647578d4524cacc926cb7448be"
+  },
+  "authorization": {
+    "decision_path": "reports/c35-tier-b-v2-activation-decision-v1.json",
+    "decision_report_sha256": "ae24312bb8e4a8a90e02eee30fa5cc8d8b43be5a54b846a00e1f80eb5a4d73be",
+    "explicit_user_permission": true
+  },
+  "constraints": {
+    "retrospective_replacement_forbidden": true,
+    "v1_signed_records_immutable": true,
+    "v1_artifacts_may_be_used_under_v2_only_for_explicit_counterfactual_analysis": true,
+    "symbolic_unlock_criteria_changed": false
+  }
+}

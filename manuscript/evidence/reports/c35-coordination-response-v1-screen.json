@@ -1,0 +1,54 @@
+{
+  "archive_frames": 2160,
+  "archive_sha256": "7804521dcbdd172414f6d0618da17e5bdffc8fe20f57818b6aa4e8e9e434163e",
+  "candidate_id": "b5c2204c78e95b1802e532a3188efa69c586c00596fa04e5937d06e82de2cccf",
+  "eligible": 4,
+  "heldout_overlap_pass": true,
+  "parent": {
+    "alpha": 0.00018198924881943115,
+    "kappa": 4.71699333799503e-05,
+    "pressure": -1.7566430785814688,
+    "slope": 3.8581620913797208,
+    "target": 0.00025728743
+  },
+  "report_sha256": "16e0b36a2c5dfb9b1226b49c11e518f093c357566e99fec0f6feecd4e232a864",
+  "selection_sha256": "9ec9c26f927d031203ccdf3b2892aae9e519cf24af50ccc7f155cae268927d47",
+  "spec": {
+    "amplitude": 0.05,
+    "centers": [
+      2.55
+    ],
+    "width": 0.5
+  },
+  "training_candidates": 120,
+  "training_replicas": [
+    {
+      "alpha_K_inverse": 0.00019015093173411427,
+      "expansion_improvement": 8.161682914683128e-06,
+      "kappa_bar_inverse": 4.895249177597453e-05,
+      "minimum_ess_fraction": 0.9908171161993508,
+      "pressure_bar": 2.2147448409738817,
+      "slope_bar_K": 3.884397399101117
+    },
+    {
+      "alpha_K_inverse": 0.0001914483932342983,
+      "expansion_improvement": 9.459144414867155e-06,
+      "kappa_bar_inverse": 4.9552521133722516e-05,
+      "minimum_ess_fraction": 0.987420257945672,
+      "pressure_bar": 2.3911102916780713,
+      "slope_bar_K": 3.863544959047701
+    }
+  ],
+  "validation": {
+    "alpha_K_inverse": 0.000192951388394352,
+    "expansion_improvement": 1.0962139574920843e-05,
+    "kappa_bar_inverse": 4.9044747476729574e-05,
+    "minimum_ess_fraction": 0.9910287754942191,
+    "pressure_bar": 0.6502283222116185,
+    "slope_bar_K": 3.934190679356689
+  },
+  "validation_improvement_95_percentile": [
+    3.3699301322130887e-06,
+    1.8356717991243816e-05
+  ]
+}

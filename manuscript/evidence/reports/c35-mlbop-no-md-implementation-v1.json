@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "kind": "c35-mlbop-no-md-implementation",
+  "generated_at": "2026-11-19T23:39:26-05:00",
+  "source_commit": "790aafe0e9c4843e3449863afd5d068833fad4dc",
+  "report_sha256": "8325740584d526e7079fa34883f0de71ecebf1e548361a27c21a9d1d53f5236e",
+  "authorization_boundary": {
+    "scope": "No-MD runtime adapter, deterministic planner, and isolated benchmark namespace",
+    "md_run": false,
+    "qualification_md_run": false,
+    "production_md_run": false,
+    "campaign_registry_mutated": false,
+    "signed_evaluations_modified": false,
+    "protocol_activated": false
+  },
+  "supersedes_preparation": {
+    "path": "reports/c35-mlbop-benchmark-preparation-v1.json",
+    "report_sha256": "201223e23fc16cad25e7c18b0311d1ede6d1c9c095a925371ac58c4cf2b1647e",
+    "new_finding": "LAMMPS metal units require canonical femtoseconds to be converted to picoseconds in addition to the previously identified pressure and energy conversions."
+  },
+  "unit_adapter": {
+    "canonical_contract": {
+      "time": "fs",
+      "pressure": "bar",
+      "runtime_energy_field": "kcal/mol"
+    },
+    "lammps_real": {
+      "time_fs_to_lammps": 1.0,
+      "pressure_atm_to_bar": 1.01325,
+      "energy_kcal_mol_to_runtime_field": 1.0
+    },
+    "lammps_metal": {
+      "time_fs_to_ps": 0.001,
+      "pressure_bar_to_bar": 1.0,
+      "energy_eV_to_kJ_mol": 96.48533212331002,
+      "energy_eV_to_kcal_mol": 23.06054783061903
+    },
+    "rendered_mlbop_values": {
+      "timestep_1_fs": "0.001 ps",
+      "thermostat_damping_100_fs": "0.1 ps",
+      "barostat_damping_1000_fs": "1 ps",
+      "target_pressure_1_bar": "1 bar"
+    },
+    "plain_tersoff_without_plugin": true,
+    "restart_path_uses_same_unit_and_pair_mapping": true,
+    "legacy_real_unit_behavior_regression_tested": true
+  },
+  "protocols": {
+    "scientific": {
+      "path": "protocols/c35-mlbop-tier-b-v1.json",
+      "canonical_sha256": "72c93aaf60ad03900ffcbe93ccb45f5cba1aecfea5f06f62e96db66d7fb2e1c7",
+      "raw_sha256": "71e9d4b6f39ce2dd82009e3fde940432cdf4ab211d5c72282cecb8bffac12421"
+    },
+    "execution_v2": {
+      "path": "protocols/c35-mlbop-execution-v2.json",
+      "canonical_sha256": "f524789dcb3ef3b05c479c7deb32dae7f73476fa82ff062d2612e268ea946803",
+      "raw_sha256": "af2a71de31894ba05875a141794a4bc4dc227dd75099773d8d3838289b7dec5c",
+      "status": "prepared-nonexecutable",
+      "supersedes": "c35-mlbop-execution-v1"
+    },
+    "execution_profile": {
+      "path": "protocols/execution-mlbop-v1.json",
+      "canonical_sha256": "09c0b57cd596c953b4726f904a4db73126f8a7fccfe22d55a0137785c9ee49d5",
+      "raw_sha256": "95ca5ae9b1cc2a90ceb329e78e28b1bf1006c556f6b36d77f9b831f33beda36b",
+      "qualification_status": "pending",
+      "production_executable": false
+    }
+  },
+  "deterministic_plan": {
+    "benchmark_id": "c35-mlbop-matched-v1",
+    "plan_sha256": "0ebe94028b72df8032fcbf285a687496a3a201269b355ffa900bf438688ee47d",
+    "implementation_sha256": "4a3afaebf2679ece4010552e8a46bdd5b8ef44e6b91a1ca25942bb616f35b936",
+    "jobs": 39,
+    "unique_job_ids": 39,
+    "breakdown": {"eos": 27, "density": 9, "structure": 3},
+    "initial_md_ps": 11700.0,
+    "maximum_md_ps": 81900.0,
+    "qualification_status": "pending",
+    "production_executable": false,
+    "pending_jobs_import_as": "skipped"
+  },
+  "registry_isolation": {
+    "namespace": "benchmark",
+    "factory": "Store.for_namespace(root, 'benchmark')",
+    "relative_database_path": "namespaces/benchmark/index.sqlite3",
+    "relative_object_path": "namespaces/benchmark/objects",
+    "campaign_store_path": "index.sqlite3",
+    "physical_database_separation": true,
+    "campaign_namespace_registration_rejected": true,
+    "counts_toward_coefficient_tier_b": false,
+    "counts_toward_symbolic_unlock": false
+  },
+  "implementation_files": {
+    "waterpot/profile.py": "574533b1be3e89a44883ef65f9a2d3ccd17b7c3dc4eb14345748dcec1caf2eb6",
+    "waterpot/commands.py": "cb67f134c5b80d80ee8d23711f2e53c39b94a5a95382000ca016cab782f91c4a",
+    "waterpot/runtime.py": "807e0cf6ee77005f842ccfa413efc05ca226bf1ffc4b197376b8770ef2a80d2c",
+    "waterpot/store.py": "13c1c016fad35b074ac4195d50cad8036b2be5ab6be9c9a45153e0fbcf262e63",
+    "waterpot/source_identity.py": "0e9e5e3c5a7c6239d817e5336edd4b23db5312ed32f61a5172c011f74278d98e",
+    "waterpot/mlbop_benchmark.py": "980b77eb81a6fb0ac094987d214c2c3315028381fb00c1477138389e60f4f527",
+    "tests/test_mlbop_benchmark.py": "8293a4e2ba389a26b10bdbcafdd5436fc38734eb58f3563a26ae68e05b5b1cf3"
+  },
+  "verification": {
+    "focused_tests": "28 passed",
+    "full_test_suite": "181 passed",
+    "full_test_seconds": 82.64,
+    "json_protocols_loaded": true,
+    "matched_scientific_fields": "14/14",
+    "parameter_sha256_verified": "6c1fb1677b0f17bcc1ba451307b0c4d3cfaf280ed6adc5d1dd50bec1a27482a1",
+    "plan_repeatability": true,
+    "plan_hash_verified": true,
+    "temporary_namespace_only": true,
+    "md_run": false
+  },
+  "decision": {
+    "no_md_implementation": "pass",
+    "production_readiness": "blocked-pending-numerical-qualification",
+    "next_step_requires_permission": true,
+    "next_step": "Run the bounded ML-BOP numerical qualification only: static configuration energy/force/virial parity, finite-difference and cutoff checks, restart/repeatability checks, 1 fs NVE drift, and short NPT/NVT smoke tests. Do not launch the 39-job production matrix."
+  }
+}

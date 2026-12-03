@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "protocol_version": 2,
+  "kind": "convergence",
+  "name": "baseline-v0-convergence-v2",
+  "model": "frozen-c34",
+  "replicas": 3,
+  "seed_base": 350000,
+  "initial_configuration": {
+    "source": "frozen_start512.data",
+    "source_sites": 512,
+    "replication_factors": {
+      "512": [1, 1, 1],
+      "4096": [2, 2, 2],
+      "32768": [4, 4, 4]
+    },
+    "coordinate_policy": "same-replicated-coordinates-within-size",
+    "velocity_initialization": "independent-seeded-gaussian"
+  },
+  "reference": {
+    "temperature_K": 298.15,
+    "density_g_cm3": 0.99705,
+    "pressure_bar": 1.0,
+    "timestep_fs": 1.0,
+    "thermostat_damping_fs": 100.0,
+    "barostat_damping_fs": 1000.0
+  },
+  "finite_size": {
+    "sites": [512, 4096, 32768],
+    "conditional_sites": [32768],
+    "ensembles": ["nvt", "npt"]
+  },
+  "feasibility": {
+    "sites": [32768],
+    "ensembles": ["nvt", "npt"],
+    "steps": 1000,
+    "maximum_wall_seconds": 1800,
+    "maximum_memory_gib": 16.0
+  },
+  "sensitivity": {
+    "sites": [512],
+    "ensembles": ["nvt", "npt"],
+    "timesteps_fs": [0.5, 1.0, 2.0],
+    "thermostat_damping_fs": [50.0, 100.0, 200.0],
+    "barostat_damping_fs": [500.0, 1000.0, 2000.0],
+    "design": "one-factor-at-a-time"
+  },
+  "thermal_response": {
+    "ensemble": "npt",
+    "sites": [512, 4096],
+    "temperatures_K": [288.15, 298.15, 308.15],
+    "pressure_bar": 1.0
+  },
+  "rdf": {
+    "ensemble": "nvt",
+    "sites": [512, 4096],
+    "temperature_K": 295.15,
+    "density_g_cm3": 0.99705,
+    "maximum_radius_A": 10.0,
+    "bin_width_A": 0.025,
+    "frame_interval_steps": 1000
+  },
+  "equilibration_ps": 100.0,
+  "production_ps": 200.0,
+  "extension_chunk_ps": 200.0,
+  "maximum_production_ps": 2000.0,
+  "thermo_interval_steps": 100,
+  "checkpoint_interval_steps": 25000,
+  "adaptive_precision": {
+    "minimum_effective_samples": 100,
+    "replica_compatibility_z": 3.0
+  },
+  "observables": [
+    "density",
+    "pressure",
+    "compressibility",
+    "expansion",
+    "energy",
+    "coordination",
+    "structural_order",
+    "rdf"
+  ]
+}

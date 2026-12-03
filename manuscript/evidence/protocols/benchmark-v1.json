@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "kind": "benchmark",
+  "name": "baseline-v0-one-core",
+  "models": ["native-mw", "frozen-c34"],
+  "conditional_models": ["optimized-alias"],
+  "sites": [512, 4096, 32768],
+  "repetitions": 7,
+  "interleaved": true,
+  "threads": 1,
+  "timestep_fs": 1.0,
+  "warmup_steps": 2000,
+  "measured_steps": 10000,
+  "thermo_output": false,
+  "equivalence_required": ["energy", "force", "virial"]
+}

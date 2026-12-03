@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "kind": "c35-mlbop-numerical-qualification",
+  "generated_at": "2026-11-19T23:58:35-05:00",
+  "source_commit": "340731c1e913da359d11718e6aeb24e05432429c",
+  "report_sha256": "4a5fcbec7ba2f6f2d972cedfd59b8bb2e40f47c962a5aad7f4e21d87c1a40133",
+  "scope": {
+    "authorized": "bounded ML-BOP numerical qualification",
+    "production_matrix_jobs_run": 0,
+    "campaign_registry_mutated": false,
+    "signed_evaluations_modified": false,
+    "active_protocol_modified": false,
+    "qualification_activation_performed": false
+  },
+  "protocols": {
+    "primary": {
+      "path": "protocols/c35-mlbop-qualification-v1.json",
+      "canonical_sha256": "2dd51bc12ee9c54c3c3024798cb5b0c32c14bc2f992b5633b395425b42cc5658",
+      "raw_sha256": "109466f0242ed36c4b17320565a12bcf67dd56afcbe3e42c67be16acbf351df9"
+    },
+    "restart_supplement": {
+      "path": "protocols/c35-mlbop-restart-parity-v1.json",
+      "canonical_sha256": "f8e15b7b08f183661ee6ed00e64b3fa11fc60e86f74cfedc6df46c225d95b47f",
+      "raw_sha256": "a593d4f4af14c6aa57ea0764aacabb5eee349abf55b52ed27c4aa98c8d8cb9be",
+      "changes_dynamics_or_tolerances": false,
+      "change": "Use unwrapped coordinates and 17-digit output precision for restart-state comparison."
+    }
+  },
+  "qualification_implementation": {
+    "primary_script": {
+      "path": "scripts/qualify_c35_mlbop.py",
+      "raw_sha256": "c4ad5794254979cd25dc1873b8f5d5c1e53a3d62142fdfc969ce32b723a94a13"
+    },
+    "restart_script": {
+      "path": "scripts/qualify_c35_mlbop_restart.py",
+      "raw_sha256": "339dd2eea7357324ec94b9fed6fda7b19c78154e0fad1746885a7ddf464858e7"
+    }
+  },
+  "reference_implementation": {
+    "source": "official LAMMPS GitHub tag patch_31Mar2017",
+    "source_url": "https://github.com/lammps/lammps/archive/refs/tags/patch_31Mar2017.tar.gz",
+    "source_archive_sha256": "a1a249f20f9dc875d0fa56dcee66d6fb384ed3d70353540139cd5a91bc966ebc",
+    "pair_tersoff_cpp_sha256": "7b36759f9d6958cbad060f698eb17bb9551d6a381ae1afef3108756dabd10f81",
+    "pair_tersoff_h_sha256": "ee50ca1ac9de7e83471b129246722710b95ac73f65addeda93c2e895ccb96e07",
+    "build": {
+      "commands": ["make yes-manybody", "make -j2 serial"],
+      "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+      "executable_sha256": "064f390fd5559dac7a28c092fe4debf83e44af41bd5bec91a82210e21e3f17c5"
+    }
+  },
+  "target_implementation": {
+    "version": "22 Jul 2025 - Update 3",
+    "source_tag": "stable_22Jul2025_update3",
+    "executable_sha256": "dbbac439dd744c0169c92cc3ff2db6aa020b818a8e2f559ec41a3bd5b1cfa97e",
+    "shared_library_sha256": "6aa38ff879e95925d4676e2ffbf949ac113065a1545a9c3da7b2d87f7d4fa1bd"
+  },
+  "primary_evidence": {
+    "evidence_sha256": "e13d7c254df13ef7ab45ccaa68dae7be6fb5ffcdf549f73967e5e5bcae7c0202",
+    "raw_json_sha256": "c00b95e020e29efd28542bbec1110034a76cc4d1d85d45aa0750dab6b7be9ad7",
+    "artifact_manifest_sha256": "b7d8840cb4c5a73726f47dd3b017c76acd36998bce98c98db7a20a97e18ba390",
+    "artifact_count": 53,
+    "artifact_bytes": 1270850,
+    "checks_passed": 7,
+    "checks_total": 8,
+    "all_passed": false,
+    "failure_class": "restart-position-evidence-representation"
+  },
+  "restart_supplement_evidence": {
+    "evidence_sha256": "ed29e0cf8c207d0078698588211cadb8215798648663d389ab1e2d395982eafd",
+    "raw_json_sha256": "560a4232c0acf9306c4198e77931a5b4febd4eaa4d1d7c9093f4ad98be006ab8",
+    "artifact_manifest_sha256": "831e5933c906bbd85c7d621f3454f0bab3d722b9e41e8b5a7aafc930174924f0",
+    "artifact_count": 13,
+    "artifact_bytes": 362600,
+    "passed": true
+  },
+  "outcomes": {
+    "reference_target_static_parity": {
+      "passed": true,
+      "energy_absolute_eV": 0.0,
+      "force_max_absolute_eV_A": 0.0,
+      "force_rms_eV_A": 0.0,
+      "pressure_tensor_max_absolute_bar": 1.000444171950221e-11,
+      "potential_energy_eV": -181.409494005596
+    },
+    "finite_difference_force": {
+      "passed": true,
+      "analytic_force_eV_A": -0.145271,
+      "numerical_force_eV_A": -0.1452709000204777,
+      "absolute_error_eV_A": 9.997952230000884e-8
+    },
+    "outer_cutoff_continuity": {
+      "passed": true,
+      "inside_energy_eV": -8.01449974558207e-13,
+      "inside_force_max_eV_A": 1.6029e-6,
+      "outside_energy_eV": 0.0,
+      "outside_force_max_eV_A": 0.0
+    },
+    "serial_repeatability": {
+      "passed": true,
+      "position_max_absolute_A": 0.0,
+      "velocity_max_absolute_A_ps": 0.0,
+      "energy_absolute_eV": 0.0,
+      "identical_state_sha256": "3f6bd7441cfcdb958c5d03944264784e6a02602425a0f740997b439fb4b55da1"
+    },
+    "restart_parity": {
+      "primary_evidence_passed": false,
+      "primary_wrapped_position_max_absolute_A": 24.85889585,
+      "primary_energy_absolute_eV": 0.0,
+      "primary_velocity_max_absolute_A_ps": 0.0,
+      "diagnosis": "Six-digit wrapped coordinate output placed boundary-crossing atoms on different periodic images.",
+      "supplement_passed": true,
+      "supplement_unwrapped_position_max_absolute_A": 1.3822276656583199e-14,
+      "supplement_unwrapped_position_rms_A": 1.0127024668137973e-15,
+      "supplement_velocity_max_absolute_A_ps": 3.410605131648481e-13,
+      "supplement_velocity_rms_A_ps": 3.0910657050365985e-14,
+      "supplement_energy_absolute_eV": 0.0,
+      "checkpoint_sha256": "d6e29892899167f8261fc55eef03416d5068a01b978574b03d095aa054197d35",
+      "combined_disposition": "pass"
+    },
+    "nve_energy_drift": {
+      "passed": true,
+      "samples": 1001,
+      "absolute_drift_eV": 0.004000000000019099,
+      "maximum_absolute_drift_eV_per_site": 7.812500000037303e-6,
+      "maximum_relative_drift": 2.343031531358021e-5,
+      "temperature_range_K": [263.382, 311.595]
+    },
+    "short_nvt_smoke": {
+      "passed": true,
+      "samples": 201,
+      "mean_temperature_K": 298.21244554455444,
+      "temperature_range_K": [271.734, 380.596],
+      "mean_pressure_bar": 22.348856633663367,
+      "density_final_g_cm3": 0.997047
+    },
+    "short_npt_smoke": {
+      "passed": true,
+      "samples": 501,
+      "mean_temperature_K": 295.70995617529877,
+      "temperature_range_K": [265.439, 382.348],
+      "mean_pressure_bar": 1.8572898964143434,
+      "density_range_g_cm3": [0.995623, 1.04101],
+      "density_final_g_cm3": 1.00334
+    }
+  },
+  "md_accounting": {
+    "primary_qualification_ps": 19.8,
+    "restart_supplement_ps": 0.4,
+    "total_qualification_ps": 20.2,
+    "production_matrix_jobs": 0,
+    "coefficient_campaign_ps": 0.0,
+    "symbolic_unlock_ps": 0.0,
+    "initial_parser_halt_reused_completed_evidence": true,
+    "completed_md_repeated_after_parser_halt": false
+  },
+  "verification": {
+    "primary_evidence_self_hash": "verified",
+    "supplement_evidence_self_hash": "verified",
+    "full_test_suite": "181 passed",
+    "full_test_seconds": 82.46,
+    "git_diff_check": "passed",
+    "campaign_registry_mutated": false,
+    "signed_evaluations_modified": false
+  },
+  "decision": {
+    "numerical_qualification": "pass",
+    "checks_required": 8,
+    "checks_passed_after_representation_correction": 8,
+    "production_activation": "not-performed",
+    "current_execution_profile_status": "qualification-pending-production-nonexecutable",
+    "recommendation": "Record qualification as passed and prepare a separately approved activation boundary before registering or running the 39-job matched benchmark."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "kind": "c35-mlbop-extension-authorization",
+  "name": "c35-mlbop-extension-round2-active-v1",
+  "authorized_at": "2026-11-20T08:59:52-05:00",
+  "scope": "second-adaptive-extension-round-only",
+  "execution_protocol": {
+    "name": "c35-mlbop-execution-v5",
+    "path": "protocols/c35-mlbop-execution-v5.json",
+    "canonical_sha256": "5c6a425f44373e34aa5a7300826cbb9e901ea303288cbba1eb87fac698c6c931"
+  },
+  "parent": {
+    "plan_sha256": "79f84daa795a0c27a11155fb80fc3e5dec5685498117b5b8da27ea1b8a7d76a5",
+    "comparison_report_path": "reports/c35-mlbop-round1-candidate-comparison-v1.json",
+    "comparison_report_sha256": "dbe104031b7101df9b9741a4a290645ed28d6c4be5405bf3c02c6bdf3733cbcb",
+    "assessment_disposition": "extend",
+    "requested_actions": 36
+  },
+  "authorization": {
+    "explicit_user_permission": true,
+    "authorized_extension_round": 2,
+    "additional_production_ps": 7200.0,
+    "target_production_ps_per_replica": 600.0,
+    "additional_equilibration_ps": 0.0
+  },
+  "constraints": {
+    "registry_namespace": "benchmark",
+    "structure_extensions_forbidden": true,
+    "coefficient_campaign_accounting_forbidden": true,
+    "symbolic_unlock_accounting_forbidden": true,
+    "signed_candidate_evaluations_immutable": true,
+    "later_extensions_not_authorized": true
+  }
+}

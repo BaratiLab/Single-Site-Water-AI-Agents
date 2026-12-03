@@ -1,0 +1,29 @@
+{
+  "all_predeclared_mean_research_gates_pass": true,
+  "overall_status": "NOT QUALIFIED",
+  "experimental_accuracy_certified": false,
+  "automatic_transport_progression": false,
+  "reasons": [
+    "Expansion and pressure-temperature bootstrap intervals include zero; thermal-response sign and magnitude unresolved.",
+    "Pressure intercept and density root materially depend on global plane versus central-anchored/quadratic sensitivity.",
+    "Five-state maximum half-trajectory pressure change259.51bar indicates unresolved finite-duration state response.",
+    "NPT expansion central estimate is also low, with broad uncertainty; it does not independently certify the EOS derivative.",
+    "Single-bead effective Cp/Cv remain below molecular-water values and cannot be called full calorimetry."
+  ],
+  "primary_EOS_intervals": {
+    "bootstrap95_alpha": [
+      -0.00033328385168254396,
+      0.0005817456173657542
+    ],
+    "bootstrap95_dP_dT": [
+      -7.110709016707055,
+      12.950345525988258
+    ],
+    "bootstrap95_kappa": [
+      3.653084880366661e-05,
+      5.4997889159694897e-05
+    ]
+  },
+  "no_postholdout_retuning": true,
+  "no_additional_MD_this_round": true
+}

@@ -1,0 +1,978 @@
+{
+  "analysis": {
+    "anchored_linear": {
+      "alpha_K_inverse": 0.00020255317293802087,
+      "coefficients": [
+        20.674894160783282,
+        21133.666175528244,
+        4.268063100804159
+      ],
+      "estimator": "anchored-linear",
+      "intercept_bar": 20.674894160783282,
+      "kappa_bar_inverse": 4.745786745745563e-05,
+      "residual_degrees_of_freedom": 6,
+      "residual_sum_squares": 12415.448667115574
+    },
+    "curvature_partial_f": 18.712603230080468,
+    "direct_central": {
+      "density_g_cm3": 0.99705,
+      "disposition": "complete",
+      "maximum_pairwise_replica_z": 1.0291008576126996,
+      "pressure_bar": 20.674894160783282,
+      "pressure_se_bar": 6.4689368014893605,
+      "production_ps": 800.0,
+      "replicas": [
+        {
+          "effective_sample_size": 1686.351367825259,
+          "mean": 11.344940040882392,
+          "n": 8000,
+          "samples": 8000,
+          "standard_error": 14.162691333948842,
+          "tau_int": 2.3719849115184415
+        },
+        {
+          "effective_sample_size": 1589.2577918445922,
+          "mean": 20.790219867372215,
+          "n": 8000,
+          "samples": 8000,
+          "standard_error": 14.915133989684794,
+          "tau_int": 2.5168981524119816
+        },
+        {
+          "effective_sample_size": 1703.609769653198,
+          "mean": 31.158338516884925,
+          "n": 8000,
+          "samples": 8000,
+          "standard_error": 14.364458632024743,
+          "tau_int": 2.3479555419632723
+        },
+        {
+          "effective_sample_size": 1687.1788589235532,
+          "mean": 30.022885153820354,
+          "n": 8000,
+          "samples": 8000,
+          "standard_error": 14.238636230715182,
+          "tau_int": 2.3708215515171065
+        },
+        {
+          "effective_sample_size": 1587.4591284633245,
+          "mean": 10.058087224956523,
+          "n": 8000,
+          "samples": 8000,
+          "standard_error": 14.630758773516812,
+          "tau_int": 2.519749912473046
+        }
+      ],
+      "temperature_K": 298.15
+    },
+    "direct_vs_linear": {
+      "combined_standard_error_bar": 6.2700543624313285,
+      "covariance_accounted": true,
+      "delta_bar": -30.887583894829277,
+      "z_score": -4.926206713597304
+    },
+    "direct_vs_quadratic": {
+      "combined_standard_error_bar": 4.917189600538851,
+      "covariance_accounted": true,
+      "delta_bar": -7.055417275593726,
+      "z_score": -1.4348475142834753
+    },
+    "global_linear": {
+      "alpha_K_inverse": 0.00020298881574728716,
+      "coefficient_standard_errors": [
+        2.6019035266310566,
+        185.98305713639076,
+        0.3202295767531646
+      ],
+      "coefficients": [
+        51.56247805561256,
+        21088.310328365398,
+        4.268063100804161
+      ],
+      "estimator": "global-linear",
+      "intercept_bar": 51.56247805561256,
+      "kappa_bar_inverse": 4.75599378343402e-05,
+      "residual_degrees_of_freedom": 6,
+      "residual_sum_squares": 3832.8456352172925
+    },
+    "leave_one_state_out": [
+      {
+        "alpha_K_inverse": 0.0002467315923046806,
+        "coefficients": [
+          44.25660973353192,
+          21693.595559028825,
+          5.336705513736405
+        ],
+        "estimator": "global-linear",
+        "intercept_bar": 44.25660973353192,
+        "kappa_bar_inverse": 4.6232941216187814e-05,
+        "residual_degrees_of_freedom": 5,
+        "residual_sum_squares": 1537.008099405558
+      },
+      {
+        "alpha_K_inverse": 0.00018903608009022147,
+        "coefficients": [
+          53.522769295432,
+          21085.43180377211,
+          3.974148948437943
+        ],
+        "estimator": "global-linear",
+        "intercept_bar": 53.522769295432,
+        "kappa_bar_inverse": 4.756643058497416e-05,
+        "residual_degrees_of_freedom": 5,
+        "residual_sum_squares": 3608.2584886223863
+      },
+      {
+        "alpha_K_inverse": 0.00017992159501937008,
+        "coefficients": [
+          54.417005277984316,
+          21341.59431064371,
+          3.82848623824588
+        ],
+        "estimator": "global-linear",
+        "intercept_bar": 54.417005277984316,
+        "kappa_bar_inverse": 4.699549216658692e-05,
+        "residual_degrees_of_freedom": 5,
+        "residual_sum_squares": 3448.360015350054
+      },
+      {
+        "alpha_K_inverse": 0.00020272493846549996,
+        "coefficients": [
+          51.23115750701774,
+          21115.759965539073,
+          4.268063100804161
+        ],
+        "estimator": "global-linear",
+        "intercept_bar": 51.23115750701774,
+        "kappa_bar_inverse": 4.7498111831407516e-05,
+        "residual_degrees_of_freedom": 5,
+        "residual_sum_squares": 3826.7147919930135
+      },
+      {
+        "alpha_K_inverse": 0.00020304342996775766,
+        "coefficients": [
+          55.425340441026464,
+          21082.638036335033,
+          4.268063100804161
+        ],
+        "estimator": "global-linear",
+        "intercept_bar": 55.425340441026464,
+        "kappa_bar_inverse": 4.7572733854263196e-05,
+        "residual_degrees_of_freedom": 5,
+        "residual_sum_squares": 2759.4883103535262
+      },
+      {
+        "alpha_K_inverse": 0.0002045156165291424,
+        "coefficients": [
+          49.788189934025006,
+          20930.876635800574,
+          4.268063100804161
+        ],
+        "estimator": "global-linear",
+        "intercept_bar": 49.788189934025006,
+        "kappa_bar_inverse": 4.791766468743372e-05,
+        "residual_degrees_of_freedom": 5,
+        "residual_sum_squares": 3639.5079226613784
+      },
+      {
+        "alpha_K_inverse": 0.00021887120450633554,
+        "coefficients": [
+          53.59437006676864,
+          20919.9697327734,
+          4.565271575675935
+        ],
+        "estimator": "global-linear",
+        "intercept_bar": 53.59437006676864,
+        "kappa_bar_inverse": 4.79426471959512e-05,
+        "residual_degrees_of_freedom": 5,
+        "residual_sum_squares": 3655.2637276182936
+      },
+      {
+        "alpha_K_inverse": 0.00021496446511563196,
+        "coefficients": [
+          53.238374665364404,
+          21085.849413625314,
+          4.5193368511036365
+        ],
+        "estimator": "global-linear",
+        "intercept_bar": 53.238374665364404,
+        "kappa_bar_inverse": 4.7565488521426975e-05,
+        "residual_degrees_of_freedom": 5,
+        "residual_sum_squares": 3668.6966720233963
+      },
+      {
+        "alpha_K_inverse": 0.00016489953320499752,
+        "coefficients": [
+          45.81754432452509,
+          20578.558772335095,
+          3.383384221119674
+        ],
+        "estimator": "global-linear",
+        "intercept_bar": 45.81754432452509,
+        "kappa_bar_inverse": 4.873804523165471e-05,
+        "residual_degrees_of_freedom": 5,
+        "residual_sum_squares": 2275.5116180030072
+      }
+    ],
+    "leave_one_state_out_ranges": {
+      "alpha_K_inverse": [
+        0.00016489953320499752,
+        0.0002467315923046806
+      ],
+      "intercept_bar": [
+        44.25660973353192,
+        55.425340441026464
+      ],
+      "kappa_bar_inverse": [
+        4.6232941216187814e-05,
+        4.873804523165471e-05
+      ]
+    },
+    "local_density_slopes": [
+      {
+        "bar_per_g_cm3": 19648.7672550692,
+        "temperature_K": 288.15
+      },
+      {
+        "bar_per_g_cm3": 21365.02481712278,
+        "temperature_K": 298.15
+      },
+      {
+        "bar_per_g_cm3": 22211.090168364884,
+        "temperature_K": 308.15
+      }
+    ],
+    "local_temperature_slopes": [
+      {
+        "bar_per_K": 1.9798399148387034,
+        "density_g_cm3": 0.98
+      },
+      {
+        "bar_per_K": 4.360444374467638,
+        "density_g_cm3": 0.99705
+      },
+      {
+        "bar_per_K": 6.46390501310614,
+        "density_g_cm3": 1.015
+      }
+    ],
+    "quadratic": {
+      "alpha_K_inverse": 0.00020205827090187057,
+      "coefficient_standard_errors": [
+        5.369211875235097,
+        187.15391863228203,
+        0.3205475690283523,
+        17619.72299536748,
+        22.3434444630567,
+        0.05485849327158192
+      ],
+      "coefficients": [
+        27.730311436377008,
+        20994.792594487524,
+        4.229657083691269,
+        89075.72484974499,
+        128.02005704298932,
+        0.08492854339582019
+      ],
+      "estimator": "quadratic",
+      "intercept_bar": 27.730311436377008,
+      "kappa_bar_inverse": 4.77717854908304e-05,
+      "residual_degrees_of_freedom": 3,
+      "residual_sum_squares": 194.43629998946858
+    },
+    "residuals": [
+      {
+        "density_g_cm3": 0.98,
+        "linear_residual_bar": 35.806139141720166,
+        "quadratic_residual_bar": 1.4449582586643146,
+        "temperature_K": 288.15
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "linear_residual_bar": -12.735416378491463,
+        "quadratic_residual_bar": 2.2198357300331395,
+        "temperature_K": 288.15
+      },
+      {
+        "density_g_cm3": 1.015,
+        "linear_residual_bar": -14.577868423646692,
+        "quadratic_residual_bar": -3.664793988697454,
+        "temperature_K": 288.15
+      },
+      {
+        "density_g_cm3": 0.98,
+        "linear_residual_bar": 2.108434054578481,
+        "quadratic_residual_bar": -1.548412591936767,
+        "temperature_K": 298.15
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "linear_residual_bar": -30.887583894829277,
+        "quadratic_residual_bar": -7.055417275593726,
+        "temperature_K": 298.15
+      },
+      {
+        "density_g_cm3": 1.015,
+        "linear_residual_bar": 11.793441161086719,
+        "quadratic_residual_bar": 8.603829867530465,
+        "temperature_K": 298.15
+      },
+      {
+        "density_g_cm3": 0.98,
+        "linear_residual_bar": -9.958324577588996,
+        "quadratic_residual_bar": 0.10345433327239562,
+        "temperature_K": 308.15
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "linear_residual_bar": -10.887790905221934,
+        "quadratic_residual_bar": 4.8355815455605295,
+        "temperature_K": 308.15
+      },
+      {
+        "density_g_cm3": 1.015,
+        "linear_residual_bar": 29.33896982239287,
+        "quadratic_residual_bar": -4.939035878832954,
+        "temperature_K": 308.15
+      }
+    ],
+    "states": [
+      {
+        "density_g_cm3": 0.98,
+        "disposition": "complete",
+        "maximum_pairwise_replica_z": 2.45320375280423,
+        "pressure_bar": -314.8677049093391,
+        "pressure_se_bar": 7.935649387208478,
+        "production_ps": 1000.0,
+        "replicas": [
+          {
+            "effective_sample_size": 1779.8325283541071,
+            "mean": -318.7549664747549,
+            "n": 10000,
+            "samples": 10000,
+            "standard_error": 13.059886338124098,
+            "tau_int": 2.8092530731662317
+          },
+          {
+            "effective_sample_size": 1618.826775213547,
+            "mean": -337.33961912706496,
+            "n": 10000,
+            "samples": 10000,
+            "standard_error": 13.956712321405563,
+            "tau_int": 3.088656597825562
+          },
+          {
+            "effective_sample_size": 1564.4043296632078,
+            "mean": -288.5085291261976,
+            "n": 10000,
+            "samples": 10000,
+            "standard_error": 14.192263060665354,
+            "tau_int": 3.1961046803523123
+          }
+        ],
+        "temperature_K": 288.15
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "disposition": "complete",
+        "maximum_pairwise_replica_z": 0.2644185885386033,
+        "pressure_bar": -3.8535693309205197,
+        "pressure_se_bar": 8.252120385228512,
+        "production_ps": 1000.0,
+        "replicas": [
+          {
+            "effective_sample_size": 1500.2333332015535,
+            "mean": -4.042338500043483,
+            "n": 10000,
+            "samples": 10000,
+            "standard_error": 14.906083469319773,
+            "tau_int": 3.3328148957534593
+          },
+          {
+            "effective_sample_size": 2012.7705670381338,
+            "mean": -1.145964807270887,
+            "n": 10000,
+            "samples": 10000,
+            "standard_error": 12.886795194190185,
+            "tau_int": 2.4841380740963857
+          },
+          {
+            "effective_sample_size": 1497.0906901330864,
+            "mean": -6.372404685447188,
+            "n": 10000,
+            "samples": 10000,
+            "standard_error": 14.987214647805784,
+            "tau_int": 3.3398110301223745
+          }
+        ],
+        "temperature_K": 288.15
+      },
+      {
+        "density_g_cm3": 1.015,
+        "disposition": "complete",
+        "maximum_pairwise_replica_z": 0.6429157239145384,
+        "pressure_bar": 372.8391490180813,
+        "pressure_se_bar": 7.52030942575965,
+        "production_ps": 1200.0,
+        "replicas": [
+          {
+            "effective_sample_size": 1886.9867184585512,
+            "mean": 365.06940792396716,
+            "n": 12000,
+            "samples": 12000,
+            "standard_error": 13.558868767816572,
+            "tau_int": 3.1796726184174218
+          },
+          {
+            "effective_sample_size": 1963.5859894309551,
+            "mean": 376.7321102852947,
+            "n": 12000,
+            "samples": 12000,
+            "standard_error": 13.447545460909044,
+            "tau_int": 3.0556339433542163
+          },
+          {
+            "effective_sample_size": 2415.9377146093607,
+            "mean": 376.71592884498193,
+            "n": 12000,
+            "samples": 12000,
+            "standard_error": 12.013162928489646,
+            "tau_int": 2.483507734374748
+          }
+        ],
+        "temperature_K": 288.15
+      },
+      {
+        "density_g_cm3": 0.98,
+        "disposition": "complete",
+        "maximum_pairwise_replica_z": 1.0567670082635723,
+        "pressure_bar": -305.8847789884392,
+        "pressure_se_bar": 8.169388878168313,
+        "production_ps": 800.0,
+        "replicas": [
+          {
+            "effective_sample_size": 1731.9555895388994,
+            "mean": -303.63145118953395,
+            "n": 8000,
+            "samples": 8000,
+            "standard_error": 13.79275868221982,
+            "tau_int": 2.309528041111565
+          },
+          {
+            "effective_sample_size": 1524.0190166128227,
+            "mean": -296.3071437104071,
+            "n": 8000,
+            "samples": 8000,
+            "standard_error": 14.489604027539977,
+            "tau_int": 2.624639165520466
+          },
+          {
+            "effective_sample_size": 1560.5362468869123,
+            "mean": -317.71574206537673,
+            "n": 8000,
+            "samples": 8000,
+            "standard_error": 14.158439703717647,
+            "tau_int": 2.563221461840142
+          }
+        ],
+        "temperature_K": 298.15
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "disposition": "complete",
+        "maximum_pairwise_replica_z": 1.0291008576126996,
+        "pressure_bar": 20.674894160783282,
+        "pressure_se_bar": 6.4689368014893605,
+        "production_ps": 800.0,
+        "replicas": [
+          {
+            "effective_sample_size": 1686.351367825259,
+            "mean": 11.344940040882392,
+            "n": 8000,
+            "samples": 8000,
+            "standard_error": 14.162691333948842,
+            "tau_int": 2.3719849115184415
+          },
+          {
+            "effective_sample_size": 1589.2577918445922,
+            "mean": 20.790219867372215,
+            "n": 8000,
+            "samples": 8000,
+            "standard_error": 14.915133989684794,
+            "tau_int": 2.5168981524119816
+          },
+          {
+            "effective_sample_size": 1703.609769653198,
+            "mean": 31.158338516884925,
+            "n": 8000,
+            "samples": 8000,
+            "standard_error": 14.364458632024743,
+            "tau_int": 2.3479555419632723
+          },
+          {
+            "effective_sample_size": 1687.1788589235532,
+            "mean": 30.022885153820354,
+            "n": 8000,
+            "samples": 8000,
+            "standard_error": 14.238636230715182,
+            "tau_int": 2.3708215515171065
+          },
+          {
+            "effective_sample_size": 1587.4591284633245,
+            "mean": 10.058087224956523,
+            "n": 8000,
+            "samples": 8000,
+            "standard_error": 14.630758773516812,
+            "tau_int": 2.519749912473046
+          }
+        ],
+        "temperature_K": 298.15
+      },
+      {
+        "density_g_cm3": 1.015,
+        "disposition": "complete",
+        "maximum_pairwise_replica_z": 0.9170189839830888,
+        "pressure_bar": 441.89108961085634,
+        "pressure_se_bar": 8.36495929059876,
+        "production_ps": 800.0,
+        "replicas": [
+          {
+            "effective_sample_size": 1699.6894585006594,
+            "mean": 445.1934712426772,
+            "n": 8000,
+            "samples": 8000,
+            "standard_error": 14.213295416202016,
+            "tau_int": 2.353371070223913
+          },
+          {
+            "effective_sample_size": 1712.501039752181,
+            "mean": 449.72268131353496,
+            "n": 8000,
+            "samples": 8000,
+            "standard_error": 14.425231515344159,
+            "tau_int": 2.3357650051872945
+          },
+          {
+            "effective_sample_size": 1665.50541542187,
+            "mean": 430.7571162763567,
+            "n": 8000,
+            "samples": 8000,
+            "standard_error": 14.820520386979094,
+            "tau_int": 2.4016733677127107
+          }
+        ],
+        "temperature_K": 298.15
+      },
+      {
+        "density_g_cm3": 0.98,
+        "disposition": "complete",
+        "maximum_pairwise_replica_z": 2.2136712915089216,
+        "pressure_bar": -275.27090661256506,
+        "pressure_se_bar": 8.062425443496876,
+        "production_ps": 800.0,
+        "replicas": [
+          {
+            "effective_sample_size": 1626.1718737060703,
+            "mean": -278.3289947205966,
+            "n": 8000,
+            "samples": 8000,
+            "standard_error": 14.31780417310199,
+            "tau_int": 2.459764594798912
+          },
+          {
+            "effective_sample_size": 1826.2310155414316,
+            "mean": -295.31876600414876,
+            "n": 8000,
+            "samples": 8000,
+            "standard_error": 13.67203249107186,
+            "tau_int": 2.1903033986169054
+          },
+          {
+            "effective_sample_size": 1713.774766484425,
+            "mean": -252.1649591129497,
+            "n": 8000,
+            "samples": 8000,
+            "standard_error": 13.896055106082835,
+            "tau_int": 2.3340289974075494
+          }
+        ],
+        "temperature_K": 308.15
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "disposition": "complete",
+        "maximum_pairwise_replica_z": 2.300557199807773,
+        "pressure_bar": 83.35531815843224,
+        "pressure_se_bar": 7.497050621687118,
+        "production_ps": 1000.0,
+        "replicas": [
+          {
+            "effective_sample_size": 2488.124196217663,
+            "mean": 67.33655350715041,
+            "n": 10000,
+            "samples": 10000,
+            "standard_error": 12.034680893076436,
+            "tau_int": 2.009545989545369
+          },
+          {
+            "effective_sample_size": 2041.5558153715015,
+            "mean": 73.60211683946754,
+            "n": 10000,
+            "samples": 10000,
+            "standard_error": 13.261492090828815,
+            "tau_int": 2.449112565208094
+          },
+          {
+            "effective_sample_size": 1921.1465095944493,
+            "mean": 109.12728412867875,
+            "n": 10000,
+            "samples": 10000,
+            "standard_error": 13.60702743232182,
+            "tau_int": 2.6026125415367156
+          }
+        ],
+        "temperature_K": 308.15
+      },
+      {
+        "density_g_cm3": 1.015,
+        "disposition": "complete",
+        "maximum_pairwise_replica_z": 0.2958484774100276,
+        "pressure_bar": 502.1172492802041,
+        "pressure_se_bar": 7.767469769157692,
+        "production_ps": 1000.0,
+        "replicas": [
+          {
+            "effective_sample_size": 2239.814691135652,
+            "mean": 505.656367857805,
+            "n": 10000,
+            "samples": 10000,
+            "standard_error": 12.960745125302541,
+            "tau_int": 2.232327531285569
+          },
+          {
+            "effective_sample_size": 2060.571001531088,
+            "mean": 500.65227415268924,
+            "n": 10000,
+            "samples": 10000,
+            "standard_error": 13.528156630188066,
+            "tau_int": 2.426511872818164
+          },
+          {
+            "effective_sample_size": 1946.9401924135973,
+            "mean": 500.04310583011795,
+            "n": 10000,
+            "samples": 10000,
+            "standard_error": 13.856779695118666,
+            "tau_int": 2.5681323029248078
+          }
+        ],
+        "temperature_K": 308.15
+      }
+    ]
+  },
+  "comparison": {
+    "fresh_minus_historical_bar": {
+      "direct_central": -161.97033583921672,
+      "global_linear_intercept": -14.884807944387447
+    },
+    "fresh_minus_physical": {
+      "direct_central_pressure_bar": 19.674894160783282,
+      "global_linear_intercept_bar": 50.56247805561256,
+      "quadratic_intercept_bar": 26.730311436377008
+    },
+    "fresh_relative_error": {
+      "alpha": -0.21104262362414217,
+      "kappa": 0.05113369501736331,
+      "pressure_temperature_slope": -0.2494224215409342
+    }
+  },
+  "eos_disposition": "statistically-complete-with-curvature",
+  "execution": {
+    "adaptive_rounds": 6,
+    "artifact_cap_bytes": 26843545600,
+    "final_physical_cores": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "operational_incidents": [
+      {
+        "class": "artifact-reservation-underestimate",
+        "effect": "Four completed staging chunks were recovered and committed without simulation rerun."
+      },
+      {
+        "class": "controller-source-variation",
+        "effect": "Four captured environment hashes differ only in waterpot/eos_campaign.py; model, inputs, LAMMPS, statistics code, and execution-profile hashes are invariant. The changes repaired artifact recovery and replaced fork with spawn."
+      },
+      {
+        "attempt": 2,
+        "failure_class": "no-progress-core-0",
+        "job_id": "eos-3207193ea601b96f",
+        "status": "interrupted"
+      },
+      {
+        "attempt": 1,
+        "failure_class": "fork-initialization-hang",
+        "job_id": "eos-56c7d590774ca925",
+        "status": "interrupted"
+      }
+    ],
+    "statistical_checks": {
+      "all_29_replicas_complete": true,
+      "all_9_states_complete": true,
+      "basis": "The controller rejects a chunk unless finite_state is true and dangerous_neighbor_builds is zero.",
+      "finite_states_and_zero_dangerous_neighbor_builds": true,
+      "maximum_pairwise_replica_z": 2.45320375280423,
+      "maximum_replica_pressure_se_bar": 14.987214647805784,
+      "minimum_replica_effective_sample_size": 1497.0906901330864
+    },
+    "workers": 4
+  },
+  "gate": {
+    "convergence": "locked",
+    "full_performance_campaign": "locked and out of scope",
+    "optimization": "locked and out of scope",
+    "required_action": "Manual review and exact-byte approval of this report."
+  },
+  "kind": "eos-decision-report",
+  "physical_accuracy": {
+    "disposition": "inaccurate pressure baseline; response coefficients mixed",
+    "statement": "Numerical trustworthiness and physical accuracy are separate. Fresh pressure remains above the 1 bar reference; EOS kappa is close, while alpha and dP/dT are low."
+  },
+  "pressure_discrepancy_adjudication": {
+    "conclusion": "Historical direct-central sampling/protocol inconsistency is the primary cause; curvature and linear-model bias are real secondary contributors.",
+    "evidence": [
+      "The fresh direct central pressure is 20.67 bar, not the historical 182.65 bar.",
+      "The fresh global linear intercept is 51.56 bar, broadly consistent with the historical 66.45 bar relative to the 116 bar historical internal discrepancy.",
+      "The fresh quadratic intercept is 27.73 bar and reduces the direct-versus-fit gap from 30.89 to 7.06 bar.",
+      "The nested quadratic reduces RSS from 3832.85 to 194.44 bar^2 (descriptive partial F=18.71).",
+      "Leave-one-state-out linear intercepts remain between 44.26 and 55.43 bar, so no single state explains the linear intercept."
+    ],
+    "sampling_assessment": "Fresh replicas all exceed ESS 100, stay below 15 bar SE, and satisfy z=3 compatibility; the historical direct value is not reproduced under the frozen protocol."
+  },
+  "provenance": {
+    "analysis_code_sha256s": {
+      "eos.py": "ab8422feaf1ab39e703d5bd7ab61353a25cd7ba6953bd62b229cdb409ca35946",
+      "eos_report.py": "b41beb6152b19eaefe789d73fcf486dba88091296eb819e1a1be22473169f85e",
+      "stats.py": "1aff323806c4dcde76ab2307c475211722090e132bd3ffa34c5bcd1eb89057e6"
+    },
+    "captured_source_code_hashes": {
+      "waterpot/__init__.py": "a279a031a58a7007f9073308c68a4ae6e37bb0d1f6dec1e84b03be27db780c4e",
+      "waterpot/adaptive.py": "55dec8ff8c1586243ebb08728806ee027040ad476edce5ae29b4c3002874b7eb",
+      "waterpot/campaigns.py": "2180cabe274b031121bb74adcc0e41509e3338287b1678bf1a4ba5ccb44d63d1",
+      "waterpot/cli.py": "e6d6cf3b233ad23ecc7027dc750cf274e6b24b703042c6f11a71c4a7a51b03c6",
+      "waterpot/commands.py": "1d240ba6d16b2ecc605b53cad91d6d0a5e9d62747f52bb99485d8fef06e63a05",
+      "waterpot/environment.py": "91e52b5e8b329ea17489d05990d4e2aa9646799cce775dd68feb8caf3b9b83a7",
+      "waterpot/eos.py": "ab8422feaf1ab39e703d5bd7ab61353a25cd7ba6953bd62b229cdb409ca35946",
+      "waterpot/execution.py": "be6aeed17e42252cb3716b99437b4cb24691d0f4b8dd8a7988d2051ae74eb085",
+      "waterpot/profile.py": "ebf560f3c01ce4862a73ade461c86036539ca78fe926977b2c9bbc4efd968db5",
+      "waterpot/release.py": "8d0b07949726de8501b5d485c27395e457c77bca2615869f9a24a91f65885b09",
+      "waterpot/runtime.py": "14752b562a567e74b03857b4706aa108dd9ac30acce9e16f77d5c044a6a045a3",
+      "waterpot/schemas.py": "6057d1304b6695bf664ea6efb6f16cee3556637fd5543e614585364166a3e319",
+      "waterpot/snapshots.py": "80e39b681fb3834628395e9a3165fd4f2a8f4d681407db3b1578ff4935e0f539",
+      "waterpot/stats.py": "f56aa8a7e23de7b4dfd3bd9a556c02cf63e12af176fde99c65863a7384f9b91b",
+      "waterpot/store.py": "512ac823be28aee89ee6f7de3cd6e41d118ca3b4191a971bd8a6bfbc9ac1eba4"
+    },
+    "eos_attempt_environment_sha256s": [
+      "4347efffc22ea1d10b60821e94d03ee71ae399b751bccf81f334f04eeace0cc3",
+      "80437af75fb6518a697156fc62dec5ab976307df1115bc9a7eafd8e12a487cbe",
+      "8ae3bc850f99b567125f0430647070add7945e7e5294b16cf3c2253e22e07a6f",
+      "d39ebb75ccbfa0ab8d59becfbc245878f2f1a5941824fa1b640980b7e4dc3bc2"
+    ],
+    "eos_environment_manifests": {
+      "4347efffc22ea1d10b60821e94d03ee71ae399b751bccf81f334f04eeace0cc3": {
+        "input_hashes": {
+          "cg_moment.cpp": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734",
+          "frozen-c34.json": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+          "frozen_model.params": "0cb50d1276ed4212c3d8e04acf2a2e905c9ec49375db82a97461f48d7de24b0d",
+          "frozen_start512.data": "b81053ebf22244febe05d9a57cc8b358eff4cc362d8a1668d3bc99e274d51cc5",
+          "protocols/execution-c34-v1.json": "228615cdbb8bad0b723b973fa48a7c65ed42db072213178adc237d4021d122eb"
+        },
+        "plugin": {
+          "built": true,
+          "path": "/home/arz2/Single-site_water_potential/build/cg_joint_rebuilt.so",
+          "sha256": "a05cd111cdfcc88c7e37c5396b53d6bc51501e549120537da7dcb8c890178582"
+        },
+        "source_code_hashes": {
+          "waterpot/__init__.py": "a279a031a58a7007f9073308c68a4ae6e37bb0d1f6dec1e84b03be27db780c4e",
+          "waterpot/adaptive.py": "55dec8ff8c1586243ebb08728806ee027040ad476edce5ae29b4c3002874b7eb",
+          "waterpot/campaigns.py": "2180cabe274b031121bb74adcc0e41509e3338287b1678bf1a4ba5ccb44d63d1",
+          "waterpot/cli.py": "e6d6cf3b233ad23ecc7027dc750cf274e6b24b703042c6f11a71c4a7a51b03c6",
+          "waterpot/commands.py": "1d240ba6d16b2ecc605b53cad91d6d0a5e9d62747f52bb99485d8fef06e63a05",
+          "waterpot/environment.py": "91e52b5e8b329ea17489d05990d4e2aa9646799cce775dd68feb8caf3b9b83a7",
+          "waterpot/eos.py": "ab8422feaf1ab39e703d5bd7ab61353a25cd7ba6953bd62b229cdb409ca35946",
+          "waterpot/eos_campaign.py": "12c9c3927864e7588ed6c999f65e3a0cd3942b17b807c5e2ca461557f3f70d19",
+          "waterpot/execution.py": "6df976c9ae9fc7cf22787f9585a741d08bf51d40a0fadf8934770c224cd64723",
+          "waterpot/profile.py": "ebf560f3c01ce4862a73ade461c86036539ca78fe926977b2c9bbc4efd968db5",
+          "waterpot/release.py": "8d0b07949726de8501b5d485c27395e457c77bca2615869f9a24a91f65885b09",
+          "waterpot/runtime.py": "14752b562a567e74b03857b4706aa108dd9ac30acce9e16f77d5c044a6a045a3",
+          "waterpot/schemas.py": "6057d1304b6695bf664ea6efb6f16cee3556637fd5543e614585364166a3e319",
+          "waterpot/snapshots.py": "80e39b681fb3834628395e9a3165fd4f2a8f4d681407db3b1578ff4935e0f539",
+          "waterpot/stats.py": "1aff323806c4dcde76ab2307c475211722090e132bd3ffa34c5bcd1eb89057e6",
+          "waterpot/store.py": "21221c4b44a40cbdd3c6b560bc816f0088f4dc959819def9e9865f3b13c59848"
+        },
+        "source_commit": "ca880ecc6f68824a2c729e97163c479868ff17bd"
+      },
+      "80437af75fb6518a697156fc62dec5ab976307df1115bc9a7eafd8e12a487cbe": {
+        "input_hashes": {
+          "cg_moment.cpp": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734",
+          "frozen-c34.json": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+          "frozen_model.params": "0cb50d1276ed4212c3d8e04acf2a2e905c9ec49375db82a97461f48d7de24b0d",
+          "frozen_start512.data": "b81053ebf22244febe05d9a57cc8b358eff4cc362d8a1668d3bc99e274d51cc5",
+          "protocols/execution-c34-v1.json": "228615cdbb8bad0b723b973fa48a7c65ed42db072213178adc237d4021d122eb"
+        },
+        "plugin": {
+          "built": true,
+          "path": "/home/arz2/Single-site_water_potential/build/cg_joint_rebuilt.so",
+          "sha256": "a05cd111cdfcc88c7e37c5396b53d6bc51501e549120537da7dcb8c890178582"
+        },
+        "source_code_hashes": {
+          "waterpot/__init__.py": "a279a031a58a7007f9073308c68a4ae6e37bb0d1f6dec1e84b03be27db780c4e",
+          "waterpot/adaptive.py": "55dec8ff8c1586243ebb08728806ee027040ad476edce5ae29b4c3002874b7eb",
+          "waterpot/campaigns.py": "2180cabe274b031121bb74adcc0e41509e3338287b1678bf1a4ba5ccb44d63d1",
+          "waterpot/cli.py": "e6d6cf3b233ad23ecc7027dc750cf274e6b24b703042c6f11a71c4a7a51b03c6",
+          "waterpot/commands.py": "1d240ba6d16b2ecc605b53cad91d6d0a5e9d62747f52bb99485d8fef06e63a05",
+          "waterpot/environment.py": "91e52b5e8b329ea17489d05990d4e2aa9646799cce775dd68feb8caf3b9b83a7",
+          "waterpot/eos.py": "ab8422feaf1ab39e703d5bd7ab61353a25cd7ba6953bd62b229cdb409ca35946",
+          "waterpot/eos_campaign.py": "1886dadc78cd62fbc89a467e16f41e95cc3bae33e0eccc445276b6dadde7adf6",
+          "waterpot/execution.py": "6df976c9ae9fc7cf22787f9585a741d08bf51d40a0fadf8934770c224cd64723",
+          "waterpot/profile.py": "ebf560f3c01ce4862a73ade461c86036539ca78fe926977b2c9bbc4efd968db5",
+          "waterpot/release.py": "8d0b07949726de8501b5d485c27395e457c77bca2615869f9a24a91f65885b09",
+          "waterpot/runtime.py": "14752b562a567e74b03857b4706aa108dd9ac30acce9e16f77d5c044a6a045a3",
+          "waterpot/schemas.py": "6057d1304b6695bf664ea6efb6f16cee3556637fd5543e614585364166a3e319",
+          "waterpot/snapshots.py": "80e39b681fb3834628395e9a3165fd4f2a8f4d681407db3b1578ff4935e0f539",
+          "waterpot/stats.py": "1aff323806c4dcde76ab2307c475211722090e132bd3ffa34c5bcd1eb89057e6",
+          "waterpot/store.py": "21221c4b44a40cbdd3c6b560bc816f0088f4dc959819def9e9865f3b13c59848"
+        },
+        "source_commit": "ca880ecc6f68824a2c729e97163c479868ff17bd"
+      },
+      "8ae3bc850f99b567125f0430647070add7945e7e5294b16cf3c2253e22e07a6f": {
+        "input_hashes": {
+          "cg_moment.cpp": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734",
+          "frozen-c34.json": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+          "frozen_model.params": "0cb50d1276ed4212c3d8e04acf2a2e905c9ec49375db82a97461f48d7de24b0d",
+          "frozen_start512.data": "b81053ebf22244febe05d9a57cc8b358eff4cc362d8a1668d3bc99e274d51cc5",
+          "protocols/execution-c34-v1.json": "228615cdbb8bad0b723b973fa48a7c65ed42db072213178adc237d4021d122eb"
+        },
+        "plugin": {
+          "built": true,
+          "path": "/home/arz2/Single-site_water_potential/build/cg_joint_rebuilt.so",
+          "sha256": "a05cd111cdfcc88c7e37c5396b53d6bc51501e549120537da7dcb8c890178582"
+        },
+        "source_code_hashes": {
+          "waterpot/__init__.py": "a279a031a58a7007f9073308c68a4ae6e37bb0d1f6dec1e84b03be27db780c4e",
+          "waterpot/adaptive.py": "55dec8ff8c1586243ebb08728806ee027040ad476edce5ae29b4c3002874b7eb",
+          "waterpot/campaigns.py": "2180cabe274b031121bb74adcc0e41509e3338287b1678bf1a4ba5ccb44d63d1",
+          "waterpot/cli.py": "e6d6cf3b233ad23ecc7027dc750cf274e6b24b703042c6f11a71c4a7a51b03c6",
+          "waterpot/commands.py": "1d240ba6d16b2ecc605b53cad91d6d0a5e9d62747f52bb99485d8fef06e63a05",
+          "waterpot/environment.py": "91e52b5e8b329ea17489d05990d4e2aa9646799cce775dd68feb8caf3b9b83a7",
+          "waterpot/eos.py": "ab8422feaf1ab39e703d5bd7ab61353a25cd7ba6953bd62b229cdb409ca35946",
+          "waterpot/eos_campaign.py": "45a6d79167c13b3ef3a9b19731103e76b0220c82734afa88496af8fb9c49ca05",
+          "waterpot/execution.py": "6df976c9ae9fc7cf22787f9585a741d08bf51d40a0fadf8934770c224cd64723",
+          "waterpot/profile.py": "ebf560f3c01ce4862a73ade461c86036539ca78fe926977b2c9bbc4efd968db5",
+          "waterpot/release.py": "8d0b07949726de8501b5d485c27395e457c77bca2615869f9a24a91f65885b09",
+          "waterpot/runtime.py": "14752b562a567e74b03857b4706aa108dd9ac30acce9e16f77d5c044a6a045a3",
+          "waterpot/schemas.py": "6057d1304b6695bf664ea6efb6f16cee3556637fd5543e614585364166a3e319",
+          "waterpot/snapshots.py": "80e39b681fb3834628395e9a3165fd4f2a8f4d681407db3b1578ff4935e0f539",
+          "waterpot/stats.py": "1aff323806c4dcde76ab2307c475211722090e132bd3ffa34c5bcd1eb89057e6",
+          "waterpot/store.py": "21221c4b44a40cbdd3c6b560bc816f0088f4dc959819def9e9865f3b13c59848"
+        },
+        "source_commit": "ca880ecc6f68824a2c729e97163c479868ff17bd"
+      },
+      "d39ebb75ccbfa0ab8d59becfbc245878f2f1a5941824fa1b640980b7e4dc3bc2": {
+        "input_hashes": {
+          "cg_moment.cpp": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734",
+          "frozen-c34.json": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+          "frozen_model.params": "0cb50d1276ed4212c3d8e04acf2a2e905c9ec49375db82a97461f48d7de24b0d",
+          "frozen_start512.data": "b81053ebf22244febe05d9a57cc8b358eff4cc362d8a1668d3bc99e274d51cc5",
+          "protocols/execution-c34-v1.json": "228615cdbb8bad0b723b973fa48a7c65ed42db072213178adc237d4021d122eb"
+        },
+        "plugin": {
+          "built": true,
+          "path": "/home/arz2/Single-site_water_potential/build/cg_joint_rebuilt.so",
+          "sha256": "a05cd111cdfcc88c7e37c5396b53d6bc51501e549120537da7dcb8c890178582"
+        },
+        "source_code_hashes": {
+          "waterpot/__init__.py": "a279a031a58a7007f9073308c68a4ae6e37bb0d1f6dec1e84b03be27db780c4e",
+          "waterpot/adaptive.py": "55dec8ff8c1586243ebb08728806ee027040ad476edce5ae29b4c3002874b7eb",
+          "waterpot/campaigns.py": "2180cabe274b031121bb74adcc0e41509e3338287b1678bf1a4ba5ccb44d63d1",
+          "waterpot/cli.py": "e6d6cf3b233ad23ecc7027dc750cf274e6b24b703042c6f11a71c4a7a51b03c6",
+          "waterpot/commands.py": "1d240ba6d16b2ecc605b53cad91d6d0a5e9d62747f52bb99485d8fef06e63a05",
+          "waterpot/environment.py": "91e52b5e8b329ea17489d05990d4e2aa9646799cce775dd68feb8caf3b9b83a7",
+          "waterpot/eos.py": "ab8422feaf1ab39e703d5bd7ab61353a25cd7ba6953bd62b229cdb409ca35946",
+          "waterpot/eos_campaign.py": "e2433b0fb82f18a426ec78c4bd2d63ca0eb8308b707925f7da822627292913b9",
+          "waterpot/execution.py": "6df976c9ae9fc7cf22787f9585a741d08bf51d40a0fadf8934770c224cd64723",
+          "waterpot/profile.py": "ebf560f3c01ce4862a73ade461c86036539ca78fe926977b2c9bbc4efd968db5",
+          "waterpot/release.py": "8d0b07949726de8501b5d485c27395e457c77bca2615869f9a24a91f65885b09",
+          "waterpot/runtime.py": "14752b562a567e74b03857b4706aa108dd9ac30acce9e16f77d5c044a6a045a3",
+          "waterpot/schemas.py": "6057d1304b6695bf664ea6efb6f16cee3556637fd5543e614585364166a3e319",
+          "waterpot/snapshots.py": "80e39b681fb3834628395e9a3165fd4f2a8f4d681407db3b1578ff4935e0f539",
+          "waterpot/stats.py": "1aff323806c4dcde76ab2307c475211722090e132bd3ffa34c5bcd1eb89057e6",
+          "waterpot/store.py": "21221c4b44a40cbdd3c6b560bc816f0088f4dc959819def9e9865f3b13c59848"
+        },
+        "source_commit": "ca880ecc6f68824a2c729e97163c479868ff17bd"
+      }
+    },
+    "execution_profile_sha256": "fd5bfe04bbd7afcaabdd617affce7c8e874e557041a11abf5481a239d1bec438",
+    "execution_result_sha256": "3ff3318171f5b90fb0e5bc45ca43cbc6bd1024138841fb0c62f354dbc0137b94",
+    "input_hashes": {
+      "cg_moment.cpp": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734",
+      "frozen-c34.json": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+      "frozen_model.params": "0cb50d1276ed4212c3d8e04acf2a2e905c9ec49375db82a97461f48d7de24b0d",
+      "frozen_start512.data": "b81053ebf22244febe05d9a57cc8b358eff4cc362d8a1668d3bc99e274d51cc5",
+      "protocols/execution-c34-v1.json": "228615cdbb8bad0b723b973fa48a7c65ed42db072213178adc237d4021d122eb"
+    },
+    "lammps_source_commit": "9f06a79b033159c606ca880ee63f0ec82b37dc3a",
+    "lammps_version": "22 Jul 2025 - Update 3",
+    "model_sha256": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+    "parameter_sha256": "0cb50d1276ed4212c3d8e04acf2a2e905c9ec49375db82a97461f48d7de24b0d",
+    "plan_declared_sha256": "a57ed3a5fec179af5c7a7dc7d5ef9042a9468922d626eeb699487ab7f236cd25",
+    "plan_file_sha256": "0188a768fb3ca87fbb0ecb29ced49bf4843b71a973598f7a4e6207b52e64b9c7",
+    "plugin_binary_sha256": "a05cd111cdfcc88c7e37c5396b53d6bc51501e549120537da7dcb8c890178582",
+    "plugin_source_sha256": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734",
+    "qualification_environment_sha256": "1115334a06717a005536b926ace1b2a7d62194b6d987fbcfc38e49250838a4db",
+    "source_commit": "ca880ecc6f68824a2c729e97163c479868ff17bd",
+    "varying_source_files_across_eos_attempts": {
+      "waterpot/eos_campaign.py": [
+        "12c9c3927864e7588ed6c999f65e3a0cd3942b17b807c5e2ca461557f3f70d19",
+        "1886dadc78cd62fbc89a467e16f41e95cc3bae33e0eccc445276b6dadde7adf6",
+        "45a6d79167c13b3ef3a9b19731103e76b0220c82734afa88496af8fb9c49ca05",
+        "e2433b0fb82f18a426ec78c4bd2d63ca0eb8308b707925f7da822627292913b9"
+      ]
+    }
+  },
+  "qualification": {
+    "feasibility_statuses": [
+      "complete",
+      "complete"
+    ],
+    "report_sha256": "91f303d5038a1afa3a1d417213c3f7e1a90c511a4b80fb9fde1497f8f85beafd",
+    "status": "complete-with-waivers",
+    "waiver_effects": [
+      "Conda-versus-container parity is not established.",
+      "Exclusive-host performance comparability is not established.",
+      "A final disposition cannot be 'trusted baseline' solely on waived qualification evidence."
+    ]
+  },
+  "references": {
+    "historical_c34": {
+      "alpha_K_inverse": 0.00013660313,
+      "direct_central_pressure_bar": 182.64523,
+      "global_linear_intercept_bar": 66.447286,
+      "kappa_bar_inverse": 4.4351761e-05,
+      "pressure_temperature_slope_bar_per_K": 3.0799934,
+      "source": "immutable Round 6 evidence summarized in VALIDATION.md",
+      "temperature_corrected_anchored_pressure_bar": 180.17483
+    },
+    "physical": {
+      "alpha_K_inverse": 0.00025728743,
+      "kappa_bar_inverse": 4.5246326e-05,
+      "pressure_bar": 1.0,
+      "pressure_temperature_slope_bar_per_K": 5.6863717
+    }
+  },
+  "schema_version": 1,
+  "scope": "EOS decision only; convergence remains locked pending explicit manual approval.",
+  "status": "review-required"
+}

@@ -1,0 +1,67 @@
+{
+  "baseline": {
+    "candidate_id": "9f17706bacfc8b179ddc9ce676655a6b0d014ddc6ad89fb11a982dd739046c48",
+    "evidence_sha256": "f34ddda82f616fcc784514cf2c910c1470dc5a556b84f80e1016287b9d835eeb",
+    "kind": "c35-tier-a-baseline",
+    "physics_model_sha256": "11fdc9d2a13330dab7137fa990f9ac996c69080a7964994a3ba717af7ce15969",
+    "pressure_screen_rmse_bar": 107.6399041795622,
+    "protocol_sha256": "1d7064ccbf31b2d05caabdfbfdb4e9411635073871cb11f7770967b4d39b205a",
+    "schema_version": 1
+  },
+  "evidence": {
+    "candidate_id": "9f17706bacfc8b179ddc9ce676655a6b0d014ddc6ad89fb11a982dd739046c48",
+    "diagnostics": {
+      "cohesion_proxy_kJ_mol": 44.0130932709497,
+      "coordination": 4.6673828125,
+      "dangerous_neighbor_builds": [
+        0,
+        0,
+        0
+      ],
+      "mean_pressure_bar": [
+        -495.8586896076122,
+        -142.2836758984362,
+        408.24214338091986
+      ],
+      "pressure_screen_rmse_bar": 107.6399041795622,
+      "pressure_targets_bar": [
+        -376.94110214902486,
+        1.0,
+        398.89107235043747
+      ],
+      "rdf_frames": 20,
+      "symbolic_runtime": null
+    },
+    "failure_classes": [
+      "central_pressure_abs_error_bar"
+    ],
+    "integrated_ps": 95.0,
+    "kind": "c35-tier-a-evidence",
+    "metrics": {
+      "central_pressure_abs_error_bar": 143.2836758984362,
+      "cohesion_relative_error": 0.0005822854809983483,
+      "dangerous_neighbor_build": false,
+      "minimum_pair_distance_A": 2.2497425753338236,
+      "nve_range_kj_mol_bead": 0.0001581708042124319,
+      "pressure_screen_relative_to_c34": 1.0,
+      "rdf_rmse": 0.1336361237246113,
+      "safety_failure": false,
+      "temperature_K": 297.5615826123562
+    },
+    "physics_model_sha256": "11fdc9d2a13330dab7137fa990f9ac996c69080a7964994a3ba717af7ce15969",
+    "protocol_sha256": "1d7064ccbf31b2d05caabdfbfdb4e9411635073871cb11f7770967b4d39b205a",
+    "schema_version": 1,
+    "status": "rejected"
+  },
+  "kind": "c35-sensitivity-c34-baseline",
+  "original_tier_a_baseline": {
+    "candidate_id": "9f17706bacfc8b179ddc9ce676655a6b0d014ddc6ad89fb11a982dd739046c48",
+    "evidence_sha256": "5351bc0509136e9e333a072c7fba837d90bcff5f026a86d6a7c535204c5b47a2",
+    "kind": "c35-tier-a-baseline",
+    "physics_model_sha256": "11fdc9d2a13330dab7137fa990f9ac996c69080a7964994a3ba717af7ce15969",
+    "pressure_screen_rmse_bar": 37.907364478481796,
+    "protocol_sha256": "d99813765642a1bc1c144bd6c08ad6bf2a4220341106f46c7505e0d6b615f3e7",
+    "schema_version": 1
+  },
+  "report_sha256": "ffa074206096eab4c95ba9185b074a2242a2dde82838fa4f177f21cc00406336"
+}

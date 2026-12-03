@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "kind": "c35-mlbop-automatic-adaptive-activation",
+  "generated_at": "2026-11-20T09:55:26-05:00",
+  "source_commit": "5dc954095643b3798fed2f20db5b4affc4fe8f82",
+  "report_sha256": "7be873efb0efc84eb130693aa9a1a649785a544a03c99d6c0cdb27b9a79f1262",
+  "authorization": {
+    "explicit_user_permission": true,
+    "automatic_reassessment": true,
+    "automatic_later_round_launch": true,
+    "stop_condition": "all common gates pass or the frozen 2000 ps ceiling is reached"
+  },
+  "protocols": {
+    "execution": {
+      "path": "protocols/c35-mlbop-execution-v6.json",
+      "canonical_sha256": "4d074567e025b4e266c60c72238ff989bb98324326b8b969f0010980cb13b640",
+      "raw_sha256": "ddc4defd08783d04f5a99eadcea2a61778e1f0a6f6e9161e9c7c3d9918da6eeb"
+    },
+    "authorization": {
+      "path": "protocols/c35-mlbop-adaptive-active-v1.json",
+      "canonical_sha256": "632121355846f590892d77a90e27ff7cf9497f33f1a7a3da5e23954703b3c2b8",
+      "raw_sha256": "47060ebec7d810152a77270b44759159b5bd9e39f02d77c3977dc20705ed63b8"
+    }
+  },
+  "adaptive_boundary": {
+    "starting_production_ps": 600.0,
+    "increment_ps": 200.0,
+    "maximum_production_ps": 2000.0,
+    "extension_rounds_authorized": [3, 4, 5, 6, 7, 8, 9],
+    "maximum_additional_production_ps": 50400.0,
+    "maximum_cumulative_benchmark_ps": 77100.0,
+    "additional_equilibration_ps": 0.0,
+    "drop_resolved_groups": true,
+    "structure_extensions_forbidden": true,
+    "allowed_purposes": ["eos", "density"],
+    "coefficient_tier_b_accounting": false,
+    "symbolic_unlock_accounting": false,
+    "signed_candidate_evaluations_immutable": true
+  },
+  "first_automatic_round": {
+    "plan_sha256": "213ff4ff31585bc3d38cc24d744eef58e33dc91eca97df9bd8922c24d9992de1",
+    "implementation_sha256": "789633b16f9e405903b62c902b4390e14d0795794ab53214967395f6c6a3b59b",
+    "jobs": 36,
+    "target_production_ps": 800.0,
+    "additional_production_ps": 7200.0
+  },
+  "implementation": {
+    "supervisor_raw_sha256": "952942f35eee3057e929f8c0826e53cd3487d3c2c756a80d038f9867d37cb1bd",
+    "launch_script_raw_sha256": "96951cd1b8c0e3a8a1187debc4e39c1b3fdd90a2376bfc925b27ff976ee91cc0",
+    "test_raw_sha256": "4e6c5ab924974e8d285ff65f878f68391524b1a573427d2d7cb626fb174de890"
+  },
+  "verification": {
+    "focused_tests": "30 passed",
+    "full_test_suite": "192 passed",
+    "first_round_plan_jobs": 36,
+    "first_round_structure_jobs": 0,
+    "first_round_target_production_ps": 800.0,
+    "md_run_during_activation": false
+  }
+}

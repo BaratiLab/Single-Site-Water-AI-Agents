@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "kind": "c35-sensitivity-protocol",
+  "name": "c35-sensitivity-v1",
+  "sites": 512,
+  "seed": 351001,
+  "timestep_fs": 1.0,
+  "thermostat_damping_fs": 100.0,
+  "equilibration_ps": 10.0,
+  "production_ps": 20.0,
+  "nve_ps": 5.0,
+  "states": [
+    {"temperature_K": 298.15, "density_g_cm3": 0.98, "purpose": "density-minus"},
+    {"temperature_K": 298.15, "density_g_cm3": 0.99705, "purpose": "central-structure-nve"},
+    {"temperature_K": 298.15, "density_g_cm3": 1.015, "purpose": "density-plus"},
+    {"temperature_K": 288.15, "density_g_cm3": 0.99705, "purpose": "temperature-minus"},
+    {"temperature_K": 308.15, "density_g_cm3": 0.99705, "purpose": "temperature-plus"}
+  ],
+  "total_md_ps_per_candidate": 155.0,
+  "observables": ["pressure", "compressibility", "expansion", "pressure_temperature_slope",
+                  "cohesion", "rdf", "energy", "structural_order"],
+  "handoff_modes": ["pause", "continue"],
+  "first_live_handoff": "pause"
+}

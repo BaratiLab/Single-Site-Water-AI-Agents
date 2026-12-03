@@ -1,0 +1,1201 @@
+{
+  "campaign_namespace": "bounded-symbolic-v2",
+  "checkpoint_sha256": "78a723d386e4100e19c0d1f6f8a457845d9cdb664382e5fe221fcb2a19994a5d",
+  "coefficient_recalibration_started": false,
+  "decision": {
+    "decision_sha256": "9af46b961ad0c5e579c012a7900dfec0f3fa40480c2257ceb0053231ee51178f",
+    "next_stage_authorized": false,
+    "quadratic_term_authorized": false,
+    "requires_explicit_continue": true,
+    "selected_amplitude_kJ_mol_per_coordination": null,
+    "sign_assessments": [
+      {
+        "amplitude_kJ_mol_per_coordination": -5.0,
+        "checks": {
+          "improvement_exceeds_95_percent_difference_uncertainty": false,
+          "minimum_expansion_improvement": true,
+          "no_new_regression_gate_failure": false,
+          "numerical_and_safety_gates": true,
+          "pressure_temperature_slope_direction": true
+        },
+        "expansion_improvement_K_inverse": 3.766229614015926e-05,
+        "maximum_normalized_regression": 2.8354921389742276,
+        "newly_failed_properties": [
+          "pressure"
+        ],
+        "normalized_regressions": {
+          "cohesion": 0.05169904428596084,
+          "compressibility": 0.0,
+          "pressure": 2.8354921389742276,
+          "rdf": 0.0
+        },
+        "paired_difference_half_width_95_K_inverse": 0.0011677571546740856,
+        "paired_difference_standard_error_K_inverse": 0.0005957944666704518,
+        "standardized_expansion_improvement": 0.06321357153689576,
+        "survives": false
+      },
+      {
+        "amplitude_kJ_mol_per_coordination": 5.0,
+        "checks": {
+          "improvement_exceeds_95_percent_difference_uncertainty": false,
+          "minimum_expansion_improvement": true,
+          "no_new_regression_gate_failure": false,
+          "numerical_and_safety_gates": true,
+          "pressure_temperature_slope_direction": true
+        },
+        "expansion_improvement_K_inverse": 0.0002512093936578176,
+        "maximum_normalized_regression": 2.1884924806353707,
+        "newly_failed_properties": [
+          "pressure",
+          "compressibility"
+        ],
+        "normalized_regressions": {
+          "cohesion": 0.047473640174938936,
+          "compressibility": 0.0,
+          "pressure": 2.1884924806353707,
+          "rdf": 0.0
+        },
+        "paired_difference_half_width_95_K_inverse": 0.001084018046195547,
+        "paired_difference_standard_error_K_inverse": 0.0005530704317324219,
+        "standardized_expansion_improvement": 0.4542086852680527,
+        "survives": false
+      }
+    ],
+    "status": "linear-coupling-falsified"
+  },
+  "integrated_ps": 465.0,
+  "kind": "c35-bounded-symbolic-tier-a-checkpoint",
+  "parent": {
+    "candidate_content_sha256": "9b87518873e41687c315dd9937736d779e9c1e2f92ca40a94ba188546f50d44b",
+    "candidate_id": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac",
+    "evaluation_id": "786c9e00912738370b5cdc5a77334bb5b3f2ff91dbc364765624dc20a2d91f0f",
+    "model_sha256": "608010d37bc3ab57c3d335fea4845600e37cf95653203fcbdc0d6ec1eff7d5d9",
+    "profile_sha256": "32be47013dea15cf4eee954052d747c1d83ba7bacefb33adb7ae72f808c1ba73"
+  },
+  "protocol_sha256": "757bda33ae31d412c827878bf74cc591fd6f1d13f697b0dc3dc8016450bee83a",
+  "requires_explicit_continue": true,
+  "schema_version": 1,
+  "status": "tier-a-complete-paused",
+  "tier0": {
+    "-5.0": {
+      "candidate_id": "8272b200bfa241e8bf4d02dbf3fd191076b33c503af60f0791b108501e6eb638",
+      "checks": {
+        "cluster_scan": true,
+        "content_identity": true,
+        "coordination_scan": true,
+        "cutoff_continuity": true,
+        "cutoff_limit": true,
+        "force_finite_difference": true,
+        "invariance": true,
+        "lower_bounded_embedding": true,
+        "normal_configuration": true,
+        "operation_limit": true,
+        "pair_scan": true,
+        "schema_units_bounds": true,
+        "six_component_virial": true,
+        "stressed_configuration": true,
+        "volume_scan": true
+      },
+      "diagnostics": {
+        "content_identity": {
+          "candidate_id": true,
+          "execution-profile": true,
+          "model-json": true,
+          "model_content": true,
+          "parameter-file": true,
+          "plugin": true,
+          "plugin_source": true,
+          "profile_content": true,
+          "profile_model_hash": true,
+          "profile_parameter_hash": true
+        },
+        "cutoff": {
+          "angular_derivative": 0.0,
+          "angular_weight": 0.0,
+          "radial_energy_kj_mol": -1.0842021724855044e-19,
+          "radial_force_kj_mol_A": 4.119968255444917e-18
+        },
+        "mechanics": {
+          "force_max_abs_error_kj_mol_A": 1.8434346671369894e-07,
+          "invariance_max_energy_error_kj_mol": 6.181153366924264e-10,
+          "net_force_kj_mol_A": 1.283331497565341e-14,
+          "symbolic_runtime": {
+            "coordination_limit": 16.0,
+            "guard_passed": true,
+            "maximum_coordination": 1.6184865562623207,
+            "minimum_effective_angular_stiffness_kJ_mol": 603.6047312798622,
+            "stiffness_floor_kJ_mol": 0.0
+          },
+          "virial_max_abs_error_kj_mol": 0.00025996694596130965
+        },
+        "normal_configuration": {
+          "energy_kj_mol": -23023.761526236132,
+          "finite": true,
+          "maximum_force_kj_mol_A": 101.13640069421831,
+          "net_force_kj_mol_A": 8.931199411774247e-13,
+          "pressure_tensor_bar": [
+            -2137.142361665058,
+            -1565.0916735268052,
+            -1918.0089887563804,
+            -792.9116323967129,
+            685.2204708620719,
+            986.8853191763467
+          ],
+          "symbolic_runtime": {
+            "coordination_limit": 16.0,
+            "guard_passed": true,
+            "maximum_coordination": 3.2699702422460324,
+            "minimum_effective_angular_stiffness_kJ_mol": 595.3473128499437,
+            "stiffness_floor_kJ_mol": 0.0
+          }
+        },
+        "scans": {
+          "categories": {
+            "cluster": {
+              "finite": true,
+              "maximum_absolute_energy_kj_mol": 905.301930073777,
+              "maximum_absolute_force_kj_mol_A": 895.7215232318821
+            },
+            "coordination": {
+              "finite": true,
+              "maximum_absolute_energy_kj_mol": 200.27406284025687,
+              "maximum_absolute_force_kj_mol_A": 208.06092691157414
+            },
+            "pair": {
+              "finite": true,
+              "maximum_absolute_energy_kj_mol": 225.40908144288363,
+              "maximum_absolute_force_kj_mol_A": 1399.773063088255
+            }
+          },
+          "finite": true,
+          "maximum_absolute_energy_kj_mol": 905.301930073777,
+          "maximum_absolute_force_kj_mol_A": 1399.773063088255
+        },
+        "stressed_configuration": {
+          "energy_kj_mol": -21413.035714426875,
+          "finite": true,
+          "maximum_force_kj_mol_A": 151.11730401860646,
+          "net_force_kj_mol_A": 1.0506357114258924e-12,
+          "pressure_tensor_bar": [
+            31180.34088292046,
+            31287.04459389712,
+            31405.51084602026,
+            -701.0335013230199,
+            736.2136060293479,
+            377.4222159723563
+          ],
+          "symbolic_runtime": {
+            "coordination_limit": 16.0,
+            "guard_passed": true,
+            "maximum_coordination": 3.903679489548055,
+            "minimum_effective_angular_stiffness_kJ_mol": 592.1787666134336,
+            "stiffness_floor_kJ_mol": 0.0
+          }
+        },
+        "volume_states": [
+          {
+            "energy_kj_mol": -21413.035714426875,
+            "finite": true,
+            "maximum_force_kj_mol_A": 151.11730401860646,
+            "net_force_kj_mol_A": 1.0506357114258924e-12,
+            "pressure_tensor_bar": [
+              31180.34088292046,
+              31287.04459389712,
+              31405.51084602026,
+              -701.0335013230199,
+              736.2136060293479,
+              377.4222159723563
+            ],
+            "symbolic_runtime": {
+              "coordination_limit": 16.0,
+              "guard_passed": true,
+              "maximum_coordination": 3.903679489548055,
+              "minimum_effective_angular_stiffness_kJ_mol": 592.1787666134336,
+              "stiffness_floor_kJ_mol": 0.0
+            }
+          },
+          {
+            "energy_kj_mol": -23023.761526236132,
+            "finite": true,
+            "maximum_force_kj_mol_A": 101.13640069421831,
+            "net_force_kj_mol_A": 8.931199411774247e-13,
+            "pressure_tensor_bar": [
+              -2137.142361665058,
+              -1565.0916735268052,
+              -1918.0089887563804,
+              -792.9116323967129,
+              685.2204708620719,
+              986.8853191763467
+            ],
+            "symbolic_runtime": {
+              "coordination_limit": 16.0,
+              "guard_passed": true,
+              "maximum_coordination": 3.2699702422460324,
+              "minimum_effective_angular_stiffness_kJ_mol": 595.3473128499437,
+              "stiffness_floor_kJ_mol": 0.0
+            }
+          },
+          {
+            "energy_kj_mol": -21566.849561480645,
+            "finite": true,
+            "maximum_force_kj_mol_A": 76.09749651711762,
+            "net_force_kj_mol_A": 2.7504132140578085e-13,
+            "pressure_tensor_bar": [
+              -15776.734194270233,
+              -15696.592164395995,
+              -15438.934506090702,
+              -534.2398513115004,
+              401.0631990909739,
+              846.0222230704397
+            ],
+            "symbolic_runtime": {
+              "coordination_limit": 16.0,
+              "guard_passed": true,
+              "maximum_coordination": 2.731377547239247,
+              "minimum_effective_angular_stiffness_kJ_mol": 598.0402763249776,
+              "stiffness_floor_kJ_mol": 0.0
+            }
+          }
+        ]
+      },
+      "failure_classes": [],
+      "kind": "c35-tier0-evidence",
+      "protocol_sha256": "1b968784032a37a2b359cc05468a73d37f5e30db52293a199b8248d4f3b041bf",
+      "schema_version": 1,
+      "status": "passed"
+    },
+    "0.0": {
+      "candidate_id": "6a2c23f6a6e7fbb2ecb07da0342435637e57c977a5b5b84e70e304ea1aa905cf",
+      "checks": {
+        "cluster_scan": true,
+        "content_identity": true,
+        "coordination_scan": true,
+        "cutoff_continuity": true,
+        "cutoff_limit": true,
+        "force_finite_difference": true,
+        "invariance": true,
+        "lower_bounded_embedding": true,
+        "normal_configuration": true,
+        "operation_limit": true,
+        "pair_scan": true,
+        "schema_units_bounds": true,
+        "six_component_virial": true,
+        "stressed_configuration": true,
+        "volume_scan": true
+      },
+      "diagnostics": {
+        "content_identity": {
+          "candidate_id": true,
+          "execution-profile": true,
+          "model-json": true,
+          "model_content": true,
+          "parameter-file": true,
+          "plugin": true,
+          "plugin_source": true,
+          "profile_content": true,
+          "profile_model_hash": true,
+          "profile_parameter_hash": true
+        },
+        "cutoff": {
+          "angular_derivative": 0.0,
+          "angular_weight": 0.0,
+          "radial_energy_kj_mol": -1.0842021724855044e-19,
+          "radial_force_kj_mol_A": 4.119968255444917e-18
+        },
+        "mechanics": {
+          "force_max_abs_error_kj_mol_A": 1.825286304324436e-07,
+          "invariance_max_energy_error_kj_mol": 6.109246442065341e-10,
+          "net_force_kj_mol_A": 8.45593551816109e-15,
+          "symbolic_runtime": {
+            "coordination_limit": 16.0,
+            "guard_passed": true,
+            "maximum_coordination": 1.6184865562623207,
+            "minimum_effective_angular_stiffness_kJ_mol": 599.0125668714313,
+            "stiffness_floor_kJ_mol": 0.0
+          },
+          "virial_max_abs_error_kj_mol": 0.0002570418078988723
+        },
+        "normal_configuration": {
+          "energy_kj_mol": -23017.041351539003,
+          "finite": true,
+          "maximum_force_kj_mol_A": 101.3785529328231,
+          "net_force_kj_mol_A": 1.1776291973103409e-12,
+          "pressure_tensor_bar": [
+            -1863.5347711158822,
+            -1294.0437175302834,
+            -1645.2328068778486,
+            -794.2607128562555,
+            682.6962345408706,
+            985.9552704597196
+          ],
+          "symbolic_runtime": {
+            "coordination_limit": 16.0,
+            "guard_passed": true,
+            "maximum_coordination": 3.2699702422460324,
+            "minimum_effective_angular_stiffness_kJ_mol": 599.0125668714313,
+            "stiffness_floor_kJ_mol": 0.0
+          }
+        },
+        "scans": {
+          "categories": {
+            "cluster": {
+              "finite": true,
+              "maximum_absolute_energy_kj_mol": 903.8207166676522,
+              "maximum_absolute_force_kj_mol_A": 897.1644656146947
+            },
+            "coordination": {
+              "finite": true,
+              "maximum_absolute_energy_kj_mol": 200.88158376457318,
+              "maximum_absolute_force_kj_mol_A": 210.78439443018962
+            },
+            "pair": {
+              "finite": true,
+              "maximum_absolute_energy_kj_mol": 225.40908144288363,
+              "maximum_absolute_force_kj_mol_A": 1399.773063088255
+            }
+          },
+          "finite": true,
+          "maximum_absolute_energy_kj_mol": 903.8207166676522,
+          "maximum_absolute_force_kj_mol_A": 1399.773063088255
+        },
+        "stressed_configuration": {
+          "energy_kj_mol": -21325.126612018415,
+          "finite": true,
+          "maximum_force_kj_mol_A": 152.07058561706538,
+          "net_force_kj_mol_A": 1.0697296293326987e-12,
+          "pressure_tensor_bar": [
+            32333.48340054644,
+            32413.51326570498,
+            32559.75928219713,
+            -701.6646689805013,
+            725.9630153162543,
+            365.26277267848764
+          ],
+          "symbolic_runtime": {
+            "coordination_limit": 16.0,
+            "guard_passed": true,
+            "maximum_coordination": 3.903679489548055,
+            "minimum_effective_angular_stiffness_kJ_mol": 599.0125668714313,
+            "stiffness_floor_kJ_mol": 0.0
+          }
+        },
+        "volume_states": [
+          {
+            "energy_kj_mol": -21325.126612018415,
+            "finite": true,
+            "maximum_force_kj_mol_A": 152.07058561706538,
+            "net_force_kj_mol_A": 1.0697296293326987e-12,
+            "pressure_tensor_bar": [
+              32333.48340054644,
+              32413.51326570498,
+              32559.75928219713,
+              -701.6646689805013,
+              725.9630153162543,
+              365.26277267848764
+            ],
+            "symbolic_runtime": {
+              "coordination_limit": 16.0,
+              "guard_passed": true,
+              "maximum_coordination": 3.903679489548055,
+              "minimum_effective_angular_stiffness_kJ_mol": 599.0125668714313,
+              "stiffness_floor_kJ_mol": 0.0
+            }
+          },
+          {
+            "energy_kj_mol": -23017.041351539003,
+            "finite": true,
+            "maximum_force_kj_mol_A": 101.3785529328231,
+            "net_force_kj_mol_A": 1.1776291973103409e-12,
+            "pressure_tensor_bar": [
+              -1863.5347711158822,
+              -1294.0437175302834,
+              -1645.2328068778486,
+              -794.2607128562555,
+              682.6962345408706,
+              985.9552704597196
+            ],
+            "symbolic_runtime": {
+              "coordination_limit": 16.0,
+              "guard_passed": true,
+              "maximum_coordination": 3.2699702422460324,
+              "minimum_effective_angular_stiffness_kJ_mol": 599.0125668714313,
+              "stiffness_floor_kJ_mol": 0.0
+            }
+          },
+          {
+            "energy_kj_mol": -21577.87319956828,
+            "finite": true,
+            "maximum_force_kj_mol_A": 76.1543243060254,
+            "net_force_kj_mol_A": 3.1730262173330576e-13,
+            "pressure_tensor_bar": [
+              -15748.011015089816,
+              -15666.62036745949,
+              -15411.00513243555,
+              -534.7682570426035,
+              400.7310599531813,
+              848.0986089123833
+            ],
+            "symbolic_runtime": {
+              "coordination_limit": 16.0,
+              "guard_passed": true,
+              "maximum_coordination": 2.731377547239247,
+              "minimum_effective_angular_stiffness_kJ_mol": 599.0125668714313,
+              "stiffness_floor_kJ_mol": 0.0
+            }
+          }
+        ]
+      },
+      "failure_classes": [],
+      "kind": "c35-tier0-evidence",
+      "protocol_sha256": "1b968784032a37a2b359cc05468a73d37f5e30db52293a199b8248d4f3b041bf",
+      "schema_version": 1,
+      "status": "passed"
+    },
+    "5.0": {
+      "candidate_id": "73c07099a715a74553f9f526d8bd41818be481e23093fe6319789f741b2a6b6a",
+      "checks": {
+        "cluster_scan": true,
+        "content_identity": true,
+        "coordination_scan": true,
+        "cutoff_continuity": true,
+        "cutoff_limit": true,
+        "force_finite_difference": true,
+        "invariance": true,
+        "lower_bounded_embedding": true,
+        "normal_configuration": true,
+        "operation_limit": true,
+        "pair_scan": true,
+        "schema_units_bounds": true,
+        "six_component_virial": true,
+        "stressed_configuration": true,
+        "volume_scan": true
+      },
+      "diagnostics": {
+        "content_identity": {
+          "candidate_id": true,
+          "execution-profile": true,
+          "model-json": true,
+          "model_content": true,
+          "parameter-file": true,
+          "plugin": true,
+          "plugin_source": true,
+          "profile_content": true,
+          "profile_model_hash": true,
+          "profile_parameter_hash": true
+        },
+        "cutoff": {
+          "angular_derivative": 0.0,
+          "angular_weight": 0.0,
+          "radial_energy_kj_mol": -1.0842021724855044e-19,
+          "radial_force_kj_mol_A": 4.119968255444917e-18
+        },
+        "mechanics": {
+          "force_max_abs_error_kj_mol_A": 1.8071063578872781e-07,
+          "invariance_max_energy_error_kj_mol": 6.037907951395027e-10,
+          "net_force_kj_mol_A": 1.3590145673791337e-14,
+          "symbolic_runtime": {
+            "coordination_limit": 16.0,
+            "guard_passed": true,
+            "maximum_coordination": 1.6184865562623207,
+            "minimum_effective_angular_stiffness_kJ_mol": 589.7098303157728,
+            "stiffness_floor_kJ_mol": 0.0
+          },
+          "virial_max_abs_error_kj_mol": 0.0002541593024290023
+        },
+        "normal_configuration": {
+          "energy_kj_mol": -23010.32117684188,
+          "finite": true,
+          "maximum_force_kj_mol_A": 101.62070517142797,
+          "net_force_kj_mol_A": 6.618863891538881e-13,
+          "pressure_tensor_bar": [
+            -1589.9271805667236,
+            -1022.9957615337667,
+            -1372.456624999304,
+            -795.6097933158002,
+            680.1719982196779,
+            985.025221743086
+          ],
+          "symbolic_runtime": {
+            "coordination_limit": 16.0,
+            "guard_passed": true,
+            "maximum_coordination": 3.2699702422460324,
+            "minimum_effective_angular_stiffness_kJ_mol": 595.5799624234712,
+            "stiffness_floor_kJ_mol": 0.0
+          }
+        },
+        "scans": {
+          "categories": {
+            "cluster": {
+              "finite": true,
+              "maximum_absolute_energy_kj_mol": 902.3395032615274,
+              "maximum_absolute_force_kj_mol_A": 898.607489219728
+            },
+            "coordination": {
+              "finite": true,
+              "maximum_absolute_energy_kj_mol": 201.48910468888948,
+              "maximum_absolute_force_kj_mol_A": 213.50832106532914
+            },
+            "pair": {
+              "finite": true,
+              "maximum_absolute_energy_kj_mol": 225.40908144288363,
+              "maximum_absolute_force_kj_mol_A": 1399.773063088255
+            }
+          },
+          "finite": true,
+          "maximum_absolute_energy_kj_mol": 902.3395032615274,
+          "maximum_absolute_force_kj_mol_A": 1399.773063088255
+        },
+        "stressed_configuration": {
+          "energy_kj_mol": -21237.217509609898,
+          "finite": true,
+          "maximum_force_kj_mol_A": 153.0238672155243,
+          "net_force_kj_mol_A": 9.452691243708788e-13,
+          "pressure_tensor_bar": [
+            33486.62591817267,
+            33539.98193751252,
+            33714.007718374014,
+            -702.2958366379886,
+            715.7124246031573,
+            353.1033293846144
+          ],
+          "symbolic_runtime": {
+            "coordination_limit": 16.0,
+            "guard_passed": true,
+            "maximum_coordination": 3.903679489548055,
+            "minimum_effective_angular_stiffness_kJ_mol": 598.0875118418458,
+            "stiffness_floor_kJ_mol": 0.0
+          }
+        },
+        "volume_states": [
+          {
+            "energy_kj_mol": -21237.217509609898,
+            "finite": true,
+            "maximum_force_kj_mol_A": 153.0238672155243,
+            "net_force_kj_mol_A": 9.452691243708788e-13,
+            "pressure_tensor_bar": [
+              33486.62591817267,
+              33539.98193751252,
+              33714.007718374014,
+              -702.2958366379886,
+              715.7124246031573,
+              353.1033293846144
+            ],
+            "symbolic_runtime": {
+              "coordination_limit": 16.0,
+              "guard_passed": true,
+              "maximum_coordination": 3.903679489548055,
+              "minimum_effective_angular_stiffness_kJ_mol": 598.0875118418458,
+              "stiffness_floor_kJ_mol": 0.0
+            }
+          },
+          {
+            "energy_kj_mol": -23010.32117684188,
+            "finite": true,
+            "maximum_force_kj_mol_A": 101.62070517142797,
+            "net_force_kj_mol_A": 6.618863891538881e-13,
+            "pressure_tensor_bar": [
+              -1589.9271805667236,
+              -1022.9957615337667,
+              -1372.456624999304,
+              -795.6097933158002,
+              680.1719982196779,
+              985.025221743086
+            ],
+            "symbolic_runtime": {
+              "coordination_limit": 16.0,
+              "guard_passed": true,
+              "maximum_coordination": 3.2699702422460324,
+              "minimum_effective_angular_stiffness_kJ_mol": 595.5799624234712,
+              "stiffness_floor_kJ_mol": 0.0
+            }
+          },
+          {
+            "energy_kj_mol": -21588.89683765591,
+            "finite": true,
+            "maximum_force_kj_mol_A": 76.2111520949332,
+            "net_force_kj_mol_A": 5.472812921051388e-13,
+            "pressure_tensor_bar": [
+              -15719.287835909612,
+              -15636.648570522966,
+              -15383.075758780298,
+              -535.2966627737045,
+              400.39892081538545,
+              850.1749947543176
+            ],
+            "symbolic_runtime": {
+              "coordination_limit": 16.0,
+              "guard_passed": true,
+              "maximum_coordination": 2.731377547239247,
+              "minimum_effective_angular_stiffness_kJ_mol": 593.7905359498997,
+              "stiffness_floor_kJ_mol": 0.0
+            }
+          }
+        ]
+      },
+      "failure_classes": [],
+      "kind": "c35-tier0-evidence",
+      "protocol_sha256": "1b968784032a37a2b359cc05468a73d37f5e30db52293a199b8248d4f3b041bf",
+      "schema_version": 1,
+      "status": "passed"
+    }
+  },
+  "tier_a": {
+    "-5.0": {
+      "candidate_id": "8272b200bfa241e8bf4d02dbf3fd191076b33c503af60f0791b108501e6eb638",
+      "design": {
+        "amplitude_kJ_mol_per_coordination": -5.0,
+        "matched_seed": 351001
+      },
+      "eos_states": [
+        {
+          "density_g_cm3": 0.98,
+          "pressure_bar": -455.89766480547956,
+          "temperature_K": 298.5381864107746
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": -198.15204414808343,
+          "temperature_K": 297.6197359862127
+        },
+        {
+          "density_g_cm3": 1.015,
+          "pressure_bar": 255.48547362166732,
+          "temperature_K": 297.6634488507585
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": -352.5113548622154,
+          "temperature_K": 287.23441626176435
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": -55.24648605994432,
+          "temperature_K": 308.3482207228482
+        }
+      ],
+      "integrated_ps": 155.0,
+      "kind": "c35-sensitivity-evidence",
+      "protocol_sha256": "b9ea09f36cbdab4b04f8c3c6108bf89c1ce2c4c7d38f71521873541c070242c4",
+      "schema_version": 1,
+      "sensitivity": {
+        "cohesion": 44.386727785536735,
+        "compressibility": 4.8316009024996146e-05,
+        "energy": -45.00684556097704,
+        "expansion": 0.0006886188937505746,
+        "pressure": -198.15204414808343,
+        "pressure_temperature_slope": 14.25239599972588,
+        "rdf": 0.12724703405511076,
+        "structural_order": 0.7321307182606833
+      },
+      "status": "rejected",
+      "tier_a": {
+        "candidate_id": "8272b200bfa241e8bf4d02dbf3fd191076b33c503af60f0791b108501e6eb638",
+        "diagnostics": {
+          "cohesion_proxy_kJ_mol": 44.386727785536735,
+          "coordination": 4.65546875,
+          "dangerous_neighbor_builds": [
+            0,
+            0,
+            0
+          ],
+          "mean_pressure_bar": [
+            -455.89766480547956,
+            -198.15204414808343,
+            255.48547362166732
+          ],
+          "pressure_screen_rmse_bar": 148.84090076503375,
+          "pressure_targets_bar": [
+            -376.94110214902486,
+            1.0,
+            398.89107235043747
+          ],
+          "rdf_frames": 20,
+          "symbolic_runtime": {
+            "guard_passed": true,
+            "maximum_coordination": 3.553195543703648,
+            "minimum_effective_angular_stiffness_kJ_mol": 593.9311863426556,
+            "states": [
+              {
+                "coordination_limit": 16.0,
+                "guard_passed": true,
+                "maximum_coordination": 3.4783718361354135,
+                "minimum_effective_angular_stiffness_kJ_mol": 594.3053048804968,
+                "stiffness_floor_kJ_mol": 0.0
+              },
+              {
+                "coordination_limit": 16.0,
+                "guard_passed": true,
+                "maximum_coordination": 3.4909739933768433,
+                "minimum_effective_angular_stiffness_kJ_mol": 594.2422940942896,
+                "stiffness_floor_kJ_mol": 0.0
+              },
+              {
+                "coordination_limit": 16.0,
+                "guard_passed": true,
+                "maximum_coordination": 3.553195543703648,
+                "minimum_effective_angular_stiffness_kJ_mol": 593.9311863426556,
+                "stiffness_floor_kJ_mol": 0.0
+              }
+            ]
+          }
+        },
+        "failure_classes": [
+          "central_pressure_abs_error_bar",
+          "pressure_screen_relative_to_c34"
+        ],
+        "integrated_ps": 95.0,
+        "kind": "c35-tier-a-evidence",
+        "metrics": {
+          "central_pressure_abs_error_bar": 199.15204414808343,
+          "cohesion_relative_error": 0.009076395954865724,
+          "dangerous_neighbor_build": false,
+          "minimum_pair_distance_A": 2.298904420137314,
+          "nve_range_kj_mol_bead": 0.00016189451721970727,
+          "pressure_screen_relative_to_c34": 3.926437588387967,
+          "rdf_rmse": 0.12724703405511076,
+          "safety_failure": false,
+          "temperature_K": 297.940457082582
+        },
+        "physics_model_sha256": "3d5be78a1166efa705116e75e3dbbf762ac1e6ae39e6ed420ff3d08794b96915",
+        "protocol_sha256": "d99813765642a1bc1c144bd6c08ad6bf2a4220341106f46c7505e0d6b615f3e7",
+        "schema_version": 1,
+        "status": "rejected"
+      },
+      "uncertainty_blocks": [
+        {
+          "block": 0,
+          "compressibility_bar_inverse": 3.534156411308118e-05,
+          "expansion_K_inverse": -0.0003662766087883187,
+          "pressure_temperature_slope_bar_K": -10.363904880280797
+        },
+        {
+          "block": 1,
+          "compressibility_bar_inverse": 2.7412265054876533e-05,
+          "expansion_K_inverse": 0.00013506054644232444,
+          "pressure_temperature_slope_bar_K": 4.927011546544845
+        },
+        {
+          "block": 2,
+          "compressibility_bar_inverse": 4.1713864152245826e-05,
+          "expansion_K_inverse": 0.0012101763717678308,
+          "pressure_temperature_slope_bar_K": 29.01137059254378
+        },
+        {
+          "block": 3,
+          "compressibility_bar_inverse": -8.063952830450965e-05,
+          "expansion_K_inverse": -0.0029901503752706574,
+          "pressure_temperature_slope_bar_K": 37.08045468692849
+        },
+        {
+          "block": 4,
+          "compressibility_bar_inverse": 6.246106540013585e-05,
+          "expansion_K_inverse": -0.0005210781068509274,
+          "pressure_temperature_slope_bar_K": -8.342446666780585
+        },
+        {
+          "block": 5,
+          "compressibility_bar_inverse": 6.052074485402762e-05,
+          "expansion_K_inverse": 0.001336498418736294,
+          "pressure_temperature_slope_bar_K": 22.083310804581924
+        },
+        {
+          "block": 6,
+          "compressibility_bar_inverse": 3.037850981926235e-05,
+          "expansion_K_inverse": 0.00047744645146199476,
+          "pressure_temperature_slope_bar_K": 15.716585648952945
+        },
+        {
+          "block": 7,
+          "compressibility_bar_inverse": 5.601734539815585e-05,
+          "expansion_K_inverse": 0.0011973897845941669,
+          "pressure_temperature_slope_bar_K": 21.37533965744807
+        },
+        {
+          "block": 8,
+          "compressibility_bar_inverse": 3.8883796145421575e-05,
+          "expansion_K_inverse": 0.00015221585409378602,
+          "pressure_temperature_slope_bar_K": 3.914634608321515
+        },
+        {
+          "block": 9,
+          "compressibility_bar_inverse": 7.221584035696816e-05,
+          "expansion_K_inverse": 0.00014279476270195548,
+          "pressure_temperature_slope_bar_K": 1.9773329784173468
+        }
+      ]
+    },
+    "0.0": {
+      "candidate_id": "6a2c23f6a6e7fbb2ecb07da0342435637e57c977a5b5b84e70e304ea1aa905cf",
+      "design": {
+        "amplitude_kJ_mol_per_coordination": 0.0,
+        "matched_seed": 351001
+      },
+      "eos_states": [
+        {
+          "density_g_cm3": 0.98,
+          "pressure_bar": -388.373357761561,
+          "temperature_K": 298.0434823196324
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": 58.377437199372054,
+          "temperature_K": 300.0872087653255
+        },
+        {
+          "density_g_cm3": 1.015,
+          "pressure_bar": 577.5015605085378,
+          "temperature_K": 297.98675853608
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": -33.50376406273026,
+          "temperature_K": 288.23664362194785
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": -156.7177191742099,
+          "temperature_K": 308.61077193606803
+        }
+      ],
+      "integrated_ps": 155.0,
+      "kind": "c35-sensitivity-evidence",
+      "protocol_sha256": "b9ea09f36cbdab4b04f8c3c6108bf89c1ce2c4c7d38f71521873541c070242c4",
+      "schema_version": 1,
+      "sensitivity": {
+        "cohesion": 44.28332969696481,
+        "compressibility": 3.621689282246451e-05,
+        "energy": -44.88293176222225,
+        "expansion": -0.00021170632989073388,
+        "pressure": 58.377437199372054,
+        "pressure_temperature_slope": -5.845513333474518,
+        "rdf": 0.12748931082410542,
+        "structural_order": 0.7275439444153031
+      },
+      "status": "rejected",
+      "tier_a": {
+        "candidate_id": "6a2c23f6a6e7fbb2ecb07da0342435637e57c977a5b5b84e70e304ea1aa905cf",
+        "diagnostics": {
+          "cohesion_proxy_kJ_mol": 44.28332969696481,
+          "coordination": 4.65078125,
+          "dangerous_neighbor_builds": [
+            0,
+            0,
+            0
+          ],
+          "mean_pressure_bar": [
+            -388.373357761561,
+            58.377437199372054,
+            577.5015605085378
+          ],
+          "pressure_screen_rmse_bar": 108.51201661265159,
+          "pressure_targets_bar": [
+            -376.94110214902486,
+            1.0,
+            398.89107235043747
+          ],
+          "rdf_frames": 20,
+          "symbolic_runtime": {
+            "guard_passed": true,
+            "maximum_coordination": 3.5486989707059746,
+            "minimum_effective_angular_stiffness_kJ_mol": 599.0125668714313,
+            "states": [
+              {
+                "coordination_limit": 16.0,
+                "guard_passed": true,
+                "maximum_coordination": 3.4278272595783337,
+                "minimum_effective_angular_stiffness_kJ_mol": 599.0125668714313,
+                "stiffness_floor_kJ_mol": 0.0
+              },
+              {
+                "coordination_limit": 16.0,
+                "guard_passed": true,
+                "maximum_coordination": 3.5486989707059746,
+                "minimum_effective_angular_stiffness_kJ_mol": 599.0125668714313,
+                "stiffness_floor_kJ_mol": 0.0
+              },
+              {
+                "coordination_limit": 16.0,
+                "guard_passed": true,
+                "maximum_coordination": 3.4991796231785175,
+                "minimum_effective_angular_stiffness_kJ_mol": 599.0125668714313,
+                "stiffness_floor_kJ_mol": 0.0
+              }
+            ]
+          }
+        },
+        "failure_classes": [
+          "pressure_screen_relative_to_c34"
+        ],
+        "integrated_ps": 95.0,
+        "kind": "c35-tier-a-evidence",
+        "metrics": {
+          "central_pressure_abs_error_bar": 57.377437199372054,
+          "cohesion_relative_error": 0.006725770536634861,
+          "dangerous_neighbor_build": false,
+          "minimum_pair_distance_A": 2.203560043605064,
+          "nve_range_kj_mol_bead": 0.0001878942374133885,
+          "pressure_screen_relative_to_c34": 2.862557661434065,
+          "rdf_rmse": 0.12748931082410542,
+          "safety_failure": false,
+          "temperature_K": 298.70581654034595
+        },
+        "physics_model_sha256": "3d5be78a1166efa705116e75e3dbbf762ac1e6ae39e6ed420ff3d08794b96915",
+        "protocol_sha256": "d99813765642a1bc1c144bd6c08ad6bf2a4220341106f46c7505e0d6b615f3e7",
+        "schema_version": 1,
+        "status": "rejected"
+      },
+      "uncertainty_blocks": [
+        {
+          "block": 0,
+          "compressibility_bar_inverse": 4.4186730178387473e-05,
+          "expansion_K_inverse": 0.0001833133302313859,
+          "pressure_temperature_slope_bar_K": 4.148605916104826
+        },
+        {
+          "block": 1,
+          "compressibility_bar_inverse": 3.434434267916739e-05,
+          "expansion_K_inverse": -0.00034604785443075145,
+          "pressure_temperature_slope_bar_K": -10.075832799113588
+        },
+        {
+          "block": 2,
+          "compressibility_bar_inverse": 3.525008042137986e-05,
+          "expansion_K_inverse": -0.0006255415494733053,
+          "pressure_temperature_slope_bar_K": -17.74581907319287
+        },
+        {
+          "block": 3,
+          "compressibility_bar_inverse": 2.8139141449133117e-05,
+          "expansion_K_inverse": -0.0018152021564312182,
+          "pressure_temperature_slope_bar_K": -64.50808599518018
+        },
+        {
+          "block": 4,
+          "compressibility_bar_inverse": 5.015458765524012e-05,
+          "expansion_K_inverse": 0.0006964666291545086,
+          "pressure_temperature_slope_bar_K": 13.886399265047935
+        },
+        {
+          "block": 5,
+          "compressibility_bar_inverse": 1.6560187726950186e-05,
+          "expansion_K_inverse": 0.00044127882220085257,
+          "pressure_temperature_slope_bar_K": 26.6469697974928
+        },
+        {
+          "block": 6,
+          "compressibility_bar_inverse": 3.9375214388113316e-05,
+          "expansion_K_inverse": 0.0006805636863464275,
+          "pressure_temperature_slope_bar_K": 17.28406300568303
+        },
+        {
+          "block": 7,
+          "compressibility_bar_inverse": 4.647497502980854e-05,
+          "expansion_K_inverse": -0.0006857695374343344,
+          "pressure_temperature_slope_bar_K": -14.755673069097709
+        },
+        {
+          "block": 8,
+          "compressibility_bar_inverse": 4.981272509379417e-05,
+          "expansion_K_inverse": 0.0003764315376099355,
+          "pressure_temperature_slope_bar_K": 7.556935238960307
+        },
+        {
+          "block": 9,
+          "compressibility_bar_inverse": 0.00016772227876958693,
+          "expansion_K_inverse": -0.004887783194942384,
+          "pressure_temperature_slope_bar_K": -29.142122506319566
+        }
+      ]
+    },
+    "5.0": {
+      "candidate_id": "73c07099a715a74553f9f526d8bd41818be481e23093fe6319789f741b2a6b6a",
+      "design": {
+        "amplitude_kJ_mol_per_coordination": 5.0,
+        "matched_seed": 351001
+      },
+      "eos_states": [
+        {
+          "density_g_cm3": 0.98,
+          "pressure_bar": -283.9628166236637,
+          "temperature_K": 298.63022396958615
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": 167.80206123114058,
+          "temperature_K": 298.65127812112917
+        },
+        {
+          "density_g_cm3": 1.015,
+          "pressure_bar": 625.115062071628,
+          "temperature_K": 297.4461349523011
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": 184.19521363282962,
+          "temperature_K": 287.289476768246
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "pressure_bar": 456.9836349881853,
+          "temperature_K": 309.13031497379393
+        }
+      ],
+      "integrated_ps": 155.0,
+      "kind": "c35-sensitivity-evidence",
+      "protocol_sha256": "b9ea09f36cbdab4b04f8c3c6108bf89c1ce2c4c7d38f71521873541c070242c4",
+      "schema_version": 1,
+      "sensitivity": {
+        "cohesion": 44.37827697731469,
+        "compressibility": 3.813410827207514e-05,
+        "energy": -44.98981803423534,
+        "expansion": 0.0004750717962329163,
+        "pressure": 167.80206123114058,
+        "pressure_temperature_slope": 12.457923306962497,
+        "rdf": 0.1195516696481566,
+        "structural_order": 0.7306317733154277
+      },
+      "status": "rejected",
+      "tier_a": {
+        "candidate_id": "73c07099a715a74553f9f526d8bd41818be481e23093fe6319789f741b2a6b6a",
+        "diagnostics": {
+          "cohesion_proxy_kJ_mol": 44.37827697731469,
+          "coordination": 4.6548828125,
+          "dangerous_neighbor_builds": [
+            0,
+            0,
+            0
+          ],
+          "mean_pressure_bar": [
+            -283.9628166236637,
+            167.80206123114058,
+            625.115062071628
+          ],
+          "pressure_screen_rmse_bar": 170.9241378853653,
+          "pressure_targets_bar": [
+            -376.94110214902486,
+            1.0,
+            398.89107235043747
+          ],
+          "rdf_frames": 20,
+          "symbolic_runtime": {
+            "guard_passed": true,
+            "maximum_coordination": 3.525079507804761,
+            "minimum_effective_angular_stiffness_kJ_mol": 593.4305793820021,
+            "states": [
+              {
+                "coordination_limit": 16.0,
+                "guard_passed": true,
+                "maximum_coordination": 3.4325030352792414,
+                "minimum_effective_angular_stiffness_kJ_mol": 593.4305793820021,
+                "stiffness_floor_kJ_mol": 0.0
+              },
+              {
+                "coordination_limit": 16.0,
+                "guard_passed": true,
+                "maximum_coordination": 3.525079507804761,
+                "minimum_effective_angular_stiffness_kJ_mol": 593.6445798672502,
+                "stiffness_floor_kJ_mol": 0.0
+              },
+              {
+                "coordination_limit": 16.0,
+                "guard_passed": true,
+                "maximum_coordination": 3.4505697039438123,
+                "minimum_effective_angular_stiffness_kJ_mol": 593.4926049672373,
+                "stiffness_floor_kJ_mol": 0.0
+              }
+            ]
+          }
+        },
+        "failure_classes": [
+          "central_pressure_abs_error_bar",
+          "pressure_screen_relative_to_c34"
+        ],
+        "integrated_ps": 95.0,
+        "kind": "c35-tier-a-evidence",
+        "metrics": {
+          "central_pressure_abs_error_bar": 166.80206123114058,
+          "cohesion_relative_error": 0.008884277465194485,
+          "dangerous_neighbor_build": false,
+          "minimum_pair_distance_A": 2.2675626239560076,
+          "nve_range_kj_mol_bead": 0.00017666661076276569,
+          "pressure_screen_relative_to_c34": 4.5089955536843185,
+          "rdf_rmse": 0.1195516696481566,
+          "safety_failure": false,
+          "temperature_K": 298.2425456810055
+        },
+        "physics_model_sha256": "3d5be78a1166efa705116e75e3dbbf762ac1e6ae39e6ed420ff3d08794b96915",
+        "protocol_sha256": "d99813765642a1bc1c144bd6c08ad6bf2a4220341106f46c7505e0d6b615f3e7",
+        "schema_version": 1,
+        "status": "rejected"
+      },
+      "uncertainty_blocks": [
+        {
+          "block": 0,
+          "compressibility_bar_inverse": 3.747957256602619e-05,
+          "expansion_K_inverse": -1.580043083955664e-05,
+          "pressure_temperature_slope_bar_K": -0.42157446731073794
+        },
+        {
+          "block": 1,
+          "compressibility_bar_inverse": 2.2241579473111266e-05,
+          "expansion_K_inverse": -0.0003668412431364287,
+          "pressure_temperature_slope_bar_K": -16.493488854059027
+        },
+        {
+          "block": 2,
+          "compressibility_bar_inverse": 2.4949399780013643e-05,
+          "expansion_K_inverse": 0.0002225883264050936,
+          "pressure_temperature_slope_bar_K": 8.921590433746774
+        },
+        {
+          "block": 3,
+          "compressibility_bar_inverse": 2.271763064569094e-05,
+          "expansion_K_inverse": 0.0008924290404067003,
+          "pressure_temperature_slope_bar_K": 39.2835438838326
+        },
+        {
+          "block": 4,
+          "compressibility_bar_inverse": 6.54751895654333e-05,
+          "expansion_K_inverse": 0.0010987433813358573,
+          "pressure_temperature_slope_bar_K": 16.781064531899016
+        },
+        {
+          "block": 5,
+          "compressibility_bar_inverse": 5.284354551259056e-05,
+          "expansion_K_inverse": 1.4593029245458136e-05,
+          "pressure_temperature_slope_bar_K": 0.27615537723488265
+        },
+        {
+          "block": 6,
+          "compressibility_bar_inverse": 5.4705123203568935e-05,
+          "expansion_K_inverse": 0.0009966162617846832,
+          "pressure_temperature_slope_bar_K": 18.217969422645673
+        },
+        {
+          "block": 7,
+          "compressibility_bar_inverse": 0.0001124589877794919,
+          "expansion_K_inverse": 0.000532183374332223,
+          "pressure_temperature_slope_bar_K": 4.732244037050388
+        },
+        {
+          "block": 8,
+          "compressibility_bar_inverse": 5.674694359826904e-05,
+          "expansion_K_inverse": 0.002020062725149141,
+          "pressure_temperature_slope_bar_K": 35.597736143286475
+        },
+        {
+          "block": 9,
+          "compressibility_bar_inverse": 2.8795066378626785e-05,
+          "expansion_K_inverse": 0.0004866748662112911,
+          "pressure_temperature_slope_bar_K": 16.901328158511447
+        }
+      ]
+    }
+  },
+  "tier_b_started": false,
+  "zero_coupling_parity": {
+    "maximum_absolute_energy_delta_kJ_mol": 0.0,
+    "maximum_force_vector_delta_kJ_mol_A": 0.0,
+    "passed": true
+  }
+}

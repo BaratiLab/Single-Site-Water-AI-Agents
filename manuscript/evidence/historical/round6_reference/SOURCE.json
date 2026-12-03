@@ -1,0 +1,36 @@
+{
+  "commit": "3a5df648a457a016bb07a954fef95c1b2d5feb1f",
+  "files": [
+    {
+      "path": "H2O/Experimental/Datasets/Ambient_water_xray_data.txt",
+      "url": "https://raw.githubusercontent.com/hoepfnergroup/LiquidStructureGP-Sullivan/3a5df648a457a016bb07a954fef95c1b2d5feb1f/H2O/Experimental/Datasets/Ambient_water_xray_data.txt",
+      "bytes": 113170,
+      "sha256": "0af9f7d8e1ea73817b623177b65de0305425a30f63cace33def3b138f5253960"
+    },
+    {
+      "path": "Results/Sullivan_PhysGP_OO_r.txt",
+      "url": "https://raw.githubusercontent.com/hoepfnergroup/LiquidStructureGP-Sullivan/3a5df648a457a016bb07a954fef95c1b2d5feb1f/Results/Sullivan_PhysGP_OO_r.txt",
+      "bytes": 45092,
+      "sha256": "9f839ecdf8b5f93ad0cc3ffc01046f47a8478438771e332fcc199b989e959fa6"
+    },
+    {
+      "path": "Results/HowToImportResults.ipynb",
+      "url": "https://raw.githubusercontent.com/hoepfnergroup/LiquidStructureGP-Sullivan/3a5df648a457a016bb07a954fef95c1b2d5feb1f/Results/HowToImportResults.ipynb",
+      "bytes": 1446753,
+      "sha256": "b6418f2cd9821aac3d3cdb8228ba82011d899f7a5ef05bb2f2d993d0f6a16da3"
+    },
+    {
+      "path": "H2O/Experimental/GPFT Training OO.ipynb",
+      "url": "https://raw.githubusercontent.com/hoepfnergroup/LiquidStructureGP-Sullivan/3a5df648a457a016bb07a954fef95c1b2d5feb1f/H2O/Experimental/GPFT%20Training%20OO.ipynb",
+      "bytes": 13206026,
+      "sha256": "4f9b6544385978e9080ddac8aa154ee2ece011a6b1cf443cb11260c27057b7ba"
+    },
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/hoepfnergroup/LiquidStructureGP-Sullivan/3a5df648a457a016bb07a954fef95c1b2d5feb1f/LICENSE",
+      "bytes": 1073,
+      "sha256": "cbea080b3285a59c519df032798080e673fae427fe882f36b670a22460e409d1"
+    }
+  ],
+  "scope": "Reference acquisition; not yet calibrated or assumed to be direct experimental gOO."
+}

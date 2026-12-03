@@ -1,0 +1,234 @@
+\documentclass[aip,jcp,reprint,onecolumn,amsmath,amssymb,floatfix,superscriptaddress]{revtex4-2}
+\usepackage{graphicx,booktabs,xcolor}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\usepackage[section]{placeins}
+\input{placeholders.tex}
+\newcommand{\pt}{(\partial P/\partial T)_\rho}
+\newcommand{\llm}{LLM-mW}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\begin{document}
+\sloppy
+\title{Supplementary material for ``LLM agents refine a single-site water model''}
+\author{Alexander Zhao}\affiliation{Department of Materials Science and Engineering, Carnegie Mellon University, Pittsburgh, Pennsylvania 15213, USA}
+\author{Achuth Chandrasekhar}\affiliation{Department of Mechanical Engineering, Carnegie Mellon University, Pittsburgh, Pennsylvania 15213, USA}
+\author{Dariush M. Heiranian}\affiliation{Department of Mechanical and Aerospace Engineering, North Carolina State University, Raleigh, North Carolina 27606, USA}
+\author{Amir Barati Farimani}\email[Corresponding author: ]{barati@cmu.edu}\affiliation{Department of Mechanical Engineering, Carnegie Mellon University, Pittsburgh, Pennsylvania 15213, USA}
+\maketitle
+
+Model names follow the main text. ML-mW and ML-BOP are the models of Chan et al.\ \cite{chan2019}. The spline model, from the abandoned spline family, appears only in Table~\ref{tab:si-lineage}. Uncertainties are $\pm1$ SE unless a caption states a 95\% interval. Differences are computed from unrounded values.
+
+%% ------------------------------------------------------------------
+\section{Simulation protocols}
+NVT and NPT runs used Nos\'e--Hoover thermostats with a 100~fs damping time and, where the pressure was controlled, Nos\'e--Hoover barostats with a 1~ps damping time. NVE runs had no thermostat. Each replica started from an independent configuration and seed.
+
+\begin{table}[!htbp]
+\caption{Simulation protocols. The EOS grid combines 288.15, 298.15 and 308.15~K with 0.980, 0.99705 and 1.015~g\,cm$^{-3}$. Diffusion runs used the 1~bar density of each model. Replicas are per state and model, and the RDF uses 80 frames per replica.}
+\label{tab:si-protocols}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llrlllr}
+\toprule
+Property & Ensemble & Beads & States & Equilibration & Production time & Replicas\\
+\midrule
+$\kappa_T$, $\pt$, $\alpha_P$ & NVT & 512 & EOS grid, 9 states & 100~ps & 2~ns & 3\\
+RDF & NVT & 512 & 298.15~K, 0.99705~g\,cm$^{-3}$ & 100~ps & 2~ns & 3\\
+$\rho(T)$, TMD & NPT, isotropic & 512 & 1~bar, 11 $T$, 253--333~K & 100~ps & 2~ns (4~ns below 273~K) & 3\\
+$\rho_{298}$, $\Delta H_\mathrm{vap}$ & NPT, isotropic & 512 & 298.15~K, 1~bar & 100~ps & 1.2~ns & 3\\
+$\rho_{1000}$ & NPT, isotropic & 512 & 298.15~K, 1000~bar & 100~ps & 1.2~ns & 3\\
+$D_\infty$ & NVE after NVT & 512 & 298.15~K, 1~bar density & 100~ps NVT & 1~ns & 3\\
+ & & 4096 & & 100~ps NVT & 0.3~ns & 3\\
+$\alpha_P$ size check & NPT, isotropic & 4096 & 1~bar, 288.15 and 308.15~K & 100~ps & 0.6~ns & 3\\
+Coexistence & NPT, $z$ only & 4800 & 1~bar, 270--305~K & 100~ps & $\le1.5$~ns & 2, +1 if split\\
+Melting properties & NPT & 1024 & 1~bar, $T_m$ of the model & 0.25~ns & 0.5~ns & 2 per phase\\
+Ice density & NPT, anisotropic & 2400 & 1~bar, 273.15~K & 0.25~ns & 0.5~ns & 3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Equation of state.} The EOS fit of the main text is an unweighted least-squares fit to the replica-mean pressures of the nine states. Standard errors propagate the SE of each state pressure through the fit, treating the states as independent.
+
+\paragraph{Density and TMD.} The quartic fit to $\rho(T)$ is weighted by the inverse variance of each density, and a parametric bootstrap gives the 95\% interval of the TMD. The density RMSE covers the eight temperatures between 273.15 and 333.15~K, against IAPWS-95 \cite{iapws95,nistwater}.
+
+\paragraph{Enthalpy of vaporization.} The energy of an isolated bead, which has $n_i=0$, is $E_0=-K_1n_0+K_2n_0^2+h_4n_0^4+A_4$, or $-2.63$~kJ\,mol$^{-1}$ for \llm. The analysis subtracts $E_0$ explicitly.
+
+\paragraph{Structure.} The RDF used 0.05~\AA\ bins and was compared with experiment over 2.4 to 5.8~\AA.
+
+\paragraph{Diffusion.} After NVT equilibration at each model's 1~bar density, $D$ at each size is one sixth of the slope of a linear fit to the mean squared displacement between 20 and 200~ps of NVE. The experimental value is the NMR value of Holz et al.\ \cite{holz2000}.
+
+\paragraph{Ice coexistence.} Each cell joined a 2400-bead ice~I$_h$ slab to a 2400-bead liquid slab with the interface normal to the crystallographic $c$-axis. The lateral box lengths were fixed at the equilibrated ice lattice of that model at that temperature, and the barostat acted on $z$ only. The CHILL+ fraction $f$ of ice~I$_h$ and I$_c$ beads was sampled every 10~ps against its value $f_0$ at the start of production. A run ended as growth when $f\ge1.15f_0$, or as melting when $f\le0.85f_0$, for 100~ps without interruption, and was undecided without such a crossing by 1.5~ns. Two replicas with independent liquids were run at each temperature and a third when the two did not reach the same decision. A temperature was classified as growth or melting when two replicas agreed. The bulk runs used 1024 beads at the published mW $T_m$ of 274.6~K for mW \cite{molinero2009} and at 293.75~K for \llm, with $\Delta S_m=\Delta H_m/T$. The ice densities at 273.15~K are compared with the ice~I$_h$ equation of state \cite{feistel2006}.
+
+\begin{figure}[!htbp]
+\includegraphics[width=0.76\linewidth]{figures/ice-coexistence.pdf}
+\caption{Direct coexistence of ice I$_h$ and liquid slabs at 1~bar. Each symbol is one replica at the temperature on the axis. $T_m$ lies in the bracketed range between the highest growth and the lowest melting temperature. The vertical line marks the experimental $T_m$ and the triangle the published mW $T_m$ \cite{molinero2009}.}
+\label{fig:si-coex}
+\end{figure}
+
+%% ------------------------------------------------------------------
+\section{Potential and implementation}
+\paragraph{Functional form.} $Q$ is a polynomial of degree 14. The pair term $\phi(r)$ is a clamped cubic spline with knots every 0.1~\AA\ from 1.8 to 4.2~\AA\ and at 4.25, 4.28, 4.3065, 5.0, 5.5 and 6.0~\AA, a quartic wall below the first knot and zero beyond the last. The spline includes four radial modes, each equal to its amplitude $a$ times a signed sum of lobes. With $g(x)=3x^2-2x^3$, a lobe with left, peak and right positions $L$, $P$ and $R$ is
+\begin{equation}
+B(r)=\begin{cases}g\bigl((r-L)/(P-L)\bigr), & L\le r\le P,\\ g\bigl((R-r)/(R-P)\bigr), & P<r\le R,\\ 0, & \text{otherwise.}\end{cases}
+\end{equation}
+The core, first-shell and tail modes each have one positive lobe, with $L$, $P$ and $R$ of 1.8, 2.1 and 2.5~\AA, of 2.3, 2.8 and 3.4~\AA\ and of 3.4, 4.31 and 6.0~\AA. The shell-balance mode has a positive lobe at 2.5, 3.1 and 3.8~\AA\ and a negative lobe at 3.0, 3.8 and 5.5~\AA. The angular scale $s$ multiplies $Q$ by $s^{1/4}$, so the angular energy depends on $s\ell_0$ alone. Table~\ref{tab:si-coef} lists the scalar parameters, and the repository given under Data Availability in the main text holds the full spline and polynomial coefficients.
+
+\begin{table}[!htbp]
+\caption{Scalar parameters along the lineage. Bold marks a value that is new or changed relative to the model on its left, and a dash marks a term that checkpoint~1 lacks. Checkpoint~1 is mW in the form of Eq.~(1) of the main text, and its $\ell_0$ equals $\lambda\epsilon$ of mW. The pair spline was refit at checkpoint~2, and $Q$ changes after checkpoint~1 only through $s$.}
+\label{tab:si-coef}
+\footnotesize
+\input{generated/si/coefficients.tex}
+\end{table}
+
+\FloatBarrier
+\paragraph{Moment reduction of the angular sum.} With unit vectors $\hat{\mathbf u}_{ij}=(\mathbf r_j-\mathbf r_i)/r_{ij}$, $w_j=w(r_{ij})$ and sums over neighbors $j\ne i$ within $r_c$, define the moments $S_i=\sum_j w_j$, $W_i=\sum_j w_j^2$, $\mathbf V_i=\sum_j w_j\hat{\mathbf u}_{ij}$ and $\mathsf T_i=\sum_j w_j\hat{\mathbf u}_{ij}\otimes\hat{\mathbf u}_{ij}$. Expanding $(\cos\theta_{jik}+1/3)^2$ and removing the diagonal terms $j=k$ gives
+\begin{equation}
+A_i=\tfrac12\Bigl(\mathsf T_i:\mathsf T_i+\tfrac23|\mathbf V_i|^2+\tfrac19S_i^2-\tfrac{16}9W_i\Bigr),
+\end{equation}
+which needs one pass over the neighbors of $i$. Forces follow from the derivatives of the moments with respect to each $\mathbf r_{ij}$.
+
+\paragraph{Implementation checks.} Table~\ref{tab:si-impl} tests the LAMMPS plugin for each frozen model on one liquid configuration of 512 beads at 0.99705~g\,cm$^{-3}$, taken after 50~ps of NVT at 298.15~K. Analytic forces on 300 randomly selected Cartesian force components agree with central differences of the energy with a step of $10^{-4}$~\AA. The virial pressure agrees with $-\partial U/\partial V$ from isotropic and single-axis box scalings of $\pm10^{-5}$ in length. In a 200~ps NVE run at a 1~fs step from the equilibrated velocities, the fitted drift changes the total energy over the run by less than its standard deviation.
+
+\begin{table}[!htbp]
+\caption{Implementation checks. Force errors are in kJ\,mol$^{-1}$\,\AA$^{-1}$, and the relative error is the RMS force error divided by the RMS force of 16 to 19~kJ\,mol$^{-1}$\,\AA$^{-1}$. Pressure errors are in bar, for the isotropic pressure and the largest diagonal component, at static pressures between $-900$ and $-2400$~bar of the unrelaxed snapshot. Errors are maxima unless marked RMS, and values are scaled by the factors in the column headings. Drift is the slope of a linear fit to the total energy over 200~ps of NVE, in kJ\,mol$^{-1}$ per bead per ns, and SD is the standard deviation of the total energy in kJ\,mol$^{-1}$ per bead.}
+\label{tab:si-impl}
+\footnotesize
+\input{generated/si/implementation.tex}
+\end{table}
+
+Table~\ref{tab:si-edge} repeats the force and pressure checks for configurations outside the range sampled by the ambient liquid. In the wall test, 16 beads of a thermalized liquid snapshot were moved toward their nearest neighbors to separations of 1.46 to 1.75~\AA, below the first spline knot. The ice test used a 192-bead ice~I$_h$ cell thermalized for 5~ps at 273.15~K. The cluster tests used dimers on the wall, $5\times10^{-4}$~\AA\ on either side of the first knot and $10^{-3}$~\AA\ on either side of the angular, coordination and pair cutoffs, trimers with one arm $10^{-3}$~\AA\ on either side of the angular cutoff, and a distorted tetrahedral pentamer. Across each cutoff the energy of the dimers and trimers changes by the force times the displacement, so no energy discontinuity is detected at this resolution. An isolated bead reproduces $E_0$ to machine precision.
+
+\begin{table}[!htbp]
+\caption{Implementation checks outside the ambient liquid. Force errors are in kJ\,mol$^{-1}$\,\AA$^{-1}$ against largest forces of about 1900 (wall), 60 (ice) and 410 (clusters), and pressure errors are in bar. Errors are maxima, and values are scaled by the factors in the column headings. $E_1$ is the computed energy of an isolated bead, in kJ\,mol$^{-1}$.}
+\label{tab:si-edge}
+\footnotesize
+\input{generated/si/edge-cases.tex}
+\end{table}
+
+%% ------------------------------------------------------------------
+\section{Lineage benchmark}
+Table~\ref{tab:si-lineage} compares the frozen models of the lineage, including the spline model, on the protocol of the main text.
+
+Figure~2 of the main text shades each error by the tolerance in Table~\ref{tab:si-tol}, capped at one. A model without a density maximum above 253~K is shaded at the full tolerance. The cells show the measured errors, except for $D_\infty$, whose cells show the ratio to experiment.
+
+\begin{table}[!htbp]
+\caption{Liquid properties of the lineage models. $\rho_{298}$, $\Delta H_\mathrm{vap}$, $\rho_\mathrm{max}$, the TMD and the density RMSE are at 1~bar, and $\rho_{1000}$ at 1000~bar. $\kappa_T$, $\alpha_P$, $\pt$ and the RDF RMSE are at the common state of 298.15~K and 0.99705~g\,cm$^{-3}$. Numbers in parentheses are one SE in the last reported digit(s). \dag\ marks a property used in fitting or selection of that model, and bold marks the value closest to experiment or, for the RMSEs, the lowest. The validation group was not fitted.}
+\label{tab:si-lineage}
+\footnotesize
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & Water & mW & Checkpoint~1 & Spline model & Checkpoint~2 & Checkpoint~3 & \llm\\
+\midrule
+\multicolumn{8}{l}{\textit{Fitted from checkpoint~2 onward}}\\
+$\rho_{298}$ (g cm$^{-3}$) & 0.99705 & 0.9978(1)\dag & 0.9978(2)\dag & 0.9997(2)\dag & 0.9950(5)\dag & \textbf{0.9974(6)\dag} & 0.9979(7)\dag\\
+$\Delta H_\mathrm{vap}$ (kJ mol$^{-1}$) & 43.99 & 44.654(6)\dag & 44.64(2)\dag & 43.937(6)\dag & \textbf{43.982(8)\dag} & 44.36(1)\dag & 44.489(2)\dag\\
+$\kappa_T$ ($10^{-6}$ bar$^{-1}$) & 45.25 & 19.51(5) & 19.48(4) & 48.7(2)\dag & 47.2(4)\dag & 47.2(3)\dag & \textbf{46.4(3)\dag}\\
+$\alpha_P$ ($10^{-6}$ K$^{-1}$) & 257.3 & \textbf{214(5)} & 209(4) & 996(6)\dag & 198(14)\dag & 182(14)\dag & 199(12)\dag\\
+$\pt$ (bar K$^{-1}$) & 5.69 & 10.95(24) & 10.71(20) & 20.5(1) & 4.20(28)\dag & 3.86(30)\dag & \textbf{4.29(26)\dag}\\
+RDF RMSE & & 0.131(2) & 0.132(2) & 0.168(1)\dag & 0.125(2)\dag & 0.125(1)\dag & \textbf{0.122(2)\dag}\\
+\midrule
+\multicolumn{8}{l}{\textit{Validation}}\\
+$\rho_\mathrm{max}$ (g cm$^{-3}$) & 0.99997 & $>1.0035$ & $>1.003$ & -- & 0.9971(1) & 1.0004(1) & \textbf{1.0002(1)}\\
+TMD (K)\footnote{The 95\% bootstrap intervals are 280.1--282.8~K for checkpoint~2, 280.4--281.8~K for checkpoint~3 and 277.4--279.8~K for \llm, and for comparison 279.1--281.1~K for ML-mW and 278.9--282.1~K for ML-BOP. mW, checkpoint~1 and the spline model have no density maximum above 253~K.} & 277.1 & $<253$ & $<253$ & $<253$ & 281.4(7) & 281.1(4) & \textbf{278.5(6)}\\
+$\rho$ RMSE (mg cm$^{-3}$)\footnote{Includes the fitted state at 298.15~K.} & & 2.9 & 2.9 & 13.3 & \textbf{2.0} & 2.3 & \textbf{2.0}\\
+$\rho_{1000}$ (g cm$^{-3}$) & 1.0379 & 1.0155(1) & 1.0154(1) & 1.0424(1) & 1.0342(2) & \textbf{1.0358(1)} & 1.0355(1)\\
+$D_\infty$ ($10^{-5}$ cm$^2$ s$^{-1}$) & 2.30 & 7.0(3) & 6.9(3) & 15.6(4) & 4.6(3) & \textbf{4.5(4)} & 5.0(3)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Tolerances used for the shading of Fig.~2 of the main text.}
+\label{tab:si-tol}
+\footnotesize
+\begin{tabular}{lr}
+\toprule
+Property & Tolerance\\
+\midrule
+$\rho_{298}$, $\rho_{1000}$ & 1\%, 2\%\\
+$\Delta H_\mathrm{vap}$ & 10\%\\
+$\kappa_T$, $\alpha_P$ & 50\%\\
+RDF RMSE & 0.3\\
+TMD & 15~K\\
+Density RMSE & 10~mg\,cm$^{-3}$\\
+$D_\infty$ & factor of 4, shaded by $|\ln(D_\infty/D_\mathrm{water})|/\ln 4$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ------------------------------------------------------------------
+\section{Equation of state}
+\label{sec:eos}
+Table~\ref{tab:si-pressures} gives the NVT pressure at each EOS state, and Table~\ref{tab:si-eos} the pressure and response functions from linear and quadratic fits. Table~\ref{tab:si-fs} gives $\alpha_P$ from NPT densities at 512 and 4096 beads.
+
+\begin{table}[!htbp]
+\caption{NVT pressures in bar at the nine EOS states, mean of three replicas.}
+\label{tab:si-pressures}
+\footnotesize
+\input{generated/si/pressures.tex}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Pressure and response functions at 298.15~K and 0.99705~g\,cm$^{-3}$ from linear and quadratic fits to the pressures of Table~\ref{tab:si-pressures}. The direct pressure is the measured pressure at that state.}
+\label{tab:si-eos}
+\footnotesize
+\input{generated/si/eos.tex}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Expansion coefficient in $10^{-6}$~K$^{-1}$ from NPT densities at 288.15 and 308.15~K, at two system sizes.}
+\label{tab:si-fs}
+\footnotesize
+\input{generated/si/finite-size.tex}
+\end{table}
+
+%% ------------------------------------------------------------------
+\section{Final refinement}
+The final refinement was designed by reweighting the archived nine-state NVT frames of checkpoint~3 to candidate coefficients. For each replica and state, the free-energy estimator computes
+\begin{equation}
+\Delta A=-k_BT\ln\bigl\langle e^{-\Delta U/k_BT}\bigr\rangle
+\end{equation}
+over the archived frames, takes the pressure change from the density dependence of $\Delta A$ and refits the EOS to give $\alpha_P$. The virial estimator instead reweights the measured pressure and adds the virial of $\Delta U$. Table~\ref{tab:si-reweight} gives both with the effective sample fraction
+\begin{equation}
+f=\frac{\bigl(\sum_k w_k\bigr)^2}{N\sum_k w_k^2},\qquad w_k=e^{-\Delta U_k/k_BT},
+\end{equation}
+over the $N$ archived frames of a state. The design used the free-energy estimator, which predicted a gain of $56\times10^{-6}$~K$^{-1}$, and fresh MD measured $(17\pm18)\times10^{-6}$~K$^{-1}$.
+
+\begin{table}[!htbp]
+\caption{Reweighting prediction of $\alpha_P$ for \llm\ from each archived checkpoint~3 replica, in $10^{-6}$~K$^{-1}$. $f_\mathrm{min}$ is the smallest effective sample fraction $f$ over the nine states. Checkpoint~3 has $\alpha_P=182$ and fresh MD of \llm\ gives 199.}
+\label{tab:si-reweight}
+\footnotesize
+\input{generated/si/reweight.tex}
+\end{table}
+
+%% ------------------------------------------------------------------
+\section{Campaign records}
+\paragraph{Changes of form.} Table~\ref{tab:si-rejected} lists the major changes of functional form, in order.
+
+\begin{table}[!htbp]
+\caption{Major changes of functional form and their fate.}
+\label{tab:si-rejected}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.38\linewidth}p{0.38\linewidth}p{0.20\linewidth}@{}}
+\toprule
+Change & Outcome & Fate\\
+\midrule
+\raggedright Coordination energy added to the spline family, round three & \raggedright Overcorrected $\kappa_T$ and $\alpha_P$, with a negative ambient pressure & \raggedright Kept and refined\tabularnewline\addlinespace[4pt]
+\raggedright Undercoordination penalty and coordination-dependent angular strength, round five & \raggedright $\kappa_T$ near water, but $\alpha_P$ about four times too large and no density maximum & \raggedright Spline family abandoned in round six\tabularnewline\addlinespace[4pt]
+\raggedright Polynomial fit to mW as a control (checkpoint~1), round five & \raggedright Realistic $\alpha_P$, but $\kappa_T$ 43\% of water & \raggedright Seed for round six\tabularnewline\addlinespace[4pt]
+\raggedright Coordination embedding and undercoordination penalty on checkpoint~1, round six & \raggedright $\kappa_T$ from 19.5 to $47.2\times10^{-6}$~bar$^{-1}$ and a density maximum, but $\pt$ 26\% below water & \raggedright Kept as checkpoint~2\tabularnewline\addlinespace[4pt]
+\raggedright Coordination-dependent terms on checkpoint~3: angular stiffness linear in coordination at two amplitudes and in a pressure-orthogonal basis, and a local Gaussian coordination energy & \raggedright No resolved gain in $\alpha_P$, with the pressure or $\kappa_T$ outside the protected intervals & \raggedright Rejected\tabularnewline\addlinespace[4pt]
+\raggedright Shell-gap terms on checkpoint~3, three forms & \raggedright Every form lost 92--282~bar of ambient pressure per bar\,K$^{-1}$ of $\pt$ gained, like a pair correction & \raggedright No candidate passed, line abandoned\tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Held-out audit.} ``Held out'' means absent from the recorded objectives, gates and selection rules of checkpoints~2 and 3 and \llm, although the agents could read discussions of these properties in the session logs.
+
+\bibliography{references}
+\end{document}

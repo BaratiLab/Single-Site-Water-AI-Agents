@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "scope": "Published values and experimental comparators used in Tables III and IV. Campaign results remain in reports/.",
+  "sources": {
+    "chan2019": {
+      "title": "Machine learning coarse grained models for water",
+      "doi": "10.1038/s41467-018-08222-6",
+      "locator": "Table 5",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6342926/#Tab5"
+    },
+    "feistel2006": {
+      "title": "A New Equation of State for H2O Ice Ih",
+      "doi": "10.1063/1.2183324",
+      "locator": "Ice Ih Gibbs-energy equation of state; specific volume is its pressure derivative",
+      "url": "https://doi.org/10.1063/1.2183324"
+    },
+    "iapws_ice": {
+      "title": "Revised Release on the Equation of State 2006 for H2O Ice Ih",
+      "locator": "R10-06(2009)",
+      "url": "https://iapws.org/technical-guidance/release/Ice-2009"
+    },
+    "iapws95": {
+      "title": "IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance",
+      "locator": "R6-95(2018), fluid Helmholtz-energy formulation",
+      "url": "https://iapws.org/technical-guidance/release/IAPWS-95"
+    },
+    "iapws_melting": {
+      "title": "Revised Release on the Pressure along the Melting and Sublimation Curves of Ordinary Water Substance",
+      "locator": "R14-08(2011), ice Ih melting curve",
+      "url": "https://iapws.org/technical-guidance/release/MeltSub"
+    },
+    "nistwater": {
+      "title": "Thermophysical Properties of Water",
+      "locator": "NIST Chemistry WebBook, SRD 69, water",
+      "url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Page&ID=C7732185"
+    },
+    "holz2000": {
+      "title": "Temperature-dependent self-diffusion coefficients of water and six selected molecular liquids",
+      "doi": "10.1039/b005319h",
+      "url": "https://doi.org/10.1039/b005319h"
+    },
+    "molinero2009": {
+      "title": "Water Modeled As an Intermediate Element between Carbon and Silicon",
+      "doi": "10.1021/jp805227c",
+      "locator": "Table 1",
+      "url": "https://doi.org/10.1021/jp805227c"
+    },
+    "ice_report_fusion_reference": {
+      "doi": "10.1021/jp903439a",
+      "locator": "Fusion reference cited by reports/ice-coexistence-v3-deviation-2.json",
+      "url": "https://doi.org/10.1021/jp903439a"
+    }
+  },
+  "chan2019_table_5": {
+    "column_order": ["experiment", "ML-BOP", "ML-mW", "mW"],
+    "rows": {
+      "neighbors_within_3_3_angstrom": {"unit": "1", "values": [4.51, 4.66, 4.58, 4.49]},
+      "self_diffusion_298_K": {"unit": "10^-5 cm^2/s", "values": [2.3, 3.0, 4.7, 6.4]},
+      "liquid_density_298_K_1_atm": {"unit": "kg/m^3", "values": [997.0, 995.6, 997.0, 997.3]},
+      "maximum_liquid_density": {"unit": "kg/m^3", "values": [999.9, 998.3, 998.5, 1003.8], "training_target": true},
+      "temperature_of_maximum_density": {"unit": "K", "values": [277, 276, 279, 251], "training_target": true},
+      "vaporization_enthalpy": {"unit": "kcal/mol", "values": [10.52, 10.01, 10.30, 10.66]},
+      "melting_temperature": {"unit": "K", "values": [273, 273, 289, 273]},
+      "tmd_minus_melting_temperature": {"unit": "K", "values": [4, 3, -10, -24]},
+      "fusion_enthalpy": {"unit": "kcal/mol", "values": [1.44, 1.23, 1.40, 1.26], "training_target": true},
+      "fusion_entropy": {"unit": "cal/(mol K)", "values": [5.27, 4.52, 4.84, 4.60]},
+      "liquid_density_at_melting": {"unit": "kg/m^3", "values": [999.8, 997.95, 998.5, 1001.0], "training_target": true},
+      "ice_ih_density_at_melting": {"unit": "kg/m^3", "values": [917, 929, 928, 978], "training_target": true},
+      "molar_volume_change_at_melting": {"unit": "cm^3/mol", "values": [-1.61, -1.35, -1.38, -0.42]},
+      "melting_pressure_slope": {"unit": "bar/K", "values": [-137, -141, -146, -463]}
+    },
+    "training_target_note": "The flag records Table 5 footnote c for the fitted ML models. Chan et al. also prioritized melting temperature during fitting.",
+    "conversion_factors": {
+      "kg/m^3_to_g/cm^3": 0.001,
+      "kcal/mol_to_kJ/mol": 4.184,
+      "cal/(mol K)_to_J/(mol K)": 4.184
+    },
+    "use_in_manuscript": "Table III model columns use campaign simulations. Table IV uses Chan et al. for the ML-mW and ML-BOP literature comparisons; its TMD inputs are campaign results, so TMD minus melting temperature is not the published Table 5 difference."
+  },
+  "table_III_experimental": {
+    "ambient_temperature_K": 298.15,
+    "ambient_pressure_bar": 1,
+    "response_reference_density_g_cm3": 0.99705,
+    "values": {
+      "liquid_density_298_g_cm3": {"value": 0.99705, "sources": ["iapws95", "nistwater"]},
+      "vaporization_enthalpy_kJ_mol": {"value": 43.99, "sources": ["iapws95", "nistwater"]},
+      "compressibility_1e_minus_6_per_bar": {"value": 45.25, "sources": ["iapws95"]},
+      "expansion_1e_minus_6_per_K": {"value": 257.3, "sources": ["iapws95"]},
+      "thermal_pressure_slope_bar_per_K": {"value": 5.69, "derived_from": "expansion divided by compressibility"},
+      "maximum_liquid_density_g_cm3": {"value": 0.99997, "sources": ["molinero2009"], "campaign_source": "reports/c35-benchmark-v2.json#/references/rho_max_g_cm3"},
+      "temperature_of_maximum_density_K": {"value": 277.1, "sources": ["molinero2009"], "campaign_source": "reports/c35-benchmark-v2.json#/references/tmd_K"},
+      "liquid_density_1000_bar_g_cm3": {"value": 1.0379, "sources": ["iapws95", "nistwater"], "campaign_source": "reports/c35-benchmark-v2.json#/references/density_298K_1000bar_g_cm3"},
+      "self_diffusion_1e_minus_5_cm2_s": {"value": 2.30, "sources": ["holz2000"]}
+    }
+  },
+  "table_IV_melting": {
+    "pressure_bar": 1,
+    "experimental_values": {
+      "melting_temperature_K": {"value": 273.15, "sources": ["iapws_melting"]},
+      "tmd_minus_melting_temperature_K": {"value": 3.9, "derived_from": "temperature of maximum density minus melting temperature"},
+      "fusion_enthalpy_kJ_mol": {"value": 6.01, "sources": ["ice_report_fusion_reference"]},
+      "fusion_entropy_J_mol_K": {"value": 22.0, "derived_from": "1000 times fusion enthalpy in kJ/mol divided by melting temperature in K"},
+      "liquid_density_g_cm3": {"value": 0.9998, "sources": ["iapws95", "nistwater"], "campaign_source": "reports/c35-benchmark-v2.json#/references/density_1bar_g_cm3/273.15"},
+      "ice_ih_density_g_cm3": {"value": 0.9167, "sources": ["feistel2006", "iapws_ice"], "campaign_source": "reports/ice-coexistence-v1.json#/references/IAPWS_Ih_density_g_cm3_at_1_bar/273.15"},
+      "molar_volume_change_cm3_mol": {"value": -1.63, "derived_from": "molar mass times (reciprocal liquid density minus reciprocal ice density)"},
+      "melting_pressure_slope_bar_K": {"value": -135, "derived_from": "Clapeyron equation, 10 times fusion entropy in J/(mol K) divided by the molar volume change in cm^3/mol", "sources": ["iapws_melting"]}
+    },
+    "mw_melting_temperature": {"value": 274.6, "unit": "K", "source": "molinero2009"}
+  }
+}

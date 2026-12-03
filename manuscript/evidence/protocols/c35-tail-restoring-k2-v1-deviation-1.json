@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "c35-protocol-deviation",
+  "name": "c35-tail-restoring-k2-v1-deviation-1",
+  "amends": "c35-tail-restoring-k2-v1",
+  "recorded": "2026-11-22",
+  "approved_by": "project owner",
+  "timing": "after the frozen design returned no nominee; the change was chosen with knowledge of that result",
+  "change": {
+    "design_compressibility_gate": "applied to the replica-mean free-energy prediction instead of every replica; per-replica values are still reported",
+    "unchanged": "all other design gates (overlap, pressure, cohesion, RDF per replica), slope target and fallback, Tier 0 and Tier A gates, pause before confirmation"
+  },
+  "justification": "At fixed coefficients the three replicas' predicted compressibility spans about 8e-6 bar^-1 (standard error of the mean about 2.5e-6), comparable to the 2.6e-6 margin between the parent and the upper gate, so the every-replica rule rejects nearly any non-trivial move. Live MD measures compressibility to about 0.6e-6 and is the independent test.",
+  "outputs": {
+    "design_record": "reports/c35-tail-restoring-k2-v1-design-deviation-1.json",
+    "original_design_record_preserved": "reports/c35-tail-restoring-k2-v1-design.json"
+  }
+}
