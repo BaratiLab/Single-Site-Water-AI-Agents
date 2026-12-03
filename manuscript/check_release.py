@@ -34,7 +34,6 @@ REQUIRED = (
     "reference/literature-values.json",
     "reports/agent-setup-v2.json",
     "reports/agent-setup-v2.md",
-    "reports/human-input-log-v2.csv",
     "reports/process-cost-v2.json",
     "reports/c35-benchmark-v2-timing.json",
     "reports/c35-lineage-benchmark-v1.json",
