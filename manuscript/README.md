@@ -58,18 +58,17 @@ With Tectonic on your executable path, run from the repository root:
 The outputs are `manuscript/build/main.pdf` and `manuscript/build/si.pdf`.
 The release check rejects overfull boxes and unresolved references or
 citations in either build log. Before submission, the manuscript owner also
-needs to resolve the marked placeholders and add the Zenodo version DOI.
+needs to resolve the marked placeholders.
 
 ## Evidence
 
 Use the evidence guide to check the subset manifest and find the canonical
-campaign reports. The tagged GitHub release is the snapshot archived on Zenodo.
+campaign reports.
 [Evidence and hashes](evidence/README.md) · [Potential energy and force example](potential/README.md)
 
 ## Tagged release
 
 Run the figure and paper checks from a clean copy of the release commit.
 Review the creator and license metadata, then publish the approved GitHub
-tag with the repository's Zenodo integration enabled. Verify that the
-Zenodo record points to that tag and cite its version DOI in the paper.
-[Citation metadata](../CITATION.cff) · [Zenodo metadata](../.zenodo.json)
+tag. The paper cites the repository URL.
+[Citation metadata](../CITATION.cff)

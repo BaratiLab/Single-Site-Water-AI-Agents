@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, cite the versioned GitHub release and its corresponding Zenodo record."
+message: "If you use this software, cite the versioned GitHub release."
 title: "LLM-mW single-site water potential"
 type: software
 authors:
