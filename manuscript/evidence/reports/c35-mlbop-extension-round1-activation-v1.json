@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "kind": "c35-mlbop-extension-activation-record",
+  "generated_at": "2026-11-20T00:55:45-05:00",
+  "source_commit": "1d0e6c3bbaecb5611f9429c809204cda9e931861",
+  "report_sha256": "eeaa7713bf227e2e004682ab77efcdbded65d66a5e7b1de0ba2c33791f47ee66",
+  "authorization": {
+    "explicit_user_permission": true,
+    "extension_round": 1,
+    "additional_production_ps": 7800.0,
+    "additional_equilibration_ps": 0.0,
+    "later_extensions_authorized": false
+  },
+  "parent": {
+    "initial_plan_sha256": "9603ef2d5b5a4c493ae2ca2de83cd92ca66da68e149c5b8cbd116aeacc2b0a27",
+    "initial_report_sha256": "1abc017318bc5f8923c2c6259a4b8b96eabfa9341826133a3f31cee37b2b136a",
+    "complete_jobs": 39,
+    "assessment_disposition": "extend"
+  },
+  "protocols": {
+    "execution": {
+      "path": "protocols/c35-mlbop-execution-v4.json",
+      "canonical_sha256": "cfedad6407e9798621667e87dc25efa5d5ff2cc38c0baa862718975d815e45c2",
+      "raw_sha256": "7604800115dd9b9e0e1b3831c1b2c967cf77d686f02f30e3048487ddfaeda0e9"
+    },
+    "authorization": {
+      "path": "protocols/c35-mlbop-extension-active-v1.json",
+      "canonical_sha256": "67fc4f5a4512f9322f7769c6d332c9b88b24b0ef3f1db58db9170ddb22ba3eee",
+      "raw_sha256": "5d3974eb74af46b67694a2e1a8420b6568091035ab39c900d6c849d101f8ef0d"
+    }
+  },
+  "execution_boundary": {
+    "registry_namespace": "benchmark",
+    "extension_jobs": 39,
+    "target_production_ps_per_replica": 400.0,
+    "maximum_concurrent_jobs": 8,
+    "plan_sha256": "79f84daa795a0c27a11155fb80fc3e5dec5685498117b5b8da27ea1b8a7d76a5",
+    "implementation_sha256": "b4e6eeb12661a6ea0daa7938528d4eb06780a644b7c52ab96beb851fab6fbf59",
+    "coefficient_tier_b_accounting": false,
+    "symbolic_unlock_accounting": false,
+    "signed_candidate_evaluations_immutable": true
+  },
+  "controller_fixes": {
+    "atomic_partial_rename_tolerated_during_usage_scan": true,
+    "terminal_checkpoint_excluded_from_request_identity": true,
+    "scientific_model_changed": false,
+    "scientific_tolerances_changed": false
+  },
+  "implementation": {
+    "extension_supervisor_raw_sha256": "22be482a1d2c96c6c65b4493a7845cd52a6e7d7eebf77062a030da781821e01e",
+    "store_raw_sha256": "9bec15c531659e6b67cca76e7abb3e1eb3da463fddc2e37fed9c226abde2c3dc",
+    "launch_script_raw_sha256": "0a99ed9962a69125fa0fbcbb26c3298d228e9244e211c1df9a051ad8a7792661",
+    "extension_test_raw_sha256": "0041dd054847c9c2c74b8e54fad20da5a4022e1224965b5dfef691a5a67f03e1"
+  },
+  "verification": {
+    "focused_tests": "29 passed",
+    "full_test_suite": "188 passed",
+    "plan_jobs": 39,
+    "unique_parent_runs": 39,
+    "unique_extension_jobs": 39,
+    "target_production_ps": 400.0,
+    "md_run_during_activation": false
+  }
+}

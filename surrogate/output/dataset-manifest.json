@@ -1,0 +1,100 @@
+{
+  "bounds": {
+    "K2": [
+      -4.0,
+      -1.0
+    ],
+    "angular_scale": [
+      0.8,
+      1.2
+    ],
+    "l0": [
+      450.0,
+      750.0
+    ],
+    "radial_core": [
+      -1.0,
+      1.0
+    ],
+    "radial_first_shell": [
+      -1.0,
+      1.0
+    ],
+    "radial_shell_balance": [
+      -1.0,
+      1.0
+    ],
+    "radial_tail": [
+      -1.0,
+      1.0
+    ],
+    "rd": [
+      4.8,
+      6.0
+    ]
+  },
+  "features": [
+    "radial_shell_balance",
+    "rd",
+    "l0",
+    "radial_tail",
+    "K2",
+    "radial_core",
+    "radial_first_shell",
+    "angular_scale"
+  ],
+  "fully_passing_rows": 3,
+  "gates": {
+    "central_pressure_abs_error_bar": {
+      "direction": "maximum",
+      "value": 75.0
+    },
+    "cohesion_relative_error": {
+      "direction": "maximum",
+      "value": 0.05
+    },
+    "minimum_pair_distance_A": {
+      "direction": "minimum",
+      "value": 1.5
+    },
+    "nve_range_kj_mol_bead": {
+      "direction": "maximum",
+      "value": 0.002
+    },
+    "pressure_screen_relative_to_c34": {
+      "direction": "maximum",
+      "value": 1.25
+    },
+    "rdf_rmse": {
+      "direction": "maximum",
+      "value": 0.16
+    }
+  },
+  "groups": {
+    "generation-0": 335,
+    "generation-1": 192,
+    "generation-10": 192,
+    "generation-2": 192,
+    "generation-3": 191,
+    "generation-4": 192,
+    "generation-5": 192,
+    "generation-6": 191,
+    "generation-7": 192,
+    "generation-8": 191,
+    "generation-9": 192,
+    "repeated-sentinel": 1
+  },
+  "kind": "c35-tier-a-surrogate-dataset",
+  "rows": 2253,
+  "schema_version": 1,
+  "sha256": "62ac4b6e3c2b2bd583d20e42c6677961f1e994b16c611591a86c5c239960bef1",
+  "targets": [
+    "central_pressure_abs_error_bar",
+    "pressure_screen_relative_to_c34",
+    "cohesion_relative_error",
+    "rdf_rmse",
+    "nve_range_kj_mol_bead",
+    "minimum_pair_distance_A"
+  ],
+  "transform": "natural-log gate ratio; pass when every target <= 0"
+}

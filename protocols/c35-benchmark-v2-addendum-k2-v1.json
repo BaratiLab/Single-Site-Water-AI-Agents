@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "c35-benchmark-v2-addendum-protocol",
+  "name": "c35-benchmark-v2-addendum-k2-v1",
+  "status": "active",
+  "activation_basis": "User request 2026-11-23: run K2 at 4096 sites at 288 and 308 K to get its finite-size alpha_NPT.",
+  "decision_record": "reports/c35-benchmark-v2-decisions-v1.md",
+  "parent_protocol": {"name": "c35-benchmark-v2", "canonical_sha256": "deb28ba6a1ef213efe0a00aa65c2f41f9e07c183ecb832e4276f197724f84558"},
+  "parent_execution_protocol": {"name": "c35-benchmark-v2-execution-v1", "canonical_sha256": "b8ed2efd389c58dec48ac5a9759c44c752e52b054b43722abecbc2f3871119a9"},
+  "campaign_namespace": "benchmark-v2",
+  "counts_toward_coefficient_tier_b": false,
+  "counts_toward_symbolic_unlock": false,
+  "may_modify_signed_evaluations": false,
+  "initial_configuration": "frozen_start512.data",
+  "replication_factors": {"512": [1, 1, 1], "4096": [2, 2, 2]},
+  "replicas": 3,
+  "extension_ps": 0.0,
+  "adaptive_extension_authorized": false,
+  "blocks": {
+    "finite_size": {
+      "ensemble": "npt",
+      "pressure_bar": 1.0,
+      "sites": 4096,
+      "equilibration_ps": 100.0,
+      "production_ps": 600.0,
+      "observable": "density"
+    }
+  },
+  "model": "886c4b43",
+  "arms": [
+    {"block": "finite_size", "temperature_K": 288.15, "pressure_bar": 1.0, "sites": 4096, "seeds": [35800237, 35800238, 35800239]},
+    {"block": "finite_size", "temperature_K": 308.15, "pressure_bar": 1.0, "sites": 4096, "seeds": [35800240, 35800241, 35800242]}
+  ],
+  "seed_policy": "continues the benchmark-v2 sequence (last used 35800236); disjoint from every stored seed",
+  "analysis": {
+    "alpha_npt_4096": "-(rho_308 - rho_288) / (20 K * rho_298), replica means at 4096 sites; rho_298 is the existing benchmark-v2 K2 finite_size 298.15 K state (3 replicas)",
+    "alpha_npt_512": "the benchmark-v2 K2 quartic-fit alpha over 288-308 K (alpha_npt_288_308), as for the parent and mW",
+    "flag": "|alpha_4096 - alpha_512| > 2 combined SE, the same rule as the frozen finite-size block",
+    "crystallization_guard": "as in c35-benchmark-v2"
+  },
+  "resource_boundary": {"jobs": 6, "maximum_integrated_ps": 4200.0},
+  "interpretation": "descriptive only; completes the finite-size alpha comparison for K2",
+  "handoff": "report and pause"
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "algorithm": "base + model_offset + purpose_offset + 32*temperature_index + 4*replica + stage_offset; indices and replicas zero based; use index zero for midpoint and adaptive size check",
+  "base": 711252149,
+  "model_offset": {
+    "c36": 0,
+    "c35": 100000,
+    "mW": 200000,
+    "ML-mW": 300000,
+    "ML-BOP": 400000
+  },
+  "purpose_offset": {
+    "smoke": 0,
+    "coexistence": 1000,
+    "size_check": 2000,
+    "fusion": 3000,
+    "density": 4000
+  },
+  "stage_offset": {
+    "solid": 0,
+    "liquid": 1,
+    "slab": 2
+  },
+  "coexistence_grid_index_K": {
+    "c36": [
+      285.0,
+      287.5,
+      290.0,
+      292.5,
+      295.0,
+      297.5,
+      300.0,
+      302.5,
+      305.0
+    ],
+    "c35": [
+      285.0,
+      287.5,
+      290.0,
+      292.5,
+      295.0,
+      297.5,
+      300.0,
+      302.5,
+      305.0
+    ],
+    "mW": [
+      265.0,
+      267.5,
+      270.0,
+      272.5,
+      275.0,
+      277.5,
+      280.0
+    ]
+  },
+  "density_grid_index_K": [
+    233.15,
+    253.15,
+    263.15,
+    273.15
+  ],
+  "smoke_seeds": {
+    "c36": {
+      "solid": 711252149,
+      "liquid": 711252150,
+      "slab": 711252151
+    },
+    "c35": {
+      "solid": 711352149,
+      "liquid": 711352150,
+      "slab": 711352151
+    },
+    "mW": {
+      "solid": 711452149,
+      "liquid": 711452150,
+      "slab": 711452151
+    },
+    "ML-mW": {
+      "solid": 711552149,
+      "liquid": 711552150,
+      "slab": 711552151
+    },
+    "ML-BOP": {
+      "solid": 711652149,
+      "liquid": 711652150,
+      "slab": 711652151
+    }
+  }
+}

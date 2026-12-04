@@ -1,0 +1,26 @@
+{
+  "mW-polynomial": {
+    "campaign": "lineage checkpoint 1, mW in polynomial form",
+    "model_sha256": "4d66b8eb70b24cceef677962782c1ff9d41cb1e72cb761017ae69cf032ff0116",
+    "parameter_sha256": "e20de9ab8777f0b6e4abc8d3541695a97d4adc8149abd7bb1aa9f592292507c0"
+  },
+  "c34": {
+    "campaign": "round six",
+    "model_sha256": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+    "parameter_sha256": "0cb50d1276ed4212c3d8e04acf2a2e905c9ec49375db82a97461f48d7de24b0d"
+  },
+  "c35": {
+    "candidate_id": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac",
+    "evaluation_id": "786c9e00912738370b5cdc5a77334bb5b3f2ff91dbc364765624dc20a2d91f0f",
+    "execution_profile_sha256": "32be47013dea15cf4eee954052d747c1d83ba7bacefb33adb7ae72f808c1ba73",
+    "model_sha256": "9ebf33ec9ca6c34b49c1b0bd03c15d55ce1ae935d616335bf6e0050d141dc7fc",
+    "parameter_sha256": "f9e736857c594422b837dabd1ab0aeb73a122073bfe66e93c7dcf86b559db071"
+  },
+  "c36": {
+    "campaign_alias": "K2",
+    "candidate_id": "886c4b43eb31cc522eb48dfd15c793edd2fbfd49d0272d8d9dd776c6afd5b2f1",
+    "execution_profile_sha256": "11d16105e7073e92ffbf201e427e1d490e1037d19319458d8aa0a9c23f080734",
+    "model_sha256": "cab87d2d24975bf2875e3bcc7e86882f18da6415e3cd510c5bc000d649eeaa6c",
+    "parameter_sha256": "0f7e83da1ab0175d59b7d2b484d25074a83d6b1d969979b4842d7b509caefe10"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "c35-radial-mode-specification",
+  "name": "c35-radial-modes-v1",
+  "basis": "piecewise-cubic-smoothstep",
+  "smoothstep": "S(t)=3*t^2-2*t^3 for 0<=t<=1",
+  "coefficient_units": "kJ/mol",
+  "maximum_absolute_coefficient": 1.0,
+  "combination": "linear sum of coefficient times normalized mode",
+  "knot_source": "frozen-c34.json:pair_knots_A",
+  "modes": {
+    "radial_core": {
+      "positive_direction": "raises the repulsive-core energy",
+      "lobes": [
+        {"sign": 1.0, "left_knot": 0, "peak_knot": 3, "right_knot": 7}
+      ]
+    },
+    "radial_first_shell": {
+      "positive_direction": "raises (shallows) the first-shell energy",
+      "lobes": [
+        {"sign": 1.0, "left_knot": 5, "peak_knot": 10, "right_knot": 16}
+      ]
+    },
+    "radial_shell_balance": {
+      "positive_direction": "raises the first shell and lowers the second shell",
+      "lobes": [
+        {"sign": 1.0, "left_knot": 7, "peak_knot": 13, "right_knot": 20},
+        {"sign": -1.0, "left_knot": 12, "peak_knot": 20, "right_knot": 29}
+      ]
+    },
+    "radial_tail": {
+      "positive_direction": "raises the smooth long-range tail",
+      "lobes": [
+        {"sign": 1.0, "left_knot": 16, "peak_knot": 27, "right_knot": 30}
+      ]
+    }
+  },
+  "continuity": {
+    "energy": "C1 at every support boundary and internal knot",
+    "force": "zero at each support boundary",
+    "cutoff": "energy and radial derivative are exactly zero at the final knot"
+  },
+  "angular_scale": {
+    "definition": "multiply every angular-weight polynomial coefficient Q by angular_scale^(1/4)",
+    "effect": "because weights are proportional to Q^2 and the angular invariant is quadratic in weights, angular energy and forces scale by angular_scale"
+  }
+}

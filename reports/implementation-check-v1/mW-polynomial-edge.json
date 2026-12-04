@@ -1,0 +1,125 @@
+{
+ "model": "mW-polynomial",
+ "h_A": 0.0001,
+ "eps": 1e-05,
+ "compressed": {
+  "min_distance_A": 1.4582596452277645,
+  "components": 90,
+  "max_abs_kJ_mol_A": 0.00016025846400680166,
+  "rms_force_kJ_mol_A": 468.78485394219143,
+  "max_abs_force_kJ_mol_A": 1843.1006459530843,
+  "rel_rms": 1.1266786555402591e-07,
+  "pressure_bar": 4137.954543175137,
+  "err_iso_bar": -0.00031542503529635724,
+  "max_err_diag_bar": 0.0028087024174965336
+ },
+ "ice": {
+  "beads": 192,
+  "components": 300,
+  "max_abs_kJ_mol_A": 2.201000020463084e-06,
+  "rms_force_kJ_mol_A": 17.91448646060798,
+  "max_abs_force_kJ_mol_A": 60.550345788175726,
+  "rel_rms": 2.728946491423154e-08,
+  "pressure_bar": -5456.4986172114,
+  "err_iso_bar": 2.51341061812127e-05,
+  "max_err_diag_bar": 0.00020896871137665585
+ },
+ "monomer": {
+  "energy_kJ_mol": 0.0,
+  "E0_kJ_mol": 0.0,
+  "difference_kJ_mol": 0.0
+ },
+ "dimers": {
+  "1.6000": {
+   "energy_kJ_mol": 141.2419736816671,
+   "components": 6,
+   "max_abs_kJ_mol_A": 1.4831390160452429e-05,
+   "rms_force_kJ_mol_A": 367.83094803735673,
+   "max_abs_force_kJ_mol_A": 407.74520998203485,
+   "rel_rms": 2.9362881880646048e-08
+  },
+  "1.7995": {
+   "energy_kJ_mol": 61.9801465082048,
+   "components": 6,
+   "max_abs_kJ_mol_A": 1.5910893580439733e-07,
+   "rms_force_kJ_mol_A": 183.07886478343167,
+   "max_abs_force_kJ_mol_A": 202.9452131820391,
+   "rel_rms": 7.987200159412899e-10
+  },
+  "1.8005": {
+   "energy_kJ_mol": 61.66317190649788,
+   "components": 6,
+   "max_abs_kJ_mol_A": 6.937171121990104e-07,
+   "rms_force_kJ_mol_A": 182.7849686518594,
+   "max_abs_force_kJ_mol_A": 202.6194256415391,
+   "rel_rms": 2.3147539465036036e-09
+  },
+  "2.8000": {
+   "energy_kJ_mol": -25.323224809949018,
+   "components": 6,
+   "max_abs_kJ_mol_A": 2.2617941297653488e-08,
+   "rms_force_kJ_mol_A": 5.537859621062997,
+   "max_abs_force_kJ_mol_A": 6.138786706473754,
+   "rel_rms": 3.0981246931285923e-09
+  },
+  "4.3055": {
+   "energy_kJ_mol": -6.904252022686982e-09,
+   "components": 6,
+   "max_abs_kJ_mol_A": 7.153533921279209e-10,
+   "rms_force_kJ_mol_A": 7.816023066359044e-06,
+   "max_abs_force_kJ_mol_A": 8.664159401001052e-06,
+   "rel_rms": 7.212545276060289e-05
+  },
+  "4.3075": {
+   "energy_kJ_mol": 0.0,
+   "components": 6,
+   "max_abs_kJ_mol_A": 0.0,
+   "rms_force_kJ_mol_A": 0.0,
+   "max_abs_force_kJ_mol_A": 0.0,
+   "rel_rms": null
+  },
+  "5.9990": {
+   "energy_kJ_mol": 0.0,
+   "components": 6,
+   "max_abs_kJ_mol_A": 0.0,
+   "rms_force_kJ_mol_A": 0.0,
+   "max_abs_force_kJ_mol_A": 0.0,
+   "rel_rms": null
+  },
+  "6.0010": {
+   "energy_kJ_mol": 0.0,
+   "components": 6,
+   "max_abs_kJ_mol_A": 0.0,
+   "rms_force_kJ_mol_A": 0.0,
+   "max_abs_force_kJ_mol_A": 0.0,
+   "rel_rms": null
+  }
+ },
+ "pentamer": {
+  "components": 15,
+  "max_abs_kJ_mol_A": 3.261726000403087e-08,
+  "rms_force_kJ_mol_A": 8.349057259079627,
+  "max_abs_force_kJ_mol_A": 18.58558221252315,
+  "rel_rms": 2.6971061441720816e-09
+ },
+ "trimers": {
+  "4.3055": {
+   "energy_kJ_mol": -25.32322481685274,
+   "components": 9,
+   "max_abs_kJ_mol_A": 2.670340997212861e-07,
+   "rms_force_kJ_mol_A": 4.521642894982878,
+   "max_abs_force_kJ_mol_A": 9.591854228864186,
+   "rel_rms": 2.7822091684498874e-08,
+   "radial_force_outer_kJ_mol_A": -1.353619727656234e-05
+  },
+  "4.3075": {
+   "energy_kJ_mol": -25.323224809949053,
+   "components": 9,
+   "max_abs_kJ_mol_A": 2.6704595867954595e-07,
+   "rms_force_kJ_mol_A": 4.521643446255489,
+   "max_abs_force_kJ_mol_A": 9.5918542288649,
+   "rel_rms": 2.7821472264471334e-08,
+   "radial_force_outer_kJ_mol_A": 0.0
+  }
+ }
+}

@@ -1,0 +1,20 @@
+# Fixed-configuration energy, global pressure, and force parity.
+units real
+atom_style atomic
+atom_modify map array sort 0 0
+boundary p p p
+read_data start512.data
+plugin load ${PLUGIN}
+pair_style cg/joint
+pair_coeff * * ${PARAMS}
+neighbor 1.0 bin
+neigh_modify every 1 delay 0 check yes
+timestep 1
+compute fx2 all reduce sumsq fx
+compute fy2 all reduce sumsq fy
+compute fz2 all reduce sumsq fz
+variable force_norm equal sqrt(c_fx2+c_fy2+c_fz2)
+thermo_style custom step atoms pe press v_force_norm
+thermo_modify norm no format float %.12g
+run 0
+print "PES_RESULT $(count(all):%.0f) $(pe:%.12g) $(press:%.12g) $(v_force_norm:%.12g)"

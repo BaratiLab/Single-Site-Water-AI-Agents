@@ -1,0 +1,307 @@
+{
+  "interpretation": "post-hoc free-energy linear response on fit replicas 0 and 1, per unit amplitude",
+  "keys": [
+    "pressure_bar",
+    "slope_bar_K",
+    "kappa_bar_inverse"
+  ],
+  "report_sha256": "5e349595726b4887c4013dd772fd683dd3d34fea04f90d390a0e953ce26627d2",
+  "terms": {
+    "angular_l0": {
+      "replica_0": {
+        "pressure_neutral_with_radial_tail_slope_per_tail": [
+          30.962746038730426,
+          9.023918706658353,
+          53.03810611390226
+        ],
+        "response_pressure_slope_kappa": [
+          44.94040133526974,
+          -0.27873922576127,
+          4.405507054046244e-08
+        ],
+        "slope_95_percentile": [
+          -0.45006136631962423,
+          -0.1113564687389812
+        ]
+      },
+      "replica_1": {
+        "pressure_neutral_with_radial_tail_slope_per_tail": [
+          35.85372240338273,
+          11.271147105271286,
+          60.75308781913005
+        ],
+        "response_pressure_slope_kappa": [
+          46.98678240273917,
+          -0.2966911092043713,
+          -5.910113112481492e-07
+        ],
+        "slope_95_percentile": [
+          -0.4973905202138745,
+          -0.08624769242996563
+        ]
+      }
+    },
+    "embed_linear": {
+      "replica_0": {
+        "pressure_neutral_with_radial_tail_slope_per_tail": [
+          23.937757108451656,
+          4.931007992996648,
+          42.526991613154046
+        ],
+        "response_pressure_slope_kappa": [
+          1730.5864448212753,
+          -3.2425830678798717,
+          -1.0346928977154722e-05
+        ],
+        "slope_95_percentile": [
+          -5.099863267038593,
+          -1.327721188679997
+        ]
+      },
+      "replica_1": {
+        "pressure_neutral_with_radial_tail_slope_per_tail": [
+          28.83569828655028,
+          6.475116997524977,
+          50.74769215725025
+        ],
+        "response_pressure_slope_kappa": [
+          1733.0894041880176,
+          -2.531193880135442,
+          -1.4780108788381399e-05
+        ],
+        "slope_95_percentile": [
+          -4.836282120936726,
+          -0.024166117145056634
+        ]
+      }
+    },
+    "embed_quadratic": {
+      "replica_0": {
+        "pressure_neutral_with_radial_tail_slope_per_tail": [
+          -20.66972779979481,
+          -365.6052764202863,
+          278.04411589406607
+        ],
+        "response_pressure_slope_kappa": [
+          -21.791038919561046,
+          -0.5581339745865289,
+          -2.3244852477944165e-05
+        ],
+        "slope_95_percentile": [
+          -2.387865620538103,
+          1.2430545668959603
+        ]
+      },
+      "replica_1": {
+        "pressure_neutral_with_radial_tail_slope_per_tail": [
+          6.875865674079886,
+          -439.3894176545013,
+          267.7288089368798
+        ],
+        "response_pressure_slope_kappa": [
+          -22.817150858343933,
+          -0.313221652296911,
+          -3.0531687257997564e-05
+        ],
+        "slope_95_percentile": [
+          -2.250418213916431,
+          1.708958272350218
+        ]
+      }
+    },
+    "pair_second_shell": {
+      "replica_0": {
+        "pressure_neutral_with_radial_tail_slope_per_tail": [
+          75.3611847791116,
+          3.661381580697528,
+          178.43377014360027
+        ],
+        "response_pressure_slope_kappa": [
+          -496.5154263983261,
+          16.663207688126544,
+          -6.25890520903129e-06
+        ],
+        "slope_95_percentile": [
+          -2.3984454523427643,
+          35.548618412033505
+        ]
+      },
+      "replica_1": {
+        "pressure_neutral_with_radial_tail_slope_per_tail": [
+          93.931168729113,
+          20.733238155309753,
+          224.94403846348854
+        ],
+        "response_pressure_slope_kappa": [
+          -447.6390466332607,
+          20.807239755609192,
+          5.686267181499589e-06
+        ],
+        "slope_95_percentile": [
+          3.335362651534178,
+          38.13967509028048
+        ]
+      }
+    },
+    "radial_core": {
+      "replica_0": {
+        "pressure_neutral_with_radial_tail_slope_per_tail": [
+          399.7574279051772,
+          -4103.30860202492,
+          2477.433485860432
+        ],
+        "response_pressure_slope_kappa": [
+          -2.279728011538232,
+          0.5322026985855279,
+          -2.037458497907986e-06
+        ],
+        "slope_95_percentile": [
+          0.26645121706242497,
+          0.8104401015695015
+        ]
+      },
+      "replica_1": {
+        "pressure_neutral_with_radial_tail_slope_per_tail": [
+          -55.04813896213662,
+          -770.9196986690265,
+          237.94229531119765
+        ],
+        "response_pressure_slope_kappa": [
+          2.9865839319830885,
+          0.16890826188854288,
+          1.9532045821897994e-06
+        ],
+        "slope_95_percentile": [
+          -0.1365046348882158,
+          0.48967127830992724
+        ]
+      }
+    },
+    "radial_first_shell": {
+      "replica_0": {
+        "pressure_neutral_with_radial_tail_slope_per_tail": [
+          34.16064404100919,
+          9.128981864017947,
+          63.25719089627043
+        ],
+        "response_pressure_slope_kappa": [
+          314.49840833065804,
+          -2.5703744121491323,
+          -2.459571709868096e-05
+        ],
+        "slope_95_percentile": [
+          -8.025786912497413,
+          2.4684166409103123
+        ]
+      },
+      "replica_1": {
+        "pressure_neutral_with_radial_tail_slope_per_tail": [
+          5.205801997564194,
+          -30.7029150676359,
+          40.4062528963448
+        ],
+        "response_pressure_slope_kappa": [
+          249.4448149573042,
+          3.7123683941328918,
+          -3.724674869199722e-06
+        ],
+        "slope_95_percentile": [
+          -2.609020507013153,
+          9.06213732666805
+        ]
+      }
+    },
+    "radial_shell_balance": {
+      "replica_0": {
+        "pressure_neutral_with_radial_tail_slope_per_tail": [
+          7.981445272468523,
+          -6.728811857886081,
+          20.271533598736447
+        ],
+        "response_pressure_slope_kappa": [
+          -2346.079974462984,
+          -18.671119178243664,
+          6.631648827783871e-05
+        ],
+        "slope_95_percentile": [
+          -38.348300662048366,
+          0.9723985609723741
+        ]
+      },
+      "replica_1": {
+        "pressure_neutral_with_radial_tail_slope_per_tail": [
+          12.813236413670419,
+          -2.6774095306522647,
+          29.31528952487553
+        ],
+        "response_pressure_slope_kappa": [
+          -2015.5217388462283,
+          -19.391394880682697,
+          -1.530123364278118e-05
+        ],
+        "slope_95_percentile": [
+          -37.43608167188543,
+          1.8267425501400265
+        ]
+      }
+    },
+    "radial_tail": {
+      "replica_0": {
+        "response_pressure_slope_kappa": [
+          1622.8755566723428,
+          20.896990888948924,
+          -6.689595986756555e-05
+        ],
+        "slope_95_percentile": [
+          3.298180002836209,
+          37.77827688391331
+        ]
+      },
+      "replica_1": {
+        "response_pressure_slope_kappa": [
+          1445.8696606708502,
+          26.723991626917083,
+          2.2547172393670017e-05
+        ],
+        "slope_95_percentile": [
+          6.2499440528333645,
+          47.09544061743795
+        ]
+      }
+    },
+    "shell_linear": {
+      "replica_0": {
+        "pressure_neutral_with_radial_tail_slope_per_tail": [
+          29.461657933479714,
+          0.8592017153966058,
+          57.8314746301611
+        ],
+        "response_pressure_slope_kappa": [
+          3058.698239674994,
+          -16.142169314709726,
+          0.00013412711731205452
+        ],
+        "slope_95_percentile": [
+          -40.442044221455184,
+          11.328840766580894
+        ]
+      },
+      "replica_1": {
+        "pressure_neutral_with_radial_tail_slope_per_tail": [
+          39.75039288283618,
+          11.08715927310462,
+          69.23585754789279
+        ],
+        "response_pressure_slope_kappa": [
+          3405.0877511129897,
+          -30.677757867215238,
+          -3.792271444059397e-05
+        ],
+        "slope_95_percentile": [
+          -57.45702744672957,
+          -3.9167174148347326
+        ]
+      }
+    }
+  }
+}

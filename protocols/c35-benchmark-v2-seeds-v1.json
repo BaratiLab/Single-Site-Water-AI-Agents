@@ -1,0 +1,888 @@
+{
+  "schema_version": 1,
+  "kind": "c35-benchmark-v2-seed-manifest",
+  "name": "c35-benchmark-v2-seeds-v1",
+  "seed_base": 35800000,
+  "policy": "sequential, three replicas per assignment; disjoint from every seed stored in .waterpot/namespaces/* as of 2026-11-22 (max stored 35700108)",
+  "arms": {
+    "786c9e00": [
+      {
+        "block": "rho_t",
+        "temperature_K": 253.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800000,
+          35800001,
+          35800002
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 263.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800003,
+          35800004,
+          35800005
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 273.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800006,
+          35800007,
+          35800008
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 278.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800009,
+          35800010,
+          35800011
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 283.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800012,
+          35800013,
+          35800014
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 293.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800015,
+          35800016,
+          35800017
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 298.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800018,
+          35800019,
+          35800020
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 303.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800021,
+          35800022,
+          35800023
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 313.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800024,
+          35800025,
+          35800026
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 323.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800027,
+          35800028,
+          35800029
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 333.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800030,
+          35800031,
+          35800032
+        ]
+      },
+      {
+        "block": "high_pressure",
+        "temperature_K": 298.15,
+        "pressure_bar": 1000.0,
+        "sites": 512,
+        "seeds": [
+          35800033,
+          35800034,
+          35800035
+        ]
+      },
+      {
+        "block": "diffusion",
+        "temperature_K": 298.15,
+        "pressure_bar": null,
+        "sites": 512,
+        "seeds": [
+          35800036,
+          35800037,
+          35800038
+        ]
+      },
+      {
+        "block": "diffusion",
+        "temperature_K": 298.15,
+        "pressure_bar": null,
+        "sites": 4096,
+        "seeds": [
+          35800039,
+          35800040,
+          35800041
+        ]
+      },
+      {
+        "block": "finite_size",
+        "temperature_K": 298.15,
+        "pressure_bar": 1.0,
+        "sites": 4096,
+        "seeds": [
+          35800042,
+          35800043,
+          35800044
+        ]
+      },
+      {
+        "block": "finite_size",
+        "temperature_K": 288.15,
+        "pressure_bar": 1.0,
+        "sites": 4096,
+        "seeds": [
+          35800045,
+          35800046,
+          35800047
+        ]
+      },
+      {
+        "block": "finite_size",
+        "temperature_K": 308.15,
+        "pressure_bar": 1.0,
+        "sites": 4096,
+        "seeds": [
+          35800048,
+          35800049,
+          35800050
+        ]
+      }
+    ],
+    "886c4b43": [
+      {
+        "block": "rho_t",
+        "temperature_K": 253.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800051,
+          35800052,
+          35800053
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 263.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800054,
+          35800055,
+          35800056
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 273.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800057,
+          35800058,
+          35800059
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 278.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800060,
+          35800061,
+          35800062
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 283.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800063,
+          35800064,
+          35800065
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 293.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800066,
+          35800067,
+          35800068
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 298.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800069,
+          35800070,
+          35800071
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 303.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800072,
+          35800073,
+          35800074
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 313.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800075,
+          35800076,
+          35800077
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 323.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800078,
+          35800079,
+          35800080
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 333.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800081,
+          35800082,
+          35800083
+        ]
+      },
+      {
+        "block": "high_pressure",
+        "temperature_K": 298.15,
+        "pressure_bar": 1000.0,
+        "sites": 512,
+        "seeds": [
+          35800084,
+          35800085,
+          35800086
+        ]
+      },
+      {
+        "block": "diffusion",
+        "temperature_K": 298.15,
+        "pressure_bar": null,
+        "sites": 512,
+        "seeds": [
+          35800087,
+          35800088,
+          35800089
+        ]
+      },
+      {
+        "block": "diffusion",
+        "temperature_K": 298.15,
+        "pressure_bar": null,
+        "sites": 4096,
+        "seeds": [
+          35800090,
+          35800091,
+          35800092
+        ]
+      },
+      {
+        "block": "finite_size",
+        "temperature_K": 298.15,
+        "pressure_bar": 1.0,
+        "sites": 4096,
+        "seeds": [
+          35800093,
+          35800094,
+          35800095
+        ]
+      }
+    ],
+    "mlbop": [
+      {
+        "block": "rho_t",
+        "temperature_K": 253.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800096,
+          35800097,
+          35800098
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 263.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800099,
+          35800100,
+          35800101
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 273.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800102,
+          35800103,
+          35800104
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 278.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800105,
+          35800106,
+          35800107
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 283.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800108,
+          35800109,
+          35800110
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 293.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800111,
+          35800112,
+          35800113
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 298.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800114,
+          35800115,
+          35800116
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 303.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800117,
+          35800118,
+          35800119
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 313.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800120,
+          35800121,
+          35800122
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 323.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800123,
+          35800124,
+          35800125
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 333.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800126,
+          35800127,
+          35800128
+        ]
+      },
+      {
+        "block": "high_pressure",
+        "temperature_K": 298.15,
+        "pressure_bar": 1000.0,
+        "sites": 512,
+        "seeds": [
+          35800129,
+          35800130,
+          35800131
+        ]
+      },
+      {
+        "block": "diffusion",
+        "temperature_K": 298.15,
+        "pressure_bar": null,
+        "sites": 512,
+        "seeds": [
+          35800132,
+          35800133,
+          35800134
+        ]
+      },
+      {
+        "block": "diffusion",
+        "temperature_K": 298.15,
+        "pressure_bar": null,
+        "sites": 4096,
+        "seeds": [
+          35800135,
+          35800136,
+          35800137
+        ]
+      },
+      {
+        "block": "finite_size",
+        "temperature_K": 298.15,
+        "pressure_bar": 1.0,
+        "sites": 4096,
+        "seeds": [
+          35800138,
+          35800139,
+          35800140
+        ]
+      }
+    ],
+    "mW": [
+      {
+        "block": "rho_t",
+        "temperature_K": 253.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800141,
+          35800142,
+          35800143
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 263.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800144,
+          35800145,
+          35800146
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 273.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800147,
+          35800148,
+          35800149
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 278.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800150,
+          35800151,
+          35800152
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 283.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800153,
+          35800154,
+          35800155
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 293.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800156,
+          35800157,
+          35800158
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 298.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800159,
+          35800160,
+          35800161
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 303.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800162,
+          35800163,
+          35800164
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 313.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800165,
+          35800166,
+          35800167
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 323.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800168,
+          35800169,
+          35800170
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 333.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800171,
+          35800172,
+          35800173
+        ]
+      },
+      {
+        "block": "high_pressure",
+        "temperature_K": 298.15,
+        "pressure_bar": 1000.0,
+        "sites": 512,
+        "seeds": [
+          35800174,
+          35800175,
+          35800176
+        ]
+      },
+      {
+        "block": "diffusion",
+        "temperature_K": 298.15,
+        "pressure_bar": null,
+        "sites": 512,
+        "seeds": [
+          35800177,
+          35800178,
+          35800179
+        ]
+      },
+      {
+        "block": "diffusion",
+        "temperature_K": 298.15,
+        "pressure_bar": null,
+        "sites": 4096,
+        "seeds": [
+          35800180,
+          35800181,
+          35800182
+        ]
+      },
+      {
+        "block": "finite_size",
+        "temperature_K": 298.15,
+        "pressure_bar": 1.0,
+        "sites": 4096,
+        "seeds": [
+          35800183,
+          35800184,
+          35800185
+        ]
+      },
+      {
+        "block": "finite_size",
+        "temperature_K": 288.15,
+        "pressure_bar": 1.0,
+        "sites": 4096,
+        "seeds": [
+          35800186,
+          35800187,
+          35800188
+        ]
+      },
+      {
+        "block": "finite_size",
+        "temperature_K": 308.15,
+        "pressure_bar": 1.0,
+        "sites": 4096,
+        "seeds": [
+          35800189,
+          35800190,
+          35800191
+        ]
+      }
+    ],
+    "ML-mW": [
+      {
+        "block": "rho_t",
+        "temperature_K": 253.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800192,
+          35800193,
+          35800194
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 263.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800195,
+          35800196,
+          35800197
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 273.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800198,
+          35800199,
+          35800200
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 278.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800201,
+          35800202,
+          35800203
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 283.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800204,
+          35800205,
+          35800206
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 293.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800207,
+          35800208,
+          35800209
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 298.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800210,
+          35800211,
+          35800212
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 303.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800213,
+          35800214,
+          35800215
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 313.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800216,
+          35800217,
+          35800218
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 323.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800219,
+          35800220,
+          35800221
+        ]
+      },
+      {
+        "block": "rho_t",
+        "temperature_K": 333.15,
+        "pressure_bar": 1.0,
+        "sites": 512,
+        "seeds": [
+          35800222,
+          35800223,
+          35800224
+        ]
+      },
+      {
+        "block": "high_pressure",
+        "temperature_K": 298.15,
+        "pressure_bar": 1000.0,
+        "sites": 512,
+        "seeds": [
+          35800225,
+          35800226,
+          35800227
+        ]
+      },
+      {
+        "block": "diffusion",
+        "temperature_K": 298.15,
+        "pressure_bar": null,
+        "sites": 512,
+        "seeds": [
+          35800228,
+          35800229,
+          35800230
+        ]
+      },
+      {
+        "block": "diffusion",
+        "temperature_K": 298.15,
+        "pressure_bar": null,
+        "sites": 4096,
+        "seeds": [
+          35800231,
+          35800232,
+          35800233
+        ]
+      },
+      {
+        "block": "finite_size",
+        "temperature_K": 298.15,
+        "pressure_bar": 1.0,
+        "sites": 4096,
+        "seeds": [
+          35800234,
+          35800235,
+          35800236
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,4126 @@
+{
+  "anchor": {
+    "alpha": 0.00018198924881943115,
+    "kappa": 4.71699333799503e-05,
+    "pressure": -1.7566430785814688,
+    "slope": 3.8581620913797208,
+    "target": 0.00025728743
+  },
+  "archive_sha256": "2d25e37d71308c0832fcd256cd76365fc8b970f00e345583830a3f838bfa152d",
+  "best_per_arm": {
+    "shell_angle": null,
+    "shell_linear": null,
+    "shell_saturating": null
+  },
+  "freeze_sha256": "baf2fe688c1776226f240793db491b2d752aeea6a1010e89869a9dd585423249",
+  "nominee": null,
+  "parent_report_sha256": "338f72b83f47261e433e9491e99d30d8ce5421dfd521b9367e44ccaacae79484",
+  "protocol_sha256": "cb6932cce777d7c22a8bb24bdfde59b6abd65509499d0a22746a1e35a3be460f",
+  "trials": [
+    {
+      "amplitude": -0.01,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00018503118423944537,
+            "expansion_improvement": 3.0419354200142206e-06,
+            "kappa_bar_inverse": 4.5922103744082916e-05,
+            "minimum_ess_fraction": 0.9679729522684002,
+            "pressure_bar": -32.41935416734778,
+            "slope_bar_K": 4.02924015133533
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00014452248710764953,
+            "expansion_improvement": -3.746676171178162e-05,
+            "kappa_bar_inverse": 4.851473320577068e-05,
+            "pressure_bar": -25.915690119685213,
+            "slope_bar_K": 2.9789401601915646
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0001971192978499277,
+            "expansion_improvement": 1.5130049030496567e-05,
+            "kappa_bar_inverse": 4.7603625780002474e-05,
+            "minimum_ess_fraction": 0.9692147577236558,
+            "pressure_bar": -35.91648323140516,
+            "slope_bar_K": 4.1408463036177885
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00019326358153498314,
+            "expansion_improvement": 1.1274332715551996e-05,
+            "kappa_bar_inverse": 4.64426613035429e-05,
+            "pressure_bar": -14.004205072303783,
+            "slope_bar_K": 4.161337359025116
+          }
+        }
+      ],
+      "guard": true,
+      "score": -3.746676171178162e-05
+    },
+    {
+      "amplitude": 0.01,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00018023696622423407,
+            "expansion_improvement": -1.752282595197073e-06,
+            "kappa_bar_inverse": 4.861061567271863e-05,
+            "minimum_ess_fraction": 0.9663270169774153,
+            "pressure_bar": 28.755512342543426,
+            "slope_bar_K": 3.70776966573964
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00022675350050058697,
+            "expansion_improvement": 4.476425168115582e-05,
+            "kappa_bar_inverse": 4.592934463606908e-05,
+            "pressure_bar": 24.812837656048337,
+            "slope_bar_K": 4.937007098562292
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00016529100099620732,
+            "expansion_improvement": -1.6698247823223824e-05,
+            "kappa_bar_inverse": 4.684387773358334e-05,
+            "minimum_ess_fraction": 0.9677144693559333,
+            "pressure_bar": 32.16075080593431,
+            "slope_bar_K": 3.5285507731932877
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00018673150029997662,
+            "expansion_improvement": 4.74225148054547e-06,
+            "kappa_bar_inverse": 4.7673053874984615e-05,
+            "pressure_bar": 8.285337464213455,
+            "slope_bar_K": 3.916919205336662
+          }
+        }
+      ],
+      "guard": true,
+      "score": -1.6698247823223824e-05
+    },
+    {
+      "amplitude": -0.02,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0001891263201360422,
+            "expansion_improvement": 7.13707131661106e-06,
+            "kappa_bar_inverse": 4.485088876304505e-05,
+            "minimum_ess_fraction": 0.8796036429871759,
+            "pressure_bar": -63.23850299941929,
+            "slope_bar_K": 4.21677976405839
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00011357475765899207,
+            "expansion_improvement": -6.841449116043907e-05,
+            "kappa_bar_inverse": 4.999451169044587e-05,
+            "pressure_bar": -47.436935078661165,
+            "slope_bar_K": 2.2717445139222474
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0002105817267083841,
+            "expansion_improvement": 2.8592477888952965e-05,
+            "kappa_bar_inverse": 4.8143844704588763e-05,
+            "minimum_ess_fraction": 0.876531422367531,
+            "pressure_bar": -70.24030104449838,
+            "slope_bar_K": 4.37401142348552
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00022081656417177753,
+            "expansion_improvement": 3.882731535234638e-05,
+            "kappa_bar_inverse": 4.5503874986619646e-05,
+            "pressure_bar": -28.639207915502773,
+            "slope_bar_K": 4.852698022678472
+          }
+        }
+      ],
+      "guard": true,
+      "score": -6.841449116043907e-05
+    },
+    {
+      "amplitude": 0.02,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00018006018476590617,
+            "expansion_improvement": -1.9290640535249773e-06,
+            "kappa_bar_inverse": 5.026581405428147e-05,
+            "minimum_ess_fraction": 0.8720482808795935,
+            "pressure_bar": 59.11365260195629,
+            "slope_bar_K": 3.5821599262564665
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00027837168918576376,
+            "expansion_improvement": 5.421392199480508e-05,
+            "kappa_bar_inverse": 4.4760042092456445e-05,
+            "pressure_bar": 53.597213141655864,
+            "slope_bar_K": 6.219200790981352
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.000147173094250582,
+            "expansion_improvement": -3.4816154568849134e-05,
+            "kappa_bar_inverse": 4.6617416882617434e-05,
+            "minimum_ess_fraction": 0.8772885621651453,
+            "pressure_bar": 65.7661347897922,
+            "slope_bar_K": 3.157040953623912
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00020597243619859126,
+            "expansion_improvement": 2.398318737916011e-05,
+            "kappa_bar_inverse": 4.795398813693777e-05,
+            "pressure_bar": 16.13502322933826,
+            "slope_bar_K": 4.29520972500587
+          }
+        }
+      ],
+      "guard": true,
+      "score": -3.4816154568849134e-05
+    },
+    {
+      "amplitude": -0.05,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0002056999592980833,
+            "expansion_improvement": 2.371071047865215e-05,
+            "kappa_bar_inverse": 4.2541145601988004e-05,
+            "minimum_ess_fraction": 0.5039520170077164,
+            "pressure_bar": -156.68512332344804,
+            "slope_bar_K": 4.835317817310276
+          },
+          "virial": {
+            "alpha_K_inverse": 3.9796297407323564e-05,
+            "expansion_improvement": -0.00014219295141210757,
+            "kappa_bar_inverse": 5.548766141433663e-05,
+            "pressure_bar": -93.25846807947764,
+            "slope_bar_K": 0.7172098515768623
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0002401085926474425,
+            "expansion_improvement": 5.811934382801137e-05,
+            "kappa_bar_inverse": 5.020623361753235e-05,
+            "minimum_ess_fraction": 0.4485228711939487,
+            "pressure_bar": -173.3112619204317,
+            "slope_bar_K": 4.782445830861827
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00038034300964450785,
+            "expansion_improvement": -4.7757398463939006e-05,
+            "kappa_bar_inverse": 4.172948493738593e-05,
+            "pressure_bar": -90.48445207856565,
+            "slope_bar_K": 9.114490874143383
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.00014219295141210757
+    },
+    {
+      "amplitude": 0.05,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00019340826332062513,
+            "expansion_improvement": 1.1419014501193981e-05,
+            "kappa_bar_inverse": 5.693708380909579e-05,
+            "minimum_ess_fraction": 0.4630282563007972,
+            "pressure_bar": 148.9605500882131,
+            "slope_bar_K": 3.3968768749924605
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00045126700232274566,
+            "expansion_improvement": -0.00011868139114217682,
+            "kappa_bar_inverse": 4.1370697683426086e-05,
+            "pressure_bar": 151.26507159088223,
+            "slope_bar_K": 10.90788958348972
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 8.679330177660283e-05,
+            "expansion_improvement": -9.519594704282831e-05,
+            "kappa_bar_inverse": 4.6354990472070806e-05,
+            "minimum_ess_fraction": 0.48625134720047963,
+            "pressure_bar": 164.13627608628255,
+            "slope_bar_K": 1.8723615492682795
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0003258224445514773,
+            "expansion_improvement": 6.763166629091536e-06,
+            "kappa_bar_inverse": 4.7677245741947364e-05,
+            "pressure_bar": 24.29364019557318,
+            "slope_bar_K": 6.833919188935287
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.00011868139114217682
+    },
+    {
+      "amplitude": -0.1,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00023648011034180206,
+            "expansion_improvement": 5.4490861522370914e-05,
+            "kappa_bar_inverse": 4.035628013517143e-05,
+            "minimum_ess_fraction": 0.155362909836377,
+            "pressure_bar": -314.8551373955692,
+            "slope_bar_K": 5.859809416272343
+          },
+          "virial": {
+            "alpha_K_inverse": -0.00013345446325385062,
+            "expansion_improvement": -0.00031544371207328174,
+            "kappa_bar_inverse": 6.884436178253508e-05,
+            "pressure_bar": -88.1553956289998,
+            "slope_bar_K": -1.938495176633423
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0002459916076125441,
+            "expansion_improvement": 6.400235879311294e-05,
+            "kappa_bar_inverse": 5.203224030947863e-05,
+            "minimum_ess_fraction": 0.1283011498304208,
+            "pressure_bar": -340.68387141897654,
+            "slope_bar_K": 4.7276766510423
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0006644661666933224,
+            "expansion_improvement": -0.00033188055551275353,
+            "kappa_bar_inverse": 3.4693900141702666e-05,
+            "pressure_bar": -265.9779135704577,
+            "slope_bar_K": 19.152247627951827
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.00033188055551275353
+    },
+    {
+      "amplitude": 0.1,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0003321955465260315,
+            "expansion_improvement": 3.900646545373541e-07,
+            "kappa_bar_inverse": 8.155543350409838e-05,
+            "minimum_ess_fraction": 0.09175460771895926,
+            "pressure_bar": 290.48973472095514,
+            "slope_bar_K": 4.073248491890338
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0005961771504335432,
+            "expansion_improvement": -0.0002635915392529743,
+            "kappa_bar_inverse": 3.550254280236074e-05,
+            "pressure_bar": 333.09379910227455,
+            "slope_bar_K": 16.79251972886574
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": -1.3672453573576752e-05,
+            "expansion_improvement": -0.0001956617023930079,
+            "kappa_bar_inverse": 4.559377405529073e-05,
+            "minimum_ess_fraction": 0.14285049086868917,
+            "pressure_bar": 317.51532888315387,
+            "slope_bar_K": -0.29987545134992377
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0005944438001809782,
+            "expansion_improvement": -0.0002618581890004093,
+            "kappa_bar_inverse": 4.572894354079274e-05,
+            "pressure_bar": -35.74985664554658,
+            "slope_bar_K": 12.999290037188405
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.0002635915392529743
+    },
+    {
+      "amplitude": -0.2,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00025033002496159523,
+            "expansion_improvement": 6.834077614216409e-05,
+            "kappa_bar_inverse": 3.2505799779996056e-05,
+            "minimum_ess_fraction": 0.0326514261167784,
+            "pressure_bar": -629.7246917530524,
+            "slope_bar_K": 7.701088010627795
+          },
+          "virial": {
+            "alpha_K_inverse": -0.0006090974497280691,
+            "expansion_improvement": -0.0007910866985475002,
+            "kappa_bar_inverse": 0.00011061142561846906,
+            "pressure_bar": 181.272124883243,
+            "slope_bar_K": -5.506641346699781
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00016906100472295488,
+            "expansion_improvement": -1.2928244096476263e-05,
+            "kappa_bar_inverse": 4.12148669452676e-05,
+            "minimum_ess_fraction": 0.0241648837206066,
+            "pressure_bar": -654.8659063042629,
+            "slope_bar_K": 4.1019422663056035
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0008030389595377781,
+            "expansion_improvement": -0.0004704533483572093,
+            "kappa_bar_inverse": 2.6202316326930342e-05,
+            "pressure_bar": -620.9878116602459,
+            "slope_bar_K": 30.647632427535687
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.0007910866985475002
+    },
+    {
+      "amplitude": 0.2,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.0024607593597779256,
+            "expansion_improvement": -0.002642748608597357,
+            "kappa_bar_inverse": -0.00024153487444826343,
+            "minimum_ess_fraction": 0.015808168053069522,
+            "pressure_bar": 540.0126272331398,
+            "slope_bar_K": 10.188008524230808
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0002440533247777447,
+            "expansion_improvement": 6.206407595831355e-05,
+            "kappa_bar_inverse": 2.9586966522831717e-05,
+            "pressure_bar": 616.895397229265,
+            "slope_bar_K": 8.248676814820243
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.00012860969060175006,
+            "expansion_improvement": -0.0003105989394211812,
+            "kappa_bar_inverse": 3.51388998786308e-05,
+            "minimum_ess_fraction": 0.023860550025004732,
+            "pressure_bar": 585.0204244208953,
+            "slope_bar_K": -3.6600374811381657
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0011255815451046594,
+            "expansion_improvement": -0.0007929959339240906,
+            "kappa_bar_inverse": 4.682343674416572e-05,
+            "pressure_bar": -299.8634875153955,
+            "slope_bar_K": 24.038849417538938
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.002642748608597357
+    },
+    {
+      "amplitude": -0.5,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00016513448611527064,
+            "expansion_improvement": -1.68547627041605e-05,
+            "kappa_bar_inverse": 1.3172687840441235e-05,
+            "minimum_ess_fraction": 0.012810886717171257,
+            "pressure_bar": -1561.11109498287,
+            "slope_bar_K": 12.536126879762094
+          },
+          "virial": {
+            "alpha_K_inverse": 0.003132481504722163,
+            "expansion_improvement": -0.0027998958935415937,
+            "kappa_bar_inverse": 0.0005241854689664577,
+            "pressure_bar": 446.98856907442126,
+            "slope_bar_K": 5.9759029774299375
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0001297587201561236,
+            "expansion_improvement": -5.2230528663307555e-05,
+            "kappa_bar_inverse": 2.3180248147784342e-05,
+            "minimum_ess_fraction": 0.012878709471927676,
+            "pressure_bar": -1593.513981098889,
+            "slope_bar_K": 5.597814110049828
+          },
+          "virial": {
+            "alpha_K_inverse": 0.001169223117700296,
+            "expansion_improvement": -0.0008366375065197272,
+            "kappa_bar_inverse": 2.406348349850031e-05,
+            "pressure_bar": -887.8738742828159,
+            "slope_bar_K": 48.58910463953253
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.0027998958935415937
+    },
+    {
+      "amplitude": 0.5,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.0005370144397851937,
+            "expansion_improvement": -0.0007190036886046248,
+            "kappa_bar_inverse": -1.709173205355049e-05,
+            "minimum_ess_fraction": 0.012504532214011824,
+            "pressure_bar": 1287.355095533322,
+            "slope_bar_K": 31.41954473090625
+          },
+          "virial": {
+            "alpha_K_inverse": -0.0015635764756124014,
+            "expansion_improvement": -0.0017455657244318324,
+            "kappa_bar_inverse": 3.354304494996263e-05,
+            "pressure_bar": 922.5715981290574,
+            "slope_bar_K": -46.61402916595213
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.0001896777740778935,
+            "expansion_improvement": -0.00037166702289732467,
+            "kappa_bar_inverse": 1.5503277704123403e-05,
+            "minimum_ess_fraction": 0.012574287611061158,
+            "pressure_bar": 1322.4738640934058,
+            "slope_bar_K": -12.234688541213767
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0024436338162203133,
+            "expansion_improvement": -0.002111048205039744,
+            "kappa_bar_inverse": 5.686588386611464e-05,
+            "pressure_bar": -11.370614542382537,
+            "slope_bar_K": 42.97187786570976
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.002111048205039744
+    },
+    {
+      "amplitude": -1.0,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00013281689282898214,
+            "expansion_improvement": -4.9172355990449e-05,
+            "kappa_bar_inverse": 6.43787091809458e-06,
+            "minimum_ess_fraction": 0.012501352930649407,
+            "pressure_bar": -3129.6876085308827,
+            "slope_bar_K": 20.630561643552188
+          },
+          "virial": {
+            "alpha_K_inverse": -0.004721149998150004,
+            "expansion_improvement": -0.004903139246969435,
+            "kappa_bar_inverse": -0.0001586876121623256,
+            "pressure_bar": 318.5030055695399,
+            "slope_bar_K": 29.751219605728384
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00011366999826162486,
+            "expansion_improvement": -6.831925055780628e-05,
+            "kappa_bar_inverse": 1.490581243435676e-05,
+            "minimum_ess_fraction": 0.012503397601960285,
+            "pressure_bar": -3182.819515397185,
+            "slope_bar_K": 7.625884114818471
+          },
+          "virial": {
+            "alpha_K_inverse": 0.003494774766152882,
+            "expansion_improvement": -0.003162189154972313,
+            "kappa_bar_inverse": 4.149465858202848e-05,
+            "pressure_bar": -1047.917788978836,
+            "slope_bar_K": 84.22228030251789
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.004903139246969435
+    },
+    {
+      "amplitude": 1.0,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.000426220898533591,
+            "expansion_improvement": -0.0006082101473530221,
+            "kappa_bar_inverse": -6.92697855787475e-06,
+            "minimum_ess_fraction": 0.012500000345377774,
+            "pressure_bar": 2565.1514880568307,
+            "slope_bar_K": 61.53056415181958
+          },
+          "virial": {
+            "alpha_K_inverse": -0.004275446643156912,
+            "expansion_improvement": -0.0044574358919763435,
+            "kappa_bar_inverse": 4.3359893548088036e-05,
+            "pressure_bar": 1132.8276855649433,
+            "slope_bar_K": -98.6037163217491
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.00021559637435507792,
+            "expansion_improvement": -0.00039758562317450906,
+            "kappa_bar_inverse": 8.38272535613927e-06,
+            "minimum_ess_fraction": 0.012500075185018063,
+            "pressure_bar": 2563.833018851073,
+            "slope_bar_K": -25.719126560335326
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0030834658446523915,
+            "expansion_improvement": -0.0027508802334718224,
+            "kappa_bar_inverse": 5.9126289830984146e-05,
+            "pressure_bar": 830.1605778498393,
+            "slope_bar_K": 52.15050451274135
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.0044574358919763435
+    },
+    {
+      "amplitude": -2.0,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00012464562403438251,
+            "expansion_improvement": -5.734362478504863e-05,
+            "kappa_bar_inverse": 3.280632522832089e-06,
+            "minimum_ess_fraction": 0.01250000003672085,
+            "pressure_bar": -6300.4475868907375,
+            "slope_bar_K": 37.9943877184937
+          },
+          "virial": {
+            "alpha_K_inverse": -0.0035184476430582547,
+            "expansion_improvement": -0.003700436891877686,
+            "kappa_bar_inverse": -5.954327245382654e-05,
+            "pressure_bar": 33.56269078165189,
+            "slope_bar_K": 59.09059912329596
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 9.492483455967983e-05,
+            "expansion_improvement": -8.706441425975132e-05,
+            "kappa_bar_inverse": 8.845126906993018e-06,
+            "minimum_ess_fraction": 0.012500000438706142,
+            "pressure_bar": -6363.977129155016,
+            "slope_bar_K": 10.73187932268463
+          },
+          "virial": {
+            "alpha_K_inverse": -0.009485290247296945,
+            "expansion_improvement": -0.009667279496116376,
+            "kappa_bar_inverse": -6.424213282309824e-05,
+            "pressure_bar": -1353.2556609665098,
+            "slope_bar_K": 147.6490556970816
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.009667279496116376
+    },
+    {
+      "amplitude": 2.0,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.00038711813572685206,
+            "expansion_improvement": -0.0005691073845462833,
+            "kappa_bar_inverse": -3.2074960706527767e-06,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": 5131.216267283835,
+            "slope_bar_K": 120.69169445562791
+          },
+          "virial": {
+            "alpha_K_inverse": -0.012611240148606475,
+            "expansion_improvement": -0.012793229397425906,
+            "kappa_bar_inverse": 7.39177927508731e-05,
+            "pressure_bar": 1547.3560941465244,
+            "slope_bar_K": -170.6116982024942
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.00022919487075673614,
+            "expansion_improvement": -0.0004111841195761673,
+            "kappa_bar_inverse": 4.433682727811084e-06,
+            "minimum_ess_fraction": 0.012500000000159162,
+            "pressure_bar": 5058.546920100981,
+            "slope_bar_K": -51.694017102096524
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0037662712944748163,
+            "expansion_improvement": -0.0034336856832942473,
+            "kappa_bar_inverse": 5.699653990044471e-05,
+            "pressure_bar": 2516.647402980564,
+            "slope_bar_K": 66.07894621416186
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.012793229397425906
+    },
+    {
+      "amplitude": -5.0,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00012157291811064408,
+            "expansion_improvement": -6.041633070878708e-05,
+            "kappa_bar_inverse": 1.3554387304914916e-06,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": -15801.099689927541,
+            "slope_bar_K": 89.69266952152155
+          },
+          "virial": {
+            "alpha_K_inverse": -0.0055339757421413996,
+            "expansion_improvement": -0.005715964990960831,
+            "kappa_bar_inverse": -4.051939267479081e-05,
+            "pressure_bar": -821.520259512557,
+            "slope_bar_K": 136.57597947129076
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 8.26678569969512e-05,
+            "expansion_improvement": -9.932139182247996e-05,
+            "kappa_bar_inverse": 3.986576802889547e-06,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": -15907.308681187815,
+            "slope_bar_K": 20.73655195530962
+          },
+          "virial": {
+            "alpha_K_inverse": -0.0023538138615134285,
+            "expansion_improvement": -0.0025358031103328597,
+            "kappa_bar_inverse": -7.41587967368281e-06,
+            "pressure_bar": -2269.2120300725314,
+            "slope_bar_K": 317.4018410609537
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.005715964990960831
+    },
+    {
+      "amplitude": 5.0,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.0003656780785880802,
+            "expansion_improvement": -0.0005476673274075113,
+            "kappa_bar_inverse": -1.2324742214536755e-06,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": 12830.687215823216,
+            "slope_bar_K": 296.70241553350394
+          },
+          "virial": {
+            "alpha_K_inverse": 0.02696819651512751,
+            "expansion_improvement": -0.026635610903946942,
+            "kappa_bar_inverse": -7.080663218496907e-05,
+            "pressure_bar": 2916.984455490011,
+            "slope_bar_K": -380.8710523708873
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.0002404591066248339,
+            "expansion_improvement": -0.000422448355444265,
+            "kappa_bar_inverse": 1.8461896494430241e-06,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": 12564.204214907128,
+            "slope_bar_K": -130.24615683300894
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0050101268281844335,
+            "expansion_improvement": -0.004677541217003865,
+            "kappa_bar_inverse": 4.0362601424594016e-05,
+            "pressure_bar": 7576.110510057276,
+            "slope_bar_K": 124.12794644925013
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.026635610903946942
+    },
+    {
+      "amplitude": -10.0,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00012063919232726449,
+            "expansion_improvement": -6.135005649216666e-05,
+            "kappa_bar_inverse": 6.87338375345215e-07,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": -31605.293543741536,
+            "slope_bar_K": 175.5164510735685
+          },
+          "virial": {
+            "alpha_K_inverse": -0.004960709381771774,
+            "expansion_improvement": -0.005142698630591205,
+            "kappa_bar_inverse": -1.869655051506123e-05,
+            "pressure_bar": -2246.658516132583,
+            "slope_bar_K": 265.32752005647325
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 7.828153586716922e-05,
+            "expansion_improvement": -0.00010370771295226193,
+            "kappa_bar_inverse": 2.081236469594249e-06,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": -31812.86071929702,
+            "slope_bar_K": 37.61299449189007
+          },
+          "virial": {
+            "alpha_K_inverse": -0.001789015993148988,
+            "expansion_improvement": -0.0019710052419684193,
+            "kappa_bar_inverse": -2.9971929524928378e-06,
+            "pressure_bar": -3795.8060067695014,
+            "slope_bar_K": 596.8971706212709
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.005142698630591205
+    },
+    {
+      "amplitude": 10.0,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.0003586249231869603,
+            "expansion_improvement": -0.0005406141720063915,
+            "kappa_bar_inverse": -6.082902795424681e-07,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": 25663.13107839692,
+            "slope_bar_K": 589.5621469682267
+          },
+          "virial": {
+            "alpha_K_inverse": 0.012148679881412256,
+            "expansion_improvement": -0.011816094270231689,
+            "kappa_bar_inverse": -1.6613138053590327e-05,
+            "pressure_bar": 5211.160249174243,
+            "slope_bar_K": -731.2694231651653
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.00024618629545776445,
+            "expansion_improvement": -0.0004281755442771956,
+            "kappa_bar_inverse": 9.369347230764946e-07,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": 25084.20391933627,
+            "slope_bar_K": -262.7571477438615
+          },
+          "virial": {
+            "alpha_K_inverse": 0.005376294705887177,
+            "expansion_improvement": -0.005043709094706608,
+            "kappa_bar_inverse": 2.1679338062825313e-05,
+            "pressure_bar": 16008.54902184684,
+            "slope_bar_K": 247.99164486973837
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.011816094270231689
+    },
+    {
+      "amplitude": -20.0,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00012018814579227216,
+            "expansion_improvement": -6.180110302715899e-05,
+            "kappa_bar_inverse": 3.4618954467414393e-07,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": -63208.97163078823,
+            "slope_bar_K": 347.17439518689406
+          },
+          "virial": {
+            "alpha_K_inverse": -0.0042849772359906555,
+            "expansion_improvement": -0.004466966484810087,
+            "kappa_bar_inverse": -8.195729447617052e-06,
+            "pressure_bar": -5096.935029372636,
+            "slope_bar_K": 522.83048914414
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 7.594202220314465e-05,
+            "expansion_improvement": -0.00010604722661628648,
+            "kappa_bar_inverse": 1.0640932486182665e-06,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": -63623.964795515516,
+            "slope_bar_K": 71.36782636461228
+          },
+          "virial": {
+            "alpha_K_inverse": -0.0015806091965658378,
+            "expansion_improvement": -0.0017625984453852688,
+            "kappa_bar_inverse": -1.3675306805214588e-06,
+            "pressure_bar": -6848.9939601634405,
+            "slope_bar_K": 1155.8126037531597
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.004466966484810087
+    },
+    {
+      "amplitude": 20.0,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.00035516145988863997,
+            "expansion_improvement": -0.0005371507087080712,
+            "kappa_bar_inverse": -3.021966182004987e-07,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": 51328.01879987242,
+            "slope_bar_K": 1175.2661628165563
+          },
+          "virial": {
+            "alpha_K_inverse": 0.009400829412945249,
+            "expansion_improvement": -0.00906824380176468,
+            "kappa_bar_inverse": -6.56452169930955e-06,
+            "pressure_bar": 9799.519363888334,
+            "slope_bar_K": -1432.0661646885894
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.00024987069487880084,
+            "expansion_improvement": -0.000431859943698232,
+            "kappa_bar_inverse": 4.723974645595005e-07,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": 50139.73785928996,
+            "slope_bar_K": -528.9416510984016
+          },
+          "virial": {
+            "alpha_K_inverse": 0.005017557074087401,
+            "expansion_improvement": -0.004684971462906832,
+            "kappa_bar_inverse": 9.97214518761535e-06,
+            "pressure_bar": 32873.426045425964,
+            "slope_bar_K": 503.1572424676314
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.00906824380176468
+    },
+    {
+      "amplitude": -50.0,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00011991479943162085,
+            "expansion_improvement": -6.207444938781029e-05,
+            "kappa_bar_inverse": 1.3908829555967212e-07,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": -158019.79427188225,
+            "slope_bar_K": 862.1487447890582
+          },
+          "virial": {
+            "alpha_K_inverse": -0.003941791625441019,
+            "expansion_improvement": -0.004123780874260451,
+            "kappa_bar_inverse": -3.0430570060435873e-06,
+            "pressure_bar": -13647.764569092791,
+            "slope_bar_K": 1295.3393964071402
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 7.44869537964524e-05,
+            "expansion_improvement": -0.00010750229502297875,
+            "kappa_bar_inverse": 4.3147744639783554e-07,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": -159057.27702417038,
+            "slope_bar_K": 172.63232277446346
+          },
+          "virial": {
+            "alpha_K_inverse": -0.001472190594079729,
+            "expansion_improvement": -0.00165417984289916,
+            "kappa_bar_inverse": -5.197387630442779e-07,
+            "pressure_bar": -16008.557820345259,
+            "slope_bar_K": 2832.5587752135957
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.004123780874260451
+    },
+    {
+      "amplitude": 50.0,
+      "arm": "shell_linear",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.00035310459605079225,
+            "expansion_improvement": -0.0005350938448702234,
+            "kappa_bar_inverse": -1.204157773363826e-07,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": 128322.68196429878,
+            "slope_bar_K": 2932.3781639044796
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00824351238327209,
+            "expansion_improvement": -0.007910926772091523,
+            "kappa_bar_inverse": -2.3323282212008483e-06,
+            "pressure_bar": 23564.596708047447,
+            "slope_bar_K": -3534.4563892588603
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.000252408943654689,
+            "expansion_improvement": -0.0004343981924741202,
+            "kappa_bar_inverse": 1.9005145303112133e-07,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": 125339.78435363063,
+            "slope_bar_K": -1328.1084655183167
+          },
+          "virial": {
+            "alpha_K_inverse": 0.005231874514313562,
+            "expansion_improvement": -0.004899288903132994,
+            "kappa_bar_inverse": 4.124564050633341e-06,
+            "pressure_bar": 83468.05711616334,
+            "slope_bar_K": 1268.4672731679825
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.007910926772091523
+    },
+    {
+      "amplitude": -0.01,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00018389356779740937,
+            "expansion_improvement": 1.9043189779782276e-06,
+            "kappa_bar_inverse": 4.640948354725846e-05,
+            "minimum_ess_fraction": 0.9907772266198303,
+            "pressure_bar": -18.850103976216868,
+            "slope_bar_K": 3.962413578900352
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00017116606317159764,
+            "expansion_improvement": -1.0823185647833506e-05,
+            "kappa_bar_inverse": 4.7746848613193076e-05,
+            "pressure_bar": -19.947575336475737,
+            "slope_bar_K": 3.584866187887052
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0001923650564046302,
+            "expansion_improvement": 1.0375807585199067e-05,
+            "kappa_bar_inverse": 4.7500715978831184e-05,
+            "minimum_ess_fraction": 0.9900331169936245,
+            "pressure_bar": -20.249343487789325,
+            "slope_bar_K": 4.049729618609501
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00019054722434622904,
+            "expansion_improvement": 8.557975526797898e-06,
+            "kappa_bar_inverse": 4.7043798497070375e-05,
+            "pressure_bar": -8.458135696391764,
+            "slope_bar_K": 4.050421743858444
+          }
+        }
+      ],
+      "guard": true,
+      "score": -1.0823185647833506e-05
+    },
+    {
+      "amplitude": 0.01,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00018017312791307995,
+            "expansion_improvement": -1.816120906351199e-06,
+            "kappa_bar_inverse": 4.798275563664623e-05,
+            "minimum_ess_fraction": 0.9910189630931555,
+            "pressure_bar": 15.375071565703355,
+            "slope_bar_K": 3.7549558278281747
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00019523410902889016,
+            "expansion_improvement": 1.3244860209459013e-05,
+            "kappa_bar_inverse": 4.661138991707685e-05,
+            "pressure_bar": 17.13199996118498,
+            "slope_bar_K": 4.188549394819976
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00017104728012852708,
+            "expansion_improvement": -1.0941968690904064e-05,
+            "kappa_bar_inverse": 4.690196321031593e-05,
+            "minimum_ess_fraction": 0.9895648225821366,
+            "pressure_bar": 16.708596893060577,
+            "slope_bar_K": 3.646910884338117
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0001776767588201572,
+            "expansion_improvement": -4.312489999273953e-06,
+            "kappa_bar_inverse": 4.7282176802619324e-05,
+            "pressure_bar": 4.6538267072618495,
+            "slope_bar_K": 3.7577956607597285
+          }
+        }
+      ],
+      "guard": true,
+      "score": -1.0941968690904064e-05
+    },
+    {
+      "amplitude": -0.02,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00018583276100286286,
+            "expansion_improvement": 3.843512183431718e-06,
+            "kappa_bar_inverse": 4.569686373190801e-05,
+            "minimum_ess_fraction": 0.9634388968687532,
+            "pressure_bar": -35.913698913330656,
+            "slope_bar_K": 4.066641467849892
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00016276383606019396,
+            "expansion_improvement": -1.9225412759237183e-05,
+            "kappa_bar_inverse": 4.83495322129704e-05,
+            "pressure_bar": -37.44671533501266,
+            "slope_bar_K": 3.366399396446082
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00020220548808053254,
+            "expansion_improvement": 2.0216239261101394e-05,
+            "kappa_bar_inverse": 4.7894483196142893e-05,
+            "minimum_ess_fraction": 0.9617823539142974,
+            "pressure_bar": -38.74982575311077,
+            "slope_bar_K": 4.221895186809675
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00020341359152755475,
+            "expansion_improvement": 2.1424342708123602e-05,
+            "kappa_bar_inverse": 4.690448706333603e-05,
+            "pressure_bar": -15.495994619419498,
+            "slope_bar_K": 4.336761880646546
+          }
+        }
+      ],
+      "guard": true,
+      "score": -1.9225412759237183e-05
+    },
+    {
+      "amplitude": 0.02,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0001785022444278794,
+            "expansion_improvement": -3.487004391551754e-06,
+            "kappa_bar_inverse": 4.885382939020926e-05,
+            "minimum_ess_fraction": 0.9652893273177693,
+            "pressure_bar": 32.55183660103784,
+            "slope_bar_K": 3.653802509566483
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00021084104311085806,
+            "expansion_improvement": 2.8851794291426914e-05,
+            "kappa_bar_inverse": 4.6063486972564015e-05,
+            "pressure_bar": 36.721476282647075,
+            "slope_bar_K": 4.577183729847408
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0001595070684153727,
+            "expansion_improvement": -2.2482180404058438e-05,
+            "kappa_bar_inverse": 4.669705285498151e-05,
+            "minimum_ess_fraction": 0.9582582618967995,
+            "pressure_bar": 35.12754044442018,
+            "slope_bar_K": 3.415784480248135
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00017747840415752883,
+            "expansion_improvement": -4.510844661902321e-06,
+            "kappa_bar_inverse": 4.738005002489839e-05,
+            "pressure_bar": 10.812905468268717,
+            "slope_bar_K": 3.745846702657833
+          }
+        }
+      ],
+      "guard": true,
+      "score": -2.2482180404058438e-05
+    },
+    {
+      "amplitude": -0.05,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00019138253638741135,
+            "expansion_improvement": 9.393287567980208e-06,
+            "kappa_bar_inverse": 4.381426273433023e-05,
+            "minimum_ess_fraction": 0.7960544266054552,
+            "pressure_bar": -87.02188022980835,
+            "slope_bar_K": 4.368041921596811
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00015140072778381706,
+            "expansion_improvement": -3.058852103561408e-05,
+            "kappa_bar_inverse": 5.038148238329872e-05,
+            "pressure_bar": -85.86067619799789,
+            "slope_bar_K": 3.0050868021701134
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0002287916430556657,
+            "expansion_improvement": 4.680239423623456e-05,
+            "kappa_bar_inverse": 4.9461090664069046e-05,
+            "minimum_ess_fraction": 0.7846643510053743,
+            "pressure_bar": -94.08893258548792,
+            "slope_bar_K": 4.625689405225169
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0002671148061565161,
+            "expansion_improvement": 6.547080502405274e-05,
+            "kappa_bar_inverse": 4.6416286368457665e-05,
+            "pressure_bar": -39.138252186567705,
+            "slope_bar_K": 5.75476469694557
+          }
+        }
+      ],
+      "guard": true,
+      "score": -3.058852103561408e-05
+    },
+    {
+      "amplitude": 0.05,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00017499879162398793,
+            "expansion_improvement": -6.990457195443219e-06,
+            "kappa_bar_inverse": 5.190398668485134e-05,
+            "minimum_ess_fraction": 0.8100693194470454,
+            "pressure_bar": 84.38353987346824,
+            "slope_bar_K": 3.3715867084842435
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00027013783226391717,
+            "expansion_improvement": 6.244777891665167e-05,
+            "kappa_bar_inverse": 4.4402417516782404e-05,
+            "pressure_bar": 99.64203937642847,
+            "slope_bar_K": 6.083854154153104
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00012096522539314958,
+            "expansion_improvement": -6.1024023426281576e-05,
+            "kappa_bar_inverse": 4.6470045566778785e-05,
+            "minimum_ess_fraction": 0.7641380177430007,
+            "pressure_bar": 89.92928287475061,
+            "slope_bar_K": 2.6030795519517858
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00019962201323930602,
+            "expansion_improvement": 1.7632764419874876e-05,
+            "kappa_bar_inverse": 4.7588019422577925e-05,
+            "pressure_bar": 28.076053509206396,
+            "slope_bar_K": 4.194795573790916
+          }
+        }
+      ],
+      "guard": true,
+      "score": -6.1024023426281576e-05
+    },
+    {
+      "amplitude": -0.1,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00019754669172669613,
+            "expansion_improvement": 1.5557442907264982e-05,
+            "kappa_bar_inverse": 4.140695515345714e-05,
+            "minimum_ess_fraction": 0.45403250731747435,
+            "pressure_bar": -172.50146495962784,
+            "slope_bar_K": 4.77085772171786
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00017128733279876403,
+            "expansion_improvement": -1.070191602066712e-05,
+            "kappa_bar_inverse": 5.48950944775018e-05,
+            "pressure_bar": -153.11012469610372,
+            "slope_bar_K": 3.1202666545908655
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00026451319323656327,
+            "expansion_improvement": 6.807241794400557e-05,
+            "kappa_bar_inverse": 5.3445507413520686e-05,
+            "minimum_ess_fraction": 0.40893051144537046,
+            "pressure_bar": -184.468505344588,
+            "slope_bar_K": 4.949212871906358
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0004366763054223318,
+            "expansion_improvement": -0.00010409069424176294,
+            "kappa_bar_inverse": 4.541343732510988e-05,
+            "pressure_bar": -89.9727604080075,
+            "slope_bar_K": 9.615574841785557
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.00010409069424176294
+    },
+    {
+      "amplitude": 0.1,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0001792536094844149,
+            "expansion_improvement": -2.7356393350162365e-06,
+            "kappa_bar_inverse": 5.944948623259651e-05,
+            "minimum_ess_fraction": 0.3940197722057178,
+            "pressure_bar": 171.39527790687126,
+            "slope_bar_K": 3.0152255443063707
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0003884246743661658,
+            "expansion_improvement": -5.583906318559694e-05,
+            "kappa_bar_inverse": 4.1124206860983836e-05,
+            "pressure_bar": 216.55246848002486,
+            "slope_bar_K": 9.44515904414146
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 4.154077200940954e-05,
+            "expansion_improvement": -0.0001404484768100216,
+            "kappa_bar_inverse": 4.751944666265586e-05,
+            "minimum_ess_fraction": 0.3848927390969823,
+            "pressure_bar": 178.76714597674027,
+            "slope_bar_K": 0.8741846744199404
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00029954808253969715,
+            "expansion_improvement": 3.3037528640871694e-05,
+            "kappa_bar_inverse": 4.772682736808641e-05,
+            "pressure_bar": 53.502228745981874,
+            "slope_bar_K": 6.2763041052252415
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.0001404484768100216
+    },
+    {
+      "amplitude": -0.2,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0001931618424047126,
+            "expansion_improvement": 1.1172593585281453e-05,
+            "kappa_bar_inverse": 3.863336542580255e-05,
+            "minimum_ess_fraction": 0.1395957202182455,
+            "pressure_bar": -347.1139942029044,
+            "slope_bar_K": 4.999870973593804
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00032120007521466187,
+            "expansion_improvement": 1.1385535965906978e-05,
+            "kappa_bar_inverse": 7.071530241037176e-05,
+            "pressure_bar": -234.58037068492476,
+            "slope_bar_K": 4.542157980894835
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00030410878680774253,
+            "expansion_improvement": 2.8476824372826313e-05,
+            "kappa_bar_inverse": 6.737567783248246e-05,
+            "minimum_ess_fraction": 0.10745457424655658,
+            "pressure_bar": -351.12982926733093,
+            "slope_bar_K": 4.513628605917027
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0007727344149157677,
+            "expansion_improvement": -0.00044014880373519896,
+            "kappa_bar_inverse": 4.2799816227437725e-05,
+            "pressure_bar": -239.9530168667504,
+            "slope_bar_K": 18.054619926624593
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.00044014880373519896
+    },
+    {
+      "amplitude": 0.2,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00034164378112033636,
+            "expansion_improvement": -9.05816993976752e-06,
+            "kappa_bar_inverse": 0.00011272107841439022,
+            "minimum_ess_fraction": 0.04775838251889248,
+            "pressure_bar": 337.2361968907682,
+            "slope_bar_K": 3.0308775069057656
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0004913576099316885,
+            "expansion_improvement": -0.00015877199875111964,
+            "kappa_bar_inverse": 3.291534334234453e-05,
+            "pressure_bar": 458.5102016084632,
+            "slope_bar_K": 14.927919931479881
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.0002028187253360024,
+            "expansion_improvement": -0.00038480797415543354,
+            "kappa_bar_inverse": 5.750958602982277e-05,
+            "minimum_ess_fraction": 0.09944414710507475,
+            "pressure_bar": 341.41789454669316,
+            "slope_bar_K": -3.5266942319985857
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0006910206795113863,
+            "expansion_improvement": -0.0003584350683308174,
+            "kappa_bar_inverse": 4.8804643995412765e-05,
+            "pressure_bar": 86.80525603749058,
+            "slope_bar_K": 14.158912409571855
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.00038480797415543354
+    },
+    {
+      "amplitude": -0.5,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0001529774195815156,
+            "expansion_improvement": -2.901182923791554e-05,
+            "kappa_bar_inverse": 3.362623988953094e-05,
+            "minimum_ess_fraction": 0.024007152732233226,
+            "pressure_bar": -885.5318891899798,
+            "slope_bar_K": 4.549346584217493
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0032777379772812444,
+            "expansion_improvement": -0.0029451523661006753,
+            "kappa_bar_inverse": 0.0002844334446423943,
+            "pressure_bar": -91.66895479719614,
+            "slope_bar_K": 11.52374321311687
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 4.445086238877528e-05,
+            "expansion_improvement": -0.00013753838643065588,
+            "kappa_bar_inverse": 0.00016847759056389091,
+            "minimum_ess_fraction": 0.015785451645404708,
+            "pressure_bar": -783.8410032154051,
+            "slope_bar_K": 0.2638384264637166
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0011511585928720529,
+            "expansion_improvement": -0.0008185729816914841,
+            "kappa_bar_inverse": 3.459854547716447e-05,
+            "pressure_bar": -645.7310080507589,
+            "slope_bar_K": 33.27187825372121
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.0029451523661006753
+    },
+    {
+      "amplitude": 0.5,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.00035016491923681083,
+            "expansion_improvement": -0.000532154168056242,
+            "kappa_bar_inverse": -3.7681152181140825e-05,
+            "minimum_ess_fraction": 0.01296209839356863,
+            "pressure_bar": 755.5268300377569,
+            "slope_bar_K": 9.292840026586717
+          },
+          "virial": {
+            "alpha_K_inverse": -8.497786819629285e-05,
+            "expansion_improvement": -0.00026696711701572405,
+            "kappa_bar_inverse": 2.76316563264137e-05,
+            "pressure_bar": 863.1760223340953,
+            "slope_bar_K": -3.0753809034263595
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0047718944212802395,
+            "expansion_improvement": -0.004439308810099671,
+            "kappa_bar_inverse": -0.0002732647058036159,
+            "minimum_ess_fraction": 0.025896865168848607,
+            "pressure_bar": 750.7776074119045,
+            "slope_bar_K": -17.462534750863888
+          },
+          "virial": {
+            "alpha_K_inverse": 0.004026911803477741,
+            "expansion_improvement": -0.003694326192297172,
+            "kappa_bar_inverse": 7.785942398234946e-05,
+            "pressure_bar": 21.734352118489532,
+            "slope_bar_K": 51.72028763519535
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.004439308810099671
+    },
+    {
+      "amplitude": -1.0,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00012221426344673325,
+            "expansion_improvement": -5.9774985372697893e-05,
+            "kappa_bar_inverse": 2.1164559391989957e-05,
+            "minimum_ess_fraction": 0.013351196612123136,
+            "pressure_bar": -1771.605757985211,
+            "slope_bar_K": 5.774477095563212
+          },
+          "virial": {
+            "alpha_K_inverse": -0.002896968216896914,
+            "expansion_improvement": -0.003078957465716345,
+            "kappa_bar_inverse": -0.00014359725075492667,
+            "pressure_bar": 281.6309638334147,
+            "slope_bar_K": 20.17425961616136
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0009678894096276854,
+            "expansion_improvement": -0.0006353037984471165,
+            "kappa_bar_inverse": -0.00019145165470882075,
+            "minimum_ess_fraction": 0.012586343604017846,
+            "pressure_bar": -1500.6260410515329,
+            "slope_bar_K": -5.055529089574862
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0015258003150148685,
+            "expansion_improvement": -0.0011932147038342996,
+            "kappa_bar_inverse": 3.0616321938815124e-05,
+            "pressure_bar": -947.7563467076191,
+            "slope_bar_K": 49.83617294278812
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.003078957465716345
+    },
+    {
+      "amplitude": 1.0,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.00023349111431642422,
+            "expansion_improvement": -0.00041548036313585545,
+            "kappa_bar_inverse": -1.2424181100917335e-05,
+            "minimum_ess_fraction": 0.012502258855309315,
+            "pressure_bar": 1464.4469192310523,
+            "slope_bar_K": 18.793280009350838
+          },
+          "virial": {
+            "alpha_K_inverse": -0.001385928709192881,
+            "expansion_improvement": -0.0015679179580123121,
+            "kappa_bar_inverse": 3.0695395622884364e-05,
+            "pressure_bar": 1286.4209915032127,
+            "slope_bar_K": -45.15102936675064
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.001225109675379958,
+            "expansion_improvement": -0.0008925240641993892,
+            "kappa_bar_inverse": -3.1315391852948155e-05,
+            "minimum_ess_fraction": 0.013818040401743758,
+            "pressure_bar": 1462.8131986375665,
+            "slope_bar_K": -39.121646030580365
+          },
+          "virial": {
+            "alpha_K_inverse": 0.02114480535003764,
+            "expansion_improvement": -0.020812219738857073,
+            "kappa_bar_inverse": 0.0002377288354842868,
+            "pressure_bar": 151.72748582921227,
+            "slope_bar_K": 88.945059218259
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.020812219738857073
+    },
+    {
+      "amplitude": -2.0,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00010104643115804486,
+            "expansion_improvement": -8.09428176613863e-05,
+            "kappa_bar_inverse": 1.1011905977342636e-05,
+            "minimum_ess_fraction": 0.012508517667608592,
+            "pressure_bar": -3544.2091893624515,
+            "slope_bar_K": 9.176107330188913
+          },
+          "virial": {
+            "alpha_K_inverse": -0.001376073181555289,
+            "expansion_improvement": -0.00155806243037472,
+            "kappa_bar_inverse": -4.002019373895949e-05,
+            "pressure_bar": 359.7213738021788,
+            "slope_bar_K": 34.38447076321091
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0005060869010108759,
+            "expansion_improvement": -0.00017350128983030708,
+            "kappa_bar_inverse": -3.5430480974573576e-05,
+            "minimum_ess_fraction": 0.012500159278319422,
+            "pressure_bar": -2949.4499123363985,
+            "slope_bar_K": -14.283941032978511
+          },
+          "virial": {
+            "alpha_K_inverse": 0.002785763067140827,
+            "expansion_improvement": -0.002453177455960258,
+            "kappa_bar_inverse": 4.143843862479094e-05,
+            "pressure_bar": -1350.6465625843998,
+            "slope_bar_K": 67.22654519792205
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.002453177455960258
+    },
+    {
+      "amplitude": 2.0,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.00017957120398893572,
+            "expansion_improvement": -0.0003615604528083669,
+            "kappa_bar_inverse": -5.41401226031351e-06,
+            "minimum_ess_fraction": 0.01250000007547527,
+            "pressure_bar": 2918.785349010898,
+            "slope_bar_K": 33.167860609635426
+          },
+          "virial": {
+            "alpha_K_inverse": -0.0033782393679575797,
+            "expansion_improvement": -0.003560228616777011,
+            "kappa_bar_inverse": 3.409529671093573e-05,
+            "pressure_bar": 2147.9453409236103,
+            "slope_bar_K": -99.08226922319295
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0009904199380109022,
+            "expansion_improvement": -0.0006578343268303335,
+            "kappa_bar_inverse": -1.2206067951792791e-05,
+            "minimum_ess_fraction": 0.012528002204630429,
+            "pressure_bar": 2950.862317487692,
+            "slope_bar_K": -81.14160448086251
+          },
+          "virial": {
+            "alpha_K_inverse": -0.05345355659648065,
+            "expansion_improvement": -0.05363554584530008,
+            "kappa_bar_inverse": -0.0004768050642078461,
+            "pressure_bar": 1028.251878345741,
+            "slope_bar_K": 112.10777864804616
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.05363554584530008
+    },
+    {
+      "amplitude": -5.0,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 8.515024761791446e-05,
+            "expansion_improvement": -9.683900120151668e-05,
+            "kappa_bar_inverse": 4.692718506539842e-06,
+            "minimum_ess_fraction": 0.012500000014762236,
+            "pressure_bar": -8878.040810600094,
+            "slope_bar_K": 18.14518546110273
+          },
+          "virial": {
+            "alpha_K_inverse": -0.0010043059028750716,
+            "expansion_improvement": -0.0011862951516945026,
+            "kappa_bar_inverse": -1.3676370308060168e-05,
+            "pressure_bar": 66.38547931036257,
+            "slope_bar_K": 73.4336582187442
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00045976508061922674,
+            "expansion_improvement": -0.0001271794694386579,
+            "kappa_bar_inverse": -1.048452661500206e-05,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": -7301.692371036771,
+            "slope_bar_K": -43.85177295094657
+          },
+          "virial": {
+            "alpha_K_inverse": -0.005089092912282487,
+            "expansion_improvement": -0.005271082161101919,
+            "kappa_bar_inverse": -4.409352382906347e-05,
+            "pressure_bar": -2307.1376488351766,
+            "slope_bar_K": 115.41588129838017
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.005271082161101919
+    },
+    {
+      "amplitude": 5.0,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.00015324914793711644,
+            "expansion_improvement": -0.0003352383967565476,
+            "kappa_bar_inverse": -2.023888767992595e-06,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": 7298.690665408997,
+            "slope_bar_K": 75.72014349835906
+          },
+          "virial": {
+            "alpha_K_inverse": -0.008542344971769521,
+            "expansion_improvement": -0.008724334220588952,
+            "kappa_bar_inverse": 3.98076278619179e-05,
+            "pressure_bar": 4674.961934445972,
+            "slope_bar_K": -214.59065587632224
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.000876448355538916,
+            "expansion_improvement": -0.0005438627443583472,
+            "kappa_bar_inverse": -4.275859559159261e-06,
+            "minimum_ess_fraction": 0.012500000599192174,
+            "pressure_bar": 7403.823347510359,
+            "slope_bar_K": -204.97594540061255
+          },
+          "virial": {
+            "alpha_K_inverse": -0.009297938355444504,
+            "expansion_improvement": -0.009479927604263935,
+            "kappa_bar_inverse": -6.718419789371049e-05,
+            "pressure_bar": 3851.205666345484,
+            "slope_bar_K": 138.3947214812985
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.009479927604263935
+    },
+    {
+      "amplitude": -10.0,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 7.957488454640203e-05,
+            "expansion_improvement": -0.00010241436427302911,
+            "kappa_bar_inverse": 2.451231010342842e-06,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": -17756.68430979981,
+            "slope_bar_K": 32.46323345724656
+          },
+          "virial": {
+            "alpha_K_inverse": -0.0009364111412749886,
+            "expansion_improvement": -0.0011184003900944197,
+            "kappa_bar_inverse": -6.746438965037734e-06,
+            "pressure_bar": -470.6928243933649,
+            "slope_bar_K": 138.8008023385047
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00044859127298946055,
+            "expansion_improvement": -0.0001160056618088917,
+            "kappa_bar_inverse": -4.800820601919075e-06,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": -14569.73699637782,
+            "slope_bar_K": -93.44054072967049
+          },
+          "virial": {
+            "alpha_K_inverse": -0.001723821299359619,
+            "expansion_improvement": -0.0019058105481790503,
+            "kappa_bar_inverse": -8.77549057241623e-06,
+            "pressure_bar": -3871.6692566058596,
+            "slope_bar_K": 196.4358898382344
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.0019058105481790503
+    },
+    {
+      "amplitude": 10.0,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.00014615794597140324,
+            "expansion_improvement": -0.0003281471947908344,
+            "kappa_bar_inverse": -9.906900215723728e-07,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": 14599.13783707966,
+            "slope_bar_K": 147.53146068780302
+          },
+          "virial": {
+            "alpha_K_inverse": -0.02166099116099185,
+            "expansion_improvement": -0.02184298040981128,
+            "kappa_bar_inverse": 5.427226103402096e-05,
+            "pressure_bar": 8868.315107307662,
+            "slope_bar_K": -399.11716866584015
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0008400440673525271,
+            "expansion_improvement": -0.0005074584561719583,
+            "kappa_bar_inverse": -2.045777750268091e-06,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": 14810.538611848035,
+            "slope_bar_K": -410.62332760361807
+          },
+          "virial": {
+            "alpha_K_inverse": -0.005252795171270453,
+            "expansion_improvement": -0.0054347844200898845,
+            "kappa_bar_inverse": -2.9765495004957302e-05,
+            "pressure_bar": 8558.739343288891,
+            "slope_bar_K": 176.47262947905367
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.02184298040981128
+    },
+    {
+      "amplitude": -20.0,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 7.681979064900697e-05,
+            "expansion_improvement": -0.00010516945817042416,
+            "kappa_bar_inverse": 1.257930563010989e-06,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": -35511.61223053766,
+            "slope_bar_K": 61.068387165290524
+          },
+          "virial": {
+            "alpha_K_inverse": -0.0009101751021706665,
+            "expansion_improvement": -0.0010921643509900975,
+            "kappa_bar_inverse": -3.3737848882815085e-06,
+            "pressure_bar": -1545.0036408726755,
+            "slope_bar_K": 269.7786409951818
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00043922662743861585,
+            "expansion_improvement": -0.000106641016258047,
+            "kappa_bar_inverse": -2.290977070854655e-06,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": -29126.405122859393,
+            "slope_bar_K": -191.72021973784362
+          },
+          "virial": {
+            "alpha_K_inverse": -0.0012026294069302681,
+            "expansion_improvement": -0.0013846186557496991,
+            "kappa_bar_inverse": -3.354778731331832e-06,
+            "pressure_bar": -7000.72039416247,
+            "slope_bar_K": 358.4824822270259
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.0013846186557496991
+    },
+    {
+      "amplitude": 20.0,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.00014274770162689605,
+            "expansion_improvement": -0.00032473695044632717,
+            "kappa_bar_inverse": -4.90197308133576e-07,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": 29200.03231724108,
+            "slope_bar_K": 291.204580805242
+          },
+          "virial": {
+            "alpha_K_inverse": -0.15247459256074652,
+            "expansion_improvement": -0.15265658180956596,
+            "kappa_bar_inverse": 0.0001985957933714862,
+            "pressure_bar": 17254.906826572478,
+            "slope_bar_K": -767.7634554702425
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0008229872050662379,
+            "expansion_improvement": -0.0004904015938856692,
+            "kappa_bar_inverse": -1.0011791422553728e-06,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": 29622.842574137154,
+            "slope_bar_K": -822.0179289914901
+          },
+          "virial": {
+            "alpha_K_inverse": -0.0035749959839340953,
+            "expansion_improvement": -0.0037569852327535265,
+            "kappa_bar_inverse": -1.4154186581091818e-05,
+            "pressure_bar": 17973.806688310087,
+            "slope_bar_K": 252.57516307647325
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.15265658180956596
+    },
+    {
+      "amplitude": -50.0,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 7.510954954290062e-05,
+            "expansion_improvement": -0.00010687969927653052,
+            "kappa_bar_inverse": 5.113537913827217e-07,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": -88776.39474640359,
+            "slope_bar_K": 146.883724749163
+          },
+          "virial": {
+            "alpha_K_inverse": -0.0008948093710053846,
+            "expansion_improvement": -0.0010767986198248157,
+            "kappa_bar_inverse": -1.3502280999251586e-06,
+            "pressure_bar": -4767.936097842895,
+            "slope_bar_K": 662.7097829285161
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0004321996071881626,
+            "expansion_improvement": -9.961399600759378e-05,
+            "kappa_bar_inverse": -8.905564269852465e-07,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": -72812.12602511405,
+            "slope_bar_K": -485.31411833303486
+          },
+          "virial": {
+            "alpha_K_inverse": -0.00101457854863559,
+            "expansion_improvement": -0.001196567797455021,
+            "kappa_bar_inverse": -1.2012216566419076e-06,
+            "pressure_bar": -16387.873905342825,
+            "slope_bar_K": 844.6222585362884
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.001196567797455021
+    },
+    {
+      "amplitude": 50.0,
+      "arm": "shell_saturating",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.000140735418565291,
+            "expansion_improvement": -0.0003227246673847222,
+            "kappa_bar_inverse": -1.948638896844015e-07,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": 73002.71575772075,
+            "slope_bar_K": 722.2242088733007
+          },
+          "virial": {
+            "alpha_K_inverse": 0.05332790603704551,
+            "expansion_improvement": -0.05299532042586493,
+            "kappa_bar_inverse": -2.8461288872032097e-05,
+            "pressure_bar": 42414.68197462987,
+            "slope_bar_K": -1873.6996162337875
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0008133148168625202,
+            "expansion_improvement": -0.00048072920568195145,
+            "kappa_bar_inverse": -3.954357956058841e-07,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": 74059.7414005913,
+            "slope_bar_K": -2056.7556753843305
+          },
+          "virial": {
+            "alpha_K_inverse": -0.002645020897369763,
+            "expansion_improvement": -0.002827010146189194,
+            "kappa_bar_inverse": -5.500344794997062e-06,
+            "pressure_bar": 46219.00872337366,
+            "slope_bar_K": 480.88274389190826
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.05299532042586493
+    },
+    {
+      "amplitude": -0.01,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00018212730106953416,
+            "expansion_improvement": 1.380522501030117e-07,
+            "kappa_bar_inverse": 4.714816440973444e-05,
+            "minimum_ess_fraction": 0.9999621527541084,
+            "pressure_bar": -3.0793348137601657,
+            "slope_bar_K": 3.862871510474568
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00018053265161510206,
+            "expansion_improvement": -1.4565972043290877e-06,
+            "kappa_bar_inverse": 4.722537768701694e-05,
+            "pressure_bar": -2.8046899871219075,
+            "slope_bar_K": 3.822788942241399
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0001825311744068804,
+            "expansion_improvement": 5.419255874492489e-07,
+            "kappa_bar_inverse": 4.719562361223252e-05,
+            "minimum_ess_fraction": 0.9999682607115352,
+            "pressure_bar": -3.1934954388244803,
+            "slope_bar_K": 3.8675444974853677
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0001824289549363683,
+            "expansion_improvement": 4.397061169371657e-07,
+            "kappa_bar_inverse": 4.7142705693314776e-05,
+            "pressure_bar": -2.621575402151535,
+            "slope_bar_K": 3.8697175364340244
+          }
+        }
+      ],
+      "guard": true,
+      "score": -1.4565972043290877e-06
+    },
+    {
+      "amplitude": 0.01,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00018185254490855207,
+            "expansion_improvement": -1.3670391087907525e-07,
+            "kappa_bar_inverse": 4.7191649562040626e-05,
+            "minimum_ess_fraction": 0.9999621692257346,
+            "pressure_bar": -0.43419833463873947,
+            "slope_bar_K": 3.8534898990864717
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00018343817788355206,
+            "expansion_improvement": 1.4489290641209141e-06,
+            "kappa_bar_inverse": 4.711453865476078e-05,
+            "pressure_bar": -0.7033766670248305,
+            "slope_bar_K": 3.893451641917249
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00018144742362632122,
+            "expansion_improvement": -5.418251931099227e-07,
+            "kappa_bar_inverse": 4.714440075430831e-05,
+            "minimum_ess_fraction": 0.9999683493826486,
+            "pressure_bar": -0.32089253000406415,
+            "slope_bar_K": 3.848758722630271
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0001815662779158267,
+            "expansion_improvement": -4.2297090360445206e-07,
+            "kappa_bar_inverse": 4.719680066100981e-05,
+            "pressure_bar": -0.8954090589826471,
+            "slope_bar_K": 3.847003936133792
+          }
+        }
+      ],
+      "guard": true,
+      "score": -5.418251931099227e-07
+    },
+    {
+      "amplitude": -0.02,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00018226669498574776,
+            "expansion_improvement": 2.774461663166176e-07,
+            "kappa_bar_inverse": 4.712634338410216e-05,
+            "minimum_ess_fraction": 0.999848591010109,
+            "pressure_bar": -4.4022716243395426,
+            "slope_bar_K": 3.8676180220516434
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00017906834966091174,
+            "expansion_improvement": -2.9208991585194023e-06,
+            "kappa_bar_inverse": 4.7280871198166764e-05,
+            "pressure_bar": -3.847501972882643,
+            "slope_bar_K": 3.7873318558447973
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00018307319490522777,
+            "expansion_improvement": 1.0839460857966219e-06,
+            "kappa_bar_inverse": 4.7221473585197236e-05,
+            "minimum_ess_fraction": 0.9998728732980253,
+            "pressure_bar": -4.631450115774627,
+            "slope_bar_K": 3.8769055898885942
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00018288543642574272,
+            "expansion_improvement": 8.961876063115753e-07,
+            "kappa_bar_inverse": 4.711511753478199e-05,
+            "pressure_bar": -3.490197247444385,
+            "slope_bar_K": 3.8816720830788642
+          }
+        }
+      ],
+      "guard": true,
+      "score": -2.9208991585194023e-06
+    },
+    {
+      "amplitude": 0.02,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0001817171959654264,
+            "expansion_improvement": -2.7205285400475586e-07,
+            "kappa_bar_inverse": 4.721331222359743e-05,
+            "minimum_ess_fraction": 0.9998487227106706,
+            "pressure_bar": 0.8879975089343426,
+            "slope_bar_K": 3.848855066656461
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00018487947507963824,
+            "expansion_improvement": 2.8902262602070977e-06,
+            "kappa_bar_inverse": 4.7059193882389653e-05,
+            "pressure_bar": 0.3550936877671447,
+            "slope_bar_K": 3.928657926901363
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.000180905704365593,
+            "expansion_improvement": -1.0835444538381366e-06,
+            "kappa_bar_inverse": 4.7119023581652196e-05,
+            "minimum_ess_fraction": 0.9998735825306119,
+            "pressure_bar": 1.1137567252586282,
+            "slope_bar_K": 3.8393347445348245
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00018116000019836908,
+            "expansion_improvement": -8.292486210620669e-07,
+            "kappa_bar_inverse": 4.7223307630491364e-05,
+            "pressure_bar": -0.03788266337773649,
+            "slope_bar_K": 3.836241239514465
+          }
+        }
+      ],
+      "guard": true,
+      "score": -1.0835444538381366e-06
+    },
+    {
+      "amplitude": -0.05,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00018269285932253647,
+            "expansion_improvement": 7.036105031053277e-07,
+            "kappa_bar_inverse": 4.706057530465936e-05,
+            "minimum_ess_fraction": 0.9990536445173591,
+            "pressure_bar": -8.372533247806704,
+            "slope_bar_K": 3.8820787493528255
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00017462884433463638,
+            "expansion_improvement": -7.360404484794763e-06,
+            "kappa_bar_inverse": 4.744764307435336e-05,
+            "pressure_bar": -6.944376350560578,
+            "slope_bar_K": 3.6804535066364057
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00018469977183633473,
+            "expansion_improvement": 2.7105230169035828e-06,
+            "kappa_bar_inverse": 4.730000299348494e-05,
+            "minimum_ess_fraction": 0.9992024789455651,
+            "pressure_bar": -8.951932891431822,
+            "slope_bar_K": 3.9048575083975177
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00018435590631588197,
+            "expansion_improvement": 2.366657496450823e-06,
+            "kappa_bar_inverse": 4.703018998377525e-05,
+            "pressure_bar": -6.1181201333239486,
+            "slope_bar_K": 3.919948152016442
+          }
+        }
+      ],
+      "guard": true,
+      "score": -7.360404484794763e-06
+    },
+    {
+      "amplitude": 0.05,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00018131934456794779,
+            "expansion_improvement": -6.699042514833598e-07,
+            "kappa_bar_inverse": 4.72779717671786e-05,
+            "minimum_ess_fraction": 0.9990556944278012,
+            "pressure_bar": 4.853072644802965,
+            "slope_bar_K": 3.835176040564067
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00018915793293303447,
+            "expansion_improvement": 7.168684113603328e-06,
+            "kappa_bar_inverse": 4.6893462889887505e-05,
+            "pressure_bar": 3.5615707674817543,
+            "slope_bar_K": 4.033780430701057
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00017928123839016668,
+            "expansion_improvement": -2.708010429264469e-06,
+            "kappa_bar_inverse": 4.704380295178619e-05,
+            "minimum_ess_fraction": 0.9992135458072813,
+            "pressure_bar": 5.411102108112285,
+            "slope_bar_K": 3.8109427202113477
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00018004087826425905,
+            "expansion_improvement": -1.9483705551720932e-06,
+            "kappa_bar_inverse": 4.7300668020432906e-05,
+            "pressure_bar": 2.512349490312321,
+            "slope_bar_K": 3.806307305987415
+          }
+        }
+      ],
+      "guard": true,
+      "score": -2.708010429264469e-06
+    },
+    {
+      "amplitude": -0.1,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00018342933048809529,
+            "expansion_improvement": 1.4400816686641407e-06,
+            "kappa_bar_inverse": 4.694998914637102e-05,
+            "minimum_ess_fraction": 0.9962186313240478,
+            "pressure_bar": -14.994356644372612,
+            "slope_bar_K": 3.906908900793077
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0001670720659798633,
+            "expansion_improvement": -1.4917182839567847e-05,
+            "kappa_bar_inverse": 4.772654299963305e-05,
+            "pressure_bar": -11.999738536419589,
+            "slope_bar_K": 3.5006110956150303
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00018741213514831257,
+            "expansion_improvement": 5.4228863288814265e-06,
+            "kappa_bar_inverse": 4.743427361044714e-05,
+            "minimum_ess_fraction": 0.9967928158786027,
+            "pressure_bar": -16.174826911674028,
+            "slope_bar_K": 3.9509856667655616
+          },
+          "virial": {
+            "alpha_K_inverse": 0.000187145390193389,
+            "expansion_improvement": 5.156141373957845e-06,
+            "kappa_bar_inverse": 4.688143660259222e-05,
+            "pressure_bar": -10.5711174263037,
+            "slope_bar_K": 3.991886848088634
+          }
+        }
+      ],
+      "guard": true,
+      "score": -1.4917182839567847e-05
+    },
+    {
+      "amplitude": 0.1,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00018068396430704104,
+            "expansion_improvement": -1.3052845123901033e-06,
+            "kappa_bar_inverse": 4.738459905069139e-05,
+            "minimum_ess_fraction": 0.9962348060059589,
+            "pressure_bar": 11.45637689076752,
+            "slope_bar_K": 3.813136924800141
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00019613933982333737,
+            "expansion_improvement": 1.4150091003906225e-05,
+            "kappa_bar_inverse": 4.661827629790422e-05,
+            "pressure_bar": 9.008287128363662,
+            "slope_bar_K": 4.207348606584046
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00017657644690345864,
+            "expansion_improvement": -5.412801915972504e-06,
+            "kappa_bar_inverse": 4.692133763135783e-05,
+            "minimum_ess_fraction": 0.9968809265122236,
+            "pressure_bar": 12.551370568531917,
+            "slope_bar_K": 3.763244097829203
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00017850508852234454,
+            "expansion_improvement": -3.484160297086608e-06,
+            "kappa_bar_inverse": 4.742241242315124e-05,
+            "pressure_bar": 6.687557367417281,
+            "slope_bar_K": 3.7641503120832334
+          }
+        }
+      ],
+      "guard": true,
+      "score": -5.412801915972504e-06
+    },
+    {
+      "amplitude": -0.2,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00018499732583311885,
+            "expansion_improvement": 3.0080770136876997e-06,
+            "kappa_bar_inverse": 4.67254984925528e-05,
+            "minimum_ess_fraction": 0.9849732341147313,
+            "pressure_bar": -28.2548157482207,
+            "slope_bar_K": 3.959237071865677
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00015134990576882507,
+            "expansion_improvement": -3.063934305060607e-05,
+            "kappa_bar_inverse": 4.828769539442929e-05,
+            "pressure_bar": -21.706274582054572,
+            "slope_bar_K": 3.1343369057593407
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00019283985022341233,
+            "expansion_improvement": 1.0850601403981187e-05,
+            "kappa_bar_inverse": 4.7716402939226495e-05,
+            "minimum_ess_fraction": 0.9870785391783444,
+            "pressure_bar": -30.70361877789051,
+            "slope_bar_K": 4.041374419379869
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00019400483830259507,
+            "expansion_improvement": 1.2015589483163928e-05,
+            "kappa_bar_inverse": 4.655698481462485e-05,
+            "pressure_bar": -19.74947098039006,
+            "slope_bar_K": 4.1670404360389925
+          }
+        }
+      ],
+      "guard": true,
+      "score": -3.063934305060607e-05
+    },
+    {
+      "amplitude": 0.2,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": true,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00017951991555347315,
+            "expansion_improvement": -2.469333265957995e-06,
+            "kappa_bar_inverse": 4.759325710468204e-05,
+            "minimum_ess_fraction": 0.9850956190598351,
+            "pressure_bar": 24.642822116564673,
+            "slope_bar_K": 3.7719611237914767
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00020955688754493252,
+            "expansion_improvement": 2.756763872550138e-05,
+            "kappa_bar_inverse": 4.607191319920418e-05,
+            "pressure_bar": 20.278924803607605,
+            "slope_bar_K": 4.548473744488481
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00017117952691203758,
+            "expansion_improvement": -1.0809721907393562e-05,
+            "kappa_bar_inverse": 4.668624549742415e-05,
+            "minimum_ess_fraction": 0.9877700190623335,
+            "pressure_bar": 26.74978497907208,
+            "slope_bar_K": 3.666594413154988
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00017664295976685667,
+            "expansion_improvement": -5.346289052574478e-06,
+            "kappa_bar_inverse": 4.763908715766981e-05,
+            "pressure_bar": 14.749721401897396,
+            "slope_bar_K": 3.707941740827783
+          }
+        }
+      ],
+      "guard": true,
+      "score": -1.0809721907393562e-05
+    },
+    {
+      "amplitude": -0.5,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0001903925579939331,
+            "expansion_improvement": 8.403309174501953e-06,
+            "kappa_bar_inverse": 4.603195869831731e-05,
+            "minimum_ess_fraction": 0.9111227680436066,
+            "pressure_bar": -68.15201987530506,
+            "slope_bar_K": 4.136095082151976
+          },
+          "virial": {
+            "alpha_K_inverse": 9.894740576672016e-05,
+            "expansion_improvement": -8.304184305271098e-05,
+            "kappa_bar_inverse": 4.999320824031981e-05,
+            "pressure_bar": -47.48592666263151,
+            "slope_bar_K": 1.9792169626537093
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00020910577476700555,
+            "expansion_improvement": 2.711652594757441e-05,
+            "kappa_bar_inverse": 4.8686913767605474e-05,
+            "minimum_ess_fraction": 0.9199354096641528,
+            "pressure_bar": -74.95541241190517,
+            "slope_bar_K": 4.294907164687383
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0002248054977182122,
+            "expansion_improvement": 4.281624889878105e-05,
+            "kappa_bar_inverse": 4.5372997414202966e-05,
+            "pressure_bar": -49.481031801673204,
+            "slope_bar_K": 4.954609801640348
+          }
+        }
+      ],
+      "guard": true,
+      "score": -8.304184305271098e-05
+    },
+    {
+      "amplitude": 0.5,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00017693382756355238,
+            "expansion_improvement": -5.05542125587877e-06,
+            "kappa_bar_inverse": 4.81761143178303e-05,
+            "minimum_ess_fraction": 0.9123779484004655,
+            "pressure_bar": 64.02471683932364,
+            "slope_bar_K": 3.67264629098715
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0002456947908021721,
+            "expansion_improvement": 6.370554198274094e-05,
+            "kappa_bar_inverse": 4.446710053842427e-05,
+            "pressure_bar": 56.947873943783115,
+            "slope_bar_K": 5.525316196181171
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0001551510513100362,
+            "expansion_improvement": -2.6838197509394937e-05,
+            "kappa_bar_inverse": 4.603672754206592e-05,
+            "minimum_ess_fraction": 0.929386923242998,
+            "pressure_bar": 68.69452701779787,
+            "slope_bar_K": 3.370158123603973
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0001800533379955752,
+            "expansion_improvement": -1.9359108238559543e-06,
+            "kappa_bar_inverse": 4.8080102166197256e-05,
+            "pressure_bar": 36.44465425263539,
+            "slope_bar_K": 3.744861801108272
+          }
+        }
+      ],
+      "guard": true,
+      "score": -2.6838197509394937e-05
+    },
+    {
+      "amplitude": -1.0,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0002011534885348645,
+            "expansion_improvement": 1.9164239715433357e-05,
+            "kappa_bar_inverse": 4.484925773074082e-05,
+            "minimum_ess_fraction": 0.70847918999738,
+            "pressure_bar": -134.8964756162148,
+            "slope_bar_K": 4.485101843658581
+          },
+          "virial": {
+            "alpha_K_inverse": -8.085793927924208e-06,
+            "expansion_improvement": -0.00019007504274735538,
+            "kappa_bar_inverse": 5.286702349708408e-05,
+            "pressure_bar": -78.95125537593222,
+            "slope_bar_K": -0.1529458893854727
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00023590341547278292,
+            "expansion_improvement": 5.3914166653351776e-05,
+            "kappa_bar_inverse": 5.0789073391731024e-05,
+            "minimum_ess_fraction": 0.7158015236416575,
+            "pressure_bar": -150.90223478573859,
+            "slope_bar_K": 4.644767067382458
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0003069675120767578,
+            "expansion_improvement": 2.5618099103811052e-05,
+            "kappa_bar_inverse": 4.277419234721125e-05,
+            "pressure_bar": -107.11585391872748,
+            "slope_bar_K": 7.176465415992153
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.00019007504274735538
+    },
+    {
+      "amplitude": 1.0,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": true,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00017595287497722706,
+            "expansion_improvement": -6.036373842204082e-06,
+            "kappa_bar_inverse": 4.896641910187896e-05,
+            "minimum_ess_fraction": 0.7081734593736619,
+            "pressure_bar": 128.9672775682942,
+            "slope_bar_K": 3.5933376016559753
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0002931562676590879,
+            "expansion_improvement": 3.942934352148093e-05,
+            "kappa_bar_inverse": 4.1915066760600846e-05,
+            "pressure_bar": 126.4299121077944,
+            "slope_bar_K": 6.994054651838173
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00012946661891403817,
+            "expansion_improvement": -5.252262990539298e-05,
+            "kappa_bar_inverse": 4.4961991682663815e-05,
+            "minimum_ess_fraction": 0.752800583621968,
+            "pressure_bar": 136.48159600398753,
+            "slope_bar_K": 2.879468058883992
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0002097310842138924,
+            "expansion_improvement": 2.7741835394461253e-05,
+            "kappa_bar_inverse": 4.8181859967448975e-05,
+            "pressure_bar": 62.31772400894797,
+            "slope_bar_K": 4.352905519952611
+          }
+        }
+      ],
+      "guard": true,
+      "score": -5.252262990539298e-05
+    },
+    {
+      "amplitude": -2.0,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0002245344121050592,
+            "expansion_improvement": 4.2545163285628054e-05,
+            "kappa_bar_inverse": 4.260495212608849e-05,
+            "minimum_ess_fraction": 0.32938892726082486,
+            "pressure_bar": -268.1505829377718,
+            "slope_bar_K": 5.270148208136796
+          },
+          "virial": {
+            "alpha_K_inverse": -0.0002979611254580713,
+            "expansion_improvement": -0.0004799503742775025,
+            "kappa_bar_inverse": 5.8325196032889535e-05,
+            "pressure_bar": -102.76366388315267,
+            "slope_bar_K": -5.10861764253739
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00028541040430154807,
+            "expansion_improvement": 4.717520687902077e-05,
+            "kappa_bar_inverse": 5.675056096176867e-05,
+            "minimum_ess_fraction": 0.31864608222221796,
+            "pressure_bar": -310.2125138830857,
+            "slope_bar_K": 5.02920851291358
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0005285593351505593,
+            "expansion_improvement": -0.00019597372396999043,
+            "kappa_bar_inverse": 3.629562215194219e-05,
+            "pressure_bar": -263.92952493556777,
+            "slope_bar_K": 14.562619506503648
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.0004799503742775025
+    },
+    {
+      "amplitude": 2.0,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00018839931710282787,
+            "expansion_improvement": 6.41006828339672e-06,
+            "kappa_bar_inverse": 4.9721408709105575e-05,
+            "minimum_ess_fraction": 0.3197644209832079,
+            "pressure_bar": 255.52635795692106,
+            "slope_bar_K": 3.7890985391233682
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0003394397637268009,
+            "expansion_improvement": -6.854152546232061e-06,
+            "kappa_bar_inverse": 3.72961993521854e-05,
+            "pressure_bar": 287.84078495591706,
+            "slope_bar_K": 9.101189119070686
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 8.61089953302141e-05,
+            "expansion_improvement": -9.588025348921704e-05,
+            "kappa_bar_inverse": 4.131762223744143e-05,
+            "minimum_ess_fraction": 0.26500489135209926,
+            "pressure_bar": 264.36080872351585,
+            "slope_bar_K": 2.0840743166527957
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0003095024398532446,
+            "expansion_improvement": 2.308317132732423e-05,
+            "kappa_bar_inverse": 4.668887680289236e-05,
+            "pressure_bar": 54.15437986879056,
+            "slope_bar_K": 6.629040170743004
+          }
+        }
+      ],
+      "guard": true,
+      "score": -9.588025348921704e-05
+    },
+    {
+      "amplitude": -5.0,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00025367908928535904,
+            "expansion_improvement": 7.168984046592789e-05,
+            "kappa_bar_inverse": 3.727814850000399e-05,
+            "minimum_ess_fraction": 0.06019110327442115,
+            "pressure_bar": -652.7779797909761,
+            "slope_bar_K": 6.805034570998929
+          },
+          "virial": {
+            "alpha_K_inverse": -0.00121676610790825,
+            "expansion_improvement": -0.001398755356727681,
+            "kappa_bar_inverse": 6.965150554829221e-05,
+            "pressure_bar": -146.0216046931309,
+            "slope_bar_K": -17.469343962200742
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0003154280685772138,
+            "expansion_improvement": 1.7157542603355027e-05,
+            "kappa_bar_inverse": 6.714774226341448e-05,
+            "minimum_ess_fraction": 0.039911727791989655,
+            "pressure_bar": -814.1965736885622,
+            "slope_bar_K": 4.697523072925047
+          },
+          "virial": {
+            "alpha_K_inverse": 0.000870134622813004,
+            "expansion_improvement": -0.0005375490116324352,
+            "kappa_bar_inverse": 2.254405800286012e-05,
+            "pressure_bar": -1003.6813169288325,
+            "slope_bar_K": 38.597071685257895
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.001398755356727681
+    },
+    {
+      "amplitude": 5.0,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00035329291886503235,
+            "expansion_improvement": -2.070730768446351e-05,
+            "kappa_bar_inverse": 4.876273711090057e-05,
+            "minimum_ess_fraction": 0.04662865718943579,
+            "pressure_bar": 601.4375256773116,
+            "slope_bar_K": 7.245141265584458
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00014050829185676257,
+            "expansion_improvement": -4.1480956962668575e-05,
+            "kappa_bar_inverse": 2.806217418301975e-05,
+            "pressure_bar": 805.372779507294,
+            "slope_bar_K": 5.00703512637247
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 3.5472866058351196e-05,
+            "expansion_improvement": -0.00014651638276107996,
+            "kappa_bar_inverse": 2.013388531162976e-05,
+            "minimum_ess_fraction": 0.016822625808931044,
+            "pressure_bar": 587.7661417485743,
+            "slope_bar_K": 1.7618490176787347
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00046423290294707434,
+            "expansion_improvement": -0.0001316472917665055,
+            "kappa_bar_inverse": 3.914686095032688e-05,
+            "pressure_bar": -170.31296744422164,
+            "slope_bar_K": 11.85875167707918
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.00014651638276107996
+    },
+    {
+      "amplitude": -10.0,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00024445127055081447,
+            "expansion_improvement": 6.246202173138332e-05,
+            "kappa_bar_inverse": 2.8351816583595437e-05,
+            "minimum_ess_fraction": 0.022213545603310465,
+            "pressure_bar": -1278.8426272659358,
+            "slope_bar_K": 8.622067296113071
+          },
+          "virial": {
+            "alpha_K_inverse": -0.002131258718017533,
+            "expansion_improvement": -0.0023132479668369643,
+            "kappa_bar_inverse": 7.908276991912043e-05,
+            "pressure_bar": -667.8349338135941,
+            "slope_bar_K": -26.949722679127387
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0003159508570501016,
+            "expansion_improvement": 1.6634754130467265e-05,
+            "kappa_bar_inverse": 6.798578265363288e-05,
+            "minimum_ess_fraction": 0.015947451932401137,
+            "pressure_bar": -1642.2699178068888,
+            "slope_bar_K": 4.647307785802455
+          },
+          "virial": {
+            "alpha_K_inverse": 0.0009202304129207372,
+            "expansion_improvement": -0.0005876448017401683,
+            "kappa_bar_inverse": 1.724824335130482e-05,
+            "pressure_bar": -1895.5032471638692,
+            "slope_bar_K": 53.35212370198396
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.0023132479668369643
+    },
+    {
+      "amplitude": 10.0,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0008762057875154357,
+            "expansion_improvement": -0.0005436201763348668,
+            "kappa_bar_inverse": 5.1330947583978275e-05,
+            "minimum_ess_fraction": 0.015483585911336068,
+            "pressure_bar": 1123.6379569418984,
+            "slope_bar_K": 17.06973723954635
+          },
+          "virial": {
+            "alpha_K_inverse": -0.0001706579317094407,
+            "expansion_improvement": -0.0003526471805288719,
+            "kappa_bar_inverse": 2.3225223154061434e-05,
+            "pressure_bar": 1468.3057565974693,
+            "slope_bar_K": -7.347956597764592
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 1.5175402304807656e-05,
+            "expansion_improvement": -0.00016681384651462348,
+            "kappa_bar_inverse": 9.432737942790505e-06,
+            "minimum_ess_fraction": 0.012549880859322233,
+            "pressure_bar": 1031.7962772795943,
+            "slope_bar_K": 1.6088014314450771
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00032521715534157607,
+            "expansion_improvement": 7.368455838992774e-06,
+            "kappa_bar_inverse": 3.221060988823605e-05,
+            "pressure_bar": 308.88608137534726,
+            "slope_bar_K": 10.096584835556056
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.0005436201763348668
+    },
+    {
+      "amplitude": -20.0,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": true,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00022915944854092922,
+            "expansion_improvement": 4.717019972149807e-05,
+            "kappa_bar_inverse": 1.7040454809787443e-05,
+            "minimum_ess_fraction": 0.013591001856156746,
+            "pressure_bar": -2542.9223201775567,
+            "slope_bar_K": 13.447965509072446
+          },
+          "virial": {
+            "alpha_K_inverse": -0.0035916256112881366,
+            "expansion_improvement": -0.003773614860107568,
+            "kappa_bar_inverse": 7.694153146839702e-05,
+            "pressure_bar": -1942.1963209398284,
+            "slope_bar_K": -46.679934006296214
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.0006086726703094225,
+            "expansion_improvement": -0.00027608705912885367,
+            "kappa_bar_inverse": 0.00011011292987393395,
+            "minimum_ess_fraction": 0.012583999876020298,
+            "pressure_bar": -3276.2818048680397,
+            "slope_bar_K": 5.527712967099136
+          },
+          "virial": {
+            "alpha_K_inverse": 0.001249707851984109,
+            "expansion_improvement": -0.0009171222408035402,
+            "kappa_bar_inverse": 1.9058230760793916e-05,
+            "pressure_bar": -3229.1497382620205,
+            "slope_bar_K": 65.57313045841457
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.003773614860107568
+    },
+    {
+      "amplitude": 20.0,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.002004308783595753,
+            "expansion_improvement": -0.0016717231724151843,
+            "kappa_bar_inverse": 5.669374849972475e-05,
+            "minimum_ess_fraction": 0.01256282888377062,
+            "pressure_bar": 2184.814555773785,
+            "slope_bar_K": 35.3532591623481
+          },
+          "virial": {
+            "alpha_K_inverse": -0.00025578664054687155,
+            "expansion_improvement": -0.0004377758893663028,
+            "kappa_bar_inverse": 1.9627536232187025e-05,
+            "pressure_bar": 2467.7818690091412,
+            "slope_bar_K": -13.032029976712476
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": -8.246516865433659e-06,
+            "expansion_improvement": -0.0001902357656848648,
+            "kappa_bar_inverse": 4.870509332625492e-06,
+            "minimum_ess_fraction": 0.012500018614364687,
+            "pressure_bar": 1944.9835895806727,
+            "slope_bar_K": -1.6931528721634335
+          },
+          "virial": {
+            "alpha_K_inverse": 0.00030593814408744994,
+            "expansion_improvement": 2.6647467093118908e-05,
+            "kappa_bar_inverse": 2.678453390493069e-05,
+            "pressure_bar": 1471.5472873671677,
+            "slope_bar_K": 11.422194060697493
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.0016717231724151843
+    },
+    {
+      "amplitude": -50.0,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": true
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.00022064806900233482,
+            "expansion_improvement": 3.865882018290367e-05,
+            "kappa_bar_inverse": 7.705408804682033e-06,
+            "minimum_ess_fraction": 0.012504861108862241,
+            "pressure_bar": -6329.418068147951,
+            "slope_bar_K": 28.63547860929359
+          },
+          "virial": {
+            "alpha_K_inverse": -0.006578813112882735,
+            "expansion_improvement": -0.006760802361702166,
+            "kappa_bar_inverse": 5.9474466808215936e-05,
+            "pressure_bar": -5752.995410615798,
+            "slope_bar_K": -110.61575607053484
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": -0.000756198987185506,
+            "expansion_improvement": -0.0009381882360049372,
+            "kappa_bar_inverse": -9.971038223336499e-05,
+            "minimum_ess_fraction": 0.012500006251337339,
+            "pressure_bar": -8183.362869395236,
+            "slope_bar_K": 7.583954351069245
+          },
+          "virial": {
+            "alpha_K_inverse": 0.021573292992396107,
+            "expansion_improvement": -0.02124070738121554,
+            "kappa_bar_inverse": 0.00019993123191615653,
+            "pressure_bar": -6968.919184888664,
+            "slope_bar_K": 107.90356656954485
+          }
+        }
+      ],
+      "guard": false,
+      "score": -0.02124070738121554
+    },
+    {
+      "amplitude": 50.0,
+      "arm": "shell_angle",
+      "checks": [
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        },
+        {
+          "expansion_sign_agrees": false,
+          "overlap": false,
+          "pressure_compressibility": false,
+          "slope_increases": false
+        }
+      ],
+      "eligible": false,
+      "fit": [
+        {
+          "free_energy": {
+            "alpha_K_inverse": 0.005236872010960741,
+            "expansion_improvement": -0.004904286399780172,
+            "kappa_bar_inverse": 5.983645967018435e-05,
+            "minimum_ess_fraction": 0.012500001474786934,
+            "pressure_bar": 5421.342218282959,
+            "slope_bar_K": 87.51975032991798
+          },
+          "virial": {
+            "alpha_K_inverse": -0.0004291862414964689,
+            "expansion_improvement": -0.0006111754903159,
+            "kappa_bar_inverse": 1.4732178988150961e-05,
+            "pressure_bar": 5215.832453118152,
+            "slope_bar_K": -29.132570398558276
+          }
+        },
+        {
+          "free_energy": {
+            "alpha_K_inverse": -2.620642791364065e-05,
+            "expansion_improvement": -0.00020819567673307178,
+            "kappa_bar_inverse": 2.0292098233051844e-06,
+            "minimum_ess_fraction": 0.0125,
+            "pressure_bar": 4765.149631639267,
+            "slope_bar_K": -12.914597402724734
+          },
+          "virial": {
+            "alpha_K_inverse": 0.000668547239785757,
+            "expansion_improvement": -0.00033596162860518816,
+            "kappa_bar_inverse": 1.7867770570381897e-05,
+            "pressure_bar": 4963.359255831036,
+            "slope_bar_K": 37.41637699859204
+          }
+        }
+      ],
+      "guard": true,
+      "score": -0.004904286399780172
+    }
+  ],
+  "validation_sha256": "8f2fb2616f7579a860b5f30e9bf0dce7b131db0d87f30982219d2f58ab30ba08"
+}

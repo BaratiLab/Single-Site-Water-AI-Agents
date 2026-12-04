@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "kind": "c35-mlbop-extension-round2-result",
+  "generated_at": "2026-11-20T09:31:13-05:00",
+  "source_commit": "e405062",
+  "report_sha256": "adb4bde70e73779fdc66f81a836fffe1c1c0a740752fd3c69d462268fbc1aa87",
+  "identity": {
+    "plan_sha256": "767631620332f646e2ad088b55f7b7a0bb9d38ad15c5b5628c7abc11e5ea1127",
+    "implementation_sha256": "12da25e1d5717da2e5fc08aa00b7cadd01253e17dd202734c93b9ae1c670d55f",
+    "analysis_manifest_sha256": "ed06776520163e696bb766eaced82727a9f2e68a1fd155cc010d2131a535fd0a",
+    "result_snapshot_raw_sha256": "4b239b9b78ce86c1373f8be267387988203611a9bef0a9218ad6a0cc88a42e8b"
+  },
+  "execution": {
+    "jobs": 36,
+    "complete": 36,
+    "analyzed": 36,
+    "attempts": 36,
+    "additional_production_ps": 7200.0,
+    "additional_equilibration_ps": 0.0,
+    "structure_jobs": 0,
+    "dangerous_neighbor_builds": 0,
+    "artifact_usage_bytes": 455352517,
+    "partial_objects": 0,
+    "signed_candidate_evaluations_modified": false
+  },
+  "assessment": {
+    "disposition": "extend",
+    "extension_actions": 36,
+    "requested_next_production_ps": 7200.0,
+    "target_next_production_ps_per_replica": 800.0,
+    "eos_replicas_unresolved": 27,
+    "density_replicas_unresolved": 9,
+    "structure_replicas_unresolved": 0
+  },
+  "sampling_diagnostics": {
+    "pressure_standard_error_limit_bar": 15.0,
+    "pressure_standard_error_range_bar": [15.955898136131259, 23.113980406199335],
+    "pressure_effective_sample_size_range": [248.3268245458493, 474.8058003204604],
+    "density_half_width_limit_g_cm3": 0.0015,
+    "density_half_width_range_g_cm3": [0.0016031143583356455, 0.0022448760148884436],
+    "density_effective_sample_size_range": [89.15099653701962, 148.71938868296607],
+    "density_288K_also_ess_limited": true,
+    "structure_common_gates_pass": true,
+    "fair_comparison_ready": false
+  },
+  "mlbop_properties_at_round2": {
+    "pressure_bar": {"mean": 41.63215563687288, "standard_error": 4.0862842323688655, "half_width": 8.009117095442976},
+    "compressibility_bar_inverse": {"mean": 0.00005317425904453203, "standard_error": 0.0000007707256404124519, "half_width": 0.0000015106222552084058},
+    "expansion_K_inverse": {"mean": 0.00018044134087937628, "standard_error": 0.000027227858130577877, "half_width": 0.000053366601935932634},
+    "pressure_temperature_slope_bar_K": {"mean": 3.3933964313120275, "standard_error": 0.5057828747128464, "half_width": 0.9913344344371791},
+    "ambient_density_g_cm3": {"mean": 0.9952576481749537, "standard_error": 0.0005827946372055857, "half_width": 0.0011422774889229478},
+    "cohesion_kJ_mol": {"mean": 37.91885500214039, "standard_error": 0.006043280676193287, "half_width": 0.011844830125338842},
+    "rdf_rmse": {"mean": 0.27894414983091714, "standard_error": 0.0005757984297206014, "half_width": 0.0011285649222523787}
+  },
+  "comparison_update": {
+    "prior_comparison_report_sha256": "dbe104031b7101df9b9741a4a290645ed28d6c4be5405bf3c02c6bdf3733cbcb",
+    "ranking_changed": false,
+    "provisional_order": ["0eed4e87", "786c9e00", "67306bca", "mlbop"],
+    "mlbop_overall_mean_normalized_error": 1.550805817927771,
+    "mlbop_thermodynamic_mean_normalized_error": 1.4993355099924919,
+    "interpretation": "The added sampling did not alter the tradeoff ordering. ML-BOP remains last and remains Pareto-dominated by 786c9e00 on the seven mandatory point-error dimensions."
+  },
+  "next_step": {
+    "recommended": "extend-only-unresolved-eos-and-density",
+    "jobs": 36,
+    "additional_production_ps": 7200.0,
+    "target_production_ps_per_replica": 800.0,
+    "additional_equilibration_ps": 0.0,
+    "structure_jobs": 0,
+    "requires_explicit_permission": true
+  }
+}

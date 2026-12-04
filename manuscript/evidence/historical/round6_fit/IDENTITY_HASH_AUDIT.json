@@ -1,0 +1,248 @@
+{
+  "checked_utc": 1794090432.6834712,
+  "record_count": 40,
+  "all_pass": true,
+  "excluded_wrong_lookup_directory": "diagnostic_wrong_spec_lookup",
+  "items": [
+    {
+      "record": "TRIAL_20.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_20.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_16.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_16.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_00.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_00.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_01.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_01.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_17.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_17.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_21.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_21.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_10.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_10.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_06.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_06.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_26.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_26.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_30.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_30.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_31.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_31.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_27.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_27.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_07.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_07.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_11.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_11.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_04.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_04.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_12.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_12.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_28.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_28.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_08.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_08.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_24.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_24.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_25.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_25.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_09.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_09.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_29.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_29.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_13.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_13.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_05.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_05.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_18.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_18.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_22.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_22.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_02.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_02.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_14.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_14.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_15.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_15.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_03.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_03.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_23.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_23.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "TRIAL_19.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_19.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "N512_TRIAL_32.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_32.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "N512_TRIAL_28.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_28.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "N512_TRIAL_33.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_33.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "N512_TRIAL_34.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_34.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "N512_TRIAL_23.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_23.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "N512_TRIAL_16.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_16.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "N512_TRIAL_30.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_30.json",
+      "identity_pass": true,
+      "hash_pass": true
+    },
+    {
+      "record": "N512_TRIAL_31.json",
+      "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/candidate_31.json",
+      "identity_pass": true,
+      "hash_pass": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+Licensing information for LLM-mW
+
+The LAMMPS plugin source bearing the GPL-2.0-or-later notice is
+available under that license. See LICENSE-LAMMPS for the GPL version 2
+text and retain the upstream notices when redistributing the plugin.
+
+Third-party files and archived materials retain their applicable terms.
+See their individual headers, notices, and source distributions.
+
+This file makes no additional license grant. Licensing of the other
+project materials requires confirmation by their rights holders.

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "c35-tier0-protocol",
+  "name": "c35-tier0-v1",
+  "units": {"energy": "kJ/mol", "length": "angstrom"},
+  "finite_difference": {
+    "coordinate_step_A": 0.003,
+    "strain_step": 0.000001,
+    "force_max_abs_error_kJ_mol_A": 0.000001,
+    "virial_max_abs_error_kJ_mol": 0.001
+  },
+  "invariance": {"energy_max_abs_error_kJ_mol": 1e-8},
+  "conservation": {"net_force_max_kJ_mol_A": 1e-8},
+  "cutoff": {"energy_max_abs_kJ_mol": 1e-10, "force_max_abs_kJ_mol_A": 1e-8},
+  "scan": {
+    "pair_distances_A": [1.5, 1.6, 1.8, 2.0, 2.4, 2.8, 3.2, 4.0, 4.3065, 5.0, 5.8, 6.0, 6.1],
+    "cluster_scales": [0.65, 0.8, 1.0, 1.2, 1.5],
+    "volume_scales": [0.95, 1.0, 1.05],
+    "coordination_counts": [1, 2, 4, 6, 8, 12],
+    "maximum_absolute_energy_kJ_mol": 100000000.0,
+    "maximum_absolute_force_kJ_mol_A": 100000000.0
+  },
+  "complexity": {"maximum_pair_knots": 31, "maximum_angular_degree": 14, "maximum_pair_cutoff_A": 6.0},
+  "normal_configuration": "frozen_start512.data",
+  "stressed_linear_scale": 0.95,
+  "probe_box_A": 30.0
+}

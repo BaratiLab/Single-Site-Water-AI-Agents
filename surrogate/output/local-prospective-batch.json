@@ -1,0 +1,1519 @@
+{
+  "batch_sha256": "3b39f85e8b152c6b60550d0e75254d71643e66ff79651c1d527fa51258751d23",
+  "candidate_count": 32,
+  "config_sha256": "635e4083450404ff87786603ea9d14bede9f62d82609a67ee3efad9e2b18a489",
+  "dataset_sha256": "8583790052fe0ab69d1cd2d4042fb37735a67da5d28f70805be757caff447ab0",
+  "items": [
+    {
+      "coefficients": {
+        "K2": -2.7895889531262217,
+        "angular_scale": 1.0016979080619286,
+        "l0": 599.3308914675489,
+        "radial_core": 0.09779403533786546,
+        "radial_first_shell": -0.006053612609329462,
+        "radial_shell_balance": 0.01950680733893506,
+        "radial_tail": 0.001682680638180889,
+        "rd": 5.497173224223785
+      },
+      "id": "71f027785ae21330662e78a0199369ef8b7338728fe4cbcb9366a17de269c2cf",
+      "index": 0,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5097534036694675,
+        0.5809776868531547,
+        0.4977696382251629,
+        0.5008413403190904,
+        0.4034703489579261,
+        0.5488970176689327,
+        0.49697319369533527,
+        0.5042447701548215
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.5164745958539162,
+        "cohesion": 0.07092809381854444,
+        "minimum_distance": 0.6793300384253135,
+        "nve": 0.08493145815840676,
+        "pressure_screen": 0.5817035536195083,
+        "rdf": 0.8264288941430822
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.07092809381854444,
+        "minimum_distance_log_gate_ratio": -0.38664820408741524,
+        "nve_log_gate_ratio": -2.465910722393688,
+        "pressure_residual_central_scaled": -0.5164745958539162,
+        "pressure_residual_high_scaled": -0.36767524434302684,
+        "pressure_residual_low_scaled": 0.05717380625303171,
+        "rdf_log_gate_ratio": -0.190641397916824
+      },
+      "predicted_worst_gate_factor": 0.8264288941430822,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.653523549027741,
+        "angular_scale": 1.0009039635437662,
+        "l0": 598.2551438435205,
+        "radial_core": 0.02375844024121765,
+        "radial_first_shell": 0.03294343668409594,
+        "radial_shell_balance": -0.005827601039429586,
+        "radial_tail": -0.026155802889523683,
+        "rd": 5.499884280831025
+      },
+      "id": "ec0bda1982203544a3407d2f734038c11d82ff4dfefc8ea7c1d67a5d650c9a42",
+      "index": 1,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.4970861994802852,
+        0.5832369006925208,
+        0.4941838128117352,
+        0.48692209855523816,
+        0.4488254836574197,
+        0.5118792201206088,
+        0.516471718342048,
+        0.5022599088594154
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.2569055720802457,
+        "cohesion": 0.48230084954290664,
+        "minimum_distance": 0.667840225786953,
+        "nve": 0.08635460868390954,
+        "pressure_screen": 0.27355773851925946,
+        "rdf": 0.8185612173846252
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.48230084954290664,
+        "minimum_distance_log_gate_ratio": -0.403706317007959,
+        "nve_log_gate_ratio": -2.4492931036780856,
+        "pressure_residual_central_scaled": -0.2569055720802457,
+        "pressure_residual_high_scaled": 0.05725199389576999,
+        "pressure_residual_low_scaled": -0.14259480075164066,
+        "rdf_log_gate_ratio": -0.20020709280570728
+      },
+      "predicted_worst_gate_factor": 0.8185612173846252,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.7064762702584266,
+        "angular_scale": 1.0002373720450686,
+        "l0": 600.0652403997781,
+        "radial_core": 0.0031458635628223153,
+        "radial_first_shell": -0.041569152825208566,
+        "radial_shell_balance": 0.007556595360859397,
+        "radial_tail": -0.013258069398218275,
+        "rd": 5.496617213390716
+      },
+      "id": "2e50c0e2029b9ab85e2adb48d674ae4053fd8d30fa0e1e3a307d138238113530",
+      "index": 2,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5037782976804297,
+        0.5805143444922639,
+        0.5002174679992603,
+        0.49337096530089086,
+        0.4311745765805245,
+        0.5015729317814112,
+        0.4792154235873957,
+        0.5005934301126713
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.275304117694721,
+        "cohesion": 0.2979385067153378,
+        "minimum_distance": 0.6773785847593115,
+        "nve": 0.08838030960797698,
+        "pressure_screen": 0.4167050951846398,
+        "rdf": 0.8227674063322944
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.2979385067153378,
+        "minimum_distance_log_gate_ratio": -0.38952495297579837,
+        "nve_log_gate_ratio": -2.4261060761404316,
+        "pressure_residual_central_scaled": -0.275304117694721,
+        "pressure_residual_high_scaled": 0.02854743689515224,
+        "pressure_residual_low_scaled": 0.36238895221751743,
+        "rdf_log_gate_ratio": -0.19508173509892432
+      },
+      "predicted_worst_gate_factor": 0.8227674063322944,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.750410326700657,
+        "angular_scale": 1.0028216159423722,
+        "l0": 598.9758244947515,
+        "radial_core": 0.07342664632946261,
+        "radial_first_shell": 0.05200787420394315,
+        "radial_shell_balance": 0.027237370166973474,
+        "radial_tail": -0.041531178236015265,
+        "rd": 5.498071157308734
+      },
+      "id": "7221f00ae6fa7dfc5be56dbe7b867bdf808c72c7912b06b5ed0f2923b482f0aa",
+      "index": 3,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5136186850834867,
+        0.5817259644239458,
+        0.49658608164917156,
+        0.47923441088199237,
+        0.41652989109978084,
+        0.5367133231647313,
+        0.5260039371019716,
+        0.5070540398559303
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.3281349905120877,
+        "cohesion": 0.25780825512431693,
+        "minimum_distance": 0.6762407473010829,
+        "nve": 0.0845684861153463,
+        "pressure_screen": 0.7994379677958539,
+        "rdf": 0.825907886137179
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.25780825512431693,
+        "minimum_distance_log_gate_ratio": -0.3912061312794379,
+        "nve_log_gate_ratio": -2.4701935863137465,
+        "pressure_residual_central_scaled": -0.3281349905120877,
+        "pressure_residual_high_scaled": -0.44400796453455743,
+        "pressure_residual_low_scaled": -0.6785948624409172,
+        "rdf_log_gate_ratio": -0.1912720296734828
+      },
+      "predicted_worst_gate_factor": 0.825907886137179,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.7387637833878395,
+        "angular_scale": 1.0000141768183333,
+        "l0": 598.5124349965145,
+        "radial_core": 0.08206569656729701,
+        "radial_first_shell": -0.022264077152138628,
+        "radial_shell_balance": 0.032093218352093444,
+        "radial_tail": -0.04620013674645462,
+        "rd": 5.495923448275903
+      },
+      "id": "a8336506781aba852a26a2bddccbd8dc9525af1a8d4185430a9431e9f4f181cd",
+      "index": 4,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5160466091760467,
+        0.5799362068965855,
+        0.4950414499883817,
+        0.4768999316267727,
+        0.42041207220405347,
+        0.5410328482836485,
+        0.4888679614239307,
+        0.5000354420458333
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 1.2516551536564158,
+        "cohesion": 0.29016411596108904,
+        "minimum_distance": 0.6765068874769383,
+        "nve": 0.07945055053731165,
+        "pressure_screen": 1.338254013107784,
+        "rdf": 0.8398626287342438
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.29016411596108904,
+        "minimum_distance_log_gate_ratio": -0.390812650378127,
+        "nve_log_gate_ratio": -2.5326204566677037,
+        "pressure_residual_central_scaled": -1.2516551536564158,
+        "pressure_residual_high_scaled": 0.2980636451754584,
+        "pressure_residual_low_scaled": -0.6993578175854542,
+        "rdf_log_gate_ratio": -0.1745169377395856
+      },
+      "predicted_worst_gate_factor": 1.338254013107784,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.6927196435071528,
+        "angular_scale": 1.0025974988851742,
+        "l0": 599.5829257725243,
+        "radial_core": 0.03949949625879534,
+        "radial_first_shell": 0.08218264011710397,
+        "radial_shell_balance": 0.012197308590397915,
+        "radial_tail": -0.018789654796135924,
+        "rd": 5.49921001279514
+      },
+      "id": "3e724f6e22b954b3f8d257a8ff6ceb69ac0e905b3f1c7c141af4b5bdd26e035a",
+      "index": 5,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.506098654295199,
+        0.5826750106626164,
+        0.4986097525750809,
+        0.49060517260193204,
+        0.4357601188309491,
+        0.5197497481293977,
+        0.541091320058552,
+        0.5064937472129358
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.25852093711613144,
+        "cohesion": 0.3141496339851021,
+        "minimum_distance": 0.6727202033820111,
+        "nve": 0.08552944961079385,
+        "pressure_screen": 1.008272168904369,
+        "rdf": 0.8077793090315285
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.3141496339851021,
+        "minimum_distance_log_gate_ratio": -0.39642578112966065,
+        "nve_log_gate_ratio": -2.4588945224528986,
+        "pressure_residual_central_scaled": -0.25852093711613144,
+        "pressure_residual_high_scaled": 0.3397684731855308,
+        "pressure_residual_low_scaled": -1.0173943319429786,
+        "rdf_log_gate_ratio": -0.21346639015520763
+      },
+      "predicted_worst_gate_factor": 1.008272168904369,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.6672794244252147,
+        "angular_scale": 1.0019219224288827,
+        "l0": 599.2467504768196,
+        "radial_core": 0.018869637213647428,
+        "radial_first_shell": 0.008145133319066522,
+        "radial_shell_balance": 0.00022638439674627087,
+        "radial_tail": -0.035090648571050376,
+        "rd": 5.497738523294834
+      },
+      "id": "97c9ea0c1e91968b0c77671445504b7b0282a5de9562c71eda6247ab104f9b05",
+      "index": 6,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5001131921983731,
+        0.5814487694123616,
+        0.4974891682560653,
+        0.4824546757144748,
+        0.44424019185826186,
+        0.5094348186068237,
+        0.5040725666595333,
+        0.5048048060722066
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.4059633973122177,
+        "cohesion": 0.46512766830664065,
+        "minimum_distance": 0.6746562168922267,
+        "nve": 0.08717896362497986,
+        "pressure_screen": 0.5214729970186385,
+        "rdf": 0.8187625293352853
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.46512766830664065,
+        "minimum_distance_log_gate_ratio": -0.39355202615894996,
+        "nve_log_gate_ratio": -2.439792220003736,
+        "pressure_residual_central_scaled": -0.4059633973122177,
+        "pressure_residual_high_scaled": -0.22874347590694202,
+        "pressure_residual_low_scaled": -0.32939948886056253,
+        "rdf_log_gate_ratio": -0.1999611891448366
+      },
+      "predicted_worst_gate_factor": 0.8187625293352853,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.8012361619621515,
+        "angular_scale": 1.0011272614607452,
+        "l0": 600.3036265365403,
+        "radial_core": 0.05769018404185777,
+        "radial_first_shell": 0.03524180677220534,
+        "radial_shell_balance": 0.025776272809318046,
+        "radial_tail": -0.0063878774339007904,
+        "rd": 5.49976464834421
+      },
+      "id": "2fd169ec8376211a2fb6775d8b55f0e69088e7c6659223a61e38a1249de43785",
+      "index": 7,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.512888136404659,
+        0.5831372069535082,
+        0.5010120884551341,
+        0.4968060612830496,
+        0.3995879460126162,
+        0.5288450920209289,
+        0.5176209033861027,
+        0.5028181536518629
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.09387745809591894,
+        "cohesion": 0.009570465561877656,
+        "minimum_distance": 0.66284259784909,
+        "nve": 0.08465708365503176,
+        "pressure_screen": 0.7523504371766045,
+        "rdf": 0.8000935155182828
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.009570465561877656,
+        "minimum_distance_log_gate_ratio": -0.411217725957978,
+        "nve_log_gate_ratio": -2.469146492214426,
+        "pressure_residual_central_scaled": 0.09387745809591894,
+        "pressure_residual_high_scaled": 0.6039495820645464,
+        "pressure_residual_low_scaled": -0.551578917591689,
+        "rdf_log_gate_ratio": -0.22302666374797397
+      },
+      "predicted_worst_gate_factor": 0.8000935155182828,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.637219370044768,
+        "angular_scale": 0.9997565353671263,
+        "l0": 599.1127212838655,
+        "radial_core": 0.06964826833456761,
+        "radial_first_shell": -0.029504165556549777,
+        "radial_shell_balance": 0.020939323407788146,
+        "radial_tail": -0.01661151962741081,
+        "rd": 5.496452588251507
+      },
+      "id": "fc63c818408a4e17dbf45bb27ab881d4c7ab317972e8880ed6800cb5f3e67b02",
+      "index": 8,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5104696617038941,
+        0.5803771568762558,
+        0.49704240427955176,
+        0.4916942401862946,
+        0.4542602099850774,
+        0.5348241341672838,
+        0.4852479172217251,
+        0.49939133841781563
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.6719340220045886,
+        "cohesion": 0.48573305661063515,
+        "minimum_distance": 0.6699339395664001,
+        "nve": 0.08251626708273509,
+        "pressure_screen": 0.7233399335813898,
+        "rdf": 0.8307008943033672
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.48573305661063515,
+        "minimum_distance_log_gate_ratio": -0.40057616912028376,
+        "nve_log_gate_ratio": -2.494759828317859,
+        "pressure_residual_central_scaled": -0.6719340220045886,
+        "pressure_residual_high_scaled": 0.4006780210372012,
+        "pressure_residual_low_scaled": 0.12043547473637624,
+        "rdf_log_gate_ratio": -0.18548548357170144
+      },
+      "predicted_worst_gate_factor": 0.8307008943033672,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.771879063267261,
+        "angular_scale": 1.0024316742451036,
+        "l0": 600.2194646828077,
+        "radial_core": -0.008073920235037835,
+        "radial_first_shell": 0.07495858517210463,
+        "radial_shell_balance": 0.0012206113517885253,
+        "radial_tail": -0.04529624275254274,
+        "rd": 5.498499556698709
+      },
+      "id": "776243bf2ba961c21d0361551ad94cc6a355b1fdaa391a85dd6cbcba32530b5f",
+      "index": 9,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5006103056758943,
+        0.5820829639155913,
+        0.5007315489426925,
+        0.47735187862372863,
+        0.40937364557757977,
+        0.4959630398824811,
+        0.5374792925860523,
+        0.506079185612759
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.2842528820569513,
+        "cohesion": 0.12397164224287296,
+        "minimum_distance": 0.6692069490913943,
+        "nve": 0.0844135316442999,
+        "pressure_screen": 0.9666369413225219,
+        "rdf": 0.8031327849986463
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.12397164224287296,
+        "minimum_distance_log_gate_ratio": -0.40166192574616527,
+        "nve_log_gate_ratio": -2.4720275626922135,
+        "pressure_residual_central_scaled": -0.2842528820569513,
+        "pressure_residual_high_scaled": 0.6649236433533287,
+        "pressure_residual_low_scaled": -0.7719977681776317,
+        "rdf_log_gate_ratio": -0.21923521756200454
+      },
+      "predicted_worst_gate_factor": 0.9666369413225219,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.7681203694455325,
+        "angular_scale": 1.0020745895743461,
+        "l0": 598.6829841502565,
+        "radial_core": 0.027536832094192443,
+        "radial_first_shell": 0.017444656995333707,
+        "radial_shell_balance": 0.011777971504730811,
+        "radial_tail": -0.0017654581076210762,
+        "rd": 5.497009268022614
+      },
+      "id": "29ec5480ca90ac0a05ee71dd8fedca7cbea3de38a19f98e1d4d8cbb9a76c00a5",
+      "index": 10,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5058889857523654,
+        0.5808410566855116,
+        0.49560994716752194,
+        0.49911727094618946,
+        0.41062654351815586,
+        0.5137684160470962,
+        0.5087223284976669,
+        0.5051864739358651
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.46128177391432806,
+        "cohesion": 0.14713898661906177,
+        "minimum_distance": 0.6845430832374514,
+        "nve": 0.08567564166883156,
+        "pressure_screen": 0.4749129323892385,
+        "rdf": 0.8408633653849876
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.14713898661906177,
+        "minimum_distance_log_gate_ratio": -0.37900369505472425,
+        "nve_log_gate_ratio": -2.457186721680424,
+        "pressure_residual_central_scaled": -0.46128177391432806,
+        "pressure_residual_high_scaled": -0.08871362709105791,
+        "pressure_residual_low_scaled": -0.22232847814846796,
+        "rdf_log_gate_ratio": -0.1733260990514149
+      },
+      "predicted_worst_gate_factor": 0.8408633653849876,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.7227795238792893,
+        "angular_scale": 1.001398009048902,
+        "l0": 599.7760770305911,
+        "radial_core": 0.10901383388787522,
+        "radial_first_shell": 0.044525280278837176,
+        "radial_shell_balance": 0.037150316795990346,
+        "radial_tail": -0.029191912420874377,
+        "rd": 5.500312011441844
+      },
+      "id": "d0cdc669591b65f58f35e8200226e98f9280bdcb723133facf3d93024cce9ba2",
+      "index": 11,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5185751583979952,
+        0.5835933428682031,
+        0.49925359010197035,
+        0.4854040437895628,
+        0.4257401587069035,
+        0.5545069169439376,
+        0.5222626401394186,
+        0.5034950226222554
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.532053815933056,
+        "cohesion": 0.282292088897555,
+        "minimum_distance": 0.6684003246581489,
+        "nve": 0.08285087286569033,
+        "pressure_screen": 1.0322034823817692,
+        "rdf": 0.8139876508440562
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.282292088897555,
+        "minimum_distance_log_gate_ratio": -0.40286799653667626,
+        "nve_log_gate_ratio": -2.490712999670913,
+        "pressure_residual_central_scaled": -0.532053815933056,
+        "pressure_residual_high_scaled": 0.17537085951024267,
+        "pressure_residual_low_scaled": -0.9808184651802523,
+        "rdf_log_gate_ratio": -0.20581008404792478
+      },
+      "predicted_worst_gate_factor": 1.0322034823817692,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.6880177780427035,
+        "angular_scale": 1.0014303659274193,
+        "l0": 599.894822720684,
+        "radial_core": 0.05396855443716064,
+        "radial_first_shell": -0.01325958709254249,
+        "radial_shell_balance": 0.030660173881595032,
+        "radial_tail": -0.024508826523863214,
+        "rd": 5.497870735872673
+      },
+      "id": "9b396be37825c868d146162ebfd724d1f5b211bdffc8ca93b4530224b4ef6739",
+      "index": 12,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5153300869407975,
+        0.5815589465605605,
+        0.49964940906894695,
+        0.4877455867380684,
+        0.43732740731909875,
+        0.5269842772185803,
+        0.49337020645372875,
+        0.5035759148185484
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.05939422526287024,
+        "cohesion": 0.4057525267928761,
+        "minimum_distance": 0.6759845827250184,
+        "nve": 0.09158060460211649,
+        "pressure_screen": 0.5625608689887672,
+        "rdf": 0.828680502180438
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.4057525267928761,
+        "minimum_distance_log_gate_ratio": -0.3915850098190431,
+        "nve_log_gate_ratio": -2.39053576987373,
+        "pressure_residual_central_scaled": -0.05939422526287024,
+        "pressure_residual_high_scaled": -0.548528371041157,
+        "pressure_residual_low_scaled": -0.2730550821508229,
+        "rdf_log_gate_ratio": -0.18792059960420063
+      },
+      "predicted_worst_gate_factor": 0.828680502180438,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.732654790841043,
+        "angular_scale": 1.0007545034564855,
+        "l0": 598.7825371653241,
+        "radial_core": 0.007589414305984921,
+        "radial_first_shell": 0.0257536381886716,
+        "radial_shell_balance": 0.005149603033411054,
+        "radial_tail": 0.0037553728334847047,
+        "rd": 5.499303872617997
+      },
+      "id": "e07a9a9c7862e124bd4e93208b6d66f9ee2ca2e5f8133be856b3eb557760914d",
+      "index": 13,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5025748015167055,
+        0.5827532271816644,
+        0.4959417905510804,
+        0.5018776864167424,
+        0.4224484030529857,
+        0.5037947071529925,
+        0.5128768190943358,
+        0.5018862586412138
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.22440686439723942,
+        "cohesion": 0.2104041871091557,
+        "minimum_distance": 0.6634035821639267,
+        "nve": 0.09170450353258322,
+        "pressure_screen": 0.7017437427791485,
+        "rdf": 0.8023203409981022
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.2104041871091557,
+        "minimum_distance_log_gate_ratio": -0.41037175277932153,
+        "nve_log_gate_ratio": -2.389183789338049,
+        "pressure_residual_central_scaled": -0.22440686439723942,
+        "pressure_residual_high_scaled": -0.29834119434029444,
+        "pressure_residual_low_scaled": 0.671061175051092,
+        "rdf_log_gate_ratio": -0.2202473231871904
+      },
+      "predicted_worst_gate_factor": 0.8023203409981022,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.8073439770191904,
+        "angular_scale": 1.0003999382692992,
+        "l0": 599.4650743554854,
+        "radial_core": 0.04322111111134297,
+        "radial_first_shell": -0.03229980437217406,
+        "radial_shell_balance": -0.003994139834268329,
+        "radial_tail": -0.03637718497685438,
+        "rd": 5.496055028070222
+      },
+      "id": "1b76246e76af1b330254182942bb6d4bb40396873a9a65637c5a7445a8490d90",
+      "index": 14,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.49800293008286584,
+        0.5800458567251852,
+        0.49821691451828454,
+        0.4818114075115728,
+        0.3975520076602698,
+        0.5216105555556715,
+        0.48385009781391297,
+        0.5009998456732477
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.6522788506102712,
+        "cohesion": 0.05372437533157347,
+        "minimum_distance": 0.6828743371148278,
+        "nve": 0.08570981188998118,
+        "pressure_screen": 0.609936711142469,
+        "rdf": 0.8428161666920914
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.05372437533157347,
+        "minimum_distance_log_gate_ratio": -0.38144442299368564,
+        "nve_log_gate_ratio": -2.4567879688003766,
+        "pressure_residual_central_scaled": -0.6522788506102712,
+        "pressure_residual_high_scaled": -0.03316492817055971,
+        "pressure_residual_low_scaled": -0.13754943930127378,
+        "rdf_log_gate_ratio": -0.17100641511446943
+      },
+      "predicted_worst_gate_factor": 0.8428161666920914,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.6719818665646016,
+        "angular_scale": 1.003076000582274,
+        "l0": 598.3391563214457,
+        "radial_core": 0.0933459056168795,
+        "radial_first_shell": 0.06126106337941262,
+        "radial_shell_balance": 0.015862452700030172,
+        "radial_tail": -0.008528546579250729,
+        "rd": 5.498749869693564
+      },
+      "id": "d41e0cddddef45b9cd467effda54e91a865ad3a4896c99de9368d4b84a0b03bd",
+      "index": 15,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5079312263500151,
+        0.5822915580779702,
+        0.49446385440481894,
+        0.49573572671037464,
+        0.4426727111451328,
+        0.5466729528084397,
+        0.5306305316897063,
+        0.5076900014556853
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 1.0327085117933426,
+        "cohesion": 0.41667623055263475,
+        "minimum_distance": 0.681451486406502,
+        "nve": 0.08449711598121813,
+        "pressure_screen": 1.0152344786225793,
+        "rdf": 0.8416133045173477
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.41667623055263475,
+        "minimum_distance_log_gate_ratio": -0.38353021687025435,
+        "nve_log_gate_ratio": -2.4710378756012497,
+        "pressure_residual_central_scaled": -1.0327085117933426,
+        "pressure_residual_high_scaled": -0.16156379566293824,
+        "pressure_residual_low_scaled": -0.3763609032360273,
+        "rdf_log_gate_ratio": -0.17243462852413605
+      },
+      "predicted_worst_gate_factor": 1.0327085117933426,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.7538062686845657,
+        "angular_scale": 1.0004884213329277,
+        "l0": 600.2425717034673,
+        "radial_core": 0.010243209786713114,
+        "radial_first_shell": 0.02757333213025359,
+        "radial_shell_balance": 0.016920372020037044,
+        "radial_tail": -0.032861622702969995,
+        "rd": 5.496204650531742
+      },
+      "id": "67086fa2146175d8eec2a501a5eb3b36f9658757f9e1f974e786339190c24265",
+      "index": 16,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5084601860100185,
+        0.5801705421097847,
+        0.500808572344891,
+        0.483569188648515,
+        0.41539791043847807,
+        0.5051216048933566,
+        0.5137866660651268,
+        0.5012210533323195
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.2891233058954091,
+        "cohesion": 0.12515942674632977,
+        "minimum_distance": 0.6788860666344966,
+        "nve": 0.08408517684753589,
+        "pressure_screen": 0.4476753710391133,
+        "rdf": 0.8291972822668645
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.12515942674632977,
+        "minimum_distance_log_gate_ratio": -0.3873019613282191,
+        "nve_log_gate_ratio": -2.475924983810065,
+        "pressure_residual_central_scaled": -0.2891233058954091,
+        "pressure_residual_high_scaled": 0.24616850746663005,
+        "pressure_residual_low_scaled": -0.30951306098762177,
+        "rdf_log_gate_ratio": -0.18729717596222645
+      },
+      "predicted_worst_gate_factor": 0.8291972822668645,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.7091690869070586,
+        "angular_scale": 1.0029649581568403,
+        "l0": 599.016758522356,
+        "radial_core": 0.05321907728910458,
+        "radial_first_shell": 0.001378523690208855,
+        "radial_shell_balance": -0.002976055359596441,
+        "radial_tail": -0.005010221401574588,
+        "rd": 5.498896599758276
+      },
+      "id": "524937eda162d1dafda2e49614eff26aededf6b04911e0fa38fb1ac0098ebee8",
+      "index": 17,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.4985119723202018,
+        0.5824138331318968,
+        0.49672252840785347,
+        0.4974948892992127,
+        0.4302769710309804,
+        0.5266095386445523,
+        0.5006892618451044,
+        0.5074123953921008
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.35675468919692777,
+        "cohesion": 0.35159859005658867,
+        "minimum_distance": 0.6813295483201987,
+        "nve": 0.08865202124197416,
+        "pressure_screen": 0.5318409950119084,
+        "rdf": 0.8401202044335382
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.35159859005658867,
+        "minimum_distance_log_gate_ratio": -0.38370917164511764,
+        "nve_log_gate_ratio": -2.4230364464739664,
+        "pressure_residual_central_scaled": -0.35675468919692777,
+        "pressure_residual_high_scaled": -0.22373262448865677,
+        "pressure_residual_low_scaled": -0.4017225457217686,
+        "rdf_log_gate_ratio": -0.174210296866563
+      },
+      "predicted_worst_gate_factor": 0.8401202044335382,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.786192582324147,
+        "angular_scale": 1.0006530043041695,
+        "l0": 598.5779835756435,
+        "radial_core": 0.04959079604595895,
+        "radial_first_shell": -0.04655262409221672,
+        "radial_shell_balance": 0.028979376858864425,
+        "radial_tail": -0.020174723165929942,
+        "rd": 5.499453206929061
+      },
+      "id": "8beaa4bc51da573ed53a1b7c4468b6a3641523fc129d3617e09ec904272bb447",
+      "index": 18,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5144896884294322,
+        0.5828776724408846,
+        0.4952599452521452,
+        0.48991263841703503,
+        0.40460247255861764,
+        0.5247953980229795,
+        0.47672368795389164,
+        0.5016325107604235
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.17982594280775382,
+        "cohesion": 0.2233059480882173,
+        "minimum_distance": 0.665416180048168,
+        "nve": 0.07760495726768268,
+        "pressure_screen": 0.16750819123065028,
+        "rdf": 0.8183280694568007
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.2233059480882173,
+        "minimum_distance_log_gate_ratio": -0.40734259942022544,
+        "nve_log_gate_ratio": -2.5561239715178536,
+        "pressure_residual_central_scaled": -0.17982594280775382,
+        "pressure_residual_high_scaled": 0.003460039585008273,
+        "pressure_residual_low_scaled": -0.0353632893887987,
+        "rdf_log_gate_ratio": -0.20049195987799548
+      },
+      "predicted_worst_gate_factor": 0.8183280694568007,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.793003069926053,
+        "angular_scale": 1.0021721106831154,
+        "l0": 598.7693069141585,
+        "radial_core": -0.004985292181372669,
+        "radial_first_shell": 0.07732788082074515,
+        "radial_shell_balance": 0.035386895009868136,
+        "radial_tail": -0.012091711199349597,
+        "rd": 5.496859784141647
+      },
+      "id": "10edf0ee41f699bf1d0c506905204b25d0e5a69254c44c996c02a02c0f51da4a",
+      "index": 19,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5176934475049341,
+        0.5807164867847061,
+        0.49589768971386156,
+        0.4939541444003252,
+        0.402332310024649,
+        0.49750735390931367,
+        0.5386639404103726,
+        0.5054302767077887
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.6244794673580376,
+        "cohesion": 0.057642632091222265,
+        "minimum_distance": 0.6809076383964238,
+        "nve": 0.08355287542333388,
+        "pressure_screen": 0.5959892933286882,
+        "rdf": 0.8389704443570523
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.057642632091222265,
+        "minimum_distance_log_gate_ratio": -0.38432860846769107,
+        "nve_log_gate_ratio": -2.4822756089334894,
+        "pressure_residual_central_scaled": -0.6244794673580376,
+        "pressure_residual_high_scaled": -0.0892530068841017,
+        "pressure_residual_low_scaled": -0.16554692425357198,
+        "rdf_log_gate_ratio": -0.17557980036182194
+      },
+      "predicted_worst_gate_factor": 0.8389704443570523,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.6583432077243923,
+        "angular_scale": 1.0012713556004558,
+        "l0": 599.980768903258,
+        "radial_core": 0.068405336253345,
+        "radial_first_shell": -0.015347282178266752,
+        "radial_shell_balance": 0.010051969013565198,
+        "radial_tail": -0.03951594746669551,
+        "rd": 5.50016541988707
+      },
+      "id": "66f8f9d782db5890ee5cfa68e4e8607e413a7a704db3262b0d91f38b52120311",
+      "index": 20,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5050259845067826,
+        0.5834711832392253,
+        0.4999358963441932,
+        0.48024202626665224,
+        0.4472189307585359,
+        0.5342026681266725,
+        0.4923263589108666,
+        0.5031783890011392
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.40425058203208564,
+        "cohesion": 0.5156266697950456,
+        "minimum_distance": 0.6725618996867387,
+        "nve": 0.08736722024377665,
+        "pressure_screen": 0.4031046606597479,
+        "rdf": 0.8142632866470315
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.5156266697950456,
+        "minimum_distance_log_gate_ratio": -0.3966611275980958,
+        "nve_log_gate_ratio": -2.437635121090178,
+        "pressure_residual_central_scaled": -0.40425058203208564,
+        "pressure_residual_high_scaled": -0.12580336068828382,
+        "pressure_residual_low_scaled": -0.1238405986412747,
+        "rdf_log_gate_ratio": -0.20547151730828814
+      },
+      "predicted_worst_gate_factor": 0.8142632866470315,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.7016554313898085,
+        "angular_scale": 0.9998699673463977,
+        "l0": 598.335085791666,
+        "radial_core": 0.10404584277421236,
+        "radial_first_shell": 0.04280290667869924,
+        "radial_shell_balance": 0.002233325540351272,
+        "radial_tail": 0.0005105706211110395,
+        "rd": 5.496305708634546
+      },
+      "id": "a130a2ab37778bae7d210127929776bae4e2cd4d72da8d5615df3cfeb2ed3898",
+      "index": 21,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5011166627701756,
+        0.5802547571954552,
+        0.49445028597222,
+        0.5002552853105555,
+        0.43278152287006383,
+        0.5520229213871062,
+        0.5214014533393496,
+        0.4996749183659942
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.4893992821648187,
+        "cohesion": 0.19042778988269848,
+        "minimum_distance": 0.6774078476581677,
+        "nve": 0.08699531533493385,
+        "pressure_screen": 0.4996348865264452,
+        "rdf": 0.8259674154500516
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.19042778988269848,
+        "minimum_distance_log_gate_ratio": -0.38948175369632415,
+        "nve_log_gate_ratio": -2.4419010085022386,
+        "pressure_residual_central_scaled": -0.4893992821648187,
+        "pressure_residual_high_scaled": -0.19731177498811633,
+        "pressure_residual_low_scaled": 0.1431354043835875,
+        "rdf_log_gate_ratio": -0.19119995484696153
+      },
+      "predicted_worst_gate_factor": 0.8259674154500516,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.746996445935219,
+        "angular_scale": 1.002347425950631,
+        "l0": 599.5420096460789,
+        "radial_core": 0.03440909862518304,
+        "radial_first_shell": 0.0026463167945747212,
+        "radial_shell_balance": 0.021914272885777963,
+        "radial_tail": -0.02817854977876555,
+        "rd": 5.498349784684941
+      },
+      "id": "2f1934dd52f729b8f8ffae36b255dd720856c5ccf6d0ae5425c2b090a6739b00",
+      "index": 22,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.510957136442889,
+        0.5819581539041178,
+        0.4984733654869299,
+        0.4859107251106172,
+        0.4176678513549269,
+        0.5172045493125915,
+        0.5013231583972874,
+        0.5058685648765778
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.369079247780629,
+        "cohesion": 0.2789553842555298,
+        "minimum_distance": 0.6783916408619703,
+        "nve": 0.08691561534194928,
+        "pressure_screen": 0.8550437389042373,
+        "rdf": 0.8245008534766872
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.2789553842555298,
+        "minimum_distance_log_gate_ratio": -0.38803051642297265,
+        "nve_log_gate_ratio": -2.4428175696206678,
+        "pressure_residual_central_scaled": -0.369079247780629,
+        "pressure_residual_high_scaled": -0.3417466443785236,
+        "pressure_residual_low_scaled": -0.7889628765576756,
+        "rdf_log_gate_ratio": -0.1929771018384622
+      },
+      "predicted_worst_gate_factor": 0.8550437389042373,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.7137832199968397,
+        "angular_scale": 1.0020093545220472,
+        "l0": 598.1327668590334,
+        "radial_core": 0.03836917404085405,
+        "radial_first_shell": 0.06802644824718596,
+        "radial_shell_balance": 0.023967807310366185,
+        "radial_tail": -0.03839950862827535,
+        "rd": 5.497589365907884
+      },
+      "id": "7264f38a34d8b3abed3a33ed7f55b5dc4f938dea1d5ee4495ca5d7de7785b85d",
+      "index": 23,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5119839036551831,
+        0.5813244715899036,
+        0.49377588953011137,
+        0.4808002456858623,
+        0.4287389266677201,
+        0.519184587020427,
+        0.534013224123593,
+        0.5050233863051181
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.8974359329979124,
+        "cohesion": 0.3323495306754988,
+        "minimum_distance": 0.6768211527639457,
+        "nve": 0.08273763245281547,
+        "pressure_screen": 0.9526026753298541,
+        "rdf": 0.8401923121918181
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.3323495306754988,
+        "minimum_distance_log_gate_ratio": -0.39034821709467815,
+        "nve_log_gate_ratio": -2.492080732658299,
+        "pressure_residual_central_scaled": -0.8974359329979125,
+        "pressure_residual_high_scaled": 0.05587772630115761,
+        "pressure_residual_low_scaled": -0.5273860436067592,
+        "rdf_log_gate_ratio": -0.17412447026274894
+      },
+      "predicted_worst_gate_factor": 0.9526026753298541,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.7598271908983585,
+        "angular_scale": 1.001016397138703,
+        "l0": 599.3804814710654,
+        "radial_core": 0.08504171475768096,
+        "radial_first_shell": -0.024632554491306524,
+        "radial_shell_balance": -0.001542936077130519,
+        "radial_tail": -0.009701031186116205,
+        "rd": 5.499617226409468
+      },
+      "id": "4e1bed94b01c1f1bd11a1d64b273ab5ccd942b06192e7f039cce20590d262da3",
+      "index": 24,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.49922853196143474,
+        0.5830143553412231,
+        0.4979349382368845,
+        0.4951494844069419,
+        0.4133909363672138,
+        0.5425208573788405,
+        0.48768372275434674,
+        0.5025409928467575
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.24219522327795034,
+        "cohesion": 0.1894255900469751,
+        "minimum_distance": 0.6704339858642637,
+        "nve": 0.08798082124219793,
+        "pressure_screen": 0.874223447029437,
+        "rdf": 0.8234215976375319
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.1894255900469751,
+        "minimum_distance_log_gate_ratio": -0.399830036194279,
+        "nve_log_gate_ratio": -2.430636428685966,
+        "pressure_residual_central_scaled": -0.24219522327795034,
+        "pressure_residual_high_scaled": -0.003199117155320339,
+        "pressure_residual_low_scaled": -0.925483837922896,
+        "rdf_log_gate_ratio": -0.19428694016578177
+      },
+      "predicted_worst_gate_factor": 0.874223447029437,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.780172499641776,
+        "angular_scale": 1.000138057229063,
+        "l0": 598.8626363036881,
+        "radial_core": 0.06444068543612969,
+        "radial_first_shell": 0.05004096429948257,
+        "radial_shell_balance": 0.0133430396368861,
+        "radial_tail": -0.022492361716299425,
+        "rd": 5.495776314403348
+      },
+      "id": "6a254dfc874e2bc985d760c1955b366e5175dac07d33866836b1137767e33179",
+      "index": 25,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.506671519818443,
+        0.5798135953361233,
+        0.4962087876789602,
+        0.4887538191418503,
+        0.4066091667860747,
+        0.5322203427180648,
+        0.5250204821497413,
+        0.5003451430726573
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.6560901617339534,
+        "cohesion": 0.019506401773247778,
+        "minimum_distance": 0.6811574000122165,
+        "nve": 0.0836209394394373,
+        "pressure_screen": 0.6220391514221287,
+        "rdf": 0.8401589734901572
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.019506401773247778,
+        "minimum_distance_log_gate_ratio": -0.38396186883111116,
+        "nve_log_gate_ratio": -2.4814613184906924,
+        "pressure_residual_central_scaled": -0.6560901617339534,
+        "pressure_residual_high_scaled": -0.10146490085544795,
+        "pressure_residual_low_scaled": -0.1503072237662234,
+        "rdf_log_gate_ratio": -0.17416415089613704
+      },
+      "predicted_worst_gate_factor": 0.8401589734901572,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.646215931084007,
+        "angular_scale": 1.0024969993582005,
+        "l0": 600.1057769787149,
+        "radial_core": 0.014023411236703476,
+        "radial_first_shell": 0.009868199410523859,
+        "radial_shell_balance": 0.033200149789123,
+        "radial_tail": 0.004920441859680658,
+        "rd": 5.499061143540992
+      },
+      "id": "8ded3e61e07fac8484c4900044c039d310620a7fd13e0e9d9c270cfc5c7b28ff",
+      "index": 26,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5166000748945615,
+        0.5825509529508266,
+        0.5003525899290496,
+        0.5024602209298403,
+        0.45126135630533104,
+        0.5070117056183517,
+        0.5049340997052619,
+        0.506242498395501
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.18590748586853867,
+        "cohesion": 0.4914501028173929,
+        "minimum_distance": 0.667222919908202,
+        "nve": 0.08993958271528558,
+        "pressure_screen": 0.34452333415915226,
+        "rdf": 0.8129892894544496
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.4914501028173929,
+        "minimum_distance_log_gate_ratio": -0.4046310761472309,
+        "nve_log_gate_ratio": -2.4086171372402254,
+        "pressure_residual_central_scaled": -0.18590748586853867,
+        "pressure_residual_high_scaled": -0.12813019191326744,
+        "pressure_residual_low_scaled": 0.30192180405532415,
+        "rdf_log_gate_ratio": -0.2070373436238738
+      },
+      "predicted_worst_gate_factor": 0.8129892894544496,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.6745596543326973,
+        "angular_scale": 1.0003354820182049,
+        "l0": 599.7151772368221,
+        "radial_core": 0.02313072822988027,
+        "radial_first_shell": 0.01830614421081722,
+        "radial_shell_balance": 0.028338586239268215,
+        "radial_tail": -0.0031500772939807575,
+        "rd": 5.496765933074962
+      },
+      "id": "c98f96e221d21a22057b33f558b1c6c86b9c8d3534c5b0bc6b147d8b7c6f61db",
+      "index": 27,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5141692931196341,
+        0.5806382775624684,
+        0.4990505907894071,
+        0.4984249613530096,
+        0.44181344855576754,
+        0.5115653641149401,
+        0.5091530721054086,
+        0.5008387050455122
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.10415462932103679,
+        "cohesion": 0.3243885030529571,
+        "minimum_distance": 0.6771796161424658,
+        "nve": 0.08955155982287624,
+        "pressure_screen": 0.7460199002454577,
+        "rdf": 0.8172584338311827
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.3243885030529571,
+        "minimum_distance_log_gate_ratio": -0.3898187293792695,
+        "nve_log_gate_ratio": -2.4129407321695364,
+        "pressure_residual_central_scaled": -0.10415462932103679,
+        "pressure_residual_high_scaled": -0.2154223154974427,
+        "pressure_residual_low_scaled": 0.7805086766047081,
+        "rdf_log_gate_ratio": -0.20179991366210537
+      },
+      "predicted_worst_gate_factor": 0.8172584338311827,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.81062488945201,
+        "angular_scale": 1.0026935007624864,
+        "l0": 598.4528261243793,
+        "radial_core": 0.10032606568187474,
+        "radial_first_shell": -0.007872615042546327,
+        "radial_shell_balance": 0.008619701643955757,
+        "radial_tail": -0.0314271944250194,
+        "rd": 5.498218141611387
+      },
+      "id": "faa83b59755b52f624ab79f63275d035a4d26abd7d50137b38d2c19dc803e9d8",
+      "index": 28,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5043098508219779,
+        0.5818484513428227,
+        0.4948427537479308,
+        0.4842864027874903,
+        0.3964583701826633,
+        0.5501630328409374,
+        0.49606369247872684,
+        0.5067337519062158
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.8167657502874159,
+        "cohesion": 0.1422949545990878,
+        "minimum_distance": 0.6699351678725539,
+        "nve": 0.080722446890149,
+        "pressure_screen": 1.0526804207393157,
+        "rdf": 0.8141674791657875
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.1422949545990878,
+        "minimum_distance_log_gate_ratio": -0.4005743356484215,
+        "nve_log_gate_ratio": -2.516738590089124,
+        "pressure_residual_central_scaled": -0.8167657502874159,
+        "pressure_residual_high_scaled": -0.12154005505184429,
+        "pressure_residual_low_scaled": -0.8031720710397642,
+        "rdf_log_gate_ratio": -0.2055891857819697
+      },
+      "predicted_worst_gate_factor": 1.0526804207393157,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.7293741355650125,
+        "angular_scale": 1.0018127504275174,
+        "l0": 600.4450221107479,
+        "radial_core": 0.07968372140079749,
+        "radial_first_shell": 0.06626138641530521,
+        "radial_shell_balance": -0.007679891355323654,
+        "radial_tail": -0.015232655502454229,
+        "rd": 5.497320496606279
+      },
+      "id": "8d945f0454863408c806a76088b5450f8fe2fc2bd102845f9621b24b84b00915",
+      "index": 29,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.4961600543223382,
+        0.5811004138385657,
+        0.5014834070358266,
+        0.4923836722487729,
+        0.42354195481166246,
+        0.5398418607003987,
+        0.5331306932076526,
+        0.5045318760687937
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.06815117447603494,
+        "cohesion": 0.11413920005364545,
+        "minimum_distance": 0.6643793052469437,
+        "nve": 0.08594653616824638,
+        "pressure_screen": 0.46722490587958904,
+        "rdf": 0.7971979546508199
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.11413920005364545,
+        "minimum_distance_log_gate_ratio": -0.4089020497610036,
+        "nve_log_gate_ratio": -2.4540298485093306,
+        "pressure_residual_central_scaled": 0.06815117447603494,
+        "pressure_residual_high_scaled": 0.32326928160640933,
+        "pressure_residual_low_scaled": -0.39020482615084856,
+        "rdf_log_gate_ratio": -0.22665225631309588
+      },
+      "predicted_worst_gate_factor": 0.7971979546508199,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.6854402481019495,
+        "angular_scale": 1.000819075039805,
+        "l0": 599.1781506260091,
+        "radial_core": -0.001265501230955146,
+        "radial_first_shell": -0.03936090490404831,
+        "radial_shell_balance": 0.01769297155387406,
+        "radial_tail": -0.04306848011152142,
+        "rd": 5.500033288665725
+      },
+      "id": "8403c5eb3d58e045f26c1039ce7ac85685e11e23a249201c00d9247d72344732",
+      "index": 30,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.508846485776937,
+        0.5833610738881047,
+        0.4972605020866972,
+        0.4784657599442393,
+        0.4381865839660168,
+        0.4993672493845224,
+        0.48031954754797584,
+        0.5020476875995122
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.4331863501573494,
+        "cohesion": 0.5193023411929847,
+        "minimum_distance": 0.6703213647855771,
+        "nve": 0.08773310318232136,
+        "pressure_screen": 0.6656851330766514,
+        "rdf": 0.8134781759941676
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.5193023411929847,
+        "minimum_distance_log_gate_ratio": -0.39999803265820794,
+        "nve_log_gate_ratio": -2.4334559915043337,
+        "pressure_residual_central_scaled": -0.4331863501573494,
+        "pressure_residual_high_scaled": 0.3283418530495245,
+        "pressure_residual_low_scaled": -0.48495947723589494,
+        "rdf_log_gate_ratio": -0.2064361799795623
+      },
+      "predicted_worst_gate_factor": 0.8134781759941676,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    },
+    {
+      "coefficients": {
+        "K2": -2.8000115982629357,
+        "angular_scale": 1.0010549084496148,
+        "l0": 598.6435904224389,
+        "radial_core": 0.01524144213646661,
+        "radial_first_shell": 0.05569978870865189,
+        "radial_shell_balance": 0.018256108193540843,
+        "radial_tail": -0.02678641867851106,
+        "rd": 5.4967026067406195
+      },
+      "id": "98c163f5af7d9aa527ca4ff8328504cf97b261aa1a9d400bdde05ec81b8de0ea",
+      "index": 31,
+      "kind": "c35-local-surrogate-prospective-point",
+      "normalized_vector": [
+        0.5091280540967704,
+        0.5805855056171831,
+        0.4954786347414632,
+        0.48660679066074447,
+        0.3999961339123548,
+        0.5076207210682333,
+        0.5278498943543259,
+        0.5026372711240367
+      ],
+      "predicted_gate_ratios": {
+        "central_pressure": 0.8948516681777685,
+        "cohesion": 0.03625721358537204,
+        "minimum_distance": 0.6849845350613597,
+        "nve": 0.08341178809476155,
+        "pressure_screen": 0.8695884404771518,
+        "rdf": 0.8367030007920887
+      },
+      "predicted_signed_targets": {
+        "cohesion_signed_relative_scaled": 0.03625721358537204,
+        "minimum_distance_log_gate_ratio": -0.3783590175275255,
+        "nve_log_gate_ratio": -2.4839656355436777,
+        "pressure_residual_central_scaled": -0.8948516681777685,
+        "pressure_residual_high_scaled": -0.05783680351522485,
+        "pressure_residual_low_scaled": -0.31844279794293395,
+        "rdf_log_gate_ratio": -0.1782861092258123
+      },
+      "predicted_worst_gate_factor": 0.8948516681777685,
+      "registered": false,
+      "schema_version": 1,
+      "selection": "sobol-geometry-only-no-model-ranking",
+      "simulation_authorized": false
+    }
+  ],
+  "kind": "c35-local-surrogate-prospective-validation-batch",
+  "projected_tier_a_md_ps": 3040.0,
+  "recommended_for_launch": false,
+  "registered": false,
+  "schema_version": 1,
+  "selection_uses_model_predictions": false,
+  "simulation_authorized": false
+}

@@ -1,0 +1,10 @@
+{
+  "analyzed": 237,
+  "campaign_id": "c35-benchmark-v2",
+  "jobs": 237,
+  "median_speed_ps_per_s": 0.7209813912179491,
+  "status_counts": {
+    "complete": 237
+  },
+  "updated_at": "2026-11-23T09:38:40.868984"
+}

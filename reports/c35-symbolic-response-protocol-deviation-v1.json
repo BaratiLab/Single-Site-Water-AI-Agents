@@ -1,0 +1,194 @@
+{
+  "audit_sha256": "0b54c840fe3a3d95566edc11cd5164c4204765de5401308a1a7efe77f8469208",
+  "corrected_2ns_evidence": {
+    "-1.0": {
+      "compressibility_gate": true,
+      "difference_from_locked_parent": {
+        "compressibility": {
+          "half_width": 3.8238492441352475e-06,
+          "mean": 1.949045936486641e-06,
+          "standard_error": 1.9509434919057384e-06
+        },
+        "expansion": {
+          "half_width": 7.080125379110392e-05,
+          "mean": 6.934341563592756e-06,
+          "standard_error": 3.6123088668930576e-05
+        },
+        "pressure": {
+          "half_width": 18.14260121172052,
+          "mean": -46.620221243689286,
+          "standard_error": 9.256429189653327
+        },
+        "pressure_temperature_slope": {
+          "half_width": 1.4459595359047062,
+          "mean": -0.010153826229664542,
+          "standard_error": 0.7377344570942379
+        }
+      },
+      "minimum_response_met": false,
+      "pressure_gate": false,
+      "projected_resolvable_by_4000_ps": false,
+      "properties": {
+        "compressibility": {
+          "effective_sample_size": 264.6801995000489,
+          "half_width": 3.711144296707624e-06,
+          "mean": 4.9219849079599386e-05,
+          "production_ps": 200.0,
+          "replica_z": 2.360618277468923,
+          "standard_error": 1.8934409677079715e-06
+        },
+        "expansion": {
+          "effective_sample_size": 264.6801995000489,
+          "half_width": 4.378849702826519e-05,
+          "mean": 0.00018723610253223815,
+          "production_ps": 200.0,
+          "replica_z": 2.360618277468923,
+          "standard_error": 2.23410699123802e-05
+        },
+        "pressure": {
+          "effective_sample_size": 264.6801995000489,
+          "half_width": 17.008403487883516,
+          "mean": -59.782478653945766,
+          "production_ps": 200.0,
+          "replica_z": 2.360618277468923,
+          "standard_error": 8.677756881573222
+        },
+        "pressure_temperature_slope": {
+          "effective_sample_size": 264.6801995000489,
+          "half_width": 0.8422750002926865,
+          "mean": 3.8040771362268084,
+          "production_ps": 200.0,
+          "replica_z": 2.360618277468923,
+          "standard_error": 0.4297321430064727
+        }
+      },
+      "state_production_ps": {
+        "eos-T288.15-rho0.99705": 1400.0,
+        "eos-T298.15-rho0.98000": 200.0,
+        "eos-T298.15-rho0.99705": 200.0,
+        "eos-T298.15-rho1.01500": 200.0,
+        "eos-T308.15-rho0.99705": 2000.0
+      }
+    },
+    "1.0": {
+      "compressibility_gate": true,
+      "difference_from_locked_parent": {
+        "compressibility": {
+          "half_width": 2.835454701776079e-06,
+          "mean": -2.996465923304695e-06,
+          "standard_error": 1.4466605621306524e-06
+        },
+        "expansion": {
+          "half_width": 6.575597719660821e-05,
+          "mean": -1.2310002237770322e-05,
+          "standard_error": 3.354896795745317e-05
+        },
+        "pressure": {
+          "half_width": 15.310114081761762,
+          "mean": 48.394794852343395,
+          "standard_error": 7.811282694776409
+        },
+        "pressure_temperature_slope": {
+          "half_width": 1.3983442234720236,
+          "mean": -0.01989389769479777,
+          "standard_error": 0.7134409303428692
+        }
+      },
+      "minimum_response_met": true,
+      "pressure_gate": true,
+      "projected_resolvable_by_4000_ps": false,
+      "properties": {
+        "compressibility": {
+          "effective_sample_size": 356.32818453841173,
+          "half_width": 2.6815242521625447e-06,
+          "mean": 4.427433721980805e-05,
+          "production_ps": 200.0,
+          "replica_z": 1.8542741617414304,
+          "standard_error": 1.3681246184502779e-06
+        },
+        "expansion": {
+          "effective_sample_size": 356.32818453841173,
+          "half_width": 3.504944322928597e-05,
+          "mean": 0.00016799175873087507,
+          "production_ps": 200.0,
+          "replica_z": 1.8542741617414304,
+          "standard_error": 1.7882368994533658e-05
+        },
+        "pressure": {
+          "effective_sample_size": 356.32818453841173,
+          "half_width": 13.94745151185997,
+          "mean": 35.232537442086915,
+          "production_ps": 200.0,
+          "replica_z": 1.8542741617414304,
+          "standard_error": 7.116046689724475
+        },
+        "pressure_temperature_slope": {
+          "effective_sample_size": 356.32818453841173,
+          "half_width": 0.7576244214397185,
+          "mean": 3.794337064761675,
+          "production_ps": 200.0,
+          "replica_z": 1.8542741617414304,
+          "standard_error": 0.3865430721631217
+        }
+      },
+      "state_production_ps": {
+        "eos-T288.15-rho0.99705": 2000.0,
+        "eos-T298.15-rho0.98000": 200.0,
+        "eos-T298.15-rho0.99705": 200.0,
+        "eos-T298.15-rho1.01500": 200.0,
+        "eos-T308.15-rho0.99705": 2000.0
+      }
+    }
+  },
+  "corrected_decision": {
+    "calibration_authorized": false,
+    "minus_one": "stop: pressure failure, sub-threshold response, and unresolved difference",
+    "plus_minus_2_authorized": false,
+    "plus_one": "stop: response cannot be resolved by 4 ns under the optimistic precision projection",
+    "status": "response-complete-paused"
+  },
+  "deviation": {
+    "affected_amplitude": 1.0,
+    "affected_group": "eos-T288.15-rho0.99705",
+    "aggregate_excess_production_ps": 600.0,
+    "class": "conditional-extension-prediction-gate-omitted",
+    "excess_production_ps_per_replica": 200.0,
+    "root_cause": "The controller checked central effect and property gates at 2 ns but did not check whether 4 ns could resolve the response above the locked-parent uncertainty floor.",
+    "scientific_effect": "excluded-from-corrected-2ns-decision"
+  },
+  "excluded_runs": [
+    {
+      "amplitude": 1.0,
+      "excess_ps": 200.0,
+      "group_id": "eos-T288.15-rho0.99705",
+      "production_ps": 2200.0,
+      "replica": 1,
+      "run_id": "90d6eb68d5b5bab4802b41fff00a526a874bda04af62d246442862bb85ef8548"
+    },
+    {
+      "amplitude": 1.0,
+      "excess_ps": 200.0,
+      "group_id": "eos-T288.15-rho0.99705",
+      "production_ps": 2200.0,
+      "replica": 0,
+      "run_id": "585401255514f9c52d88552df1f713f55e032d11cff8642e2252d83e34daf537"
+    },
+    {
+      "amplitude": 1.0,
+      "excess_ps": 200.0,
+      "group_id": "eos-T288.15-rho0.99705",
+      "production_ps": 2200.0,
+      "replica": 2,
+      "run_id": "638166d534b9ea744337765542ebf7dacbe3595e951ef586f244104645c951c6"
+    }
+  ],
+  "implementation_correction": {
+    "locked_parent_uncertainty_floor_included": true,
+    "normal_4ns_and_exceptional_6ns_lanes_enforced": true,
+    "projection_guard_added": true
+  },
+  "kind": "c35-symbolic-response-protocol-deviation-audit",
+  "schema_version": 1,
+  "source_checkpoint_preserved": true,
+  "source_checkpoint_sha256": "c0a518fe7681316c49ddd962ab72103323302593b40a2dc801931df162bf9428"
+}

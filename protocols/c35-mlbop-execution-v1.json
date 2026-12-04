@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "kind": "c35-physical-model-comparator-execution-protocol",
+  "name": "c35-mlbop-execution-v1",
+  "status": "prepared-nonexecutable",
+  "scientific_protocol": "c35-mlbop-tier-b-v1",
+  "no_md_until_explicit_approval": true,
+  "implementation_identity": {
+    "article": {
+      "title": "Machine learning coarse grained models for water",
+      "doi": "10.1038/s41467-018-08222-6",
+      "pmcid": "PMC6342926"
+    },
+    "official_supplement": {
+      "provider": "NCBI PMC Open Access Dataset",
+      "s3_object": "s3://pmc-oa-opendata/PMC6342926.1/41467_2018_8222_MOESM7_ESM.zip",
+      "archive_sha256": "31d5f352821ebbb9ffa5a93a4581da94fff306370120c0c2e361f440827600ae",
+      "archive_bytes": 64249,
+      "parameter_member": "LAMMPS_input/WT_ML-BOP.tersoff",
+      "parameter_member_sha256": "6c1fb1677b0f17bcc1ba451307b0c4d3cfaf280ed6adc5d1dd50bec1a27482a1",
+      "example_member": "LAMMPS_input/in.freeze_ML-BOP",
+      "example_member_sha256": "29e615aca105fd4f423fea6fc313f61b0bfc6ba4f4908a3b50761c98744f47d4"
+    },
+    "published_parameter_table_match": true,
+    "model_variant_exclusion": "ML-BOPdih is a distinct model and is not in scope"
+  },
+  "reference_implementation": {
+    "lammps_version_tested_by_supplement": "31Mar17",
+    "units": "metal",
+    "atom_style": "atomic",
+    "pair_style": "tersoff",
+    "parameter_file": "potentials/WT_ML-BOP.tersoff",
+    "parameter_sha256": "6c1fb1677b0f17bcc1ba451307b0c4d3cfaf280ed6adc5d1dd50bec1a27482a1",
+    "example_timestep_fs": 5.0
+  },
+  "target_implementation": {
+    "lammps_source_tag": "stable_22Jul2025_update3",
+    "lammps_version": "22 Jul 2025 - Update 3",
+    "executable": "build/lammps-install/bin/lmp",
+    "executable_sha256": "dbbac439dd744c0169c92cc3ff2db6aa020b818a8e2f559ec41a3bd5b1cfa97e",
+    "shared_library": "build/lammps-install/lib/liblammps.so",
+    "shared_library_sha256": "6aa38ff879e95925d4676e2ffbf949ac113065a1545a9c3da7b2d87f7d4fa1bd",
+    "packages_required": ["MANYBODY"],
+    "units": "metal",
+    "pair_style": "tersoff",
+    "timestep_fs": 1.0,
+    "timestep_policy": "matched-to-c35-tier-b-v2-not-literature-example"
+  },
+  "matched_execution": {
+    "sites": 512,
+    "mass_g_mol": 18.01528,
+    "thermostat": "nose-hoover",
+    "thermostat_damping_fs": 100.0,
+    "barostat": "nose-hoover-isotropic",
+    "barostat_damping_fs": 1000.0,
+    "neighbor_skin_A": 2.0,
+    "neighbor_every": 1,
+    "neighbor_delay": 0,
+    "neighbor_check": true,
+    "thermo_interval_steps": 100,
+    "structure_interval_steps": 1000,
+    "checkpoint_interval_steps": 25000,
+    "coordinate_source": "frozen_start512.data",
+    "coordinate_source_sha256": "b81053ebf22244febe05d9a57cc8b358eff4cc362d8a1668d3bc99e274d51cc5"
+  },
+  "unit_contract": {
+    "lammps_energy": "eV",
+    "reported_energy": "kJ/mol",
+    "energy_eV_to_kJ_mol": 96.48533212331002,
+    "lammps_pressure": "bar",
+    "reported_pressure": "bar",
+    "pressure_conversion_factor": 1.0,
+    "volume": "angstrom^3"
+  },
+  "qualification_before_production": {
+    "static_checks": [
+      "parameter-file-byte-identity",
+      "published-table-parameter-match",
+      "pair-style-availability",
+      "units-and-observable-conversion-contract",
+      "deterministic-job-plan"
+    ],
+    "numerical_checks": [
+      "reference-versus-target-energy-parity",
+      "reference-versus-target-force-parity",
+      "reference-versus-target-virial-parity",
+      "finite-difference-force-check",
+      "cutoff-continuity-check",
+      "restart-parity",
+      "serial-repeatability",
+      "nve-energy-drift-at-1fs",
+      "short-npt-density-and-nvt-pressure-smoke"
+    ],
+    "parity_tolerances": {
+      "energy_absolute_kJ_mol": 1e-10,
+      "force_max_absolute_kJ_mol_A": 1e-8,
+      "virial_max_absolute_kJ_mol": 1e-6
+    },
+    "production_gate": "all-static-and-numerical-checks-pass-and-user-approves-md"
+  },
+  "known_blockers": [
+    "The current shared Tier B runtime assumes LAMMPS real units, converts pressure from atm to bar, and labels potential energy kcal/mol; ML-BOP requires a verified metal-units adapter.",
+    "No reference-versus-target energy/force/virial parity record exists yet.",
+    "No deterministic ML-BOP benchmark job generator or isolated benchmark registry namespace exists yet.",
+    "No MD execution has been authorized for qualification or production."
+  ]
+}

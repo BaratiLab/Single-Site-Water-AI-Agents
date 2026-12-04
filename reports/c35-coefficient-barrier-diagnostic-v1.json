@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "kind": "coefficient-barrier-diagnostic",
+  "campaign_phase": "coefficients",
+  "candidate_id": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac",
+  "parent_candidate": "c34",
+  "symbolic_form": "c34",
+  "tier_b_evaluation_id": "786c9e00912738370b5cdc5a77334bb5b3f2ff91dbc364765624dc20a2d91f0f",
+  "evidence": {
+    "signed_disposition": "inconclusive",
+    "signed_metric_sha256": "50a24634a22a8d3171a72dfc1f0dd9a9f28bc2b935ec72896e6900c4b4e5cae5",
+    "tier_b_evidence_sha256": "a21d505c2fee567392145debb7a566dd86de7cc28b2e9e26ec201561156a1100",
+    "tier_b_supervisor_report_sha256": "de438007c08ed7c77451b618cb440caee00a746ba7f2309403e4397fb2f9d202",
+    "tier_b_result_file_sha256": "8d454b68e8c4ee31d968e639c9501ed8f67e78231d0e991a01c91c0449cddd52",
+    "tier_b_protocol_content_sha256": "f2bb9ca1d4e253903c260f92b569f5a72025bd647578d4524cacc926cb7448be",
+    "tier_b_protocol_file_sha256": "ca38393bce1b4b938656b2bdf08b483a13ad6c836344ef127b2b83128b0f201a",
+    "tier_b_implementation_sha256": "bf4dd7ff1c28db3fade7de1f511f5d09826b781fec88a48866a8352470de2f68",
+    "git_commit": "0abdb48a2496035fc89e5f9acf3716783690be11",
+    "jobs_completed": 321,
+    "job_failures": 0,
+    "used_ps": 68100.0,
+    "maximum_eos_production_ps_per_replica": 2000.0
+  },
+  "diagnostic_aggregate": {
+    "status": "diagnostic-only-not-a-signed-reclassification",
+    "properties": {
+      "pressure": {
+        "mean_bar": 0.5764414710680361,
+        "half_width_bar": 4.077745873925037,
+        "target_bar": 1.0,
+        "tolerance_bar": 50.0,
+        "accuracy_passed": true
+      },
+      "compressibility": {
+        "mean_bar_inverse": 0.00004687943687941887,
+        "half_width_bar_inverse": 0.0000006345349437988486,
+        "target_bar_inverse": 0.000045246326,
+        "relative_tolerance": 0.1,
+        "accuracy_passed": true
+      },
+      "expansion": {
+        "mean_K_inverse": 0.00017528584161544242,
+        "standard_error_K_inverse": 0.000012300283363386736,
+        "half_width_K_inverse": 0.000024108555392238002,
+        "target_K_inverse": 0.00025728743,
+        "relative_tolerance": 0.15,
+        "lowest_passing_mean_K_inverse_at_zero_uncertainty": 0.0002186943155,
+        "relative_error": -0.31871587502179015,
+        "standard_errors_below_lowest_passing_mean": 3.529062916856704,
+        "accuracy_passed": false,
+        "aggregate_precision_passed": false
+      },
+      "pressure_temperature_slope": {
+        "mean_bar_per_K": 3.7390773713068395,
+        "half_width_bar_per_K": 0.504521901998697,
+        "target_bar_per_K": 5.6863717,
+        "relative_tolerance": 0.5,
+        "accuracy_passed": true
+      },
+      "ambient_density": {
+        "mean_g_cm3": 0.9974135388042976,
+        "half_width_g_cm3": 0.0011807431992822668,
+        "target_g_cm3": 0.99705,
+        "relative_tolerance": 0.003,
+        "accuracy_passed": true
+      },
+      "rdf_rmse": {
+        "mean": 0.1264503421536931,
+        "half_width": 0.0009759921149682216,
+        "maximum": 0.15,
+        "accuracy_passed": true
+      },
+      "cohesion": {
+        "mean_kJ_mol": 44.396591653000065,
+        "half_width_kJ_mol": 0.009367686050473282,
+        "target_kJ_mol": 43.98748,
+        "tolerance_kJ_mol": 2.0,
+        "accuracy_passed": true
+      }
+    },
+    "comparison_to_600_ps": {
+      "expansion_mean_600_ps_K_inverse": 0.0001758521097392705,
+      "expansion_mean_shift_fraction": -0.0032201383575532755,
+      "expansion_half_width_600_ps_K_inverse": 0.00004385592720604959,
+      "interpretation": "The expansion mean moved by only 0.32 percent while uncertainty contracted; the coefficient-form conflict is stable."
+    }
+  },
+  "precision_gate_diagnosis": {
+    "individual_pressure_standard_error_range_bar": [
+      8.430297200360652,
+      10.738665033590125
+    ],
+    "individual_pressure_half_width_range_bar": [
+      16.523382512706878,
+      21.047783465836645
+    ],
+    "individual_pressure_ess_range": [
+      929.930934937697,
+      1533.740848546736
+    ],
+    "maximum_replica_compatibility_z": 1.976506699793265,
+    "explicit_pressure_standard_error_limit_bar": 15.0,
+    "generic_pressure_half_width_limit_bar": 15.0,
+    "explicit_pressure_standard_error_passed": true,
+    "generic_pressure_half_width_passed": false,
+    "interpretation": "The signed inconclusive disposition is caused by the per-replica half-width rule. The stable aggregate nevertheless identifies expansion as the sole accuracy failure."
+  },
+  "documented_property_conflict": {
+    "present": true,
+    "property": "expansion",
+    "statement": "Within the tested c34 coefficient form, the selected Pareto leader preserves pressure, compressibility, density, cohesion, and RDF accuracy but underpredicts thermal expansion by 31.9 percent.",
+    "sampling_remedy_expected": false,
+    "reason": "The 600 ps and 2000 ps expansion means differ by only 0.32 percent, and the final mean is 3.53 standard errors below the lowest zero-uncertainty passing value."
+  },
+  "symbolic_hypothesis": {
+    "proposal_id": "coordination-dependent-angular-strength-v1",
+    "parent_candidate": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac",
+    "hypothesis": "Coupling tetrahedral angular stiffness to smooth local coordination can increase the temperature response of the open-versus-compact structural balance while retaining the leader's ambient pressure, cohesion, and RDF accuracy.",
+    "expression_delta": {
+      "op": "add",
+      "args": [
+        "baseline",
+        {
+          "op": "mul",
+          "args": [
+            "angular_coordination_coupling",
+            {
+              "op": "sub",
+              "args": [
+                "coordination",
+                2.536919437948505
+              ]
+            },
+            {
+              "op": "pow",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    "cos_theta",
+                    0.3333333333333333
+                  ]
+                },
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "aggregation": "weighted-sum-over-unordered-neighbor-pairs",
+    "new_parameters": [
+      {
+        "name": "angular_coordination_coupling",
+        "initial_value": 0.0,
+        "sensitivity_values": [-5.0, 5.0],
+        "proposed_bound": [-40.0, 40.0],
+        "units": "kJ/mol per smooth-coordination unit"
+      }
+    ],
+    "predicted_metric_directions": {
+      "expansion": "increase for one coupling sign; sign must be established by symmetric sensitivity",
+      "pressure_temperature_slope": "increase if the expansion hypothesis is correct",
+      "ambient_pressure": "small after coefficient recalibration",
+      "compressibility": "small",
+      "rdf_rmse": "small-to-moderate; hard-gated",
+      "cohesion": "small; hard-gated"
+    },
+    "complexity_delta": {
+      "parameters": 1,
+      "ast_nodes": 12,
+      "execution_scope": "angular",
+      "new_neighbor_pass": false,
+      "new_four_body_term": false
+    },
+    "tier_a_falsifier": "Reject the form if both symmetric sensitivity signs either fail a Tier A hard gate or produce no material pressure/structure response after safe coefficient recalibration.",
+    "tier_b_falsifier": "Reject the form if an eligible Tier B candidate does not raise expansion toward the passing interval without causing any previously passing mandatory property to fail.",
+    "known_risks": [
+      "The coupling may trade thermal expansion against RDF accuracy.",
+      "The coupling may shift pressure-temperature slope without improving NPT density response.",
+      "A linear coordination coupling may be insufficient and require a positive quadratic stabilizer.",
+      "The current signed Tier B result is inconclusive and cannot be reclassified by this diagnostic."
+    ],
+    "confidence": "medium"
+  },
+  "formal_symbolic_unlock": {
+    "eligible": false,
+    "coefficient_md_used_ps": 282325.0,
+    "coefficient_md_cap_ps": 1750000.0,
+    "coefficient_md_cap_fraction": 0.16132857142857143,
+    "terminal_eligible_tier_b": 1,
+    "required_terminal_eligible_tier_b": 30,
+    "queued_tier_b": 2,
+    "consecutive_without_pareto_expansion": null,
+    "required_consecutive_without_pareto_expansion": 20,
+    "independent_reviews_completed": [],
+    "required_independent_reviews": [
+      "thermodynamics",
+      "structural",
+      "numerical"
+    ],
+    "human_approval_recorded": false,
+    "blocking_reasons": [
+      "Neither 30 eligible Tier B completions nor the 1.75 microsecond coefficient allocation has been exhausted.",
+      "Twenty consecutive eligible candidates without Pareto expansion have not been established.",
+      "Independent thermodynamic, structural, and numerical reviews have not been recorded.",
+      "Human approval of a formally eligible coefficient-barrier report has not been recorded."
+    ],
+    "prohibition": "This diagnostic is not a coefficient-barrier-report and must not be accepted by waterpot optimize unlock-symbolic."
+  },
+  "recommended_action": "Record this diagnostic, preserve the signed inconclusive result, and obtain an explicit campaign decision before either completing the frozen unlock prerequisites or amending them in a new versioned protocol."
+}

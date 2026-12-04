@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "c35-track1-eos-confirmation-protocol",
+  "name": "c35-track1-confirmation-v1",
+  "status": "active",
+  "activation_requires_explicit_approval": true,
+  "activation_basis": "User authorized Track 1 on 2026-11-20.",
+  "scope": "fresh-seed-eos-confirmation-for-four-frozen-models",
+  "campaign_namespace": "track1-confirmation",
+  "counts_toward_coefficient_tier_b": false,
+  "counts_toward_symbolic_unlock": false,
+  "may_modify_signed_evaluations": false,
+  "sites": 512,
+  "initial_configuration": "frozen_start512.data",
+  "timestep_fs": 1.0,
+  "equilibration_ps": 100.0,
+  "initial_production_ps": 600.0,
+  "extension_ps": 200.0,
+  "maximum_production_ps": 2000.0,
+  "replicas": 3,
+  "additional_replica_batches_authorized": false,
+  "seed_manifest": {
+    "path": "protocols/c35-track1-confirmation-seeds-v1.json",
+    "canonical_sha256": "451083c47cd17418b00c4d80c1190c565ae80839042becec641ac665fb8032cc"
+  },
+  "models": [
+    {"label": "786c9e00", "candidate_id": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac", "source_evaluation_id": "786c9e00912738370b5cdc5a77334bb5b3f2ff91dbc364765624dc20a2d91f0f", "execution_profile_sha256": "32be47013dea15cf4eee954052d747c1d83ba7bacefb33adb7ae72f808c1ba73"},
+    {"label": "0eed4e87", "candidate_id": "9f17706bacfc8b179ddc9ce676655a6b0d014ddc6ad89fb11a982dd739046c48", "source_evaluation_id": "0eed4e87a60db3c625b23ba495f781d3bb4c3d303277f7ab2e8ff3ef54b2109e", "execution_profile_sha256": "6fab50dfa18c13f7b2e098210d3781492d32811fe15cbfe4c1f1f8b9ef883584"},
+    {"label": "67306bca", "candidate_id": "f5a1c03c6ccf461785bea54b452b169bcffc240158aca98aab6cd9ba556d256f", "source_evaluation_id": "67306bcaaadb3de14276286ee0a5babdfb103893544b7775a79e18f2cc3ac082", "execution_profile_sha256": "9c379b2680dcf334aae71f25d4b0d8004885b693cd0c32af8385ab54f4a2b340"},
+    {"label": "mlbop", "candidate_id": "mlbop", "source_evaluation_id": "c35-mlbop-matched-v1", "execution_profile_path": "protocols/execution-mlbop-v2.json"}
+  ],
+  "eos": {
+    "ensemble": "nvt",
+    "temperatures_K": [288.15, 298.15, 308.15],
+    "densities_g_cm3": [0.98, 0.99705, 1.015],
+    "central_state": {"temperature_K": 298.15, "density_g_cm3": 0.99705}
+  },
+  "precision": {
+    "minimum_effective_samples": 100,
+    "replica_compatibility_z": 3.0,
+    "pressure_precision_policy": "standard-error-only",
+    "pressure_standard_error_bar": 15.0,
+    "confidence_multiplier": 1.96,
+    "scalar_tolerances": {},
+    "aggregate_expansion_half_width_K_inverse": 0.00001929655725
+  },
+  "mandatory_properties": {
+    "pressure": {"target": 1.0, "absolute_tolerance": 50.0},
+    "compressibility": {"target": 0.000045246326, "relative_tolerance": 0.10},
+    "expansion": {"target": 0.00025728743, "relative_tolerance": 0.15},
+    "pressure_temperature_slope": {"target": 5.6863717, "relative_tolerance": 0.50}
+  },
+  "adaptive_allocation": {
+    "first_priority": "all state groups failing replica-level gates",
+    "second_priority": "one non-ceiling state group per model with maximum propagated expansion-variance contribution",
+    "groups_per_model_per_aggregate_round": 1,
+    "reassess_after_every_round": true,
+    "stop_model_when_all_replica_gates_and_aggregate_expansion_gate_pass": true,
+    "stop_model_at_ceiling_as_inconclusive": true
+  },
+  "resource_boundary": {
+    "initial_jobs": 108,
+    "initial_integrated_ps": 75600.0,
+    "maximum_integrated_ps": 226800.0,
+    "additional_replica_batch_requires_new_approval": true
+  }
+}

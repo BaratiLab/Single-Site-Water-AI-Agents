@@ -1,0 +1,149 @@
+{
+  "candidate_id": "886c4b43eb31cc522eb48dfd15c793edd2fbfd49d0272d8d9dd776c6afd5b2f1",
+  "checks": {
+    "cluster_scan": true,
+    "content_identity": true,
+    "coordination_scan": true,
+    "cutoff_continuity": true,
+    "cutoff_limit": true,
+    "force_finite_difference": true,
+    "invariance": true,
+    "lower_bounded_embedding": true,
+    "normal_configuration": true,
+    "operation_limit": true,
+    "pair_scan": true,
+    "schema_units_bounds": true,
+    "six_component_virial": true,
+    "stressed_configuration": true,
+    "volume_scan": true
+  },
+  "diagnostics": {
+    "content_identity": {
+      "candidate_id": true,
+      "execution-profile": true,
+      "model-json": true,
+      "model_content": true,
+      "parameter-file": true,
+      "profile_content": true,
+      "profile_model_hash": true,
+      "profile_parameter_hash": true
+    },
+    "cutoff": {
+      "angular_derivative": 0.0,
+      "angular_weight": 0.0,
+      "radial_energy_kj_mol": 3.469446951953614e-18,
+      "radial_force_kj_mol_A": -6.938893903907228e-17
+    },
+    "mechanics": {
+      "force_max_abs_error_kj_mol_A": 1.820835251464814e-07,
+      "invariance_max_energy_error_kj_mol": 6.094467153161531e-10,
+      "net_force_kj_mol_A": 5.3486945852147655e-15,
+      "symbolic_runtime": null,
+      "virial_max_abs_error_kj_mol": 0.00025640765539947097
+    },
+    "normal_configuration": {
+      "energy_kj_mol": -22902.121473375337,
+      "finite": true,
+      "maximum_force_kj_mol_A": 101.27147526367074,
+      "net_force_kj_mol_A": 1.0512408691815312e-12,
+      "pressure_tensor_bar": [
+        -1815.9850584032033,
+        -1234.4774872898777,
+        -1600.3641116390584,
+        -794.5443772077886,
+        682.2634929965603,
+        992.7442646200473
+      ],
+      "symbolic_runtime": null
+    },
+    "scans": {
+      "categories": {
+        "cluster": {
+          "finite": true,
+          "maximum_absolute_energy_kj_mol": 902.1449830394455,
+          "maximum_absolute_force_kj_mol_A": 896.1109507059405
+        },
+        "coordination": {
+          "finite": true,
+          "maximum_absolute_energy_kj_mol": 200.17479146170163,
+          "maximum_absolute_force_kj_mol_A": 210.24231700393423
+        },
+        "pair": {
+          "finite": true,
+          "maximum_absolute_energy_kj_mol": 225.85027189466882,
+          "maximum_absolute_force_kj_mol_A": 1399.6440385865535
+        }
+      },
+      "finite": true,
+      "maximum_absolute_energy_kj_mol": 902.1449830394455,
+      "maximum_absolute_force_kj_mol_A": 1399.6440385865535
+    },
+    "stressed_configuration": {
+      "energy_kj_mol": -21194.733558379638,
+      "finite": true,
+      "maximum_force_kj_mol_A": 151.9382216784092,
+      "net_force_kj_mol_A": 1.1717101602984852e-12,
+      "pressure_tensor_bar": [
+        32534.94989204223,
+        32626.71404107106,
+        32759.559893851158,
+        -700.792907719156,
+        725.7205952401259,
+        370.128668948293
+      ],
+      "symbolic_runtime": null
+    },
+    "volume_states": [
+      {
+        "energy_kj_mol": -21194.733558379638,
+        "finite": true,
+        "maximum_force_kj_mol_A": 151.9382216784092,
+        "net_force_kj_mol_A": 1.1717101602984852e-12,
+        "pressure_tensor_bar": [
+          32534.94989204223,
+          32626.71404107106,
+          32759.559893851158,
+          -700.792907719156,
+          725.7205952401259,
+          370.128668948293
+        ],
+        "symbolic_runtime": null
+      },
+      {
+        "energy_kj_mol": -22902.121473375337,
+        "finite": true,
+        "maximum_force_kj_mol_A": 101.27147526367074,
+        "net_force_kj_mol_A": 1.0512408691815312e-12,
+        "pressure_tensor_bar": [
+          -1815.9850584032033,
+          -1234.4774872898777,
+          -1600.3641116390584,
+          -794.5443772077886,
+          682.2634929965603,
+          992.7442646200473
+        ],
+        "symbolic_runtime": null
+      },
+      {
+        "energy_kj_mol": -21464.296539470062,
+        "finite": true,
+        "maximum_force_kj_mol_A": 76.0625785593491,
+        "net_force_kj_mol_A": 5.84441083487286e-13,
+        "pressure_tensor_bar": [
+          -15772.455951517255,
+          -15677.965462241718,
+          -15437.655017884166,
+          -535.6045216260835,
+          400.2741489110381,
+          854.1792748657882
+        ],
+        "symbolic_runtime": null
+      }
+    ]
+  },
+  "failure_classes": [],
+  "kind": "c35-tier0-evidence",
+  "protocol_sha256": "1b968784032a37a2b359cc05468a73d37f5e30db52293a199b8248d4f3b041bf",
+  "schema_version": 1,
+  "status": "passed"
+}

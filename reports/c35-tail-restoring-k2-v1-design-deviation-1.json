@@ -1,0 +1,253 @@
+{
+  "anchor": {
+    "alpha": 0.00018198924881943115,
+    "cohesion": 44.396591653000065,
+    "kappa": 4.71699333799503e-05,
+    "parent_coefficients": {
+      "K2": -2.7659724054600554,
+      "l0": 599.0125668714313,
+      "radial_tail": -0.002367198325909481
+    },
+    "pressure": -1.7566430785814688,
+    "rdf": 0.1264503421536931,
+    "slope": 3.8581620913797208,
+    "target": 0.00025728743
+  },
+  "archive_sha256": "2d25e37d71308c0832fcd256cd76365fc8b970f00e345583830a3f838bfa152d",
+  "attempts": [
+    {
+      "coefficients": {
+        "K2": -2.693441838548717,
+        "l0": 597.5483540456988,
+        "radial_tail": 0.039688284062243714
+      },
+      "passed": true,
+      "replica_mean_kappa_bar_inverse": 4.716993337995026e-05,
+      "replicas": [
+        {
+          "cohesion_kJ_mol": 44.57207098152872,
+          "free_energy": {
+            "alpha_K_inverse": 0.00022138788873194378,
+            "expansion_improvement": 3.939863991251263e-05,
+            "kappa_bar_inverse": 4.2171101822458234e-05,
+            "minimum_ess_fraction": 0.5708723683500561,
+            "pressure_bar": -0.36515019701802176,
+            "slope_bar_K": 5.249753484364584
+          },
+          "rdf_rmse": 0.1262086394301817,
+          "replica": 0,
+          "virial": {
+            "alpha_K_inverse": 1.1516764222920147e-05,
+            "expansion_improvement": -0.00017047248459651102,
+            "kappa_bar_inverse": 4.9275125845415176e-05,
+            "pressure_bar": -23.266974738435266,
+            "slope_bar_K": 0.23372368969792756
+          }
+        },
+        {
+          "cohesion_kJ_mol": 44.59947972838275,
+          "free_energy": {
+            "alpha_K_inverse": 0.0002580144294387488,
+            "expansion_improvement": 7.457118174182003e-05,
+            "kappa_bar_inverse": 4.854839688974736e-05,
+            "minimum_ess_fraction": 0.5993987814618487,
+            "pressure_bar": -13.443612499242061,
+            "slope_bar_K": 5.314581859926199
+          },
+          "rdf_rmse": 0.12675138446722126,
+          "replica": 1,
+          "virial": {
+            "alpha_K_inverse": 0.00048638336452772344,
+            "expansion_improvement": -0.0001537977533471546,
+            "kappa_bar_inverse": 4.352385431744589e-05,
+            "pressure_bar": 17.10994803573275,
+            "slope_bar_K": 11.175098624773309
+          }
+        },
+        {
+          "cohesion_kJ_mol": 44.57457523445824,
+          "free_energy": {
+            "alpha_K_inverse": 0.00023415095535393545,
+            "expansion_improvement": 5.21617065345043e-05,
+            "kappa_bar_inverse": 5.079030142764517e-05,
+            "minimum_ess_fraction": 0.6279283670909471,
+            "pressure_bar": 8.53883346051548,
+            "slope_bar_K": 4.610150929848332
+          },
+          "rdf_rmse": 0.12763862172398543,
+          "replica": 2,
+          "virial": {
+            "alpha_K_inverse": 0.00010878185997554985,
+            "expansion_improvement": -7.32073888438813e-05,
+            "kappa_bar_inverse": 4.7644284168124605e-05,
+            "pressure_bar": -35.96685442229947,
+            "slope_bar_K": 2.2832090328335344
+          }
+        }
+      ],
+      "residual": [
+        -6.505906924303417e-14,
+        -1.6653345369377348e-14,
+        -3.3881317890172014e-14
+      ],
+      "slope_increase_bar_K": 1.2,
+      "solver_success": true,
+      "start": [
+        0.04355159558110719,
+        -1.4900961966429216,
+        0.06561567998860175
+      ],
+      "step": [
+        0.042055482388153195,
+        -1.4642128257325164,
+        0.07253056691133841
+      ]
+    }
+  ],
+  "design_sha256": "df1f859bb5b6c82fb3a7a015618f0ab66057a2a305b1b2ca3f682e901f4cb1d8",
+  "deviation_sha256": "7684b4ecec9dcc45a5cec396fa130ca4e951767da9365b2f652406d76165196a",
+  "nominee": {
+    "candidate": {
+      "bounds": {
+        "K2": [
+          -4.0,
+          -1.0
+        ],
+        "angular_scale": [
+          0.8,
+          1.2
+        ],
+        "l0": [
+          450.0,
+          750.0
+        ],
+        "radial_core": [
+          -1.0,
+          1.0
+        ],
+        "radial_first_shell": [
+          -1.0,
+          1.0
+        ],
+        "radial_shell_balance": [
+          -1.0,
+          1.0
+        ],
+        "radial_tail": [
+          -1.0,
+          1.0
+        ],
+        "rd": [
+          4.8,
+          6.0
+        ]
+      },
+      "coefficients": {
+        "K2": -2.693441838548717,
+        "angular_scale": 1.0008311306763127,
+        "l0": 597.5483540456988,
+        "radial_core": 0.022685063026629586,
+        "radial_first_shell": 0.0018110395891295815,
+        "radial_shell_balance": 0.03350755437441935,
+        "radial_tail": 0.039688284062243714,
+        "rd": 5.498708647254819
+      },
+      "hypothesis": "compressibility-held pressure-neutral radial_tail + l0 + K2 move (c35-tail-restoring-k2-v1)",
+      "kind": "candidate",
+      "parent_id": "c34",
+      "schema_version": 1,
+      "symbolic_form": "c34"
+    },
+    "candidate_id": "886c4b43eb31cc522eb48dfd15c793edd2fbfd49d0272d8d9dd776c6afd5b2f1",
+    "coefficients": {
+      "K2": -2.693441838548717,
+      "l0": 597.5483540456988,
+      "radial_tail": 0.039688284062243714
+    },
+    "passed": true,
+    "replica_mean_kappa_bar_inverse": 4.716993337995026e-05,
+    "replicas": [
+      {
+        "cohesion_kJ_mol": 44.57207098152872,
+        "free_energy": {
+          "alpha_K_inverse": 0.00022138788873194378,
+          "expansion_improvement": 3.939863991251263e-05,
+          "kappa_bar_inverse": 4.2171101822458234e-05,
+          "minimum_ess_fraction": 0.5708723683500561,
+          "pressure_bar": -0.36515019701802176,
+          "slope_bar_K": 5.249753484364584
+        },
+        "rdf_rmse": 0.1262086394301817,
+        "replica": 0,
+        "virial": {
+          "alpha_K_inverse": 1.1516764222920147e-05,
+          "expansion_improvement": -0.00017047248459651102,
+          "kappa_bar_inverse": 4.9275125845415176e-05,
+          "pressure_bar": -23.266974738435266,
+          "slope_bar_K": 0.23372368969792756
+        }
+      },
+      {
+        "cohesion_kJ_mol": 44.59947972838275,
+        "free_energy": {
+          "alpha_K_inverse": 0.0002580144294387488,
+          "expansion_improvement": 7.457118174182003e-05,
+          "kappa_bar_inverse": 4.854839688974736e-05,
+          "minimum_ess_fraction": 0.5993987814618487,
+          "pressure_bar": -13.443612499242061,
+          "slope_bar_K": 5.314581859926199
+        },
+        "rdf_rmse": 0.12675138446722126,
+        "replica": 1,
+        "virial": {
+          "alpha_K_inverse": 0.00048638336452772344,
+          "expansion_improvement": -0.0001537977533471546,
+          "kappa_bar_inverse": 4.352385431744589e-05,
+          "pressure_bar": 17.10994803573275,
+          "slope_bar_K": 11.175098624773309
+        }
+      },
+      {
+        "cohesion_kJ_mol": 44.57457523445824,
+        "free_energy": {
+          "alpha_K_inverse": 0.00023415095535393545,
+          "expansion_improvement": 5.21617065345043e-05,
+          "kappa_bar_inverse": 5.079030142764517e-05,
+          "minimum_ess_fraction": 0.6279283670909471,
+          "pressure_bar": 8.53883346051548,
+          "slope_bar_K": 4.610150929848332
+        },
+        "rdf_rmse": 0.12763862172398543,
+        "replica": 2,
+        "virial": {
+          "alpha_K_inverse": 0.00010878185997554985,
+          "expansion_improvement": -7.32073888438813e-05,
+          "kappa_bar_inverse": 4.7644284168124605e-05,
+          "pressure_bar": -35.96685442229947,
+          "slope_bar_K": 2.2832090328335344
+        }
+      }
+    ],
+    "residual": [
+      -6.505906924303417e-14,
+      -1.6653345369377348e-14,
+      -3.3881317890172014e-14
+    ],
+    "slope_increase_bar_K": 1.2,
+    "solver_success": true,
+    "start": [
+      0.04355159558110719,
+      -1.4900961966429216,
+      0.06561567998860175
+    ],
+    "step": [
+      0.042055482388153195,
+      -1.4642128257325164,
+      0.07253056691133841
+    ]
+  },
+  "parent_report_sha256": "338f72b83f47261e433e9491e99d30d8ce5421dfd521b9367e44ccaacae79484",
+  "protocol_sha256": "846706af31ff49642868e2c2394bd7be47832acb3df8bfa106a6e68ada10d9f7",
+  "status": "nominee-frozen",
+  "validation_sha256": "7827a31d4b918369b8a2e42b6406f0c018bff45c43bc18addb26613fde35c855"
+}

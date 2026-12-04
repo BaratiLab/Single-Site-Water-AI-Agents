@@ -1,0 +1,1116 @@
+{
+  "adaptive_stopping": {
+    "all_eos_replicas_reached_common_2000_ps_cap": true,
+    "remaining_caveat": "The common cap was reached after uncertainty-triggered extensions; this audit is diagnostic and does not replace the frozen stopping rule.",
+    "unequal_duration_bias_present": false
+  },
+  "block_size_sensitivity": [
+    {
+      "block_duration_ps": 0.5,
+      "fit": {
+        "compressibility_bar_inverse": 4.687943687941887e-05,
+        "density_slope_bar_per_g_cm3": 21394.427813373633,
+        "expansion_K_inverse": 0.00017528584161544242,
+        "pressure_bar": 0.5764414710680361,
+        "pressure_temperature_slope_bar_per_K": 3.7390773713068395,
+        "residual_degrees_of_freedom": 6,
+        "residual_sum_squares_bar2": 4266.983992129617
+      },
+      "individual_effective_sample_size_range": [
+        1427.7977854215487,
+        2345.841277775866
+      ],
+      "individual_standard_error_range_bar": [
+        8.454214645076208,
+        10.640626777211143
+      ],
+      "raw_samples_per_block": 5
+    },
+    {
+      "block_duration_ps": 1.0,
+      "fit": {
+        "compressibility_bar_inverse": 4.687943687941887e-05,
+        "density_slope_bar_per_g_cm3": 21394.427813373633,
+        "expansion_K_inverse": 0.00017528584161544242,
+        "pressure_bar": 0.5764414710680361,
+        "pressure_temperature_slope_bar_per_K": 3.7390773713068395,
+        "residual_degrees_of_freedom": 6,
+        "residual_sum_squares_bar2": 4266.983992129617
+      },
+      "individual_effective_sample_size_range": [
+        929.930934937697,
+        1533.740848546736
+      ],
+      "individual_standard_error_range_bar": [
+        8.430297200360652,
+        10.738665033590125
+      ],
+      "raw_samples_per_block": 10
+    },
+    {
+      "block_duration_ps": 2.0,
+      "fit": {
+        "compressibility_bar_inverse": 4.687943687941887e-05,
+        "density_slope_bar_per_g_cm3": 21394.427813373633,
+        "expansion_K_inverse": 0.00017528584161544242,
+        "pressure_bar": 0.5764414710680361,
+        "pressure_temperature_slope_bar_per_K": 3.7390773713068395,
+        "residual_degrees_of_freedom": 6,
+        "residual_sum_squares_bar2": 4266.983992129617
+      },
+      "individual_effective_sample_size_range": [
+        570.8263284914275,
+        1000.0
+      ],
+      "individual_standard_error_range_bar": [
+        8.136471318907551,
+        11.167788900557177
+      ],
+      "raw_samples_per_block": 20
+    },
+    {
+      "block_duration_ps": 4.0,
+      "fit": {
+        "compressibility_bar_inverse": 4.687943687941887e-05,
+        "density_slope_bar_per_g_cm3": 21394.427813373633,
+        "expansion_K_inverse": 0.00017528584161544242,
+        "pressure_bar": 0.5764414710680361,
+        "pressure_temperature_slope_bar_per_K": 3.7390773713068395,
+        "residual_degrees_of_freedom": 6,
+        "residual_sum_squares_bar2": 4266.983992129617
+      },
+      "individual_effective_sample_size_range": [
+        328.53438783624375,
+        500.0
+      ],
+      "individual_standard_error_range_bar": [
+        7.985767432617514,
+        11.323096180576739
+      ],
+      "raw_samples_per_block": 40
+    },
+    {
+      "block_duration_ps": 8.0,
+      "fit": {
+        "compressibility_bar_inverse": 4.687943687941887e-05,
+        "density_slope_bar_per_g_cm3": 21394.427813373633,
+        "expansion_K_inverse": 0.00017528584161544242,
+        "pressure_bar": 0.5764414710680361,
+        "pressure_temperature_slope_bar_per_K": 3.7390773713068395,
+        "residual_degrees_of_freedom": 6,
+        "residual_sum_squares_bar2": 4266.983992129617
+      },
+      "individual_effective_sample_size_range": [
+        180.0802405486676,
+        250.0
+      ],
+      "individual_standard_error_range_bar": [
+        8.015205131518325,
+        11.225299060056212
+      ],
+      "raw_samples_per_block": 80
+    },
+    {
+      "block_duration_ps": 16.0,
+      "fit": {
+        "compressibility_bar_inverse": 4.687943687941887e-05,
+        "density_slope_bar_per_g_cm3": 21394.427813373633,
+        "expansion_K_inverse": 0.00017528584161544242,
+        "pressure_bar": 0.5764414710680361,
+        "pressure_temperature_slope_bar_per_K": 3.7390773713068395,
+        "residual_degrees_of_freedom": 6,
+        "residual_sum_squares_bar2": 4266.983992129617
+      },
+      "individual_effective_sample_size_range": [
+        63.60290944382021,
+        125.0
+      ],
+      "individual_standard_error_range_bar": [
+        7.897045466650108,
+        12.477692318095553
+      ],
+      "raw_samples_per_block": 160
+    }
+  ],
+  "bootstrap": {
+    "expansion_passing_floor_K_inverse": 0.0002186943155,
+    "fixed_replica_set": {
+      "compressibility_bar_inverse": {
+        "mean": 4.687826088094681e-05,
+        "percentile_95_interval": [
+          4.634067420864611e-05,
+          4.7411000053720236e-05
+        ],
+        "standard_deviation": 2.736437591444485e-07
+      },
+      "draws": 10000,
+      "expansion_K_inverse": {
+        "mean": 0.00017518940160570962,
+        "percentile_95_interval": [
+          0.0001556622483266695,
+          0.0001942715126744582
+        ],
+        "standard_deviation": 9.909953029592361e-06
+      },
+      "pressure_bar": {
+        "mean": 0.55713697806815,
+        "percentile_95_interval": [
+          -2.8664810575365998,
+          4.020252428958517
+        ],
+        "standard_deviation": 1.7477994139077468
+      },
+      "pressure_temperature_slope_bar_per_K": {
+        "mean": 3.737084362838592,
+        "percentile_95_interval": [
+          3.3220409616529043,
+          4.138094232996739
+        ],
+        "standard_deviation": 0.20974334566297728
+      },
+      "raw_samples_per_block": 100,
+      "resample_replicas": false,
+      "seed": 352035
+    },
+    "hierarchical_95_interval_entirely_below_floor": true,
+    "hierarchical_replica_and_block": {
+      "compressibility_bar_inverse": {
+        "mean": 4.688608668917335e-05,
+        "percentile_95_interval": [
+          4.610611438098652e-05,
+          4.7691766112365585e-05
+        ],
+        "standard_deviation": 4.084454888413798e-07
+      },
+      "draws": 10000,
+      "expansion_K_inverse": {
+        "mean": 0.00017534250555499827,
+        "percentile_95_interval": [
+          0.00014437749546369197,
+          0.00020589656452822515
+        ],
+        "standard_deviation": 1.5560782076947643e-05
+      },
+      "pressure_bar": {
+        "mean": 0.5602908270002646,
+        "percentile_95_interval": [
+          -4.541456270864965,
+          5.763566659049531
+        ],
+        "standard_deviation": 2.644917874214247
+      },
+      "pressure_temperature_slope_bar_per_K": {
+        "mean": 3.739659106244586,
+        "percentile_95_interval": [
+          3.085209399340723,
+          4.384664301551808
+        ],
+        "standard_deviation": 0.32918867192371165
+      },
+      "raw_samples_per_block": 100,
+      "resample_replicas": true,
+      "seed": 352036
+    },
+    "method": "non-overlapping 10 ps pressure-block bootstrap, with states kept independent"
+  },
+  "candidate_id": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac",
+  "conclusion": {
+    "borderline_stationarity_signal_detected": true,
+    "estimator_choice_explains_expansion_deficit": false,
+    "fit_rank_deficient": false,
+    "global_linear_lack_of_fit_detected": true,
+    "material_stationarity_failure_detected": false,
+    "recommended_action": "retain the signed inconclusive result and the leader-specific expansion diagnosis; separately correct the evaluator design in a new frozen protocol so central pressure is not represented only by a misspecified global-linear intercept",
+    "replica_compatibility_failure_detected": false,
+    "signed_tier_b_disposition_changed": false
+  },
+  "evaluation_id": "786c9e00912738370b5cdc5a77334bb5b3f2ff91dbc364765624dc20a2d91f0f",
+  "fit_diagnostics": {
+    "columns": [
+      "intercept",
+      "density_minus_0.99705",
+      "temperature_minus_298.15"
+    ],
+    "design_rank": 3,
+    "half_trajectory_fits": {
+      "first_half": {
+        "compressibility_bar_inverse": 4.6888113653476024e-05,
+        "density_slope_bar_per_g_cm3": 21390.468715816613,
+        "expansion_K_inverse": 0.00018272195325134692,
+        "pressure_bar": 0.3809956123342113,
+        "pressure_temperature_slope_bar_per_K": 3.8969781254529297,
+        "residual_degrees_of_freedom": 6,
+        "residual_sum_squares_bar2": 4377.4536144692465
+      },
+      "second_half": {
+        "compressibility_bar_inverse": 4.687076331608924e-05,
+        "density_slope_bar_per_g_cm3": 21398.386910930654,
+        "expansion_K_inverse": 0.00016785248161605448,
+        "pressure_bar": 0.7718873298018671,
+        "pressure_temperature_slope_bar_per_K": 3.5811766171607466,
+        "residual_degrees_of_freedom": 6,
+        "residual_sum_squares_bar2": 5072.805280498982
+      }
+    },
+    "linear_lack_of_fit": {
+      "direct_central_pressure_bar": -27.21418421498241,
+      "direct_central_pressure_standard_error_bar": 7.240638358581725,
+      "global_linear_intercept_bar": 0.5764414710680361,
+      "maximum_absolute_normalized_residual": 7.79388902981237,
+      "state_residuals": [
+        {
+          "density_g_cm3": 0.98,
+          "fitted_pressure_bar": -401.58932646002097,
+          "normalized_residual": 5.3547563676608485,
+          "observed_pressure_bar": -365.509531504382,
+          "residual_bar": 36.07979495563899,
+          "selected_standard_error_bar": 6.73789664335372,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "fitted_pressure_bar": -36.81433224200036,
+          "normalized_residual": -1.7804592728118473,
+          "observed_pressure_bar": -46.95412461139589,
+          "residual_bar": -10.13979236939553,
+          "selected_standard_error_bar": 5.695043140965498,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "fitted_pressure_bar": 347.2156470080545,
+          "normalized_residual": -0.9870782852047355,
+          "observed_pressure_bar": 338.2913729175325,
+          "residual_bar": -8.924274090521976,
+          "selected_standard_error_bar": 9.04110061409257,
+          "temperature_K": 288.15
+        },
+        {
+          "density_g_cm3": 0.98,
+          "fitted_pressure_bar": -364.1985527469526,
+          "normalized_residual": -0.44450042259133965,
+          "observed_pressure_bar": -366.57268702884363,
+          "residual_bar": -2.374134281891031,
+          "selected_standard_error_bar": 5.3411294145691715,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "fitted_pressure_bar": 0.5764414710680361,
+          "normalized_residual": -3.8381457973401663,
+          "observed_pressure_bar": -27.21418421498241,
+          "residual_bar": -27.790625686050447,
+          "selected_standard_error_bar": 7.240638358581725,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "fitted_pressure_bar": 384.60642072112284,
+          "normalized_residual": -0.6711912110258168,
+          "observed_pressure_bar": 380.73972369762123,
+          "residual_bar": -3.866697023501615,
+          "selected_standard_error_bar": 5.760947044571604,
+          "temperature_K": 298.15
+        },
+        {
+          "density_g_cm3": 0.98,
+          "fitted_pressure_bar": -326.80777903388423,
+          "normalized_residual": -0.9613858868299794,
+          "observed_pressure_bar": -331.5555839174461,
+          "residual_bar": -4.747804883561855,
+          "selected_standard_error_bar": 4.9385007088225565,
+          "temperature_K": 308.15
+        },
+        {
+          "density_g_cm3": 0.99705,
+          "fitted_pressure_bar": 37.96721518413643,
+          "normalized_residual": -3.5126033453827263,
+          "observed_pressure_bar": 19.43384757626634,
+          "residual_bar": -18.533367607870087,
+          "selected_standard_error_bar": 5.276248350737344,
+          "temperature_K": 308.15
+        },
+        {
+          "density_g_cm3": 1.015,
+          "fitted_pressure_bar": 421.9971944341912,
+          "normalized_residual": 7.79388902981237,
+          "observed_pressure_bar": 462.2940954213447,
+          "residual_bar": 40.29690098715349,
+          "selected_standard_error_bar": 5.170320084493633,
+          "temperature_K": 308.15
+        }
+      ],
+      "states_above_3_sigma": 4
+    },
+    "quadratic_fit": {
+      "coefficients": [
+        -29.58863941385168,
+        21297.559557249737,
+        3.700401063148577,
+        92267.1002746393,
+        128.92102719422277,
+        0.17015728495721555
+      ],
+      "compressibility_bar_inverse_at_central_state": 4.709265986801399e-05,
+      "expansion_K_inverse_at_central_state": 0.0001742617286420933,
+      "maximum_absolute_normalized_residual": 0.9471222362743684,
+      "pressure_bar": -29.58863941385168,
+      "pressure_temperature_slope_bar_per_K_at_central_state": 3.700401063148577,
+      "residual_degrees_of_freedom": 3,
+      "residual_sum_squares_bar2": 57.00698027470536
+    },
+    "raw_design_condition_number": 571.36563379238,
+    "raw_normal_matrix_condition_number": 326458.68747896777,
+    "standardized_design_condition_number": 1.0212148290272423,
+    "weighted_linear_fit": {
+      "compressibility_bar_inverse": 4.630692010543523e-05,
+      "expansion_K_inverse": 0.00017788135904748766,
+      "pressure_bar": 1.7268513044954545,
+      "pressure_temperature_slope_bar_per_K": 3.8413558630648166
+    }
+  },
+  "frozen_estimator": {
+    "block_duration_ps": 1.0,
+    "fit": {
+      "compressibility_bar_inverse": 4.687943687941887e-05,
+      "density_slope_bar_per_g_cm3": 21394.427813373633,
+      "expansion_K_inverse": 0.00017528584161544242,
+      "pressure_bar": 0.5764414710680361,
+      "pressure_temperature_slope_bar_per_K": 3.7390773713068395,
+      "residual_degrees_of_freedom": 6,
+      "residual_sum_squares_bar2": 4266.983992129617
+    },
+    "raw_samples_per_block": 10,
+    "replica_combination": "maximum of within-replica and between-replica standard errors"
+  },
+  "immutability_verification": {
+    "all_stored_replica_estimates_reproduced": true,
+    "artifact_sha256_manifest": "d35c466c1acfa2f60fa1a64391e9e128ace51962c4f85ecb4c7a0d0b4bcb467c",
+    "pressure_samples_per_run": 20000,
+    "terminal_runs": 27,
+    "verified_artifacts": 297
+  },
+  "kind": "c35-eos-estimator-audit",
+  "replica_diagnostics": {
+    "leave_one_replica_out": [
+      {
+        "fit": {
+          "compressibility_bar_inverse": 4.733525467408454e-05,
+          "density_slope_bar_per_g_cm3": 21188.408832992714,
+          "expansion_K_inverse": 0.0001804455602193193,
+          "pressure_bar": -0.5119057669138636,
+          "pressure_temperature_slope_bar_per_K": 3.8120754068343694,
+          "residual_degrees_of_freedom": 6,
+          "residual_sum_squares_bar2": 4448.110947290419
+        },
+        "omitted_replica": 0
+      },
+      {
+        "fit": {
+          "compressibility_bar_inverse": 4.662764599197495e-05,
+          "density_slope_bar_per_g_cm3": 21509.958457284138,
+          "expansion_K_inverse": 0.0001775228299234878,
+          "pressure_bar": -0.19003604514655414,
+          "pressure_temperature_slope_bar_per_K": 3.807244096217963,
+          "residual_degrees_of_freedom": 6,
+          "residual_sum_squares_bar2": 3961.753078305086
+        },
+        "omitted_replica": 1
+      },
+      {
+        "fit": {
+          "compressibility_bar_inverse": 4.668199406752689e-05,
+          "density_slope_bar_per_g_cm3": 21484.91614984405,
+          "expansion_K_inverse": 0.00016795773515602855,
+          "pressure_bar": 2.43126622526451,
+          "pressure_temperature_slope_bar_per_K": 3.5979126108681796,
+          "residual_degrees_of_freedom": 6,
+          "residual_sum_squares_bar2": 4591.149321105702
+        },
+        "omitted_replica": 2
+      }
+    ],
+    "maximum_pair_z": 1.976506699793265,
+    "states": [
+      {
+        "density_g_cm3": 0.98,
+        "maximum_pair_z": 1.7221267939106997,
+        "temperature_K": 288.15
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "maximum_pair_z": 0.4933476012432953,
+        "temperature_K": 288.15
+      },
+      {
+        "density_g_cm3": 1.015,
+        "maximum_pair_z": 1.976506699793265,
+        "temperature_K": 288.15
+      },
+      {
+        "density_g_cm3": 0.98,
+        "maximum_pair_z": 0.3691360443540439,
+        "temperature_K": 298.15
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "maximum_pair_z": 1.8847379049890889,
+        "temperature_K": 298.15
+      },
+      {
+        "density_g_cm3": 1.015,
+        "maximum_pair_z": 1.1182080298318409,
+        "temperature_K": 298.15
+      },
+      {
+        "density_g_cm3": 0.98,
+        "maximum_pair_z": 0.23627712145124535,
+        "temperature_K": 308.15
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "maximum_pair_z": 1.467182362809559,
+        "temperature_K": 308.15
+      },
+      {
+        "density_g_cm3": 1.015,
+        "maximum_pair_z": 1.2929595226738853,
+        "temperature_K": 308.15
+      }
+    ]
+  },
+  "run_inputs": [
+    {
+      "analysis_sha256": "2ff8c6e0172ba9b6be0b664cc25fc2c32d812e77d219e51c15fdd9294dcbadad",
+      "density_g_cm3": 0.98,
+      "effective_sample_size": 1286.7828195258944,
+      "pressure_mean_bar": -374.6238474114439,
+      "pressure_standard_error_bar": 9.197403252596574,
+      "replica": 0,
+      "run_id": "90b132b5f43ddf75e3f486278f5d8dcac38458ea780aec54d8516666b976efab",
+      "temperature_K": 288.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "a891bfb78a8e6046b85f7d1792909a59949d1caef35e9889826a840b953921ba",
+      "density_g_cm3": 0.98,
+      "effective_sample_size": 1219.5553333732016,
+      "pressure_mean_bar": -352.35617161690016,
+      "pressure_standard_error_bar": 9.08852728245776,
+      "replica": 1,
+      "run_id": "b57d90500dbfc858b171063522d7bb4d2449cc5e2eb2bb3398a7b5e6192c5f24",
+      "temperature_K": 288.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "45da824e107167a85e1e48dc739bce49c464b934b3a3a3a504f75a9e2ff53b66",
+      "density_g_cm3": 0.98,
+      "effective_sample_size": 929.930934937697,
+      "pressure_mean_bar": -369.5485754848019,
+      "pressure_standard_error_bar": 10.57121795024695,
+      "replica": 2,
+      "run_id": "4cf4c4a376293871ea15c1b77408d1a38340ed5ff63eb79f1299e21427beefa3",
+      "temperature_K": 288.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "8e0a43bf48c63bf1572d4b262019369d9fdefc1dfc3de0ca2a8aac04b2dd8494",
+      "density_g_cm3": 0.99705,
+      "effective_sample_size": 1251.6618890966945,
+      "pressure_mean_bar": -43.68918330218088,
+      "pressure_standard_error_bar": 9.792861172900363,
+      "replica": 0,
+      "run_id": "f1d8378fb5e2a0b84cfc96520c7c3933b8a5645620e95d44203fb1b88a8ba02d",
+      "temperature_K": 288.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "d3780372bf3c0fdc142b784cbb33a1285cf349ad9ce3d283285ebe42efd6aa5b",
+      "density_g_cm3": 0.99705,
+      "effective_sample_size": 1058.2762825115144,
+      "pressure_mean_bar": -46.928185689717196,
+      "pressure_standard_error_bar": 10.738665033590125,
+      "replica": 1,
+      "run_id": "f80b3bf8f97d9f6dc71183711de49cfc68acec3a3f0b25f430e64b2349e4b06c",
+      "temperature_K": 288.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "7455b6d7252dbb5306a54d5202cfcf22af9d589e204a0949efe95c1aa6415a7c",
+      "density_g_cm3": 0.99705,
+      "effective_sample_size": 1336.6403641605546,
+      "pressure_mean_bar": -50.24500484228962,
+      "pressure_standard_error_bar": 8.982348843246559,
+      "replica": 2,
+      "run_id": "26631c70188e9d53d2fcbcd75efc1d1e71ad15daf10094e24519c81e9fc3948e",
+      "temperature_K": 288.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "597769cf27e1f462cbe8203a969767a4edfb6a5914c5da98f029837866c40bfe",
+      "density_g_cm3": 1.015,
+      "effective_sample_size": 1126.4070250049285,
+      "pressure_mean_bar": 356.3065933785168,
+      "pressure_standard_error_bar": 10.23738876287575,
+      "replica": 0,
+      "run_id": "d19c64c4c371c470c0125432c38e8cea467355b0cc92aaba644cebdf95d3b3a8",
+      "temperature_K": 288.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "5bc8acaa04711bdd31acfe6d22d9f419b06e9bcefc3a9544d1149bd22edacc97",
+      "density_g_cm3": 1.015,
+      "effective_sample_size": 1136.9033152938218,
+      "pressure_mean_bar": 327.9371466508094,
+      "pressure_standard_error_bar": 10.060510107591774,
+      "replica": 1,
+      "run_id": "ace9c9aec3447328bbc2ae723031feda22b38cafb808a6b57573466445dd79b5",
+      "temperature_K": 288.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "b4d132d8ff07b1f47c953cd8f9c52be0e1942b5e812e8c5957e467b734df54c0",
+      "density_g_cm3": 1.015,
+      "effective_sample_size": 1315.0589109271257,
+      "pressure_mean_bar": 330.63037872327135,
+      "pressure_standard_error_bar": 9.749802974691645,
+      "replica": 2,
+      "run_id": "2688aee4352ccce499caf900fe6493bb9aa8ab8bfeae47779f6499f4ec3d6565",
+      "temperature_K": 288.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "4fde0f7f7df90042ae5cf389f214e042a9975e4e82bf705ec54f20479fa4f18a",
+      "density_g_cm3": 0.98,
+      "effective_sample_size": 1085.1002460647487,
+      "pressure_mean_bar": -366.0035793295515,
+      "pressure_standard_error_bar": 9.651239639464704,
+      "replica": 0,
+      "run_id": "130edb7b9043641bcfbbe2bfef1c484e6f2e99eb1c34042ecbea0e73e96b209f",
+      "temperature_K": 298.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "f4c5856bb823830725c19e81971ad1f6b5526bb9f81bbc9eab49599154899097",
+      "density_g_cm3": 0.98,
+      "effective_sample_size": 1313.4663754733926,
+      "pressure_mean_bar": -364.49648279747504,
+      "pressure_standard_error_bar": 8.730439347051473,
+      "replica": 1,
+      "run_id": "d0bf02ffd82c70249023393fa3bb6531df7f410f2b9ae2ccd0daa1761ccd644a",
+      "temperature_K": 298.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "0af41ac93deb0be86330b6af901d1b276434469f74511f0dc03027a928e2ae59",
+      "density_g_cm3": 0.98,
+      "effective_sample_size": 1198.1697000142203,
+      "pressure_mean_bar": -369.21799895950437,
+      "pressure_standard_error_bar": 9.347832531537186,
+      "replica": 2,
+      "run_id": "327d81c2b3bd0665201d6d000c2a2f112925fc87795b97d5f51ebe4f6d348748",
+      "temperature_K": 298.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "290ea7c9d134330dcd04c1b27476fc777b789216ef558f655db8b529dab75833",
+      "density_g_cm3": 0.99705,
+      "effective_sample_size": 1305.2866484626861,
+      "pressure_mean_bar": -30.399188663460624,
+      "pressure_standard_error_bar": 9.14078889596231,
+      "replica": 0,
+      "run_id": "7759538fbb298677c347a21b92b5a83e8df9643cf8ec6b112a011fdb5384250d",
+      "temperature_K": 298.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "dc8ef00857c3790923b34ba8f15e59b7834a958004a938be3877eab4bf45a649",
+      "density_g_cm3": 0.99705,
+      "effective_sample_size": 1381.2247834603445,
+      "pressure_mean_bar": -13.387617191312346,
+      "pressure_standard_error_bar": 9.1126545712132,
+      "replica": 1,
+      "run_id": "eef4e9cc14dbb42ccaa439e9804d0f0a986d2a329200932e184c4472438ebe3c",
+      "temperature_K": 298.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "a977643f64b822e5e6b47db51608def6fe259bb7532bbd201ee765612c9ffeae",
+      "density_g_cm3": 0.99705,
+      "effective_sample_size": 1295.2118539826963,
+      "pressure_mean_bar": -37.85574679017426,
+      "pressure_standard_error_bar": 9.246524579716352,
+      "replica": 2,
+      "run_id": "e840bdd7e84b00fb6f167156850da9ea5ec7430fd3052fd2139021305252d6d8",
+      "temperature_K": 298.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "8b208a91cff790db3794043414de2f77c183be4faaebade4571ad80de56bdab3",
+      "density_g_cm3": 1.015,
+      "effective_sample_size": 1263.4553713642872,
+      "pressure_mean_bar": 388.48644576156744,
+      "pressure_standard_error_bar": 9.446385970672797,
+      "replica": 0,
+      "run_id": "d2174c7d6492fdb2e91d5ead013088e53030325d04a9e6cd16f363219ec6c751",
+      "temperature_K": 298.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "ba0384cf75b0b1bf52f7b6b3aa829fffc1e835c0d0606d52cfca761db0491ddd",
+      "density_g_cm3": 1.015,
+      "effective_sample_size": 1025.3582087726377,
+      "pressure_mean_bar": 380.53954416178857,
+      "pressure_standard_error_bar": 10.566346738336726,
+      "replica": 1,
+      "run_id": "3454a1284d9880b40362d5fca4b943518d654cb2d1d538e9cc91bed7c3f4d62e",
+      "temperature_K": 298.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "aa86f317b90f5a565d97b0a058f23da04ade72535bcc8734a46466482d14c25c",
+      "density_g_cm3": 1.015,
+      "effective_sample_size": 1216.5016772967524,
+      "pressure_mean_bar": 373.1931811695077,
+      "pressure_standard_error_bar": 9.89013176613647,
+      "replica": 2,
+      "run_id": "686ce4be740dd3ca45cb597030bf09cc4bd6d077fd22202f1f7f30327731f8c7",
+      "temperature_K": 298.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "b3a92b5ad3b385d40f6431d333b02dc60fab1011ddf4027c711fd2477fd56366",
+      "density_g_cm3": 0.98,
+      "effective_sample_size": 1495.467567926943,
+      "pressure_mean_bar": -333.25797459754233,
+      "pressure_standard_error_bar": 8.430297200360652,
+      "replica": 0,
+      "run_id": "4ddb7b0a50ee5a4a0a9e8c9774602bbad0afa7865bb60f6372036f9064043366",
+      "temperature_K": 308.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "c5f9f67a4d8b1b9cae9fa464940a77a0ace2e0fb8ae8012f993b290d2c5ae785",
+      "density_g_cm3": 0.98,
+      "effective_sample_size": 1371.9478864687264,
+      "pressure_mean_bar": -331.0005534909022,
+      "pressure_standard_error_bar": 8.604074544887458,
+      "replica": 1,
+      "run_id": "35701e2c2872d38ad77d8d2e9a7a749f27b0f69c4a9e3e83f8c7c873e45152cc",
+      "temperature_K": 308.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "8b692095d50d1c6c3b01b17aaf639a8b5aebcb851b316a33394743b81d9be877",
+      "density_g_cm3": 0.98,
+      "effective_sample_size": 1458.3293883293904,
+      "pressure_mean_bar": -330.4082236638938,
+      "pressure_standard_error_bar": 8.625490919303031,
+      "replica": 2,
+      "run_id": "e8fcb14fef7ee02c8ce27336e55ce70fa81accb707787dd4965d8c05cb42f336",
+      "temperature_K": 308.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "498607f37fb93ad0cac2e5612333cbf3f45b75ed6a104d3fcb023d7d83a822d9",
+      "density_g_cm3": 0.99705,
+      "effective_sample_size": 1434.7176324599752,
+      "pressure_mean_bar": 17.503376973371623,
+      "pressure_standard_error_bar": 8.76480094023781,
+      "replica": 0,
+      "run_id": "061cf9507e71a500e8e611793e4cece408364d6615e9349459434fb48b47ea42",
+      "temperature_K": 308.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "d8eabaf5c10ba943f6f7d2b5cab36166203a4a6cc368df2df3886419171543d1",
+      "density_g_cm3": 0.99705,
+      "effective_sample_size": 1383.725832038213,
+      "pressure_mean_bar": 11.414576635604728,
+      "pressure_standard_error_bar": 8.735305895636648,
+      "replica": 1,
+      "run_id": "547b94753d67826d4f7327fc3fbbed93c04afce89cadec72a8392bca2819b3a0",
+      "temperature_K": 308.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "3cedaadd21dbb0901c8260d8bdcee771273edf9366153ff55099207b1f222eca",
+      "density_g_cm3": 0.99705,
+      "effective_sample_size": 1498.858797030813,
+      "pressure_mean_bar": 29.383589119822673,
+      "pressure_standard_error_bar": 8.58432409205993,
+      "replica": 2,
+      "run_id": "fec2d0929d83dc1729d7e8086c833d3e10da37221a657147f5c5ef5eecf385b0",
+      "temperature_K": 308.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "f7d62a895d81301e43169d68166dc29cd9680251051048a99b5115b3f21bfb33",
+      "density_g_cm3": 1.015,
+      "effective_sample_size": 1533.740848546736,
+      "pressure_mean_bar": 469.3330383041691,
+      "pressure_standard_error_bar": 8.463564950491888,
+      "replica": 0,
+      "run_id": "0f1f80a38121c6187082043ca9a32eb7693f5916c80d0e522e0497a1c6e6e527",
+      "temperature_K": 308.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "55097218b581981f94ed2e26fcdaa7a41084693c829f9dfaa57c543dcfc08804",
+      "density_g_cm3": 1.015,
+      "effective_sample_size": 1348.6586921984574,
+      "pressure_mean_bar": 464.4034014885647,
+      "pressure_standard_error_bar": 9.157089958108878,
+      "replica": 1,
+      "run_id": "8937d83f65c8a2e64eefe27002147bf8f7b1596c1a710926f8f2c281922b259a",
+      "temperature_K": 308.15,
+      "thermo_artifacts": 10
+    },
+    {
+      "analysis_sha256": "2ff5a4ff5883564117348ea45e16ec5b56cca1d5044c6fe420f6382ef7b71d32",
+      "density_g_cm3": 1.015,
+      "effective_sample_size": 1414.7854756335983,
+      "pressure_mean_bar": 453.14584647130016,
+      "pressure_standard_error_bar": 9.225272885555798,
+      "replica": 2,
+      "run_id": "923da7e0800a53025d6dcb66656989631f9b869d70168728b26c9ae20cd024c3",
+      "temperature_K": 308.15,
+      "thermo_artifacts": 10
+    }
+  ],
+  "schema_version": 1,
+  "source_reconciliation_sha256": "71bb9418f7c35266d30ad06ce1ffdd9745d494445906dd6f37f7a82e9ce0907a",
+  "stationarity": {
+    "half_differences_above_3_sigma": 0,
+    "maximum_first_last_quarter_difference_z": 2.528512765335637,
+    "maximum_half_difference_z": 2.9995103364675946,
+    "quarter_differences_above_3_sigma": 0,
+    "tests": [
+      {
+        "density_g_cm3": 0.98,
+        "first_half_mean_bar": -361.02039081855395,
+        "first_quarter_mean_bar": -339.70322000920027,
+        "half_difference_z": 1.4649670241257309,
+        "last_quarter_mean_bar": -387.438255741244,
+        "quarter_difference_z": 1.7282169145658863,
+        "replica": 0,
+        "run_id": "90b132b5f43ddf75e3f486278f5d8dcac38458ea780aec54d8516666b976efab",
+        "second_half_mean_bar": -388.2273040043337,
+        "temperature_K": 288.15
+      },
+      {
+        "density_g_cm3": 0.98,
+        "first_half_mean_bar": -359.8316331642758,
+        "first_quarter_mean_bar": -341.0429074875067,
+        "half_difference_z": 0.7952857021486446,
+        "last_quarter_mean_bar": -342.32484800229463,
+        "quarter_difference_z": 0.04969651923022883,
+        "replica": 1,
+        "run_id": "b57d90500dbfc858b171063522d7bb4d2449cc5e2eb2bb3398a7b5e6192c5f24",
+        "second_half_mean_bar": -344.88071006952447,
+        "temperature_K": 288.15
+      },
+      {
+        "density_g_cm3": 0.98,
+        "first_half_mean_bar": -366.72448751328125,
+        "first_quarter_mean_bar": -387.7951675634714,
+        "half_difference_z": 0.27079073793450664,
+        "last_quarter_mean_bar": -378.43743712167236,
+        "quarter_difference_z": 0.3170889800690886,
+        "replica": 2,
+        "run_id": "4cf4c4a376293871ea15c1b77408d1a38340ed5ff63eb79f1299e21427beefa3",
+        "second_half_mean_bar": -372.37266345632264,
+        "temperature_K": 288.15
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "first_half_mean_bar": -73.17620913696761,
+        "first_quarter_mean_bar": -73.57932679336584,
+        "half_difference_z": 2.9995103364675946,
+        "last_quarter_mean_bar": 0.29062432913149533,
+        "quarter_difference_z": 2.528512765335637,
+        "replica": 0,
+        "run_id": "f1d8378fb5e2a0b84cfc96520c7c3933b8a5645620e95d44203fb1b88a8ba02d",
+        "second_half_mean_bar": -14.20215746739414,
+        "temperature_K": 288.15
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "first_half_mean_bar": -55.61161136737312,
+        "first_quarter_mean_bar": -59.34936722253365,
+        "half_difference_z": 0.8186591939634374,
+        "last_quarter_mean_bar": -67.63756894767596,
+        "quarter_difference_z": 0.2609965680478314,
+        "replica": 1,
+        "run_id": "f80b3bf8f97d9f6dc71183711de49cfc68acec3a3f0b25f430e64b2349e4b06c",
+        "second_half_mean_bar": -38.244760012061256,
+        "temperature_K": 288.15
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "first_half_mean_bar": -56.014054857932706,
+        "first_quarter_mean_bar": -48.7271548229355,
+        "half_difference_z": 0.6068416054802922,
+        "last_quarter_mean_bar": -44.66354391259667,
+        "quarter_difference_z": 0.14595805448515545,
+        "replica": 2,
+        "run_id": "26631c70188e9d53d2fcbcd75efc1d1e71ad15daf10094e24519c81e9fc3948e",
+        "second_half_mean_bar": -44.47595482664653,
+        "temperature_K": 288.15
+      },
+      {
+        "density_g_cm3": 1.015,
+        "first_half_mean_bar": 354.3523437607074,
+        "first_quarter_mean_bar": 367.8992238740292,
+        "half_difference_z": 0.18929578606312747,
+        "last_quarter_mean_bar": 353.6685685120523,
+        "quarter_difference_z": 0.5159043465606413,
+        "replica": 0,
+        "run_id": "d19c64c4c371c470c0125432c38e8cea467355b0cc92aaba644cebdf95d3b3a8",
+        "second_half_mean_bar": 358.2608429963263,
+        "temperature_K": 288.15
+      },
+      {
+        "density_g_cm3": 1.015,
+        "first_half_mean_bar": 345.2475584774342,
+        "first_quarter_mean_bar": 371.6459632162194,
+        "half_difference_z": 1.7282283601914241,
+        "last_quarter_mean_bar": 322.6550629017209,
+        "quarter_difference_z": 1.4335834110425203,
+        "replica": 1,
+        "run_id": "ace9c9aec3447328bbc2ae723031feda22b38cafb808a6b57573466445dd79b5",
+        "second_half_mean_bar": 310.6267348241845,
+        "temperature_K": 288.15
+      },
+      {
+        "density_g_cm3": 1.015,
+        "first_half_mean_bar": 315.22866260101597,
+        "first_quarter_mean_bar": 312.08019676460515,
+        "half_difference_z": 1.5821026327233219,
+        "last_quarter_mean_bar": 345.327065076659,
+        "quarter_difference_z": 1.217653612843524,
+        "replica": 2,
+        "run_id": "2688aee4352ccce499caf900fe6493bb9aa8ab8bfeae47779f6499f4ec3d6565",
+        "second_half_mean_bar": 346.0320948455267,
+        "temperature_K": 288.15
+      },
+      {
+        "density_g_cm3": 0.98,
+        "first_half_mean_bar": -375.4982043516783,
+        "first_quarter_mean_bar": -377.39418277476284,
+        "half_difference_z": 0.9985850427184663,
+        "last_quarter_mean_bar": -371.5908136070834,
+        "quarter_difference_z": 0.21834843053421185,
+        "replica": 0,
+        "run_id": "130edb7b9043641bcfbbe2bfef1c484e6f2e99eb1c34042ecbea0e73e96b209f",
+        "second_half_mean_bar": -356.50895430742463,
+        "temperature_K": 298.15
+      },
+      {
+        "density_g_cm3": 0.98,
+        "first_half_mean_bar": -365.63882173989435,
+        "first_quarter_mean_bar": -354.9383233561495,
+        "half_difference_z": 0.11575659892137892,
+        "last_quarter_mean_bar": -395.2151343182157,
+        "quarter_difference_z": 1.5384390577811495,
+        "replica": 1,
+        "run_id": "d0bf02ffd82c70249023393fa3bb6531df7f410f2b9ae2ccd0daa1761ccd644a",
+        "second_half_mean_bar": -363.3541438550557,
+        "temperature_K": 298.15
+      },
+      {
+        "density_g_cm3": 0.98,
+        "first_half_mean_bar": -369.58424976221556,
+        "first_quarter_mean_bar": -395.4753591022174,
+        "half_difference_z": 0.03884382383803654,
+        "last_quarter_mean_bar": -364.0630848447897,
+        "quarter_difference_z": 1.116758618430291,
+        "replica": 2,
+        "run_id": "327d81c2b3bd0665201d6d000c2a2f112925fc87795b97d5f51ebe4f6d348748",
+        "second_half_mean_bar": -368.8517481567932,
+        "temperature_K": 298.15
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "first_half_mean_bar": -11.72215371723578,
+        "first_quarter_mean_bar": -30.70576890869945,
+        "half_difference_z": 2.047501767358295,
+        "last_quarter_mean_bar": -41.40662379170742,
+        "quarter_difference_z": 0.3893891185496974,
+        "replica": 0,
+        "run_id": "7759538fbb298677c347a21b92b5a83e8df9643cf8ec6b112a011fdb5384250d",
+        "second_half_mean_bar": -49.076223609685464,
+        "temperature_K": 298.15
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "first_half_mean_bar": 3.969077356204782,
+        "first_quarter_mean_bar": -3.4414856056453536,
+        "half_difference_z": 1.8420328065544909,
+        "last_quarter_mean_bar": -25.6582260348213,
+        "quarter_difference_z": 0.8492314070047057,
+        "replica": 1,
+        "run_id": "eef4e9cc14dbb42ccaa439e9804d0f0a986d2a329200932e184c4472438ebe3c",
+        "second_half_mean_bar": -30.74431173882947,
+        "temperature_K": 298.15
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "first_half_mean_bar": -28.211566571864985,
+        "first_quarter_mean_bar": -50.12664442911427,
+        "half_difference_z": 1.043186271778643,
+        "last_quarter_mean_bar": -54.76006307802112,
+        "quarter_difference_z": 0.174274675510256,
+        "replica": 2,
+        "run_id": "e840bdd7e84b00fb6f167156850da9ea5ec7430fd3052fd2139021305252d6d8",
+        "second_half_mean_bar": -47.499927008483525,
+        "temperature_K": 298.15
+      },
+      {
+        "density_g_cm3": 1.015,
+        "first_half_mean_bar": 376.6438846006149,
+        "first_quarter_mean_bar": 375.05146310291366,
+        "half_difference_z": 1.2503645622891688,
+        "last_quarter_mean_bar": 379.34367004845075,
+        "quarter_difference_z": 0.15039996494180768,
+        "replica": 0,
+        "run_id": "d2174c7d6492fdb2e91d5ead013088e53030325d04a9e6cd16f363219ec6c751",
+        "second_half_mean_bar": 400.32900692252,
+        "temperature_K": 298.15
+      },
+      {
+        "density_g_cm3": 1.015,
+        "first_half_mean_bar": 378.8984117877256,
+        "first_quarter_mean_bar": 395.5235849131689,
+        "half_difference_z": 0.15333586020588144,
+        "last_quarter_mean_bar": 370.0992960500348,
+        "quarter_difference_z": 0.9023258375355583,
+        "replica": 1,
+        "run_id": "3454a1284d9880b40362d5fca4b943518d654cb2d1d538e9cc91bed7c3f4d62e",
+        "second_half_mean_bar": 382.1806765358515,
+        "temperature_K": 298.15
+      },
+      {
+        "density_g_cm3": 1.015,
+        "first_half_mean_bar": 388.33688198638924,
+        "first_quarter_mean_bar": 394.70528728706586,
+        "half_difference_z": 1.5322372802974622,
+        "last_quarter_mean_bar": 358.78225731119704,
+        "quarter_difference_z": 1.2706135003275894,
+        "replica": 2,
+        "run_id": "686ce4be740dd3ca45cb597030bf09cc4bd6d077fd22202f1f7f30327731f8c7",
+        "second_half_mean_bar": 358.0494803526262,
+        "temperature_K": 298.15
+      },
+      {
+        "density_g_cm3": 0.98,
+        "first_half_mean_bar": -327.6853924046687,
+        "first_quarter_mean_bar": -322.4586999995174,
+        "half_difference_z": 0.6593809784219555,
+        "last_quarter_mean_bar": -348.24685774076664,
+        "quarter_difference_z": 1.041273065692602,
+        "replica": 0,
+        "run_id": "4ddb7b0a50ee5a4a0a9e8c9774602bbad0afa7865bb60f6372036f9064043366",
+        "second_half_mean_bar": -338.8305567904159,
+        "temperature_K": 308.15
+      },
+      {
+        "density_g_cm3": 0.98,
+        "first_half_mean_bar": -329.9929867462416,
+        "first_quarter_mean_bar": -331.2097015841261,
+        "half_difference_z": 0.11591739881454707,
+        "last_quarter_mean_bar": -325.6170124807064,
+        "quarter_difference_z": 0.22416229441280297,
+        "replica": 1,
+        "run_id": "35701e2c2872d38ad77d8d2e9a7a749f27b0f69c4a9e3e83f8c7c873e45152cc",
+        "second_half_mean_bar": -332.0081202355628,
+        "temperature_K": 308.15
+      },
+      {
+        "density_g_cm3": 0.98,
+        "first_half_mean_bar": -335.2212718316797,
+        "first_quarter_mean_bar": -332.7790270887263,
+        "half_difference_z": 0.5586659988916811,
+        "last_quarter_mean_bar": -334.75050368052655,
+        "quarter_difference_z": 0.07312798698954234,
+        "replica": 2,
+        "run_id": "e8fcb14fef7ee02c8ce27336e55ce70fa81accb707787dd4965d8c05cb42f336",
+        "second_half_mean_bar": -325.59517549610797,
+        "temperature_K": 308.15
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "first_half_mean_bar": 16.262691251586443,
+        "first_quarter_mean_bar": 28.657224099520747,
+        "half_difference_z": 0.13235453683854398,
+        "last_quarter_mean_bar": -1.3915518331122527,
+        "quarter_difference_z": 1.1604275097975834,
+        "replica": 0,
+        "run_id": "061cf9507e71a500e8e611793e4cece408364d6615e9349459434fb48b47ea42",
+        "second_half_mean_bar": 18.744062695156806,
+        "temperature_K": 308.15
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "first_half_mean_bar": 6.394760210749333,
+        "first_quarter_mean_bar": 2.1472307842802505,
+        "half_difference_z": 0.5645358981431186,
+        "last_quarter_mean_bar": 31.62540387844572,
+        "quarter_difference_z": 1.2314260983152931,
+        "replica": 1,
+        "run_id": "547b94753d67826d4f7327fc3fbbed93c04afce89cadec72a8392bca2819b3a0",
+        "second_half_mean_bar": 16.434393060460124,
+        "temperature_K": 308.15
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "first_half_mean_bar": 30.455247625191898,
+        "first_quarter_mean_bar": 28.957863598901273,
+        "half_difference_z": 0.12382169383494714,
+        "last_quarter_mean_bar": 22.638071323724585,
+        "quarter_difference_z": 0.2450181170660199,
+        "replica": 2,
+        "run_id": "fec2d0929d83dc1729d7e8086c833d3e10da37221a657147f5c5ef5eecf385b0",
+        "second_half_mean_bar": 28.311930614453445,
+        "temperature_K": 308.15
+      },
+      {
+        "density_g_cm3": 1.015,
+        "first_half_mean_bar": 473.79184380370697,
+        "first_quarter_mean_bar": 485.1164993833814,
+        "half_difference_z": 0.5250609504146667,
+        "last_quarter_mean_bar": 452.30009736189095,
+        "quarter_difference_z": 1.4080476524468044,
+        "replica": 0,
+        "run_id": "0f1f80a38121c6187082043ca9a32eb7693f5916c80d0e522e0497a1c6e6e527",
+        "second_half_mean_bar": 464.87423280463116,
+        "temperature_K": 308.15
+      },
+      {
+        "density_g_cm3": 1.015,
+        "first_half_mean_bar": 457.0890586598484,
+        "first_quarter_mean_bar": 474.94403989747167,
+        "half_difference_z": 0.7990113858054435,
+        "last_quarter_mean_bar": 474.8328590086525,
+        "quarter_difference_z": 0.0044505930237856645,
+        "replica": 1,
+        "run_id": "8937d83f65c8a2e64eefe27002147bf8f7b1596c1a710926f8f2c281922b259a",
+        "second_half_mean_bar": 471.7177443172811,
+        "temperature_K": 308.15
+      },
+      {
+        "density_g_cm3": 1.015,
+        "first_half_mean_bar": 452.8122899938073,
+        "first_quarter_mean_bar": 455.24690135242867,
+        "half_difference_z": 0.03575330512686034,
+        "last_quarter_mean_bar": 470.10226542194823,
+        "quarter_difference_z": 0.5642231846867116,
+        "replica": 2,
+        "run_id": "923da7e0800a53025d6dcb66656989631f9b869d70168728b26c9ae20cd024c3",
+        "second_half_mean_bar": 453.4794029487931,
+        "temperature_K": 308.15
+      }
+    ]
+  },
+  "status": "diagnostic-only"
+}

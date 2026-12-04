@@ -1,0 +1,80 @@
+{
+  "frames": [
+    {
+      "checkpoint_sha256": "00b2bffa7e3e28bebc140d0209a4faa5287276e30d0e1628b5501dc028862396",
+      "density_g_cm3": 0.98,
+      "energy_error_kJ_mol_box": 1.21914922601718e-10,
+      "lammps_pressure_difference_bar": 37.3684566716438,
+      "pressure_error_bar": 4.188709482377817e-06,
+      "temperature_K": 288.15
+    },
+    {
+      "checkpoint_sha256": "065ecb12a5679d1c00bb8783ba36a45d5a89a24b2795fed80c04b678fafa3aae",
+      "density_g_cm3": 0.99705,
+      "energy_error_kJ_mol_box": 1.8742696283879923e-10,
+      "lammps_pressure_difference_bar": 31.882383872112314,
+      "pressure_error_bar": 3.5365757469207892e-06,
+      "temperature_K": 288.15
+    },
+    {
+      "checkpoint_sha256": "02061503b434baba4c12eaab96ba327ac33574789b72c2de51c5bef2c5c8b3bc",
+      "density_g_cm3": 1.015,
+      "energy_error_kJ_mol_box": 8.58193516251049e-11,
+      "lammps_pressure_difference_bar": 22.471373182640036,
+      "pressure_error_bar": 2.49750898362322e-06,
+      "temperature_K": 288.15
+    },
+    {
+      "checkpoint_sha256": "0268191bb982c0c3e620b399c890cc06d85d97dea21a41e7ea7107bc0d419c02",
+      "density_g_cm3": 0.98,
+      "energy_error_kJ_mol_box": 7.665335033379961e-11,
+      "lammps_pressure_difference_bar": 38.68556059478533,
+      "pressure_error_bar": 5.576075920998846e-06,
+      "temperature_K": 298.15
+    },
+    {
+      "checkpoint_sha256": "070763a205155a8e9a8643801e5505deba341d318379d004398159e87597c0ee",
+      "density_g_cm3": 0.99705,
+      "energy_error_kJ_mol_box": 4.737898962048348e-11,
+      "lammps_pressure_difference_bar": 30.12217303251714,
+      "pressure_error_bar": 3.2507970146866683e-06,
+      "temperature_K": 298.15
+    },
+    {
+      "checkpoint_sha256": "048482add5385cfeec574a01537841e642478653270e77b114dfa6c030b02d74",
+      "density_g_cm3": 1.015,
+      "energy_error_kJ_mol_box": 3.5143443710694555e-11,
+      "lammps_pressure_difference_bar": 20.135758603919953,
+      "pressure_error_bar": 5.0990581286214365e-06,
+      "temperature_K": 298.15
+    },
+    {
+      "checkpoint_sha256": "05bf8be68921a6d609a8f87e1fb847504a3877cf096a01bf3a76b4218a6b888f",
+      "density_g_cm3": 0.98,
+      "energy_error_kJ_mol_box": 5.2239101933082566e-11,
+      "lammps_pressure_difference_bar": 38.69008675396299,
+      "pressure_error_bar": 4.142136361906523e-06,
+      "temperature_K": 308.15
+    },
+    {
+      "checkpoint_sha256": "038f33f46ff6f29e951cc3b8c9863232e2077205efec1de68c1846e5fa3a78a3",
+      "density_g_cm3": 0.99705,
+      "energy_error_kJ_mol_box": 1.8621904018800706e-10,
+      "lammps_pressure_difference_bar": 29.29065523875306,
+      "pressure_error_bar": 3.411196551894591e-06,
+      "temperature_K": 308.15
+    },
+    {
+      "checkpoint_sha256": "014f94417c7b07f0174c4b6c0ee89fc110934b1c8fa6553ab16dff81b565b99a",
+      "density_g_cm3": 1.015,
+      "energy_error_kJ_mol_box": 1.013802375382511e-10,
+      "lammps_pressure_difference_bar": 22.644829019311146,
+      "pressure_error_bar": 3.942881399154885e-06,
+      "temperature_K": 308.15
+    }
+  ],
+  "probe_parameter_sha256": "b77b4729152c894bae303e78292f0778152bf940a7d1752f1c8198208dc596b8",
+  "protocol_sha256": "ffbf8c4307861dc0dd0aa2cacca46fe5a3947031ce58708852886dc81b3c5aa9",
+  "report_sha256": "ba8c2b1a51291b53b21fdbdd98432205065801e24e26c7bea6a49edaafe21a71",
+  "status": "passed"
+}

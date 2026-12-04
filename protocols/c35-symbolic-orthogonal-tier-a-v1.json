@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "c35-symbolic-orthogonal-tier-a-protocol",
+  "name": "c35-symbolic-orthogonal-tier-a-v1",
+  "status": "active",
+  "campaign_namespace": "symbolic-orthogonal-v1",
+  "parent_screen": {
+    "path": "reports/c35-symbolic-basis-screen-v1.json",
+    "report_sha256": "87a307525a25bcfd481f54b90095d8828b620242acaec0b168f83f4d6dba759a",
+    "candidate_id_at_unit_amplitude": "069677b848f00d24cbe76c470d882b9c9a22c328e65a26823ce38b441abc5beb"
+  },
+  "amplitudes_kJ_mol": [-40.0, 0.0, 40.0],
+  "new_md_amplitudes_kJ_mol": [-40.0, 40.0],
+  "tier_a": {
+    "protocol": "c35-sensitivity-v1",
+    "matched_seed": 351001,
+    "production_budget_ps_per_new_amplitude": 155.0,
+    "new_md_aggregate_budget_ps": 310.0,
+    "control_reuse": {
+      "path": "reports/c35-bounded-symbolic-tier-a-checkpoint-v2.json",
+      "checkpoint_sha256": "78a723d386e4100e19c0d1f6f8a457845d9cdb664382e5fe221fcb2a19994a5d",
+      "amplitude_label": "0.0",
+      "reason": "zero correction is the identical parent with the identical frozen sensitivity protocol and seed"
+    },
+    "paired_uncertainty_blocks": 10,
+    "confidence_multiplier": 1.96,
+    "extensions_authorized": false
+  },
+  "selection": {
+    "expansion_target_K_inverse": 0.00025728743,
+    "minimum_expansion_improvement_K_inverse": 0.000009648,
+    "pressure_temperature_slope_direction": "increase",
+    "regression_gates": {
+      "pressure": {"target": 1.0, "absolute_tolerance": 50.0},
+      "compressibility": {"target": 0.000045246326, "relative_tolerance": 0.10},
+      "cohesion": {"target": 43.98748, "absolute_tolerance": 2.0},
+      "rdf": {"target": 0.0, "absolute_tolerance": 0.15}
+    }
+  },
+  "handoff": {
+    "terminal_status": "tier-a-complete-paused",
+    "requires_explicit_continue": true,
+    "tier_b_authorized": false,
+    "production_authorized": false
+  }
+}

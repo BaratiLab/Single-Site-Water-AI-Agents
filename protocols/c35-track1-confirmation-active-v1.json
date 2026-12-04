@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "c35-track1-confirmation-authorization",
+  "scope": "fresh-seed-eos-confirmation-through-three-replica-2000-ps-ceiling",
+  "authorized_at": "2026-11-20T11:39:04-05:00",
+  "authorization": {
+    "explicit_user_permission": true,
+    "automatic_initial_launch": true,
+    "automatic_reassessment": true,
+    "automatic_extensions": true,
+    "maximum_production_ps": 2000.0,
+    "additional_replica_batches": false
+  },
+  "protocols": {
+    "scientific_canonical_sha256": "5e2c49e414c70e526e20c2abeadbfb32f850f8af5fb99b2c789515e6fd4f49c9",
+    "execution_canonical_sha256": "9248a46930e0248a51d5160b46acc27e3622126cf5f4b8e06509fdb17d65688b",
+    "seed_manifest_canonical_sha256": "451083c47cd17418b00c4d80c1190c565ae80839042becec641ac665fb8032cc"
+  },
+  "constraints": {
+    "registry_namespace": "track1-confirmation",
+    "eos_only": true,
+    "signed_candidate_evaluations_immutable": true,
+    "coefficient_campaign_accounting_forbidden": true,
+    "symbolic_unlock_accounting_forbidden": true,
+    "stop_at_pass_or_ceiling": true
+  }
+}

@@ -1,0 +1,1798 @@
+{
+  "timestep_fs": 1,
+  "total_integration_steps_reported": 7040000,
+  "total_integrated_ns_reported": 7.04,
+  "all_found_trajectories_complete": true,
+  "aggregate_reported_LAMMPS_loop_seconds": 2376.316557229999,
+  "time_caveat": "SumofreportedLAMMPSloopwalltimesfromconcurrenttraining. NOTexclusiveperformancebenchmark,notOSCPUtime; zerostaticforceevaluationsnotcountedasintegration. Includesfailed/excludeddiagnostics.",
+  "categories": {
+    "N512_samebudget_refinement": {
+      "trajectories": 48,
+      "complete_trajectories": 48,
+      "steps": 1920000,
+      "aggregate_reported_loop_seconds": 1931.1924076000005
+    },
+    "N64_scored_screen": {
+      "trajectories": 160,
+      "complete_trajectories": 160,
+      "steps": 4000000,
+      "aggregate_reported_loop_seconds": 251.16164428999988
+    },
+    "N64_pressure_probe": {
+      "trajectories": 16,
+      "complete_trajectories": 16,
+      "steps": 400000,
+      "aggregate_reported_loop_seconds": 30.736891269999997
+    },
+    "excluded_spec_lookup_diagnostic": {
+      "trajectories": 20,
+      "complete_trajectories": 20,
+      "steps": 500000,
+      "aggregate_reported_loop_seconds": 24.042563050000002
+    },
+    "N512_pressure_probe": {
+      "trajectories": 4,
+      "complete_trajectories": 4,
+      "steps": 120000,
+      "aggregate_reported_loop_seconds": 132.07080800000003
+    },
+    "N64_initial_diagnostic": {
+      "trajectories": 2,
+      "complete_trajectories": 2,
+      "steps": 100000,
+      "aggregate_reported_loop_seconds": 7.112243020000003
+    }
+  },
+  "runs": [
+    {
+      "log": "N512_q32_s0/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 43.58540700000003,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q06_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.431072850000001,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q06_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.7003643700000026,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q02_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 3.6499143500000018,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q12_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1490328999999997,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q26_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2305677499999998,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "pressure_probe_q25_0/trajectory.log",
+      "category": "N64_pressure_probe",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.31906296,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q16_s0/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 21.933738200000015,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q16_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1481157399999997,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q22_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1066403999999999,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q22_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2006490199999997,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q16_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1283284199999992,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q02_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 3.272379739999998,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q02_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.49204166,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q06_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.4688225,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q32_s1/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 43.797125999999984,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q22_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1504148900000006,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q16_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1476796200000003,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "pressure_probe_q25_1/trajectory.log",
+      "category": "N64_pressure_probe",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.24253166,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q16_s1/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 21.010367599999984,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q12_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1126227400000006,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q26_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1832664200000005,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q26_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.26968307,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q12_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.0990863100000006,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "pressure_probe_q31_0/trajectory.log",
+      "category": "N64_pressure_probe",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.6120247999999995,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q03_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1367926300000002,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "diagnostic_wrong_spec_lookup/q26_s2/trajectory.log",
+      "category": "excluded_spec_lookup_diagnostic",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.20432838,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "diagnostic_wrong_spec_lookup/q26_s3/trajectory.log",
+      "category": "excluded_spec_lookup_diagnostic",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1708889699999994,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "diagnostic_wrong_spec_lookup/q26_s4/trajectory.log",
+      "category": "excluded_spec_lookup_diagnostic",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.18235272,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "diagnostic_wrong_spec_lookup/q27_s3/trajectory.log",
+      "category": "excluded_spec_lookup_diagnostic",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1477607899999998,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "diagnostic_wrong_spec_lookup/q27_s4/trajectory.log",
+      "category": "excluded_spec_lookup_diagnostic",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.170656450000001,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "diagnostic_wrong_spec_lookup/q27_s2/trajectory.log",
+      "category": "excluded_spec_lookup_diagnostic",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2109260399999995,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "diagnostic_wrong_spec_lookup/q24_s0/trajectory.log",
+      "category": "excluded_spec_lookup_diagnostic",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2758503400000003,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "diagnostic_wrong_spec_lookup/q24_s1/trajectory.log",
+      "category": "excluded_spec_lookup_diagnostic",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1293278800000004,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "diagnostic_wrong_spec_lookup/q25_s1/trajectory.log",
+      "category": "excluded_spec_lookup_diagnostic",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.205855630000001,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "diagnostic_wrong_spec_lookup/q25_s0/trajectory.log",
+      "category": "excluded_spec_lookup_diagnostic",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.3276337499999997,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "diagnostic_wrong_spec_lookup/q26_s1/trajectory.log",
+      "category": "excluded_spec_lookup_diagnostic",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.13702336,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "diagnostic_wrong_spec_lookup/q26_s0/trajectory.log",
+      "category": "excluded_spec_lookup_diagnostic",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1651604800000002,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "diagnostic_wrong_spec_lookup/q27_s0/trajectory.log",
+      "category": "excluded_spec_lookup_diagnostic",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1892413300000002,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "diagnostic_wrong_spec_lookup/q27_s1/trajectory.log",
+      "category": "excluded_spec_lookup_diagnostic",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1354911999999997,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "diagnostic_wrong_spec_lookup/q24_s3/trajectory.log",
+      "category": "excluded_spec_lookup_diagnostic",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.3402575500000016,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "diagnostic_wrong_spec_lookup/q24_s4/trajectory.log",
+      "category": "excluded_spec_lookup_diagnostic",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2441495599999999,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "diagnostic_wrong_spec_lookup/q24_s2/trajectory.log",
+      "category": "excluded_spec_lookup_diagnostic",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2261647899999992,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "diagnostic_wrong_spec_lookup/q25_s2/trajectory.log",
+      "category": "excluded_spec_lookup_diagnostic",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2091614899999994,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "diagnostic_wrong_spec_lookup/q25_s3/trajectory.log",
+      "category": "excluded_spec_lookup_diagnostic",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1887506299999997,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "diagnostic_wrong_spec_lookup/q25_s4/trajectory.log",
+      "category": "excluded_spec_lookup_diagnostic",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1815817100000008,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q03_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.351995899999999,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q07_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1874132099999999,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q33_s1/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 44.88466999999999,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q23_s1/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 20.99219370000001,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q23_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2346312000000004,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q17_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1618784000000006,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q27_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2002368700000003,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q13_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1124311400000007,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q13_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.09707836,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q27_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2376798699999993,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q33_s0/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 45.697729999999986,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q07_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2161433600000013,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q07_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1356567599999994,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q03_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.3201034199999997,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "pressure_probe_q31_1/trajectory.log",
+      "category": "N64_pressure_probe",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.5706672499999983,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q13_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1456037599999995,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q27_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2164338099999998,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q23_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1820492500000002,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q17_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1155465599999999,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q17_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1452822200000006,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q23_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2079280899999991,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q23_s0/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 22.003827399999963,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q14_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.0931768199999996,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q20_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1241500100000004,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q08_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1396864799999995,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "pressure_probe_q26_0/trajectory.log",
+      "category": "N64_pressure_probe",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.20951849,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q10_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.124394660000001,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q24_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1865945599999994,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q28_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.637813400000001,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q34_s3/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 61.98823900000002,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q28_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.8226601199999997,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_pressure_probe_q32_0/trajectory.log",
+      "category": "N512_pressure_probe",
+      "integration_steps_reported": 30000,
+      "reported_loop_seconds_not_benchmark": 33.26432,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q28_s0/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 43.43664099999997,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "pressure_probe_q28_1/trajectory.log",
+      "category": "N64_pressure_probe",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.6445564699999995,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q00_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.9062134400000015,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q34_s4/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 46.781224000000016,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q18_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1617530600000006,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q30_s2/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 48.567675999999935,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q30_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.5005479299999993,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q04_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.4721338100000008,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q30_s5/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 45.545297,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q24_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1683686700000007,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "pressure_probe_q26_1/trajectory.log",
+      "category": "N64_pressure_probe",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2149970099999998,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q10_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.0841786400000004,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q20_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.15227652,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q08_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1329625599999988,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q14_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1255819500000002,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q08_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1388566000000007,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q18_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1309214500000002,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q30_s4/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 47.904430999999995,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q04_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.6946111900000007,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q18_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1453852400000002,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q30_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.5700357499999993,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q30_s3/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 47.17950700000001,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "pressure_probe_q28_0/trajectory.log",
+      "category": "N64_pressure_probe",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.5657281299999997,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q28_s1/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 47.36783000000004,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q28_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.836818429999999,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_pressure_probe_q32_1/trajectory.log",
+      "category": "N512_pressure_probe",
+      "integration_steps_reported": 30000,
+      "reported_loop_seconds_not_benchmark": 32.64591300000001,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q34_s5/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 44.89077700000002,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q00_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 3.582633359999998,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q34_s2/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 45.98171899999998,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q25_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1944095200000004,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q11_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.12415489,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q21_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.166901319999999,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q09_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.0907707299999987,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q15_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.0894272299999999,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q09_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1179845099999999,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q19_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1494383600000004,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q31_s4/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 45.48871499999997,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q05_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2091981799999996,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q19_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.13520693,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q31_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.5645821300000007,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q31_s3/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 47.864112000000006,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q29_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.923396869999997,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q01_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.432004820000001,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q15_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.4018191700000002,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q21_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1302046300000006,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q09_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1496482000000012,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q11_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1533242100000012,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q25_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2509813,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q29_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.5967200399999992,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q29_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.671956370000001,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q01_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1604377799999999,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q19_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1978863300000004,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q31_s2/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 48.21316700000002,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q31_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.5385620300000005,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q05_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2779873700000002,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q31_s5/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 42.939202000000016,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q26_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1613675600000002,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q12_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2092191300000008,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "pressure_probe_q27_0/trajectory.log",
+      "category": "N64_pressure_probe",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.208103460000001,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q22_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1190727799999998,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q16_s4/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 20.826768300000005,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q16_s3/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 20.805719999999994,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q16_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1046383000000004,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q06_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.41932097,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q32_s4/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 47.836349000000034,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q32_s3/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 45.72494900000001,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q02_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.7494223300000025,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_pressure_probe_q33_0/trajectory.log",
+      "category": "N512_pressure_probe",
+      "integration_steps_reported": 30000,
+      "reported_loop_seconds_not_benchmark": 32.926008000000024,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "pressure_probe_q29_1/trajectory.log",
+      "category": "N64_pressure_probe",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.5219159400000004,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q16_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.0727821999999998,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q16_s2/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 21.9733687,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q16_s5/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 21.98958819999999,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q22_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.0815184100000002,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "pressure_probe_q27_1/trajectory.log",
+      "category": "N64_pressure_probe",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2032644499999998,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q12_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1287984899999999,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q26_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2032519300000004,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q02_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.72550398,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "pressure_probe_q29_0/trajectory.log",
+      "category": "N64_pressure_probe",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.6967814800000016,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_pressure_probe_q33_1/trajectory.log",
+      "category": "N512_pressure_probe",
+      "integration_steps_reported": 30000,
+      "reported_loop_seconds_not_benchmark": 33.234567000000006,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q32_s2/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 46.49797500000003,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q32_s5/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 44.791878000000025,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q06_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.3683364000000005,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q17_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.08689959,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q23_s5/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 22.2594288,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q23_s2/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 22.545915399999995,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q23_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.06459225,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q13_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1022611799999997,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q27_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2010166899999997,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q03_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.3557031200000003,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q33_s2/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 48.62681799999998,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q33_s5/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 45.35763200000001,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q07_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.17192332,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q27_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2441801799999999,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q13_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.0603861400000005,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q23_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2255614700000004,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q23_s3/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 19.945378800000004,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q23_s4/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 21.031684499999994,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q17_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1806466200000003,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q07_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.6809586199999995,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q33_s4/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 47.260689000000006,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q33_s3/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 44.56320099999998,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q03_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.3271483899999998,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q28_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.5616559300000006,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q28_s3/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 45.915625000000034,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q00_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.6832176700000003,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q28_s4/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 45.33460399999998,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q34_s0/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 44.13081999999998,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q00_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.9177934,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q04_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.5673964799999984,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q18_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.0827896800000005,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q30_s1/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 47.61235600000005,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q30_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.6426742100000005,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q20_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1786579900000003,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q08_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.0569947399999995,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "pressure_probe_q24_0/trajectory.log",
+      "category": "N64_pressure_probe",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2032915200000003,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q14_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.17192854,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q24_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2218557499999994,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q10_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1786248399999997,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "baseline_seed0/trajectory.log",
+      "category": "N64_initial_diagnostic",
+      "integration_steps_reported": 50000,
+      "reported_loop_seconds_not_benchmark": 4.896792310000003,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q10_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1486526999999995,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q24_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2116600800000006,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q18_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1105206800000003,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q04_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.9889138700000015,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q30_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.5841793399999995,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q30_s0/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 47.18461000000002,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q30_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.5355416500000003,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q04_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.61290773,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q28_s5/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 44.936343,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q34_s1/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 44.31117599999995,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q28_s2/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 46.268560999999984,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q28_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.6382487700000006,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q00_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.8074987299999994,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q10_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1542622200000003,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q24_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2416817899999997,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "baseline_seed1/trajectory.log",
+      "category": "N64_initial_diagnostic",
+      "integration_steps_reported": 50000,
+      "reported_loop_seconds_not_benchmark": 2.2154507099999994,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q20_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.148117930000001,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q14_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1150097199999998,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "pressure_probe_q24_1/trajectory.log",
+      "category": "N64_pressure_probe",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1764572300000007,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q14_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.4920895100000005,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q20_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1443971700000002,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q08_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.0860600700000003,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q19_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1427035200000002,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q31_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.517307700000001,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q05_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.7076872299999992,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q31_s0/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 48.52463099999999,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q05_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.8722253300000007,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q31_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.5506559199999996,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q29_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.64041479,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "pressure_probe_q30_0/trajectory.log",
+      "category": "N64_pressure_probe",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.6973036599999998,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q01_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2550904899999995,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q11_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1634669099999992,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q25_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2456506299999994,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q15_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.073925739999999,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q21_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.15545149,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q21_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1407460300000003,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q15_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.08403107,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q09_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.13991291,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q29_s0/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.7635594200000013,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q01_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.0986221100000002,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "pressure_probe_q30_1/trajectory.log",
+      "category": "N64_pressure_probe",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.650686759999998,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q01_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1332072499999992,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q05_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1398870400000005,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q19_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.10360239,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "N512_q31_s1/trajectory.log",
+      "category": "N512_samebudget_refinement",
+      "integration_steps_reported": 40000,
+      "reported_loop_seconds_not_benchmark": 46.88274100000008,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q31_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 2.6389965500000003,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q21_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.18387226,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q09_s1/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.0935964699999996,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q15_s2/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1137453800000006,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q11_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.1241906600000005,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q25_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2067666699999995,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q25_s4/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.2122138900000008,
+      "trajectory_npz_complete": true
+    },
+    {
+      "log": "q11_s3/trajectory.log",
+      "category": "N64_scored_screen",
+      "integration_steps_reported": 25000,
+      "reported_loop_seconds_not_benchmark": 1.3279480699999995,
+      "trajectory_npz_complete": true
+    }
+  ]
+}

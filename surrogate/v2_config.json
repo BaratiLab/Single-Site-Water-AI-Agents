@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "c35-tier-a-signed-surrogate-v2-experiment",
+  "random_seed": 35235,
+  "validation": {
+    "outer_group_folds": 4,
+    "inner_group_folds": 3
+  },
+  "learners": {
+    "extra_trees": {
+      "n_estimators": 128,
+      "min_samples_leaf": 2,
+      "max_features": 1.0,
+      "bootstrap": true,
+      "max_samples": 0.85,
+      "n_jobs": 1
+    },
+    "hist_gradient_boosting": {
+      "max_iter": 150,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 31,
+      "l2_regularization": 0.1
+    },
+    "nearest_neighbor": {
+      "neighbors": 12
+    },
+    "quadratic_ridge": {
+      "alpha": 0.01
+    }
+  },
+  "exploratory_bars": {
+    "maximum_selected_to_neighbor_gate_mae_ratio": 0.95,
+    "minimum_worst_gate_spearman": 0.75,
+    "minimum_each_pressure_residual_spearman": 0.70
+  },
+  "authorization": {
+    "candidate_advice": false,
+    "reason": "all existing evidence is exposed; prospective validation is required"
+  },
+  "permissions": {
+    "registry_access": "read-only",
+    "artifact_access": "read-only",
+    "register_candidates": false,
+    "schedule_md": false,
+    "change_gates": false,
+    "access_blind_data": false
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "kind": "c35-physical-model-comparator-execution-protocol",
+  "name": "c35-mlbop-execution-v2",
+  "status": "prepared-nonexecutable",
+  "supersedes": "c35-mlbop-execution-v1",
+  "change_reason": "Add the required metal-unit time conversion and bind a deterministic benchmark-only execution profile.",
+  "scientific_protocol": {
+    "name": "c35-mlbop-tier-b-v1",
+    "path": "protocols/c35-mlbop-tier-b-v1.json",
+    "canonical_sha256": "72c93aaf60ad03900ffcbe93ccb45f5cba1aecfea5f06f62e96db66d7fb2e1c7"
+  },
+  "execution_profile": {
+    "name": "mlbop-serial-python-v1",
+    "path": "protocols/execution-mlbop-v1.json"
+  },
+  "campaign_namespace": "benchmark",
+  "no_md_until_explicit_approval": true,
+  "maximum_concurrent_jobs": 8,
+  "maximum_wall_seconds": 7200,
+  "estimated_artifact_bytes_per_job": 67108864,
+  "coordinate_source_sha256": "b81053ebf22244febe05d9a57cc8b358eff4cc362d8a1668d3bc99e274d51cc5",
+  "unit_contract": {
+    "canonical_inputs": {
+      "time": "fs",
+      "pressure": "bar",
+      "energy": "kcal/mol-runtime-field"
+    },
+    "lammps_metal_units": {
+      "time": "ps",
+      "pressure": "bar",
+      "energy": "eV"
+    },
+    "conversions": {
+      "time_fs_to_ps": 0.001,
+      "pressure_bar_to_bar": 1.0,
+      "energy_eV_to_kJ_mol": 96.48533212331002,
+      "energy_eV_to_kcal_mol": 23.06054783061903
+    }
+  },
+  "planning_boundary": {
+    "ordinary_jobs": 39,
+    "ordinary_breakdown": {"eos": 27, "density": 9, "structure": 3},
+    "initial_md_ps": 11700.0,
+    "maximum_md_ps": 81900.0,
+    "counts_toward_coefficient_tier_b": false,
+    "counts_toward_symbolic_unlock": false,
+    "qualification_pending_jobs_are_skipped": true
+  },
+  "qualification": {
+    "status": "pending",
+    "production_executable": false,
+    "activation_requires_explicit_approval": true,
+    "numerical_md_checks_remain_unauthorized": true
+  }
+}

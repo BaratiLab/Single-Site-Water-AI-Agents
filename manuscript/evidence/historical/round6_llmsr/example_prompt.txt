@@ -1,0 +1,33 @@
+"""Agent-in-the-loop joint symbolic search of neutral single-bead water.
+Allowed invariant grammar: refitted radial cubic with independent first/second
+shell updates; compact smooth coordination n; stabilized embedding quadratic,
+cubic and quartic functions; strictly positive general angular strength
+L(n)=l0+l1*delta_n+l2*delta_n**2; angular invariant A and positive polynomial
+radial weight s**3*Q(s)**2. Prior constrained square L is also a reference.
+Coordination support and fixed threshold functions differ by declared family.
+An offline compact radial-coordinate warp is another proposed function family;
+it is compiled into the runtime cubic and tested by actual MD before selection.
+Models are proposed after simulation feedback. Training fitness prioritizes
+worst normalized per-property violation; improvements cannot compensate for
+failure of another required property. Final selection uses only same-budget
+training refinement and a frozen rule, not native mixed-stage buffer ranking.
+Experimental Skinner2013 gOO data at295.15K supersedes OPC3 as the primary
+structural target. Authors estimated errors are not independent Gaussian data.
+The evaluator verifies frozen parameter hashes and registers measured MD.
+This finite agent-authored file-sampler search uses actual upstream LLM-SR
+Sampler/Evaluator/ExperienceBuffer. Numerical fitting and MD are external;
+no external LLM API and no exhaustive symbolic-optimum claim is made.
+"""
+def equation_v0():
+    """Return a literal function-family and recorded MD trial specification."""
+    return {'sequence': 28, 'label': 'feedback_sparse_underA4_softK-12_quartic2_radialAngularScale1_L10', 'terms': ['refitted_radial_cubic(r)', 'K2*delta_n**2+K1*delta_n', 'n=sum(max(0,1-r**2/4.306500000000001**2)**3)', 'regularized_RDF_feedback_then_runtime_cubic', 'h4*delta_n**4', 'A4*max(0,1-n/nstar)**4', '(l0+l1*delta_n+l2*delta_n**2)*A', 'w=s**3*Q_degree_14(s)**2'], 'coordination_cutoff_A': 4.306500000000001, 'undercoordination_threshold': 0.5, 'trial_id': 'r6_N512_c16', 'stage': 'N512_six_state_30ps_exact_RDF295', 'model_sha256': '1fa5fda76ed524ac36badfad227a5f8f5dac27557b09e44a0744802d5fb66a93'}
+
+
+def equation_v1():
+    """Improved version of `equation_v0`."""
+    return {'sequence': 28, 'label': 'feedback_sparse_underA4_softK-12_quartic2_radialAngularScale1_L10', 'terms': ['refitted_radial_cubic(r)', 'K2*delta_n**2+K1*delta_n', 'n=sum(max(0,1-r**2/4.306500000000001**2)**3)', 'regularized_RDF_feedback_then_runtime_cubic', 'h4*delta_n**4', 'A4*max(0,1-n/nstar)**4', '(l0+l1*delta_n+l2*delta_n**2)*A', 'w=s**3*Q_degree_14(s)**2'], 'coordination_cutoff_A': 4.306500000000001, 'undercoordination_threshold': 0.5, 'trial_id': 'r6_N512_c16', 'stage': 'N512_six_state_30ps_exact_RDF295', 'model_sha256': '1fa5fda76ed524ac36badfad227a5f8f5dac27557b09e44a0744802d5fb66a93'}
+
+
+def equation_v2():
+    """Improved version of `equation_v1`."""
+

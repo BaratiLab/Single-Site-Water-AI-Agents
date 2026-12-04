@@ -1,0 +1,12 @@
+{
+  "framework": "LLM-SR native Sampler, Evaluator, ExperienceBuffer, code_manipulation",
+  "source_commit": "41c212312df6c16d936c9cb395356a62774c47e3",
+  "sampler": "Agent-authored file continuation adapter; no API endpoint or secret required",
+  "proposals": 39,
+  "evaluated": 40,
+  "seed": 2026,
+  "best_id": "03bf0b73e00edf9b",
+  "best_score": -0.9352910358472803,
+  "next_round": "Read next_prompt.txt and evaluations.jsonl, author new function/term structures, append proposals and rerun to reconstruct native feedback buffer.",
+  "training_input_sha256": "f081c92a976fe3b8eb4f0ca714ddfb63f6452cfd2b83a24c821759781f0e22e0"
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "kind": "c35-tier-a-protocol",
+  "name": "c35-tier-a-v1",
+  "sites": 512,
+  "temperature_K": 298.15,
+  "densities_g_cm3": [0.98, 0.99705, 1.015],
+  "central_density_g_cm3": 0.99705,
+  "pressure_targets_bar": [-376.94110214902486, 1.0, 398.89107235043747],
+  "pressure_target_definition": {
+    "form": "linearized-isothermal-EOS",
+    "reference_density_g_cm3": 0.99705,
+    "reference_pressure_bar": 1.0,
+    "compressibility_bar_inverse": 0.000045246326,
+    "source": "IAPWS-95 physical references frozen in reports/eos-decision.json"
+  },
+  "initial_configuration": "frozen_start512.data",
+  "mass_g_mol": 18.01528,
+  "seed": 35129815,
+  "timestep_fs": 1.0,
+  "thermostat_damping_fs": 100.0,
+  "equilibration_ps": 10.0,
+  "production_ps": 20.0,
+  "nve_ps": 5.0,
+  "thermo_interval_steps": 100,
+  "structure_interval_steps": 1000,
+  "nve_interval_steps": 10,
+  "rdf": {
+    "archive": "Campaign-source-and-audit.zip",
+    "archive_sha256": "184abf1b15992054258a8b20addb0530775cdf841fdf88f7bb7d21cb23c045df",
+    "member": "outputs/cg_water/round6_fit/N512_RDF_34.npz",
+    "target_field": "target",
+    "radius_field": "r_A",
+    "minimum_radius_A": 2.4,
+    "maximum_radius_A": 5.8,
+    "bin_width_A": 0.05,
+    "reference_temperature_K": 295.15,
+    "screen_temperature_K": 298.15
+  },
+  "coordination_cutoff_A": 3.4,
+  "cohesion_target_kJ_mol": 43.98748,
+  "limits": {
+    "central_pressure_abs_error_bar": 75.0,
+    "pressure_screen_relative_to_c34": 1.25,
+    "cohesion_relative_error": 0.05,
+    "rdf_rmse": 0.16,
+    "nve_range_kJ_mol_bead": 0.002,
+    "minimum_pair_distance_A": 1.5,
+    "temperature_minimum_K": 100.0,
+    "temperature_maximum_K": 700.0,
+    "maximum_dangerous_neighbor_builds": 0
+  }
+}

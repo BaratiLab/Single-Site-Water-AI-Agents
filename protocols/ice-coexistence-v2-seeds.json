@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "algorithm": "seed = base + model_offset + purpose_offset + 32*temperature_index + 4*replica + stage_offset. Temperature indices and replicas are zero based. Use temperature index zero for the single density target, adaptive fusion temperature and adaptive size-check temperature.",
+  "base": 836135908,
+  "model_offset": {
+    "c36": 0,
+    "c35": 100000,
+    "mW": 200000,
+    "ML-mW": 300000,
+    "ML-BOP": 400000
+  },
+  "purpose_offset": {
+    "coexistence": 1000,
+    "size_check": 2000,
+    "fusion": 3000,
+    "density": 4000
+  },
+  "stage_offset": {
+    "solid": 0,
+    "liquid": 1,
+    "slab": 2
+  },
+  "coexistence_temperature_index_K": {
+    "c36": [
+      290,
+      292.5,
+      295,
+      297.5,
+      300
+    ],
+    "mW": [
+      270,
+      274,
+      278
+    ]
+  },
+  "coexistence_replica_indices": [
+    0,
+    1,
+    2
+  ],
+  "conditional_coexistence_replica_index": 2,
+  "size_check_replica_indices": [
+    0
+  ],
+  "fusion_replica_indices": [
+    0,
+    1
+  ],
+  "density_replica_indices": [
+    0,
+    1,
+    2
+  ]
+}

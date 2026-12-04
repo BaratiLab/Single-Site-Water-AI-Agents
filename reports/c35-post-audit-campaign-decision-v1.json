@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "kind": "c35-post-audit-campaign-decision",
+  "generated_at": "2026-11-18T23:25:26-05:00",
+  "source_commit": "b5273806c182f589ee3b90de17fff8534db5fbcb",
+  "decision": "continue-coefficient-tier-b",
+  "campaign_mutated": false,
+  "simulation_launched": false,
+  "summary": "The completed audits corroborate the selected leader's thermal-expansion deficit but do not establish exhaustion of the frozen coefficient family. Symbolic unlock remains ineligible. Continue with the two already-promoted coefficient-only Tier B evaluations in deterministic promotion order.",
+  "evidence": [
+    {
+      "path": "reports/c35-coefficient-barrier-diagnostic-v1.json",
+      "sha256": "dd0001b3394facc338ad4ec84f042dde4b9dddad96437a09a15ac2d837893970"
+    },
+    {
+      "path": "reports/c35-review-reconciliation-v1.json",
+      "sha256": "71bb9418f7c35266d30ad06ce1ffdd9745d494445906dd6f37f7a82e9ce0907a"
+    },
+    {
+      "path": "reports/c35-npt-expansion-audit-v1.json",
+      "sha256": "ff4d06e9db145834137f486f9d73293b1cfbdbf1823ddefa68ee807140591e6a"
+    },
+    {
+      "path": "reports/c35-eos-estimator-audit-v1.json",
+      "sha256": "fc943d668748c2929abefdcb02df1b737defd66211fdc65360a80170b2b75f23"
+    },
+    {
+      "path": "reports/c35-symbolic-static-bound-audit-v1.json",
+      "sha256": "3875fac158c8823553c02fd8bf24a54b3884a1755f92e20e4549a4d0af4fdd9f"
+    },
+    {
+      "path": "reports/c35-symbolic-runtime-guard-v1.json",
+      "sha256": "826355e054c762cd56fad01f29a07f1ef322e39c0501faa0e4a88c41603172ee"
+    }
+  ],
+  "scientific_findings": {
+    "leader_candidate_id": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac",
+    "signed_tier_b_status": "inconclusive",
+    "leader_expansion_per_K": 0.00017528584,
+    "passing_floor_per_K": 0.0002186943155,
+    "npt_expansion_per_K": 0.00017448133,
+    "estimator_audit_conclusion": "The expansion deficit is stable to block-size and fit-order checks and is independently corroborated by NPT. The global linear EOS intercept is not a valid substitute for the directly observed central-state pressure.",
+    "scope_limit": "One terminal coefficient-only Tier B candidate cannot establish a property conflict across the entire frozen coefficient domain."
+  },
+  "symbolic_execution_readiness": {
+    "runtime_guard_implemented": true,
+    "static_qualified_sensitivity_amplitudes": [-5.0, 5.0],
+    "full_proposed_bound_approved": false,
+    "full_proposed_bound": [-40.0, 40.0],
+    "symbolic_candidate_registration_authorized": false,
+    "symbolic_md_authorized": false
+  },
+  "symbolic_unlock": {
+    "eligible": false,
+    "gates": [
+      {
+        "name": "tier_b_count_or_coefficient_budget_exhaustion",
+        "status": "fail",
+        "observed": "1 terminal eligible coefficient Tier B evaluation; coefficient allocation not exhausted",
+        "required": "at least 30 eligible coefficient Tier B evaluations or exhaustion of 1750000 ps"
+      },
+      {
+        "name": "twenty_candidate_stagnation",
+        "status": "fail",
+        "observed": "not established",
+        "required": "20 consecutive eligible candidates without Pareto expansion"
+      },
+      {
+        "name": "unresolved_coefficient_family_conflict",
+        "status": "fail",
+        "observed": "documented for one leader but not demonstrated across frozen bounds",
+        "required": "documented property conflict that cannot be resolved inside the coefficient bounds"
+      },
+      {
+        "name": "independent_reviews",
+        "status": "pass",
+        "observed": "thermodynamic, structural, and numerical reviews recorded",
+        "required": "all three independent reviews"
+      },
+      {
+        "name": "human_barrier_report_approval",
+        "status": "fail",
+        "observed": "no approvals recorded and no formal barrier report exists",
+        "required": "human approval of an eligible coefficient-barrier report SHA-256"
+      }
+    ]
+  },
+  "registry_snapshot": {
+    "candidates": 2281,
+    "terminal_tier_b_coefficient_evaluations": 1,
+    "queued_tier_b_coefficient_evaluations": 2,
+    "agent_tasks_used": 3,
+    "agent_task_cap": 100,
+    "approvals": 0,
+    "finalists": 0,
+    "md_ps": {
+      "sensitivity_consumed": 3720.0,
+      "coefficient_consumed": 282325.0,
+      "coefficient_reserved_not_consumed": 23400.0,
+      "coefficient_charged": 305725.0,
+      "coefficient_cap": 1750000.0,
+      "coefficient_uncommitted": 1444275.0,
+      "global_charged": 309445.0,
+      "global_cap": 5000000.0,
+      "global_uncommitted": 4690555.0
+    },
+    "artifact_store": {
+      "catalog_bytes": 1302899588,
+      "artifact_count": 17052,
+      "completed_runs": 321,
+      "active_byte_reservations": 0,
+      "filesystem_free_bytes": 22947368960
+    }
+  },
+  "workflow_reconciliation": {
+    "optimizer_campaign_status": "complete",
+    "optimization_workflow_status": "coefficients-running",
+    "optimization_workflow_handoff": "pause",
+    "classification": "stale-bookkeeping-nonblocking-for-existing-tier-b-queue",
+    "required_before": "starting another coefficient optimizer campaign",
+    "not_required_before": "executing the already-promoted Tier B evaluations"
+  },
+  "next_queue": [
+    {
+      "order": 1,
+      "evaluation_id": "0eed4e87a60db3c625b23ba495f781d3bb4c3d303277f7ab2e8ff3ef54b2109e",
+      "candidate_id": "9f17706bacfc8b179ddc9ce676655a6b0d014ddc6ad89fb11a982dd739046c48",
+      "description": "exact c34 optimizer drift sentinel",
+      "reserved_initial_ps": 11700.0,
+      "registered_runs": 0,
+      "registered_plans": 0,
+      "fresh_plan_sha256": "edd86f86b23bf7379763dc7404eb10bf1bd9cfac57d092e0499244ab85959845",
+      "jobs": 39
+    },
+    {
+      "order": 2,
+      "evaluation_id": "67306bcaaadb3de14276286ee0a5babdfb103893544b7775a79e18f2cc3ac082",
+      "candidate_id": "f5a1c03c6ccf461785bea54b452b169bcffc240158aca98aab6cd9ba556d256f",
+      "description": "c34 plus radial_core = 0.1 kJ/mol mode amplitude",
+      "reserved_initial_ps": 11700.0,
+      "registered_runs": 0,
+      "registered_plans": 0,
+      "fresh_plan_sha256": "0039dacfab19c397e657b916bcde7bb5ef55d095c5dbb1b4bdf4d1b763a860ad",
+      "jobs": 39
+    }
+  ],
+  "execution_identity": {
+    "tier_b_implementation_sha256": "f9ce1e90f738d43f1907a6f6af2b64dee037bcbe58aff0e93c4c9af87af114f9",
+    "maximum_concurrent_md_jobs": 4,
+    "safe_to_prepare_fresh_plans": true,
+    "reason": "Neither queued evaluation has registered runs or imported plans, so plan generation will bind all jobs to the current implementation identity."
+  },
+  "authorized_next_action": "After explicit user permission, execute the queued c34 Tier B evaluation with the adaptive supervisor. Do not open symbolic search, register a symbolic candidate, freeze a finalist, or open blind data."
+}

@@ -1,0 +1,596 @@
+{
+  "kind": "c35-lineage-benchmark-v1-smoke",
+  "passed": true,
+  "results": [
+    {
+      "model": "mW-polynomial",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 288.15,
+      "prescribed_density_g_cm3": 0.98,
+      "estimate": -900.2335604080771,
+      "speed_ps_per_s": 1.4856089433064144,
+      "job_id": "2196376ebd3923e580a56f5274d945eb6ca3bbc25e72254aa0a82fcac2286ead"
+    },
+    {
+      "model": "mW-polynomial",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 288.15,
+      "prescribed_density_g_cm3": 0.99705,
+      "estimate": -77.64232006205964,
+      "speed_ps_per_s": 1.4533427209584155,
+      "job_id": "7d3a2dec2e5ef198adbab2f9117c437dcc3bad75e295d424e3724a8fe62f794b"
+    },
+    {
+      "model": "mW-polynomial",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 288.15,
+      "prescribed_density_g_cm3": 1.015,
+      "estimate": 788.9127269357875,
+      "speed_ps_per_s": 1.415674732874565,
+      "job_id": "b7cf37dabbd88723e429033ea38c71d857662e9d16856110a8c8a93c3c8d6bfd"
+    },
+    {
+      "model": "mW-polynomial",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": 0.98,
+      "estimate": -812.2261057852735,
+      "speed_ps_per_s": 1.4854728921251072,
+      "job_id": "4400d80e0fb9cb5403e03be70deaf22bed549a5ea5083485ee06f57351cfd3cc"
+    },
+    {
+      "model": "mW-polynomial",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": 0.99705,
+      "estimate": -149.93326363561363,
+      "speed_ps_per_s": 1.4518713714558458,
+      "job_id": "c4d457122ffc53243f860e077a2d768c1f689381d6514adf0355fba453979518"
+    },
+    {
+      "model": "mW-polynomial",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": 1.015,
+      "estimate": 906.4438944467204,
+      "speed_ps_per_s": 1.4112825121562582,
+      "job_id": "a9d195eee6e7a26f741eb1a5a4917c96dd4545f61926db094c2d5c99ac61d08a"
+    },
+    {
+      "model": "mW-polynomial",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 308.15,
+      "prescribed_density_g_cm3": 0.98,
+      "estimate": -758.5496914934638,
+      "speed_ps_per_s": 1.4796246074001058,
+      "job_id": "b65a3bfc8c5a5c284958ee7599bfa65f9f83cd6a62a95f4efaea288b4f60d1d2"
+    },
+    {
+      "model": "mW-polynomial",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 308.15,
+      "prescribed_density_g_cm3": 0.99705,
+      "estimate": 122.08480041635552,
+      "speed_ps_per_s": 1.4474757723314573,
+      "job_id": "9beabf76cb4991e46f75e15e751b5fddd535e434f5ea7499f2c38c3f29d2a161"
+    },
+    {
+      "model": "mW-polynomial",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 308.15,
+      "prescribed_density_g_cm3": 1.015,
+      "estimate": 1129.916838113892,
+      "speed_ps_per_s": 1.41307184721415,
+      "job_id": "af7dc64c43fa6cd619b7e0306571414db2394c604cfca678a0f4c3ba71edb43f"
+    },
+    {
+      "model": "mW-polynomial",
+      "block": "density",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": null,
+      "estimate": 0.9957731539803598,
+      "speed_ps_per_s": 1.3856647165283336,
+      "job_id": "06df1064206ae66ef6e438731185eb5a748ca97a23170c706684c10b39812faa"
+    },
+    {
+      "model": "c21",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 288.15,
+      "prescribed_density_g_cm3": 0.98,
+      "estimate": -508.81685666870595,
+      "speed_ps_per_s": 0.8212480185851712,
+      "job_id": "64884b8339fac7abbd35a097b409a6a1ddc5d6220890630df6510cc5dab59a7b"
+    },
+    {
+      "model": "c21",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 288.15,
+      "prescribed_density_g_cm3": 0.99705,
+      "estimate": -372.34104113035255,
+      "speed_ps_per_s": 0.8110784557406856,
+      "job_id": "5e0726f7a541976717834b3de2d9e0880bded3d7e751050e5087d3d61d8b4fc6"
+    },
+    {
+      "model": "c21",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 288.15,
+      "prescribed_density_g_cm3": 1.015,
+      "estimate": 10.58963925052516,
+      "speed_ps_per_s": 0.7951322638910402,
+      "job_id": "e2ac66fdf63fc62f3ce5d65a93df1eabe02679a9dcfe8b18ca856385c67702be"
+    },
+    {
+      "model": "c21",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": 0.98,
+      "estimate": -398.75914513459645,
+      "speed_ps_per_s": 0.8250482333510321,
+      "job_id": "ce32b3e1ddd6c5d675c8e647adaa09dd03ad5d1d28cbdef009a0f56703c43b2e"
+    },
+    {
+      "model": "c21",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": 0.99705,
+      "estimate": -64.06991448568638,
+      "speed_ps_per_s": 0.8086495092265696,
+      "job_id": "2a0ac2818d49c0e71fb1648f0dca8f248c5e559037b3c17e7b138edb62c858bf"
+    },
+    {
+      "model": "c21",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": 1.015,
+      "estimate": 315.02468849999724,
+      "speed_ps_per_s": 0.7944364976520231,
+      "job_id": "276026d097191d84c5e304a161190de4ec4c617e839c2d677481b83d809dd70a"
+    },
+    {
+      "model": "c21",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 308.15,
+      "prescribed_density_g_cm3": 0.98,
+      "estimate": -195.38592428192382,
+      "speed_ps_per_s": 0.8226524255659973,
+      "job_id": "c2b5264f11b615d2309823685b6104795ba8a6a013515c0034c42e1184ea217c"
+    },
+    {
+      "model": "c21",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 308.15,
+      "prescribed_density_g_cm3": 0.99705,
+      "estimate": 107.77536876162124,
+      "speed_ps_per_s": 0.8105473281624467,
+      "job_id": "2a4eda72749704b2f918a58a8cf757c8584e673f21948836d241102f65ff8967"
+    },
+    {
+      "model": "c21",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 308.15,
+      "prescribed_density_g_cm3": 1.015,
+      "estimate": 500.779365587202,
+      "speed_ps_per_s": 0.7946538865130945,
+      "job_id": "912f7fcb00d38e4d4393dd55096ecc9179d4dd48493848bc6cad06df1975632a"
+    },
+    {
+      "model": "c21",
+      "block": "density",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": null,
+      "estimate": 1.0006741387966616,
+      "speed_ps_per_s": 0.7775005642710345,
+      "job_id": "11d94e2a588deb1a869194e2b9ca78e59cae71820ccc4ae3c66da62f68b9b099"
+    },
+    {
+      "model": "c34",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 288.15,
+      "prescribed_density_g_cm3": 0.98,
+      "estimate": -432.8701512447004,
+      "speed_ps_per_s": 0.737970808310127,
+      "job_id": "8700f1f9574bc69fdf5c20bc42264bbc2e06af8a0e1a30f42ba73b3545827ab6"
+    },
+    {
+      "model": "c34",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 288.15,
+      "prescribed_density_g_cm3": 0.99705,
+      "estimate": -63.554366247546724,
+      "speed_ps_per_s": 0.7264540531795605,
+      "job_id": "8e525c4b1cc34b37ad0b5e0280d3afdaa0337a153d599f4749fbb16c8349cef3"
+    },
+    {
+      "model": "c34",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 288.15,
+      "prescribed_density_g_cm3": 1.015,
+      "estimate": 415.52548704904075,
+      "speed_ps_per_s": 0.7132411471528108,
+      "job_id": "6c2d76ed8d1fdf0d9f4d3a47c5f67d5d49b9465a192b65e28752b4b72a92ce5c"
+    },
+    {
+      "model": "c34",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": 0.98,
+      "estimate": -71.09296065246825,
+      "speed_ps_per_s": 0.739050805271605,
+      "job_id": "d222bf3a61e4ba0da44850caa67495c166d9687a2c849e07c988529f3b8be726"
+    },
+    {
+      "model": "c34",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": 0.99705,
+      "estimate": 53.93892723900506,
+      "speed_ps_per_s": 0.7249592373544816,
+      "job_id": "cac28267576836a2b0a4476cd04109501251a2725244c2cf86ff3dd5e1552e26"
+    },
+    {
+      "model": "c34",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": 1.015,
+      "estimate": 438.10552655116305,
+      "speed_ps_per_s": 0.7118682605207188,
+      "job_id": "dddc81e9cec1cfaf10538206ff1ca7a204a750e9b42a59df4efd2ceee95bb8f0"
+    },
+    {
+      "model": "c34",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 308.15,
+      "prescribed_density_g_cm3": 0.98,
+      "estimate": -290.75079500393934,
+      "speed_ps_per_s": 0.7375220307049597,
+      "job_id": "959fe66bef8daeb25bc330b5a331f2fe00e64990b6405adbac8101e722cae947"
+    },
+    {
+      "model": "c34",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 308.15,
+      "prescribed_density_g_cm3": 0.99705,
+      "estimate": 11.662610493089653,
+      "speed_ps_per_s": 0.7233023758710956,
+      "job_id": "319a177d3c401ba9c611b167b42cb63add57723b5a2452baa790435c33e8ecee"
+    },
+    {
+      "model": "c34",
+      "block": "eos",
+      "sites": 512,
+      "temperature_K": 308.15,
+      "prescribed_density_g_cm3": 1.015,
+      "estimate": 408.67301716420803,
+      "speed_ps_per_s": 0.7114000470306572,
+      "job_id": "fc0934124f7b13d17b3857198b7b28b2b1a190eedb1dcd34b31b755f9cfb2981"
+    },
+    {
+      "model": "c34",
+      "block": "density",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": null,
+      "estimate": 0.9945611362917957,
+      "speed_ps_per_s": 0.697497424577947,
+      "job_id": "1c226af86446eae2d3fc1626523848498122c2e4f42c0a76af3b258ad3bd3166"
+    },
+    {
+      "model": "mW-polynomial",
+      "block": "diffusion",
+      "sites": 4096,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": 0.99705,
+      "estimate": 6.200717239370998e-05,
+      "speed_ps_per_s": 0.1730924842576929,
+      "job_id": "3dec7f0c4d7562fdc39f93073f278e99f13dae84a89af58eaeb0df941dae0793"
+    },
+    {
+      "model": "c21",
+      "block": "diffusion",
+      "sites": 4096,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": 0.99705,
+      "estimate": 0.00015332960861968553,
+      "speed_ps_per_s": 0.09788616874210958,
+      "job_id": "84deedc28c1b95c4dabe041460025f6d6a1203db5e69e6b88298e5b6fce0b995"
+    },
+    {
+      "model": "c34",
+      "block": "diffusion",
+      "sites": 4096,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": 0.99705,
+      "estimate": 4.344697515045623e-05,
+      "speed_ps_per_s": 0.08891167714932377,
+      "job_id": "fa6643afb194958c9ad92f3ef9530f5f0496685059e432ff35fe1756dc4665c0"
+    },
+    {
+      "model": "c34",
+      "block": "finite_size",
+      "sites": 4096,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": null,
+      "estimate": 0.992970315640984,
+      "speed_ps_per_s": 0.08577882508957722,
+      "job_id": "7704b3ea932474df4d73d3e7bfa2650f276f34bc3ccc0b1e97c5ad250b142b65"
+    },
+    {
+      "model": "mW-polynomial",
+      "block": "rho_t",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": null,
+      "estimate": 0.9977134674879494,
+      "speed_ps_per_s": 1.3829152711322936,
+      "job_id": "1f83e6999f8edab4cf92f1395b2aba068f577628fbc9b7ceb5faf70edc606ffb"
+    },
+    {
+      "model": "mW-polynomial",
+      "block": "high_pressure",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": null,
+      "estimate": 1.0161807917777779,
+      "speed_ps_per_s": 1.3488178521977536,
+      "job_id": "65b6a09acc26ccd820520e9f1da7884a53dc0a3fb8575d48f764384c6305feeb"
+    },
+    {
+      "model": "mW-polynomial",
+      "block": "diffusion",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": 0.99705,
+      "estimate": 5.5270335662978076e-05,
+      "speed_ps_per_s": 1.4580243536723843,
+      "job_id": "d72fb9cdb060fb7e86939c360c87d97b062812f42e0ae81a93edbebe323f364d"
+    },
+    {
+      "model": "c21",
+      "block": "rho_t",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": null,
+      "estimate": 0.9984847171633436,
+      "speed_ps_per_s": 0.7780381309485636,
+      "job_id": "fb0ece3a0a27e287a6007254459d8da952e46065df1905f3f1f3b6558fa92f38"
+    },
+    {
+      "model": "c21",
+      "block": "high_pressure",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": null,
+      "estimate": 1.0438727908115475,
+      "speed_ps_per_s": 0.7432832374058181,
+      "job_id": "ff4dd34ba83d028858866a9148f274acba1fdfe3f424e2ae2ea50e2c71f0a226"
+    },
+    {
+      "model": "c21",
+      "block": "diffusion",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": 0.99705,
+      "estimate": 0.000132534344981557,
+      "speed_ps_per_s": 0.8106770710042862,
+      "job_id": "64cc1f04a64ed834eb6ad31595cc3a91a35b25269ae303c7a56ffff692bb8200"
+    },
+    {
+      "model": "c34",
+      "block": "rho_t",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": null,
+      "estimate": 0.9926401525969285,
+      "speed_ps_per_s": 0.6954673368375383,
+      "job_id": "93b22a6f6b41268b8fc15bc3a9d0c85672221283c1a73d0357aac16692a5f7b2"
+    },
+    {
+      "model": "c34",
+      "block": "high_pressure",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": null,
+      "estimate": 1.0345704029313962,
+      "speed_ps_per_s": 0.6692273535973146,
+      "job_id": "30f67743783dd99ebb45db9f67e6d37b4ff89db107a9a8989c322c523c5f5ea0"
+    },
+    {
+      "model": "c34",
+      "block": "diffusion",
+      "sites": 512,
+      "temperature_K": 298.15,
+      "prescribed_density_g_cm3": 0.99705,
+      "estimate": 4.738717782954768e-05,
+      "speed_ps_per_s": 0.7253339754956796,
+      "job_id": "6b236fbbac46aac076391f999bd46d5f8a29b40adffa71dab184cc3b10e1bdfc"
+    }
+  ],
+  "central_checkpoint_structure_checks": {
+    "mW-polynomial": {
+      "checkpoint_step": 15000,
+      "single_frame_rdf_rmse": 0.18463924526374365,
+      "single_frame_cohesion_kJ_mol": 44.83728960706985
+    },
+    "c21": {
+      "checkpoint_step": 15000,
+      "single_frame_rdf_rmse": 0.17413463417101316,
+      "single_frame_cohesion_kJ_mol": 43.76599325830336
+    },
+    "c34": {
+      "checkpoint_step": 15000,
+      "single_frame_rdf_rmse": 0.14814435850256266,
+      "single_frame_cohesion_kJ_mol": 44.02533265859926
+    }
+  },
+  "block_checks": {
+    "ambient": {
+      "status": "complete",
+      "preparation": {
+        "plan_sha256": "c689c211882ad639da9817053b159f7c91bd98d5ef49b9c0070e65d11e428b8b",
+        "reused": false,
+        "jobs": 30,
+        "integrated_ps": 600.0
+      },
+      "cycles": 2,
+      "jobs": 30,
+      "speeds_ps_per_s": {
+        "2196376ebd3923e580a56f5274d945eb6ca3bbc25e72254aa0a82fcac2286ead": 1.4856089433064144,
+        "7d3a2dec2e5ef198adbab2f9117c437dcc3bad75e295d424e3724a8fe62f794b": 1.4533427209584155,
+        "b7cf37dabbd88723e429033ea38c71d857662e9d16856110a8c8a93c3c8d6bfd": 1.415674732874565,
+        "4400d80e0fb9cb5403e03be70deaf22bed549a5ea5083485ee06f57351cfd3cc": 1.4854728921251072,
+        "c4d457122ffc53243f860e077a2d768c1f689381d6514adf0355fba453979518": 1.4518713714558458,
+        "a9d195eee6e7a26f741eb1a5a4917c96dd4545f61926db094c2d5c99ac61d08a": 1.4112825121562582,
+        "b65a3bfc8c5a5c284958ee7599bfa65f9f83cd6a62a95f4efaea288b4f60d1d2": 1.4796246074001058,
+        "9beabf76cb4991e46f75e15e751b5fddd535e434f5ea7499f2c38c3f29d2a161": 1.4474757723314573,
+        "af7dc64c43fa6cd619b7e0306571414db2394c604cfca678a0f4c3ba71edb43f": 1.41307184721415,
+        "06df1064206ae66ef6e438731185eb5a748ca97a23170c706684c10b39812faa": 1.3856647165283336,
+        "64884b8339fac7abbd35a097b409a6a1ddc5d6220890630df6510cc5dab59a7b": 0.8212480185851712,
+        "5e0726f7a541976717834b3de2d9e0880bded3d7e751050e5087d3d61d8b4fc6": 0.8110784557406856,
+        "e2ac66fdf63fc62f3ce5d65a93df1eabe02679a9dcfe8b18ca856385c67702be": 0.7951322638910402,
+        "ce32b3e1ddd6c5d675c8e647adaa09dd03ad5d1d28cbdef009a0f56703c43b2e": 0.8250482333510321,
+        "2a0ac2818d49c0e71fb1648f0dca8f248c5e559037b3c17e7b138edb62c858bf": 0.8086495092265696,
+        "276026d097191d84c5e304a161190de4ec4c617e839c2d677481b83d809dd70a": 0.7944364976520231,
+        "c2b5264f11b615d2309823685b6104795ba8a6a013515c0034c42e1184ea217c": 0.8226524255659973,
+        "2a4eda72749704b2f918a58a8cf757c8584e673f21948836d241102f65ff8967": 0.8105473281624467,
+        "912f7fcb00d38e4d4393dd55096ecc9179d4dd48493848bc6cad06df1975632a": 0.7946538865130945,
+        "11d94e2a588deb1a869194e2b9ca78e59cae71820ccc4ae3c66da62f68b9b099": 0.7775005642710345,
+        "8700f1f9574bc69fdf5c20bc42264bbc2e06af8a0e1a30f42ba73b3545827ab6": 0.737970808310127,
+        "8e525c4b1cc34b37ad0b5e0280d3afdaa0337a153d599f4749fbb16c8349cef3": 0.7264540531795605,
+        "6c2d76ed8d1fdf0d9f4d3a47c5f67d5d49b9465a192b65e28752b4b72a92ce5c": 0.7132411471528108,
+        "d222bf3a61e4ba0da44850caa67495c166d9687a2c849e07c988529f3b8be726": 0.739050805271605,
+        "cac28267576836a2b0a4476cd04109501251a2725244c2cf86ff3dd5e1552e26": 0.7249592373544816,
+        "dddc81e9cec1cfaf10538206ff1ca7a204a750e9b42a59df4efd2ceee95bb8f0": 0.7118682605207188,
+        "959fe66bef8daeb25bc330b5a331f2fe00e64990b6405adbac8101e722cae947": 0.7375220307049597,
+        "319a177d3c401ba9c611b167b42cb63add57723b5a2452baa790435c33e8ecee": 0.7233023758710956,
+        "fc0934124f7b13d17b3857198b7b28b2b1a190eedb1dcd34b31b755f9cfb2981": 0.7114000470306572,
+        "1c226af86446eae2d3fc1626523848498122c2e4f42c0a76af3b258ad3bd3166": 0.697497424577947
+      },
+      "attempts": 30
+    },
+    "extended": {
+      "status": "complete",
+      "preparation": {
+        "plan_sha256": "9ef3313eae8534479351be49f181d46868cf137e6b65a328d9cb0150ca445bf7",
+        "reused": false,
+        "jobs": 13,
+        "integrated_ps": 260.0
+      },
+      "cycles": 2,
+      "jobs": 13,
+      "speeds_ps_per_s": {
+        "3dec7f0c4d7562fdc39f93073f278e99f13dae84a89af58eaeb0df941dae0793": 0.1730924842576929,
+        "84deedc28c1b95c4dabe041460025f6d6a1203db5e69e6b88298e5b6fce0b995": 0.09788616874210958,
+        "fa6643afb194958c9ad92f3ef9530f5f0496685059e432ff35fe1756dc4665c0": 0.08891167714932377,
+        "7704b3ea932474df4d73d3e7bfa2650f276f34bc3ccc0b1e97c5ad250b142b65": 0.08577882508957722,
+        "1f83e6999f8edab4cf92f1395b2aba068f577628fbc9b7ceb5faf70edc606ffb": 1.3829152711322936,
+        "65b6a09acc26ccd820520e9f1da7884a53dc0a3fb8575d48f764384c6305feeb": 1.3488178521977536,
+        "d72fb9cdb060fb7e86939c360c87d97b062812f42e0ae81a93edbebe323f364d": 1.4580243536723843,
+        "fb0ece3a0a27e287a6007254459d8da952e46065df1905f3f1f3b6558fa92f38": 0.7780381309485636,
+        "ff4dd34ba83d028858866a9148f274acba1fdfe3f424e2ae2ea50e2c71f0a226": 0.7432832374058181,
+        "64cc1f04a64ed834eb6ad31595cc3a91a35b25269ae303c7a56ffff692bb8200": 0.8106770710042862,
+        "93b22a6f6b41268b8fc15bc3a9d0c85672221283c1a73d0357aac16692a5f7b2": 0.6954673368375383,
+        "30f67743783dd99ebb45db9f67e6d37b4ff89db107a9a8989c322c523c5f5ea0": 0.6692273535973146,
+        "6b236fbbac46aac076391f999bd46d5f8a29b40adffa71dab184cc3b10e1bdfc": 0.7253339754956796
+      }
+    }
+  },
+  "speed_ps_per_s": {
+    "mW-polynomial/N512": {
+      "median": 1.4474757723314573,
+      "range": [
+        1.3488178521977536,
+        1.4856089433064144
+      ],
+      "samples": 13
+    },
+    "mW-polynomial/N4096": {
+      "median": 0.1730924842576929,
+      "range": [
+        0.1730924842576929,
+        0.1730924842576929
+      ],
+      "samples": 1
+    },
+    "c21/N512": {
+      "median": 0.8086495092265696,
+      "range": [
+        0.7432832374058181,
+        0.8250482333510321
+      ],
+      "samples": 13
+    },
+    "c21/N4096": {
+      "median": 0.09788616874210958,
+      "range": [
+        0.09788616874210958,
+        0.09788616874210958
+      ],
+      "samples": 1
+    },
+    "c34/N512": {
+      "median": 0.7233023758710956,
+      "range": [
+        0.6692273535973146,
+        0.739050805271605
+      ],
+      "samples": 13
+    },
+    "c34/N4096": {
+      "median": 0.08734525111945049,
+      "range": [
+        0.08577882508957722,
+        0.08891167714932377
+      ],
+      "samples": 2
+    }
+  },
+  "workers_maximum": 10,
+  "worker_cores": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "host_load_average_before_smoke": [
+    2.19677734375,
+    2.03076171875,
+    1.55615234375
+  ],
+  "protocol_sha256": "b7a756224d5f94ac967907e362f6feb521ac0292d377a77abdbbc867e697efed",
+  "wall_seconds": 303.1254293275997,
+  "production_launched": false
+}

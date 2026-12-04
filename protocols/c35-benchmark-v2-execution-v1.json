@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "c35-benchmark-v2-execution-protocol",
+  "name": "c35-benchmark-v2-execution-v1",
+  "status": "active",
+  "scientific_protocol": {
+    "path": "protocols/c35-benchmark-v2.json",
+    "canonical_sha256": "deb28ba6a1ef213efe0a00aa65c2f41f9e07c183ecb832e4276f197724f84558"
+  },
+  "campaign_namespace": "benchmark-v2",
+  "maximum_concurrent_jobs": 16,
+  "mass_g_mol": 18.01528,
+  "timestep_fs": 1.0,
+  "thermostat_damping_fs": 100.0,
+  "barostat_damping_fs": 1000.0,
+  "thermo_interval_steps": 100,
+  "structure_interval_steps": 1000,
+  "checkpoint_interval_steps": 25000,
+  "maximum_wall_seconds": 10800,
+  "estimated_artifact_bytes_per_job": 268435456,
+  "coordinate_source_sha256": "b81053ebf22244febe05d9a57cc8b358eff4cc362d8a1668d3bc99e274d51cc5",
+  "limits": {
+    "temperature_minimum_K": 100.0,
+    "temperature_maximum_K": 700.0,
+    "maximum_dangerous_neighbor_builds": 0
+  },
+  "concurrency_note": "16 workers on distinct physical cores; the smoke re-measures speed including one 4096-site job",
+  "maximum_wall_seconds_by_sites": {
+    "512": 10800,
+    "4096": 28800
+  }
+}

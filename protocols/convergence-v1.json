@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "convergence",
+  "name": "baseline-v0-convergence",
+  "model": "frozen-c34",
+  "ensembles": ["nvt", "npt"],
+  "sites": [512, 4096, 32768],
+  "optional_sites": [32768],
+  "timesteps_fs": [0.5, 1.0, 2.0],
+  "thermostat_damping_fs": [50.0, 100.0, 200.0],
+  "barostat_damping_fs": [500.0, 1000.0, 2000.0],
+  "temperatures_K": [295.15, 298.15],
+  "replicas": 3,
+  "equilibration_ps": 100.0,
+  "production_ps": 200.0,
+  "maximum_production_ps": 2000.0,
+  "observables": ["density", "pressure", "compressibility", "expansion", "energy", "coordination", "structural_order", "rdf"]
+}

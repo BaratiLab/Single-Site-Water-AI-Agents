@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "name": "ice-coexistence-v1",
+  "authorization": "Smoke only; full MD requires explicit user go after the smoke report.",
+  "benchmark_protocol": {
+    "path": "protocols/c35-benchmark-v2.json",
+    "sha256": "5a351159061f9b707b25cd87bf01de7537576fd312f2ddd6ffe945cd78a2b524"
+  },
+  "liquid_density_source": {
+    "path": "reports/c35-benchmark-v2.json",
+    "sha256": "31ba2d5d8986553c646888ce35c9ee7c40cc1be50cfbb8383432423422dcf383",
+    "quantity": "models[benchmark_label].rho_t[273.15].mean"
+  },
+  "model_identity_source": {
+    "path": "manuscript/evidence/models/identities.json",
+    "sha256": "8608e596780878192ba2258b7904d0a44c5eb032b31f10d4fae27c4e98bdd0c6"
+  },
+  "models": {
+    "c36": {
+      "benchmark_label": "886c4b43",
+      "execution_profile_sha256": "11d16105e7073e92ffbf201e427e1d490e1037d19319458d8aa0a9c23f080734",
+      "parameter_path": "manuscript/evidence/models/c36.params",
+      "parameter_sha256": "0f7e83da1ab0175d59b7d2b484d25074a83d6b1d969979b4842d7b509caefe10",
+      "model_path": "manuscript/evidence/models/c36.json",
+      "model_sha256": "cab87d2d24975bf2875e3bcc7e86882f18da6415e3cd510c5bc000d649eeaa6c",
+      "candidate_id": "886c4b43eb31cc522eb48dfd15c793edd2fbfd49d0272d8d9dd776c6afd5b2f1"
+    },
+    "c35": {
+      "benchmark_label": "786c9e00",
+      "execution_profile_sha256": "32be47013dea15cf4eee954052d747c1d83ba7bacefb33adb7ae72f808c1ba73",
+      "parameter_path": "manuscript/evidence/models/c35.params",
+      "parameter_sha256": "f9e736857c594422b837dabd1ab0aeb73a122073bfe66e93c7dcf86b559db071",
+      "model_path": "manuscript/evidence/models/c35.json",
+      "model_sha256": "9ebf33ec9ca6c34b49c1b0bd03c15d55ce1ae935d616335bf6e0050d141dc7fc",
+      "candidate_id": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac",
+      "evaluation_id": "786c9e00912738370b5cdc5a77334bb5b3f2ff91dbc364765624dc20a2d91f0f"
+    },
+    "mW": {
+      "benchmark_label": "mW",
+      "execution_profile_sha256": "17eb6255e372e58016540f73357cb70d7648a42f1005cfa5bfaddb52cbd22eb7",
+      "parameter_path": "manuscript/evidence/models/mW.sw",
+      "parameter_sha256": "cfc95a5407b1358a3100e3eaf38f59a4a88a4f844f252675866612b70570fa6c"
+    },
+    "ML-mW": {
+      "benchmark_label": "ML-mW",
+      "execution_profile_sha256": "6d9c1994b943f7d9891275eec256014a108ff69e5ace6b8d616b8d885f912f6c",
+      "parameter_path": "manuscript/evidence/models/ML-mW.sw",
+      "parameter_sha256": "0477f86d8c3a13364558f30ca1d9d5882f243883b4d20dfac8da36aff54b8eae"
+    },
+    "ML-BOP": {
+      "benchmark_label": "mlbop",
+      "execution_profile_sha256": "ed42cdabd38878cada0bde4af5ebe2f08d08be365f8d05b5526519fdd9ff7e3a",
+      "parameter_path": "manuscript/evidence/models/WT_ML-BOP.tersoff",
+      "parameter_sha256": "6c1fb1677b0f17bcc1ba451307b0c4d3cfaf280ed6adc5d1dd50bec1a27482a1"
+    }
+  },
+  "engine": {
+    "version": "22 Jul 2025 - Update 3",
+    "source_tag": "stable_22Jul2025_update3",
+    "source_commit": "9f06a79b033159c606ca880ee63f0ec82b37dc3a",
+    "threads_per_job": 1,
+    "max_workers": 6,
+    "reserved_workers_for_lineage": 10,
+    "sha256": {
+      "build/lammps-install/bin/lmp": "dbbac439dd744c0169c92cc3ff2db6aa020b818a8e2f559ec41a3bd5b1cfa97e",
+      "build/lammps-install/lib/liblammps.so.0": "6aa38ff879e95925d4676e2ffbf949ac113065a1545a9c3da7b2d87f7d4fa1bd",
+      "build/cg_joint_rebuilt.so": "a05cd111cdfcc88c7e37c5396b53d6bc51501e549120537da7dcb8c890178582",
+      "cg_moment.cpp": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734"
+    }
+  },
+  "seed_manifest": {
+    "path": "protocols/ice-coexistence-v1-seeds.json",
+    "sha256": "4e36bac229290dbd9a67c49fea853ee77871bade3fb9ebbf79065c8e4d89c40e"
+  },
+  "pressure_bar": 1.0,
+  "timestep_fs": 1.0,
+  "thermostat_damping_fs": 100.0,
+  "barostat_damping_fs": 1000.0,
+  "pressure_coupling": {
+    "solid": "aniso",
+    "liquid": "iso",
+    "slab": "z"
+  },
+  "geometry": {
+    "basal_cell_oxygen_sites": 8,
+    "base_repeats": [
+      10,
+      6,
+      5
+    ],
+    "base_slab_sites": 4800,
+    "large_repeats": [
+      12,
+      8,
+      6
+    ],
+    "large_slab_sites": 9216,
+    "orthogonal_periodic": true,
+    "interface_normal": "z, parallel to the Ih c axis",
+    "join_gap_A": 2.15,
+    "lateral_lengths": "Within each replica, time-average Lx and Ly over the entire post-equilibration bulk Ih lattice series at the target model and temperature; rescale both input slabs to those lengths; conserve liquid volume and keep solid fractional positions."
+  },
+  "smoke": {
+    "temperature_K": {
+      "c36": 295,
+      "c35": 295,
+      "mW": 272.5,
+      "ML-mW": 289,
+      "ML-BOP": 273.15
+    },
+    "replicas": 1,
+    "equilibration_ps_by_stage": {
+      "solid": 3,
+      "liquid": 3,
+      "slab": 3
+    },
+    "production_ps_by_stage": {
+      "solid": 5,
+      "liquid": 5,
+      "slab": 5
+    },
+    "liquid_melt_K": 450,
+    "liquid_melt_ps": 15,
+    "liquid_cool_ps": 3,
+    "output_interval_ps": 1,
+    "checks": {
+      "solid_strict_Ih_min": 0.9,
+      "liquid_strict_ice_max": 0.1,
+      "slab_initial_strict_ice_range": [
+        0.15,
+        0.75
+      ],
+      "slab_final_strict_ice_range": [
+        0.15,
+        0.75
+      ],
+      "lateral_tolerance_A": 1e-07
+    }
+  },
+  "coexistence": {
+    "required_models": [
+      "mW",
+      "c36"
+    ],
+    "optional_c35": "Include the c36 grid for c35 only if its additional upper-bound CPU time is under 30% of the full required campaign based on smoke rates. Pending smoke decision.",
+    "coarse_temperature_K": {
+      "mW": [
+        265,
+        267.5,
+        270,
+        272.5,
+        275,
+        277.5,
+        280
+      ],
+      "c36": [
+        285,
+        290,
+        295,
+        300,
+        305
+      ],
+      "c35": [
+        285,
+        290,
+        295,
+        300,
+        305
+      ]
+    },
+    "refinement": "For c36 and any optional c35 arm, run grid midpoints within the provisional unanimous-growth to unanimous-melt bracket; if an endpoint is missing, run all remaining frozen midpoint states. Preserve nonmonotonic outcomes and report unresolved if no ordered bracket exists.",
+    "replicas": 3,
+    "solid_equilibration_ps": 200,
+    "solid_lattice_average_ps": 300,
+    "liquid_melt_K": 450,
+    "liquid_melt_ps": 100,
+    "liquid_cool_ps": 50,
+    "liquid_equilibration_ps": 200,
+    "liquid_production_ps": 100,
+    "slab_equilibration_ps": 100,
+    "slab_max_production_ps": 2000,
+    "sample_interval_ps": 10,
+    "decision_chunk_ps": 250,
+    "decision": "Read strict Ih+Ic crystalline population after slab equilibration. First 100 ps form the baseline. At each 250 ps checkpoint, call growth or melt only when the last two complete 100 ps block means each differ from baseline by at least 0.15 in the same direction and a linear fit on the last 250 ps has the same sign, or when two consecutive 100 ps means both reach >=0.85 or <=0.05 respectively. Freeze the first qualifying decision. Otherwise classify at the fixed cap as unresolved. Missing runs and failed preparations cannot establish unanimity.",
+    "size_check": "For each melting model with an ordered bracket, run one three-replica 9216-site state at the sampled base temperature nearest the bracket midpoint; prefer the lower temperature in a tie. Report signs at both sizes; do not combine the replicas into a temperature endpoint.",
+    "bracket": "Highest temperature with three growth outcomes and lowest temperature with three melt outcomes, provided the endpoints are ordered. Report every replica and unresolved or nonmonotonic states. The interval is a grid bracket, not a statistical CI.",
+    "mW_gate": "Before starting c36 melting work, require a 4800-site unanimous bracket containing 274.6 K and spanning at most 5 K, with no unanimous inversions; require the larger state to have no opposite resolved direction to the base unanimous outcome. Otherwise report protocol failure and stop. No override by historical or scout estimates."
+  },
+  "fusion": {
+    "temperature_selection": "Use resolved reference temperature only if separately established by the direct protocol. For an ordered bracket use its midpoint and label all quantities midpoint estimates; with no ordered bracket leave unavailable. Use independent bulk seeds.",
+    "sites": 2400,
+    "replicas_per_phase": 3,
+    "equilibration_ps": 250,
+    "production_ps": 500,
+    "liquid_melt_ps": 100,
+    "liquid_cool_ps": 50,
+    "enthalpy": "Mean (U+KE+PV)/N in each phase, then liquid minus solid. Use exact unit conversions and report kJ/mol plus J/molecule. Propagate independent replica-level SEs for enthalpy, molar volume, entropy and T dV/dH at fixed selected temperature, and disclose that bracket uncertainty is separate.",
+    "mW_gate": "Require mean fusion enthalpy within 0.5 kJ/mol of 5.27 kJ/mol, with stable single-phase samples. Report a protocol failure and stop before interpreting c36 if the second check fails."
+  },
+  "density": {
+    "temperature_K": [
+      233.15,
+      253.15,
+      263.15,
+      273.15
+    ],
+    "replicas": 3,
+    "sites": 2400,
+    "equilibration_ps": 250,
+    "production_ps": 500,
+    "models": [
+      "c36",
+      "c35",
+      "mW",
+      "ML-mW",
+      "ML-BOP"
+    ],
+    "reference": "Calculate experimental reference densities at 0.1 MPa with the IAPWS R10-06(2009) Ice Ih equation of state. Take the 273.15 K denominator and its uncertainty from the frozen benchmark v2 report; preserve missing records."
+  },
+  "crystal_analysis": {
+    "reference": "https://doi.org/10.1021/jp510289t",
+    "method": "CHILL+ four-neighbor q3 criteria, staggered <= -0.8 and eclipsed -0.35 to 0.25. Ih = 3 staggered + 1 eclipsed; Ic = 4 staggered. Report strict populations over all sites and over strict crystalline sites, interfacial/unassigned and largest connected cluster via 3.5 A. Distinguish mixed grains from stacking disorder by verifying mixed Ih/Ic layers within the same connected crystal along z; if ambiguous, report unassigned morphology. Flag >=5% Ic of strict crystal or other resolved non-Ih morphology; report final slab and bulk labels separately."
+  },
+  "uncertainty": "Mean \u00b1 one standard error across independent replicas for production quantities. Use propagated one standard error for derived thermodynamic quantities and density ratios. Label the melting range as a deterministic grid bracket. Smoke point values have one seed and no SE.",
+  "references": {
+    "experimental_Ih_eos": "https://iapws.org/technical-guidance/release/Ice-2009",
+    "experimental_melting_curve": "https://iapws.org/technical-guidance/release/MeltSub",
+    "experimental_and_mW_fusion": "https://doi.org/10.1021/jp903439a",
+    "mW_original": "https://doi.org/10.1021/jp805227c",
+    "experimental": {
+      "fusion_enthalpy_kJ_mol": 6.01,
+      "fusion_entropy_J_mol_K": 22.0,
+      "melting_slope_K_bar": -0.0074,
+      "ice_Ih_density_273_15_K_g_cm3": 0.9167
+    }
+  },
+  "failure_policy": "Persist every attempted job, partial progress, error, seed and log. Mark missing values null. Retain raw outputs in a separate namespace. Full launch requires explicit go after the smoke."
+}

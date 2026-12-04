@@ -1,0 +1,19 @@
+{
+  "source": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/selected_candidate.json",
+  "frozen_copy": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_validation/frozen_candidate.json",
+  "sha256": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+  "engine": "round6_engine/native.py cg/joint",
+  "selection_amendment_SHA256": "8bad9dfa23247367b4ffa1cd45c3e393c938c09eac13042b295258edce54b4c1",
+  "holdout_seeds": {
+    "NPT": 227119,
+    "EOS": [
+      226611,
+      226700,
+      226789,
+      226878,
+      226967
+    ],
+    "matched295": 228119
+  },
+  "scope": "Selection fixed before any primary held-out MD; no c33 swap or retune permitted."
+}

@@ -1,0 +1,227 @@
+POTENTIAL FORM COMPARISON: c34/c35, mW, AND ML-BOP
+===================================================
+
+All three models represent one water molecule as one neutral bead. They differ
+in how radial attraction, local coordination, and tetrahedral structure enter
+the energy.
+
+
+1. OUR c34/c35 POTENTIAL FAMILY
+--------------------------------
+
+Total energy:
+
+  U = sum_(i<j) phi(r_ij)
+      + sum_i [ F(n_i) + G(n_i) + L(n_i)*A_i ]
+
+Smooth coordination:
+
+  n_i = sum_(j != i) max(0, 1 - r_ij^2/r_d^2)^3
+
+  d_i = n_i - n_0
+
+Coordination embedding:
+
+  F(n_i) = K1*d_i + K2*d_i^2 + h3*d_i^3 + h4*d_i^4
+
+Undercoordination correction:
+
+  s_i = max(0, 1 - n_i/n_star)
+
+  G(n_i) = A3*s_i^3 + A4*s_i^4
+
+Tetrahedral angular invariant:
+
+  A_i = sum_(j<k) [
+          w(r_ij)*w(r_ik)*(cos(theta_jik) + 1/3)^2
+        ]
+
+Radial angular weight:
+
+  w(r) = t^3 * Q(t)^2
+
+  t = max(0, 1 - r^2/r_c^2)
+
+  Q(t) = q_0 + q_1*t + q_2*t^2 + ... + q_14*t^14
+
+Current angular stiffness:
+
+  L(n_i) = l_0
+
+Proposed symbolic extension:
+
+  L(n_i) = l_0
+           + l_1*(n_i - n_ref)
+           + l_2*(n_i - n_ref)^2
+
+Piecewise pair spline on interval [a_l, a_(l+1)):
+
+  phi(r) = c3_l*(r-a_l)^3
+           + c2_l*(r-a_l)^2
+           + c1_l*(r-a_l)
+           + c0_l
+
+Important ranges:
+
+  Pair and angular cutoff: 4.3065 Angstrom
+  Coordination range r_d:  5.5 Angstrom
+
+The three current candidates 786c9e..., 0eed4e..., and 67306b... use this
+same functional form. They differ in coefficient values, not in equation
+topology.
+
+
+2. mW / STILLINGER-WEBER WATER
+-------------------------------
+
+Total energy:
+
+  U_mW = sum_(i<j) phi_2(r_ij)
+         + sum_i sum_(j<k) phi_3(r_ij, r_ik, theta_jik)
+
+Pair term for r < a*sigma:
+
+  phi_2(r) = A*epsilon
+             * [ B*(sigma/r)^p - (sigma/r)^q ]
+             * exp[ sigma/(r - a*sigma) ]
+
+Three-body angular term:
+
+  phi_3 = lambda*epsilon
+          * (cos(theta_jik) + 1/3)^2
+          * exp[ gamma*sigma/(r_ij - a*sigma) ]
+          * exp[ gamma*sigma/(r_ik - a*sigma) ]
+
+Main parameters:
+
+  A       = 7.049556277
+  B       = 0.6022245584
+  p       = 4
+  q       = 0
+  lambda  = 23.15
+  gamma   = 1.2
+  sigma   = 2.3925 Angstrom
+  a       = 1.8
+  epsilon = 6.189 kcal/mol
+
+  cutoff  = a*sigma = 4.3065 Angstrom
+  cos(theta_0) = -1/3
+  theta_0      = 109.47 degrees
+
+mW uses a fixed analytic pair interaction and an additive three-body penalty
+for deviations from tetrahedral geometry. It has no separate coordination
+embedding function F(n).
+
+
+3. ML-BOP / TERSOFF BOND-ORDER WATER
+-------------------------------------
+
+The benchmark uses plain ML-BOP without its optional dihedral extension.
+
+Total energy:
+
+  U_MLBOP = (1/2) * sum_i sum_(j != i) [
+              f_C(r_ij) *
+              { f_R(r_ij) + b_ij*f_A(r_ij) }
+            ]
+
+Repulsive and attractive radial terms:
+
+  f_R(r) = A * exp(-lambda_1*r)
+
+  f_A(r) = -B * exp(-lambda_2*r)
+
+Environment-dependent bond order:
+
+  b_ij = [ 1 + beta^n * xi_ij^n ]^(-1/(2*n))
+
+Local environment around directed bond i-j:
+
+  xi_ij = sum_(k != i,j) [
+            f_C(r_ik) * g(theta_ijk)
+          ]
+
+Angular function:
+
+  g(theta) = 1 + c^2/d^2
+             - c^2 / [ d^2 + (cos(theta)-cos(theta_0))^2 ]
+
+Local ML-BOP parameters:
+
+  A          = 1684.301476 eV
+  B          = 473.621419 eV
+  lambda_1   = 2.750522 /Angstrom
+  lambda_2   = 2.19964 /Angstrom
+  beta       = 1.0e-6
+  n          = 0.770018
+  c          = 77638.534354
+  d          = 16.148387
+  cos(theta_0) = -0.471029
+  theta_0      = approximately 118.1 degrees
+
+  R = 3.282761 Angstrom
+  D = 0.270511 Angstrom
+
+  cutoff switching begins = R-D = 3.012250 Angstrom
+  final cutoff            = R+D = 3.553272 Angstrom
+
+ML-BOP does not add a separate angular penalty to the energy. Instead, the
+surrounding coordination and angles change the strength of each attractive
+bond through b_ij.
+
+
+4. SIDE-BY-SIDE STRUCTURAL COMPARISON
+--------------------------------------
+
+Feature              Our potential        mW                 ML-BOP
+-------------------  -------------------  -----------------  --------------------
+Representation       One neutral bead     One neutral bead   One neutral bead
+Radial form           Cubic spline         SW analytic form   Two exponentials
+Angular mechanism     Additive invariant   3-body penalty     Attractive bond order
+Coordination energy   Explicit F(n)+G(n)   None separately    Indirect through b_ij
+Preferred angle       109.47 degrees       109.47 degrees     About 118.1 degrees
+Angular stiffness     Constant currently   Constant           Environment-dependent
+Main cutoff           4.3065 Angstrom      4.3065 Angstrom    3.5533 Angstrom
+Coordination range    5.5 Angstrom         None separately    Same local cutoff
+Explicit dihedrals    None                 None               None in tested variant
+Parameter flexibility High                 Low/moderate       Moderate
+
+
+5. CONCEPTUAL SUMMARY
+----------------------
+
+mW:
+
+  Penalize each neighbor triplet that deviates from tetrahedral geometry.
+
+ML-BOP:
+
+  Modify each attractive bond according to the surrounding angles and local
+  coordination.
+
+Our potential:
+
+  Combine a flexible pair spline, an explicit coordination energy, an
+  undercoordination correction, and a separately interpretable tetrahedral
+  invariant.
+
+The proposed symbolic L(n) extension would allow open and compact local
+environments to have different angular stiffness. This capability exists
+indirectly in ML-BOP through its bond-order function but is absent from the
+current coefficient-only c34/c35 candidates.
+
+
+6. PRIMARY REFERENCES
+----------------------
+
+mW:
+  V. Molinero and E. B. Moore, J. Phys. Chem. B 113, 4008-4016 (2009).
+  DOI: https://doi.org/10.1021/jp805227c
+
+ML-BOP:
+  H. Chan et al., Nature Communications 10, 379 (2019).
+  DOI: https://doi.org/10.1038/s41467-018-08222-6
+
+Local frozen c34/c35 definition:
+  SYMBOLIC_MODEL.md
+

@@ -1,0 +1,20 @@
+{
+  "c34": {
+    "energy_kcal_mol_box": -5489.16792575,
+    "force_norm_kcal_mol_angstrom": 178.332207695,
+    "pressure_atm": -1490.74047488,
+    "sites": 512
+  },
+  "c35": {
+    "energy_kcal_mol_box": -5501.20491194,
+    "force_norm_kcal_mol_angstrom": 178.322693346,
+    "pressure_atm": -1580.00207107,
+    "sites": 512
+  },
+  "c36": {
+    "energy_kcal_mol_box": -5473.73840186,
+    "force_norm_kcal_mol_angstrom": 178.082496628,
+    "pressure_atm": -1530.00301253,
+    "sites": 512
+  }
+}

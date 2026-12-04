@@ -1,0 +1,34 @@
+{
+  "authorization_blocker": "no untouched prospective validation batch",
+  "authorized_for_candidate_advice": false,
+  "config_sha256": "fa2f89d1aa184daef13e74da317440c2cdb8e4bd640ac6221b72235539943554",
+  "dataset_sha256": "8583790052fe0ab69d1cd2d4042fb37735a67da5d28f70805be757caff447ab0",
+  "implementation_files": {
+    "dataset.py": "b28876c26306713b8cd40ad46d216479aea7170a22a5e79ba8473c38a5f7a17f",
+    "dataset_v2.py": "8fd3bd4f7b11d1ff12c240cb56331d1586c767dbc1f096d5f0cf7ab2fe1dfc8b",
+    "requirements.txt": "a2d848eed3ab6907ea595fc6072426ecdb8fc6f3c785eae3425632a7e22d7f7e",
+    "v2_config.json": "8b946d2e2df321fb1b8a8b14a676546ab7e4f8fbaf91d9b711f8a53e01ec0bf8",
+    "v2_run.py": "2ad30e9479040ffd49ba6e6b3a6aeca0b10360210ccbe14fb290f9045f87b39f",
+    "v2_validation.py": "61c8dd5fea3ee945e85f89bde56b1909b6e62ab249badf1d11cb331940630c2c"
+  },
+  "implementation_sha256": "24239d997345b4f073a1c0752e1f2fdd24aaeeea3f5c268d1b1ed3128faa0c60",
+  "kind": "c35-tier-a-signed-surrogate-v2-experimental-model",
+  "model_path": "tier-a-signed-surrogate-v2.joblib",
+  "model_sha256": "aa06ece8f29bf0f2a5ee073204d6feaccbc74f1f29b530e807c2f5ccd936f760",
+  "permissions": {
+    "access_blind_data": false,
+    "artifact_access": "read-only",
+    "change_gates": false,
+    "register_candidates": false,
+    "registry_access": "read-only",
+    "schedule_md": false
+  },
+  "schema_version": 1,
+  "versions": {
+    "joblib": "1.6.0",
+    "numpy": "2.4.6",
+    "python": "3.13.13",
+    "scikit_learn": "1.9.1",
+    "scipy": "1.18.0"
+  }
+}

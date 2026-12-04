@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "c35-physical-model-comparator-execution-protocol",
+  "name": "c35-mlbop-execution-v5",
+  "status": "active",
+  "supersedes": "c35-mlbop-execution-v4",
+  "change_reason": "Authorize the second bounded adaptive continuation only for the 36 ML-BOP EOS and density replicas that remain precision-limited.",
+  "scientific_protocol": {
+    "name": "c35-mlbop-tier-b-v1",
+    "path": "protocols/c35-mlbop-tier-b-v1.json",
+    "canonical_sha256": "72c93aaf60ad03900ffcbe93ccb45f5cba1aecfea5f06f62e96db66d7fb2e1c7"
+  },
+  "execution_profile": {
+    "name": "mlbop-serial-python-v2",
+    "path": "protocols/execution-mlbop-v2.json"
+  },
+  "qualification": {
+    "status": "passed",
+    "report_path": "reports/c35-mlbop-numerical-qualification-v1.json",
+    "report_sha256": "4a5fcbec7ba2f6f2d972cedfd59b8bb2e40f47c962a5aad7f4e21d87c1a40133"
+  },
+  "campaign_namespace": "benchmark",
+  "production_matrix_authorized": false,
+  "extension_round_authorized": 2,
+  "parent_plan_sha256": "79f84daa795a0c27a11155fb80fc3e5dec5685498117b5b8da27ea1b8a7d76a5",
+  "maximum_concurrent_jobs": 8,
+  "maximum_wall_seconds": 7200,
+  "estimated_artifact_bytes_per_job": 67108864,
+  "coordinate_source_sha256": "b81053ebf22244febe05d9a57cc8b358eff4cc362d8a1668d3bc99e274d51cc5",
+  "planning_boundary": {
+    "extension_jobs": 36,
+    "eos_jobs": 27,
+    "density_jobs": 9,
+    "structure_jobs": 0,
+    "additional_production_ps": 7200.0,
+    "target_production_ps_per_replica": 600.0,
+    "additional_equilibration_ps": 0.0,
+    "counts_toward_coefficient_tier_b": false,
+    "counts_toward_symbolic_unlock": false,
+    "later_extensions_require_separate_decision": true
+  }
+}

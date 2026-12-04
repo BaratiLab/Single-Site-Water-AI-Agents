@@ -1,0 +1,38 @@
+{
+  "created_UTC": "2026-11-07T21:48:21.072658+00:00",
+  "purpose": "Sequential joint-function improvement of single neutral bead water; research gates, not universal-water certification.",
+  "stages": [
+    "Implement and mechanically check general positive angular strength plus stabilized coordination functions.",
+    "Jointly refit independent radial shells and angular/coordination functions from two seed families.",
+    "Compare against native stock-SW mW under identical protocols.",
+    "Freeze training-selected candidate and run fresh-seed held-out MD.",
+    "Only if statics support progression: thermal/interface and joint diffusion/viscosity calibration. Measure computational cost in exclusive runs."
+  ],
+  "training_policy": "Prior round5 validation may be reused only as training. Experimental Skinner2013 reference acquired before round6 selection; old round5 scores remain unchanged. Finite bounded search, no global-optimum claim.",
+  "selection": "Per-property constraints; minimize worst normalized violation first. Same-budget refinement selection; feasible candidates ranked by predeclared complexity/fit rule. Do not compensate an expansion failure with a cohesion improvement.",
+  "bulk_tolerances": {
+    "density_relative_error": 0.005,
+    "pressure_intercept_absolute_error_bar": 150,
+    "kappa_relative_error": 0.25,
+    "alpha_relative_error": 0.5,
+    "cohesion_proxy_error_kJ_mol": 2,
+    "OO_peak_height_relative_error": 0.3,
+    "OO_peak_position_error_A": 0.1,
+    "experimental_RDF_RMSE_2p4_5p8_max": 0.15,
+    "positive_EOS_slope": true,
+    "pressure_temperature_coefficient_relative_error": 0.5
+  },
+  "RDF": {
+    "source": "Skinner2013 original numerical X-ray-derived gOO mirrored by Sullivan2025 primary repository; commit pinned in round6_reference/SOURCE.json",
+    "temperature_K": 295.15,
+    "density_g_cm3": 0.9977728864429494,
+    "shell_width_A": 0.05,
+    "comparison": "Volume-weighted shell average of piecewise-linear measured curve; point interpolation sensitivity retained.",
+    "uncertainty": "Authors estimated errors are retained, not treated as independent Gaussian samples. Full covariance unavailable.",
+    "OPC3": "Separate legacy diagnostic; no longer primary experimental shape target."
+  },
+  "holdout": "Fresh seeds, exact model SHA frozen before trajectories; report uncertainty and half-trajectory sensitivity. Mean tolerance passage alone is not production qualification. No tuning after holdout without new freeze/new holdout.",
+  "transport": "A stochastic overlay may calibrate dynamics but cannot fix equilibrium expansion. No prior diffusion coefficient transfers to a changed Hamiltonian.",
+  "timing": "Only exclusive CPU runs, same N/hardware/threads/timestep/trajectory length and observable overhead; equal physical-time and timestep effects separate.",
+  "fitter_protocol": "round6_fit/PROTOCOL.md and LOCKED_CONSTRAINTS.json, written before round6 MD"
+}

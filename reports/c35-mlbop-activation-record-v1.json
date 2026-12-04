@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "kind": "c35-mlbop-activation-record",
+  "generated_at": "2026-11-20T00:05:37-05:00",
+  "source_commit": "2c09a0072c3de325d85419602c3f57e86c68e044",
+  "report_sha256": "d37936c7ad8f0b1eb14982286fdccaa023af31bfe34f79a04085061863303d3c",
+  "authorization": {
+    "explicit_user_permission": true,
+    "authorized_action": "activate and launch the 39-job initial matched benchmark",
+    "adaptive_extensions_authorized": false
+  },
+  "qualification": {
+    "status": "passed",
+    "report_path": "reports/c35-mlbop-numerical-qualification-v1.json",
+    "report_sha256": "4a5fcbec7ba2f6f2d972cedfd59b8bb2e40f47c962a5aad7f4e21d87c1a40133"
+  },
+  "protocols": {
+    "scientific": {
+      "path": "protocols/c35-mlbop-tier-b-v1.json",
+      "canonical_sha256": "72c93aaf60ad03900ffcbe93ccb45f5cba1aecfea5f06f62e96db66d7fb2e1c7",
+      "raw_sha256": "71e9d4b6f39ce2dd82009e3fde940432cdf4ab211d5c72282cecb8bffac12421"
+    },
+    "execution": {
+      "path": "protocols/c35-mlbop-execution-v3.json",
+      "canonical_sha256": "527c88484894118bf222d6c0341c6e05f9c1fbb8b615b9120af49823604b28af",
+      "raw_sha256": "9f7420d973ffd77e81604250ca7a73c95e02d9ff6ed72ec5bcb8a32fec1952e3"
+    },
+    "profile": {
+      "path": "protocols/execution-mlbop-v2.json",
+      "canonical_sha256": "ed42cdabd38878cada0bde4af5ebe2f08d08be365f8d05b5526519fdd9ff7e3a",
+      "raw_sha256": "0a018eede1b39ed3f4c68abdc5f1ace9fd8879b37116c4f18ec62174cbcbd3d3"
+    },
+    "selection": {
+      "path": "protocols/c35-mlbop-active-v1.json",
+      "canonical_sha256": "ba904c9561cd7030d832984359924346cf8714cc3aef9915707c100d625c57d1",
+      "raw_sha256": "e52a95edf3ef2b751dd470a6b2c8e55223df090a6d854c2c76ae83af5a473e9e"
+    }
+  },
+  "execution_boundary": {
+    "registry_namespace": "benchmark",
+    "ordinary_jobs": 39,
+    "initial_md_ps": 11700.0,
+    "production_md_ps": 7800.0,
+    "maximum_concurrent_jobs": 8,
+    "plan_sha256": "9603ef2d5b5a4c493ae2ca2de83cd92ca66da68e149c5b8cbd116aeacc2b0a27",
+    "implementation_sha256": "ad794c657b2b8273aeb66fb0f2e71a9989c2138b891aae87c54433e6fc087bab",
+    "artifact_cap_bytes": 26843545600,
+    "adaptive_extensions_require_separate_permission": true
+  },
+  "implementation": {
+    "active_supervisor_path": "waterpot/mlbop_benchmark_active.py",
+    "active_supervisor_raw_sha256": "5462102bd48aa7fc6937151d9c13919558a303204bf8bd614dc686a9ec4b01b7",
+    "launch_script_path": "scripts/run_c35_mlbop_benchmark.py",
+    "launch_script_raw_sha256": "da27d7fa46051a6820000f282fa76701ca8e848678c785dba193f5f211955271",
+    "test_path": "tests/test_mlbop_active.py",
+    "test_raw_sha256": "f2606feeb5e577d7fdf99a0b12ec45d32ed8106aeb3fa371eebb43a5aa040cc6"
+  },
+  "boundary_guards": {
+    "coefficient_tier_b_accounting": false,
+    "symbolic_unlock_accounting": false,
+    "signed_candidate_evaluations_modified": false,
+    "campaign_registry_mutated_before_launch": false,
+    "benchmark_registry_mutated_before_launch": false
+  },
+  "verification": {
+    "focused_tests": "26 passed",
+    "full_test_suite": "184 passed",
+    "plan_jobs": 39,
+    "unique_job_ids": 39,
+    "plan_is_deterministic": true,
+    "md_run_during_activation": false
+  }
+}

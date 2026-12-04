@@ -1,0 +1,703 @@
+{
+  "totals": {
+    "PNAS_to_c34": {
+      "documented_md_ns": 17.4008,
+      "documented_single_bead_only_md_ns": 16.9805,
+      "documented_one_core_hours_estimate": 0.660088,
+      "agent_logged_seconds": 34569,
+      "tokens": null,
+      "complete": false
+    },
+    "c34_to_c36_confirmation": {
+      "documented_md_ns": 861.13,
+      "documented_one_core_hours_estimate": 267.926183,
+      "primary_agent_elapsed_seconds": 199266.527,
+      "primary_tokens": {
+        "input_tokens": 669718652,
+        "cached_input_tokens": 662991988,
+        "output_tokens": 1729000
+      },
+      "additional_reviewer_context_seconds": 359.948,
+      "reviewer_tokens": {
+        "input_tokens": 1916444,
+        "cached_input_tokens": 1768448,
+        "output_tokens": 14960
+      },
+      "complete": false
+    },
+    "post_c36_matched_benchmark": {
+      "documented_md_ns": 612.3,
+      "documented_one_core_hours_estimate": 268.912,
+      "primary_agent_elapsed_seconds": 54291.679,
+      "primary_tokens": {
+        "input_tokens": 49312768,
+        "cached_input_tokens": 48112500,
+        "output_tokens": 325418
+      },
+      "additional_reviewer_context_seconds": 305.267,
+      "reviewer_tokens": {
+        "input_tokens": 1349867,
+        "cached_input_tokens": 1133389,
+        "output_tokens": 32080
+      },
+      "complete": false
+    }
+  },
+  "early": [
+    {
+      "stage": "PNAS and explicit-site",
+      "integrated_ns": 0.4203,
+      "one_core_hours_estimate": null,
+      "candidates_evaluated": null,
+      "candidate_count_kind": "unavailable",
+      "md_source": "Pasted text(1).txt:24,125,159",
+      "coverage": "Documented excerpt subtotal: 3 \u00d7 100 fs pilots, 135 ps and 285 ps later totals. Full explicit-site integration and candidate count unavailable. Early transcript mentions 20 symbolic expressions at line 107, a different counting unit.",
+      "agent_logged_seconds": 5957,
+      "agent_clock_kind": "sum of displayed Worked for durations",
+      "agent_clock_source": "Pasted text(1).txt:8,39,100,140,304,352",
+      "tokens": null
+    },
+    {
+      "stage": "v5 electrostatics-free single site",
+      "integrated_ns": null,
+      "one_core_hours_estimate": null,
+      "candidates_evaluated": null,
+      "candidate_count_kind": "unavailable",
+      "md_source": "Pasted text(1).txt:435\u2013451",
+      "coverage": "A 256-site validation campaign is reported. Total integration, candidate count and CPU timing are unavailable.",
+      "agent_logged_seconds": 739,
+      "agent_clock_kind": "sum of displayed Worked for durations",
+      "agent_clock_source": "Pasted text(1).txt:408",
+      "tokens": null
+    },
+    {
+      "stage": "Explicit-site return",
+      "integrated_ns": null,
+      "one_core_hours_estimate": null,
+      "candidates_evaluated": null,
+      "candidate_count_kind": "unavailable",
+      "production_ns": 1.8,
+      "md_source": "Pasted text(1).txt:537\u2013571,1023",
+      "coverage": "1.8 ns production is an incomplete aggregate. Additional runs and a 500 ps OPC3 control are visible. Unknown overlap and equilibration prevent an integrated total.",
+      "agent_logged_seconds": 15840,
+      "agent_clock_kind": "sum of displayed Worked for durations",
+      "agent_clock_source": "Pasted text(1).txt:460,520,559,591,614,653,673,718,943,1002",
+      "tokens": null
+    },
+    {
+      "stage": "Explicit-site manuscript and animation",
+      "integrated_ns": null,
+      "one_core_hours_estimate": null,
+      "candidates_evaluated": null,
+      "candidate_count_kind": "unavailable",
+      "agent_logged_seconds": 2195,
+      "agent_clock_kind": "sum of displayed Worked for durations",
+      "agent_clock_source": "Pasted text(1).txt:1056,1087,1130,1155",
+      "tokens": null
+    },
+    {
+      "stage": "Single-bead round 1",
+      "integrated_ns": 0.0405,
+      "one_core_hours_estimate": null,
+      "candidates_evaluated": 2,
+      "candidate_count_kind": "reported MD pilot variants",
+      "md_source": "Pasted text(1).txt:1220\u20131233",
+      "agent_logged_seconds": 595,
+      "agent_clock_kind": "sum of displayed Worked for durations",
+      "agent_clock_source": "Pasted text(1).txt:1199",
+      "tokens": null
+    },
+    {
+      "stage": "Single-bead round 2",
+      "integrated_ns": null,
+      "one_core_hours_estimate": null,
+      "candidates_evaluated": 21,
+      "candidate_count_kind": "transcript-reported campaign count",
+      "md_source": "Pasted text(1).txt:1268\u20131296",
+      "coverage": "Includes fixed-Hamiltonian friction calibration and cost tests. Full integrated budget is unavailable.",
+      "agent_logged_seconds": 999,
+      "agent_clock_kind": "sum of displayed Worked for durations",
+      "agent_clock_source": "Pasted text(1).txt:1251",
+      "tokens": null
+    },
+    {
+      "stage": "Single-bead round 3",
+      "integrated_ns": 2.94,
+      "one_core_hours_estimate": null,
+      "candidates_evaluated": 10,
+      "candidate_count_kind": "transcript-reported MD candidates",
+      "md_source": "Pasted text(1).txt:1313",
+      "coverage": "Includes independent validation. The ledger lists count in its early search row, with this MD total supplied by the transcript.",
+      "agent_logged_seconds": 603,
+      "agent_clock_kind": "sum of displayed Worked for durations",
+      "agent_clock_source": "Pasted text(1).txt:1309",
+      "tokens": null
+    },
+    {
+      "stage": "Single-bead round 4",
+      "integrated_ns": 2.87,
+      "one_core_hours_estimate": null,
+      "candidates_evaluated": 0,
+      "candidate_count_kind": "additional fit candidates reported",
+      "md_source": "manuscript/evidence/campaign-ledger.csv:4; Pasted text(1).txt:1366\u20131390",
+      "agent_logged_seconds": 1242,
+      "agent_clock_kind": "sum of displayed Worked for durations",
+      "agent_clock_source": "Pasted text(1).txt:1359",
+      "tokens": null
+    },
+    {
+      "stage": "Single-bead round 5",
+      "integrated_ns": 3.49,
+      "one_core_hours_estimate": null,
+      "candidates_evaluated": 22,
+      "candidate_count_kind": "transcript-reported MD candidates",
+      "md_source": "manuscript/evidence/campaign-ledger.csv:5; Pasted text(1).txt:1438",
+      "agent_logged_seconds": 2027,
+      "agent_clock_kind": "sum of displayed Worked for durations",
+      "agent_clock_source": "Pasted text(1).txt:1431",
+      "tokens": null
+    },
+    {
+      "stage": "Single-bead round 6",
+      "integrated_ns": 7.64,
+      "one_core_hours_estimate": 0.6600879325638889,
+      "candidates_evaluated": 35,
+      "candidate_count_kind": "distinct reported search candidates",
+      "md_jobs": "250 training trajectories and 7 candidate validation trajectories",
+      "md_source": "manuscript/evidence/campaign-ledger.csv:6\u20137; manuscript/evidence/historical/round6_fit/RUN_BUDGET.json:1\u20137",
+      "coverage": "7.04 ns training and 0.600 ns reserved c34 validation. One-core equivalent is training loop time only and excludes validation, reference runs and non-loop overhead. Forty LLM-SR trial registrations include repeats.",
+      "agent_logged_seconds": 3521,
+      "agent_clock_kind": "sum of displayed Worked for durations",
+      "agent_clock_source": "Pasted text(1).txt:1494",
+      "tokens": null
+    },
+    {
+      "stage": "c34 manuscript",
+      "integrated_ns": null,
+      "one_core_hours_estimate": null,
+      "candidates_evaluated": null,
+      "candidate_count_kind": "unavailable",
+      "agent_logged_seconds": 851,
+      "agent_clock_kind": "sum of displayed Worked for durations",
+      "agent_clock_source": "Pasted text(1).txt:1530",
+      "tokens": null
+    }
+  ],
+  "post_c34_md": [
+    {
+      "stage": "Post-freeze c34 EOS audit",
+      "integrated_ns": 76.6,
+      "one_core_hours_estimate": 10.584623120555554,
+      "candidates_evaluated": 1,
+      "candidate_count_kind": "c34 only",
+      "attempt_records": 136,
+      "candidate_ids": 0,
+      "md_source": ".waterpot/index.sqlite3 attempts/runs; reports/eos-decision.json",
+      "coverage": "29 state replicas. Sum of stored successful chunk steps. Two interrupted attempts contribute to the one-core time proxy. Their completed integration is unavailable."
+    },
+    {
+      "stage": "Pre-c35 personal Codex project",
+      "integrated_ns": null,
+      "one_core_hours_estimate": null,
+      "candidates_evaluated": null,
+      "candidate_count_kind": "unavailable",
+      "coverage": "Primary session export and separate numerical budget unavailable."
+    },
+    {
+      "stage": "c35 sensitivity and Tier 0",
+      "integrated_ns": 3.72,
+      "one_core_hours_estimate": null,
+      "candidates_evaluated": 24,
+      "candidate_count_kind": "distinct signed sensitivity MD candidates",
+      "md_source": ".waterpot/c35/optimization/optimization.sqlite3 evaluations",
+      "coverage": "24 sensitivity and 2257 coefficient-phase Tier 0 static evaluations. Static evaluations contribute zero integrated MD."
+    },
+    {
+      "stage": "c35 coefficient Tier A",
+      "integrated_ns": 214.225,
+      "one_core_hours_estimate": null,
+      "candidates_evaluated": 2253,
+      "candidate_count_kind": "distinct coefficient-phase MD candidates",
+      "md_source": ".waterpot/c35/optimization/optimization.sqlite3 evaluations",
+      "coverage": "2255 positive-duration Tier A records. 2281 registry entries and 2277 distinct MD candidates across sensitivity and all tiers. Exact elapsed candidate job time unavailable in signed evaluations."
+    },
+    {
+      "stage": "c35 original Tier B",
+      "integrated_ns": 206.1,
+      "one_core_hours_estimate": 83.34562613166675,
+      "candidates_evaluated": 3,
+      "candidate_count_kind": "repeated finalist arms",
+      "attempt_records": 972,
+      "candidate_ids": 3,
+      "md_source": ".waterpot/c35/artifacts/index.sqlite3 attempts/runs",
+      "coverage": "Sums incremental attempt eq and production, avoiding double-counted adaptive trajectories. Static rescoring is zero integrated MD."
+    },
+    {
+      "stage": "ML-BOP benchmark qualification and adaptive evaluation",
+      "integrated_ns": 46.5,
+      "one_core_hours_estimate": 17.516576326388886,
+      "candidates_evaluated": 1,
+      "candidate_count_kind": "one published arm across four execution revisions",
+      "attempt_records": 213,
+      "candidate_ids": 1,
+      "md_source": ".waterpot/namespaces/benchmark/index.sqlite3 attempts/runs",
+      "coverage": "Stored integrated attempts for execution v3 through v6. Earlier static and standalone qualification work may be missing."
+    },
+    {
+      "stage": "Independent c35 and ML-BOP Track 1",
+      "integrated_ns": 226.8,
+      "one_core_hours_estimate": 98.222,
+      "candidates_evaluated": 4,
+      "candidate_count_kind": "3 previously screened coefficient models and 1 published comparator",
+      "production_ns": 216.0,
+      "md_elapsed_hours": 15.156,
+      "md_jobs": "108 replicas, 864 run records",
+      "md_source": "manuscript/evidence/campaign-ledger.csv:11",
+      "coverage": "Three coefficient models and ML-BOP. Adaptive chunk records counted once by integrated budget."
+    },
+    {
+      "stage": "Bounded symbolic Tier A",
+      "integrated_ns": 0.465,
+      "one_core_hours_estimate": null,
+      "candidates_evaluated": 3,
+      "candidate_count_kind": "evaluated new MD arms",
+      "md_source": "reports/c35-bounded-symbolic-tier-a-checkpoint-v2.json:integrated_ps",
+      "coverage": "Two signs and a fresh matched control."
+    },
+    {
+      "stage": "Orthogonal symbolic Tier A",
+      "integrated_ns": 0.31,
+      "one_core_hours_estimate": null,
+      "candidates_evaluated": 2,
+      "candidate_count_kind": "evaluated new MD arms",
+      "md_source": "reports/c35-symbolic-orthogonal-tier-a-checkpoint-v1.json:new_integrated_ps",
+      "coverage": "Two signs. An already existing matched control is excluded."
+    },
+    {
+      "stage": "Symbolic live response",
+      "integrated_ns": 29.4,
+      "one_core_hours_estimate": 36.71235776583333,
+      "candidates_evaluated": 3,
+      "candidate_count_kind": "three response arms including matched control",
+      "attempt_records": 132,
+      "candidate_ids": 2,
+      "md_source": ".waterpot/namespaces/symbolic-response-v1/index.sqlite3 attempts/runs"
+    },
+    {
+      "stage": "Coordination-response archive and live test",
+      "integrated_ns": 0.155,
+      "one_core_hours_estimate": null,
+      "candidates_evaluated": 1,
+      "candidate_count_kind": "evaluated new MD arms",
+      "md_source": "reports/c35-coordination-response-v1-checkpoint.json:new_integrated_ps",
+      "coverage": "Archive reweighting contributes zero integrated MD."
+    },
+    {
+      "stage": "Shell screen and two-direction tail restoring",
+      "integrated_ns": 0,
+      "one_core_hours_estimate": null,
+      "candidates_evaluated": null,
+      "candidate_count_kind": "archive reweighting probes, unique count unavailable",
+      "md_source": "protocols/c35-shell-angle-screen-v1.json:6\u201318; protocols/c35-tail-restoring-v1.json:6\u201325",
+      "coverage": "Archive-only proposal/holdout checks and static run-0 validation."
+    },
+    {
+      "stage": "K2 design and Tier A",
+      "integrated_ns": 0.155,
+      "one_core_hours_estimate": null,
+      "candidates_evaluated": 1,
+      "candidate_count_kind": "evaluated new MD arms",
+      "md_source": "reports/c35-tail-restoring-k2-v1-checkpoint.json:new_integrated_ps",
+      "coverage": "One nominee live screen. Archive design and static mechanics add no integrated MD."
+    },
+    {
+      "stage": "c36 nine-state confirmation",
+      "integrated_ns": 56.7,
+      "one_core_hours_estimate": 21.545,
+      "candidates_evaluated": 1,
+      "candidate_count_kind": "frozen K2 only; c35 reused",
+      "production_ns": 54.0,
+      "md_elapsed_hours": 1.636,
+      "md_jobs": "27 replicas",
+      "md_source": "manuscript/evidence/campaign-ledger.csv:12",
+      "coverage": "Compares with c35 data already counted in Track 1."
+    }
+  ],
+  "post_c36_md": [
+    {
+      "stage": "New ambient comparator runs",
+      "integrated_ns": 140.7,
+      "one_core_hours_estimate": 34.516,
+      "candidates_evaluated": 3,
+      "candidate_count_kind": "mW, ML-mW and K2 new arms; frozen c35 and ML-BOP reused",
+      "production_ns": 133.2,
+      "md_elapsed_hours": 2.554,
+      "md_jobs": "75 replicas",
+      "md_source": "manuscript/evidence/campaign-ledger.csv:13",
+      "coverage": "Reused archive arms add no integration to this entry."
+    },
+    {
+      "stage": "Extended five-model benchmark",
+      "integrated_ns": 467.4,
+      "one_core_hours_estimate": 220.237,
+      "candidates_evaluated": 5,
+      "candidate_count_kind": "frozen benchmark arms",
+      "production_ns": 443.7,
+      "md_elapsed_hours": 13.856,
+      "md_jobs": "237 replicas",
+      "md_source": "manuscript/evidence/campaign-ledger.csv:14",
+      "coverage": "Includes NPT density, diffusion and finite-size states."
+    },
+    {
+      "stage": "c36 finite-size addendum",
+      "integrated_ns": 4.2,
+      "one_core_hours_estimate": 14.159,
+      "candidates_evaluated": 1,
+      "candidate_count_kind": "frozen K2 arm",
+      "production_ns": 3.6,
+      "md_elapsed_hours": 2.372,
+      "md_jobs": "6 replicas",
+      "md_source": "manuscript/evidence/campaign-ledger.csv:15",
+      "coverage": "Reuses the central 4096-site density state."
+    }
+  ],
+  "timestamped_agent_stages": {
+    "c35 setup, sensitivity and pilot": {
+      "tokens": {
+        "input_tokens": 50823154,
+        "cached_input_tokens": 50381568,
+        "output_tokens": 253664
+      },
+      "seconds": 8695.619999999999,
+      "turn_count": 30,
+      "sources": [
+        "~/.codex/sessions/2026/11/15/rollout-2026-11-15T12-46-31-01a1e051-5e56-76f2-a101-286c15fc7b55.jsonl"
+      ],
+      "clock_kind": "Codex completed/interrupted turn elapsed duration"
+    },
+    "c35 coefficient optimization": {
+      "tokens": {
+        "input_tokens": 197230997,
+        "cached_input_tokens": 195860864,
+        "output_tokens": 280824
+      },
+      "seconds": 89790.747,
+      "turn_count": 46,
+      "sources": [
+        "~/.codex/sessions/2026/11/15/rollout-2026-11-15T12-46-31-01a1e051-5e56-76f2-a101-286c15fc7b55.jsonl"
+      ],
+      "clock_kind": "Codex completed/interrupted turn elapsed duration"
+    },
+    "c35 Tier B and symbolic unlock": {
+      "tokens": {
+        "input_tokens": 121233625,
+        "cached_input_tokens": 120277504,
+        "output_tokens": 398811
+      },
+      "seconds": 18061.865000000005,
+      "turn_count": 54,
+      "sources": [
+        "~/.codex/sessions/2026/11/15/rollout-2026-11-15T12-46-31-01a1e051-5e56-76f2-a101-286c15fc7b55.jsonl"
+      ],
+      "clock_kind": "Codex completed/interrupted turn elapsed duration"
+    },
+    "c35 maintenance and handoff": {
+      "tokens": {
+        "input_tokens": 4797918,
+        "cached_input_tokens": 4719744,
+        "output_tokens": 24472
+      },
+      "seconds": 1010.07,
+      "turn_count": 6,
+      "sources": [
+        "~/.codex/sessions/2026/11/15/rollout-2026-11-15T12-46-31-01a1e051-5e56-76f2-a101-286c15fc7b55.jsonl"
+      ],
+      "clock_kind": "Codex completed/interrupted turn elapsed duration"
+    },
+    "Tier B precision audit": {
+      "tokens": {
+        "input_tokens": 19193705,
+        "cached_input_tokens": 18704000,
+        "output_tokens": 71634
+      },
+      "seconds": 8065.780999999999,
+      "turn_count": 10,
+      "sources": [
+        "~/.codex/sessions/2026/11/19/rollout-2026-11-19T15-04-45-01a1f569-5dda-7663-9022-20d2c687c0f5.jsonl"
+      ],
+      "clock_kind": "Codex completed/interrupted turn elapsed duration"
+    },
+    "ML-BOP matched qualification and adaptive evaluation": {
+      "tokens": {
+        "input_tokens": 107537792,
+        "cached_input_tokens": 106774400,
+        "output_tokens": 230155
+      },
+      "seconds": 48732.93499999999,
+      "turn_count": 14,
+      "sources": [
+        "~/.codex/sessions/2026/11/19/rollout-2026-11-19T15-04-45-01a1f569-5dda-7663-9022-20d2c687c0f5.jsonl"
+      ],
+      "clock_kind": "Codex completed/interrupted turn elapsed duration"
+    },
+    "Track 1 matched confirmation": {
+      "tokens": {
+        "input_tokens": 22309203,
+        "cached_input_tokens": 21457792,
+        "output_tokens": 84059
+      },
+      "seconds": 2487.8769999999995,
+      "turn_count": 26,
+      "sources": [
+        "~/.codex/sessions/2026/11/19/rollout-2026-11-19T15-04-45-01a1f569-5dda-7663-9022-20d2c687c0f5.jsonl"
+      ],
+      "clock_kind": "Codex completed/interrupted turn elapsed duration"
+    },
+    "Orthogonal symbolic basis and Tier A": {
+      "tokens": {
+        "input_tokens": 11685860,
+        "cached_input_tokens": 11566976,
+        "output_tokens": 29556
+      },
+      "seconds": 2807.265,
+      "turn_count": 5,
+      "sources": [
+        "~/.codex/sessions/2026/11/21/rollout-2026-11-21T10-51-39-01a1fece-5c53-71f1-808b-85e9cbe42ead.jsonl"
+      ],
+      "clock_kind": "Codex completed/interrupted turn elapsed duration"
+    },
+    "Symbolic live response": {
+      "tokens": {
+        "input_tokens": 92565105,
+        "cached_input_tokens": 91818112,
+        "output_tokens": 91734
+      },
+      "seconds": 15548.245,
+      "turn_count": 9,
+      "sources": [
+        "~/.codex/sessions/2026/11/21/rollout-2026-11-21T10-51-39-01a1fece-5c53-71f1-808b-85e9cbe42ead.jsonl"
+      ],
+      "clock_kind": "Codex completed/interrupted turn elapsed duration"
+    },
+    "Symbolic outcome and next design": {
+      "tokens": {
+        "input_tokens": 9306881,
+        "cached_input_tokens": 9191424,
+        "output_tokens": 30826
+      },
+      "seconds": 791.1139999999999,
+      "turn_count": 3,
+      "sources": [
+        "~/.codex/sessions/2026/11/21/rollout-2026-11-21T10-51-39-01a1fece-5c53-71f1-808b-85e9cbe42ead.jsonl"
+      ],
+      "clock_kind": "Codex completed/interrupted turn elapsed duration"
+    },
+    "Parallel publication and phase-test discussion": {
+      "tokens": {
+        "input_tokens": 2341686,
+        "cached_input_tokens": 2203136,
+        "output_tokens": 18586
+      },
+      "seconds": 583.221,
+      "turn_count": 3,
+      "sources": [
+        "~/.codex/sessions/2026/11/20/rollout-2026-11-20T23-34-16-01a1fc62-329f-7671-b79e-4ad7b181d1a6.jsonl"
+      ],
+      "clock_kind": "Codex completed/interrupted turn elapsed duration"
+    },
+    "Coordination and shell screens": {
+      "tokens": {
+        "input_tokens": 5700548,
+        "cached_input_tokens": 5458618,
+        "output_tokens": 70244
+      },
+      "seconds": 609.045,
+      "turn_count": 4,
+      "sources": [
+        "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c.jsonl"
+      ],
+      "clock_kind": "Claude assistant timestamp span estimate, may include tool wait"
+    },
+    "Tail restoring": {
+      "tokens": {
+        "input_tokens": 2875061,
+        "cached_input_tokens": 2839885,
+        "output_tokens": 27940
+      },
+      "seconds": 251.458,
+      "turn_count": 1,
+      "sources": [
+        "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c.jsonl"
+      ],
+      "clock_kind": "Claude assistant timestamp span estimate, may include tool wait"
+    },
+    "K2 design, Tier A and confirmation": {
+      "tokens": {
+        "input_tokens": 22117117,
+        "cached_input_tokens": 21737965,
+        "output_tokens": 116495
+      },
+      "seconds": 1831.284,
+      "turn_count": 7,
+      "sources": [
+        "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c.jsonl"
+      ],
+      "clock_kind": "Claude assistant timestamp span estimate, may include tool wait"
+    },
+    "Published ambient baseline": {
+      "tokens": {
+        "input_tokens": 15918213,
+        "cached_input_tokens": 15492374,
+        "output_tokens": 107834
+      },
+      "seconds": 9730.439999999999,
+      "turn_count": 11,
+      "sources": [
+        "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c.jsonl"
+      ],
+      "clock_kind": "Claude assistant timestamp span estimate, may include tool wait"
+    },
+    "Extended five-model benchmark and reporting": {
+      "tokens": {
+        "input_tokens": 26322105,
+        "cached_input_tokens": 25662597,
+        "output_tokens": 186352
+      },
+      "seconds": 35793.12299999999,
+      "turn_count": 14,
+      "sources": [
+        "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c.jsonl"
+      ],
+      "clock_kind": "Claude assistant timestamp span estimate, may include tool wait"
+    },
+    "c36 finite-size addendum": {
+      "tokens": {
+        "input_tokens": 7072450,
+        "cached_input_tokens": 6957529,
+        "output_tokens": 31232
+      },
+      "seconds": 8768.116,
+      "turn_count": 1,
+      "sources": [
+        "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c.jsonl"
+      ],
+      "clock_kind": "Claude assistant timestamp span estimate, may include tool wait"
+    }
+  },
+  "reviewer_contexts": [
+    {
+      "stage": "pre-c36 Codex review",
+      "role": "/root/thermodynamics_review",
+      "seconds": 99.053,
+      "tokens": {
+        "input_tokens": 194663,
+        "cached_input_tokens": 157952,
+        "output_tokens": 3495
+      },
+      "source": "~/.codex/sessions/2026/11/18/rollout-2026-11-18T21-49-33-01a1f1b5-9d89-7633-b5c0-6bae27d824e5.jsonl:1"
+    },
+    {
+      "stage": "pre-c36 Codex review",
+      "role": "/root/structural_review",
+      "seconds": 74.42,
+      "tokens": {
+        "input_tokens": 135285,
+        "cached_input_tokens": 118144,
+        "output_tokens": 2845
+      },
+      "source": "~/.codex/sessions/2026/11/18/rollout-2026-11-18T21-49-41-01a1f1b5-ba3b-7061-b0db-9efac162b8cc.jsonl:1"
+    },
+    {
+      "stage": "pre-c36 Codex review",
+      "role": "/root/numerical_review",
+      "seconds": 41.941,
+      "tokens": {
+        "input_tokens": 117065,
+        "cached_input_tokens": 89856,
+        "output_tokens": 1893
+      },
+      "source": "~/.codex/sessions/2026/11/18/rollout-2026-11-18T21-49-48-01a1f1b5-d6f2-7202-b553-1558fe946c22.jsonl:1"
+    },
+    {
+      "stage": "pre-c36 Codex review",
+      "role": "/root/novelty_literature",
+      "seconds": 144.534,
+      "tokens": {
+        "input_tokens": 1469431,
+        "cached_input_tokens": 1402496,
+        "output_tokens": 6727
+      },
+      "source": "~/.codex/sessions/2026/11/20/rollout-2026-11-20T23-25-55-01a1fc5a-8ce8-78d3-bc14-155b370aa5cf.jsonl:1"
+    },
+    {
+      "stage": "post-confirmation Claude reference review",
+      "role": "Chan 2019 methods and ML-mW params",
+      "seconds": 72.212,
+      "tokens": {
+        "input_tokens": 145951,
+        "output_tokens": 11656,
+        "cached_input_tokens": 72088
+      },
+      "source": "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c/subagents/agent-a0af747a308b10007.jsonl:1"
+    },
+    {
+      "stage": "post-confirmation Claude reference review",
+      "role": "CG water property methods review",
+      "seconds": 166.732,
+      "tokens": {
+        "input_tokens": 1097338,
+        "output_tokens": 10785,
+        "cached_input_tokens": 1032506
+      },
+      "source": "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c/subagents/agent-a14a164fbd5be287e.jsonl:1"
+    },
+    {
+      "stage": "post-confirmation Claude reference review",
+      "role": "Fetch Chan 2019 TMD/D values",
+      "seconds": 6.197,
+      "tokens": {
+        "input_tokens": 10385,
+        "cached_input_tokens": 6224,
+        "output_tokens": 1037
+      },
+      "source": "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c/subagents/agent-a6a484de4f67370e5.jsonl:1"
+    },
+    {
+      "stage": "post-confirmation Claude reference review",
+      "role": "Verify Chan 2019 Table 5 values",
+      "seconds": 27.865,
+      "tokens": {
+        "input_tokens": 27652,
+        "output_tokens": 3384,
+        "cached_input_tokens": 3827
+      },
+      "source": "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c/subagents/agent-aadfc06c483485cbe.jsonl:1"
+    },
+    {
+      "stage": "post-confirmation Claude reference review",
+      "role": "Fetch NIST water densities",
+      "seconds": 10.096,
+      "tokens": {
+        "input_tokens": 12643,
+        "output_tokens": 2369,
+        "cached_input_tokens": 4126
+      },
+      "source": "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c/subagents/agent-ac8a71d08d2756022.jsonl:1"
+    },
+    {
+      "stage": "post-confirmation Claude reference review",
+      "role": "mW 2009 paper methods",
+      "seconds": 22.165,
+      "tokens": {
+        "input_tokens": 55898,
+        "output_tokens": 2849,
+        "cached_input_tokens": 14618
+      },
+      "source": "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c/subagents/agent-aeef1e5ae426f8845.jsonl:1"
+    }
+  ],
+  "one_core_hours_definition": "Serial LAMMPS loop time or summed serial attempt wall-clock proxy, not OS CPU time. Values are partial lower coverage where time is absent. Static and run-0 work has zero integrated MD.",
+  "tokens_definition": "Input includes cached input, which is also reported separately. Codex counted unique per-response usage, with pre-usage-record cumulative deltas. Claude combines direct input, cache write and cache read, with cache read separately reported. Claude streaming usage deduplicated by message ID.",
+  "overlap": "Rows of agent time include tool/simulation wait and may overlap chronological reviewer intervals and other sessions. Keep root and reviewer elapsed separate. Per-stage turns are mapped by the active campaign.",
+  "uncovered": "Personal pre-c35 export, original Mac session telemetry, incomplete early MD, some c35 screening and comparator-qualification attempt logs. No melting runs counted."
+}

@@ -1,0 +1,82 @@
+{
+  "activation": {
+    "active_default": "c35-tier-b-v2",
+    "activated_at": "2026-11-19T21:24:38-05:00",
+    "future_evaluations_only": true,
+    "manifest_canonical_sha256": "7f7c3151344905e4a3bd90cc4617583dea65c723c93154a6a6b0d0c6b60b505b",
+    "manifest_path": "protocols/c35-tier-b-active-v1.json",
+    "manifest_raw_sha256": "e31ff565cdafb83109461e1ce9c6c95d103cfffeb5eb0db72fd28eeb52c42964",
+    "performed": true,
+    "v1_explicitly_loadable": true
+  },
+  "authorization": {
+    "decision_path": "reports/c35-tier-b-v2-activation-decision-v1.json",
+    "decision_report_sha256": "ae24312bb8e4a8a90e02eee30fa5cc8d8b43be5a54b846a00e1f80eb5a4d73be",
+    "explicit_user_permission": true
+  },
+  "boundary_guards": {
+    "counterfactual_override": "allow_protocol_mismatch=True is required for diagnostic rescoring",
+    "default_job_protocol": "c35-tier-b-v2",
+    "normal_v1_job_under_v2_evaluation": "rejected",
+    "retrospective_replacement": "forbidden"
+  },
+  "implementation": {
+    "optimization_source_sha256": "a2af134e2d68a05a278ec10e092d8b3e9f443e36a27f2cd700273af457450033",
+    "rescore_script_sha256": "f89d10fa8b356c4a4882042e883f1eae8a34674c76565c13e410a1682b7f6c3d",
+    "tests_source_sha256": "a1014fafd346d91a09c061e2b7f1449339446a6888805b38ba4c9d383311175e",
+    "tier_b_source_sha256": "0594bad3ea87404dbae86766993b74a112f2b9ee2ab95d0ea8e63fa1eb914078"
+  },
+  "kind": "c35-tier-b-v2-activation-record",
+  "protocols": {
+    "v1": {
+      "canonical_sha256": "f2bb9ca1d4e253903c260f92b569f5a72025bd647578d4524cacc926cb7448be",
+      "path": "protocols/c35-tier-b-v1.json",
+      "raw_sha256": "ca38393bce1b4b938656b2bdf08b483a13ad6c836344ef127b2b83128b0f201a",
+      "role": "immutable-historical"
+    },
+    "v2": {
+      "canonical_sha256": "cbdee34a7bc03996c9e86ba2fe7d9c2449c58b4ec7b23ff0d48816dce905339a",
+      "path": "protocols/c35-tier-b-v2.json",
+      "raw_sha256": "cb4b49d3965074681cb3179c07a10592be478cced5ad2c3779ab3bdab294bd38",
+      "role": "active-future-default"
+    }
+  },
+  "report_sha256": "b3d1267e8d3d110a9d4d024ad334a557f3e1c6c55720f541c1c14c17ec4581ff",
+  "schema_version": 1,
+  "signed_v1_evaluations": [
+    {
+      "evaluation_id": "786c9e00912738370b5cdc5a77334bb5b3f2ff91dbc364765624dc20a2d91f0f",
+      "record_json_sha256": "ddb89efa874f8af1ac89b93260346f7efa0eee84a5a2d2749c681000a4142a1b",
+      "signature": "50a24634a22a8d3171a72dfc1f0dd9a9f28bc2b935ec72896e6900c4b4e5cae5",
+      "status": "inconclusive",
+      "verified_unchanged": true
+    },
+    {
+      "evaluation_id": "0eed4e87a60db3c625b23ba495f781d3bb4c3d303277f7ab2e8ff3ef54b2109e",
+      "record_json_sha256": "2c6efa6994b29797437c717656f725006f8a7555f4d02a6d3a636a75e6749df6",
+      "signature": "c331d5e2e9d6ed2eba2970cc34db7cfa39790d64add2ab58073aec539786da07",
+      "status": "inconclusive",
+      "verified_unchanged": true
+    },
+    {
+      "evaluation_id": "67306bcaaadb3de14276286ee0a5babdfb103893544b7775a79e18f2cc3ac082",
+      "record_json_sha256": "2d6c81f7fab72b6ace0813b1a75281d9893f6e82063b7e63b6514f2eb1ee7981",
+      "signature": "2402a7026dcdffae43d3b032032f2fe4ab76aa50effc1eb138b24c1b376643bd",
+      "status": "inconclusive",
+      "verified_unchanged": true
+    }
+  ],
+  "source_commit": "fc93cf47bf4183b8586fc5448f19293b9182099b",
+  "symbolic_unlock": {
+    "criteria_changed": false,
+    "eligible": false,
+    "effect": "none"
+  },
+  "verification": {
+    "full_test_suite": "176 passed",
+    "md_run": false,
+    "registry_mutated": false,
+    "signed_evaluations_modified": false,
+    "worktree_was_clean_before_activation": true
+  }
+}

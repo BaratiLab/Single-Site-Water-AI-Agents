@@ -1,0 +1,24 @@
+# One c36 ambient NPT replica. Use archived seeds 35500100 through 35500102.
+# Supply EQ_STEPS=100000 and PROD_STEPS=1200000 for the published budget.
+units real
+atom_style atomic
+atom_modify map array sort 0 0
+boundary p p p
+read_data start512.data
+plugin load ${PLUGIN}
+pair_style cg/joint
+pair_coeff * * c36.params
+neighbor 1.0 bin
+neigh_modify every 1 delay 0 check yes
+timestep 1
+velocity all create 298.15 ${SEED} mom yes rot no dist gaussian
+# In LAMMPS real units pressure is in atmospheres. 1 bar equals 1/1.01325 atm.
+fix bath all npt temp 298.15 298.15 100.0 iso 0.986923266716 0.986923266716 1000.0
+thermo_style custom step temp press pe vol density
+thermo_modify norm no
+thermo 100
+run ${EQ_STEPS}
+reset_timestep 0
+variable frame_density equal density
+fix density_series all ave/time 100 1 100 v_frame_density file density-production.tsv
+run ${PROD_STEPS}

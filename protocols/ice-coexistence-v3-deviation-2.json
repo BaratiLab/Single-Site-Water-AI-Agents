@@ -1,0 +1,67 @@
+{
+  "name": "ice-coexistence-v3-deviation-2",
+  "parent_protocol": {
+    "path": "protocols/ice-coexistence-v3.json",
+    "sha256": "1cc00da6f13aad2aacfa59efbf033ef0f36a419deef46a621a1b72bd1ba724d8",
+    "freeze_commit": "2cf8f48498f11f13ace30a4ee05b30b58ef60780"
+  },
+  "scope": "Add a single 282 K base-cell coexistence state for the mW control. No c36, other-model, fusion, density, size-check or analysis-rule changes.",
+  "disclosure": "The c36 raw outcomes, including refinement and bulk measurements, were visible before this amendment. This post-outcome amendment touches only the mW control.",
+  "pre_amendment_evidence": {
+    "report": "reports/ice-coexistence-v3.json",
+    "report_sha256": "a9966c7dd873eaf8097c913c9b5adf0614f72f28bf50cb63eacad01cf9afd70c",
+    "raw_job_count": 46,
+    "raw_job_id_to_sha256_map_sha256": "8d888ccf737e6f0c2ee59532076c86e71d6e181baa3fa1abb393cacca7c83d6b",
+    "gate": "unresolved mW melting endpoint; mW fusion control passed"
+  },
+  "new_state": {
+    "model": "mW",
+    "temperature_K": 282,
+    "purpose": "coexistence",
+    "sites": 4800,
+    "initial_replicas": [
+      0,
+      1
+    ],
+    "conditional_replica": 2,
+    "conditional_rule": "Use v3 valid-outcome disagreement rule. Run replica 2 only if replicas 0 and 1 finish successfully with different outcomes.",
+    "seed_derivation": "Append 282 K as mW coexistence temperature index 3 in memory; retain all frozen v3 seed assignments.",
+    "stage_seeds": {
+      "0": {
+        "solid": 950900438,
+        "liquid": 950900439,
+        "slab": 950900440
+      },
+      "1": {
+        "solid": 950900442,
+        "liquid": 950900443,
+        "slab": 950900444
+      },
+      "2": {
+        "solid": 950900446,
+        "liquid": 950900447,
+        "slab": 950900448
+      }
+    }
+  },
+  "unchanged": [
+    "v3 basal geometry and per-replica lattice matching",
+    "1 bar normal pressure",
+    "independent liquid preparation",
+    "10 ps sampling",
+    "15% relative ice change for 100 ps",
+    "1.5 ns cap",
+    "CHILL+",
+    "mW gate and all analysis rules"
+  ],
+  "execution": {
+    "maximum_workers": 6,
+    "planned_concurrency": 2,
+    "authorization": "User specifically authorized this amendment and its execution after commit."
+  },
+  "output": {
+    "analysis": "Run frozen v3 reporting against the 46 original records plus the new mW records. Publish the c36 table only if the same mW gate passes.",
+    "report_stem": "reports/ice-coexistence-v3-deviation-2",
+    "preserve_original_report": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "quadratic_coefficients": [
+    181.1897538510673,
+    23110.14965989756,
+    3.1278107548297447,
+    -508026.70604042866,
+    -1.2610614855830486
+  ],
+  "rho_endpoint_slopes_bar_per_g_cm3": {
+    "0.98": 40433.86033587619,
+    "0.99705": 23110.14965989756,
+    "1.015": 4871.990913046262
+  },
+  "NPT_density_variance": 0.0001085029545019542,
+  "NPT_temperature_variance_K2": 118.25441182860426,
+  "quadratic_density_Jensen_term_bar": -55.12239857128229,
+  "quadratic_pressure_at_NPT_mean_rho_mean_kinetic_T_bar_DIAGNOSTIC": 143.39622333250992,
+  "NPT_observed_pressure_bar": 18.976632322597894,
+  "qualification": "Negative fitted density curvature can lower mean pressure relative to pressure at mean density and is a plausible contributor, not established explanation. Quadratic interpolant is exactly identified by five noisy finite-duration state means. Its thermal coordinate is thermostat ensemble temperature: instantaneous kinetic-temperature variance must not be inserted as thermodynamic state-temperature fluctuation. Mixed derivative unavailable; omitted curvature, sampling drift, NPT/NVT state mismatch and extrapolation remain. No convergence claim or favorable estimator substitution."
+}

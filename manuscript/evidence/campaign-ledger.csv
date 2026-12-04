@@ -1,0 +1,15 @@
+stage,table,jobs,integrated_ns,equilibration_ns,production_ns,elapsed_hours,summed_attempt_wall_hours,failed_attempts,record,coverage
+Initial explicit-site work,no,,,,,,,,Original transcript,Project origin. Explicit-site work used a distinct representation.
+Early single-site radial and coordination search,no,21 candidates in initial comparison; 10 in coordination fit,,,,,,,Original transcript,Candidate counts are historical reports. Runs and reuse are incompletely inventoried.
+Early extended single-site checks,no,,2.87,,,,,,Original transcript,Historical reported additional MD. Integration split unavailable.
+Single-site round five,no,22 candidates,3.49,,,,,,Original transcript; archived round-five EOS and ambient reports,Reported 2.96 ns training and 0.53 ns fresh validation. Equilibration split unavailable.
+c34 round-six training,yes,"35 candidates, 250 trajectories",7.040,,,,,,round6_fit/RUN_BUDGET.json,40 LLM-SR records include repeat candidates. Aggregate LAMMPS loop time 2376.3 s.
+c34 reserved validation,yes,7 trajectories,0.600,0.090,0.510,,,,round6_validation/PREDECLARED_PROTOCOL.json,Candidate budget only. Native mW validation has a separate campaign record.
+Later c34 EOS audit,no,29 replicas across 9 states,,,,,,,eos-decision.json,Adaptive pressure convergence audit.
+Pre-c35 personal Codex project,no,,,,,,,,Project named by author,Primary project export unavailable in checkout. No numerical budget assigned.
+c35 coefficient search,no,2281 registered candidates,,,,,,,c35 optimization registry snapshot,Registry candidates include generated numerical trials and are not LLM calls.
+Independent c35 and ML-BOP comparison,yes,"108 replicas, 864 run records",226.800,10.800,216.000,15.156,98.222,7,c35-track1-terminal-comparison-v1.json,Three coefficient models and ML-BOP. Adaptive chunk records counted once by integrated budget.
+c36 nine-state confirmation,yes,27 replicas,56.700,2.700,54.000,1.636,21.545,0,c35-k2-confirmation-v1.json,Compares with c35 data already counted in Track 1.
+New ambient comparator runs,yes,75 replicas,140.700,7.500,133.200,2.554,34.516,0,c35-published-baselines-v1.json,Reused archive arms add no integration to this entry.
+Extended five-model benchmark,yes,237 replicas,467.400,23.700,443.700,13.856,220.237,0,c35-benchmark-v2.json,"Includes NPT density, diffusion and finite-size states."
+c36 finite-size addendum,yes,6 replicas,4.200,0.600,3.600,2.372,14.159,0,c35-benchmark-v2-addendum-k2.json,Reuses the central 4096-site density state.

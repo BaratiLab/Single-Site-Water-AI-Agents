@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-13",
+  "host_scope": "current-host smoke only; not a matched performance benchmark",
+  "lammps": {
+    "version": "22 Jul 2025 - Update 3",
+    "source_tag": "stable_22Jul2025_update3",
+    "executable_sha256": "dbbac439dd744c0169c92cc3ff2db6aa020b818a8e2f559ec41a3bd5b1cfa97e",
+    "build_type": "Release",
+    "compiler": "GNU 11.4.0",
+    "cxx_standard": 17,
+    "flags": ["-O3", "-DNDEBUG"],
+    "shared": true,
+    "mpi": false,
+    "openmp": false,
+    "packages": ["MANYBODY", "PLUGIN"]
+  },
+  "native_mw": {
+    "status": "passed",
+    "sites": 512,
+    "steps": 20,
+    "dangerous_neighbor_builds": 0
+  },
+  "frozen_c34": {
+    "status": "passed",
+    "plugin_loaded": "Serial full-neighbor exact CG moments by Research",
+    "plugin_sha256": "a05cd111cdfcc88c7e37c5396b53d6bc51501e549120537da7dcb8c890178582",
+    "sites": 512,
+    "steps": 10000,
+    "simulated_ps": 10.0,
+    "dangerous_neighbor_builds": 0
+  },
+  "timing_qualification": "Observed smoke timings are deliberately omitted from benchmark conclusions; seven interleaved repetitions are required."
+}

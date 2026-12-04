@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "kind": "c35-published-baselines-authorization",
+  "scope": "matched published-model benchmark: mW and ML-mW (9-state NVT EOS + 1 bar NPT density) and K2 298.15 K NPT density",
+  "authorized_at": "2026-11-22",
+  "user_approval": "go",
+  "authorization": {
+    "explicit_user_permission": true,
+    "automatic_initial_launch": true,
+    "automatic_extensions": false,
+    "additional_replica_batches": false,
+    "maximum_concurrent_jobs": 16,
+    "scaling_smoke_ps_per_job": 20.0,
+    "scaling_smoke_jobs": 21
+  },
+  "protocols": {
+    "scientific_canonical_sha256": "a5b9e85c56734904f1112bb4a33e99522180e1715aac8a4e07d526b27b5ca88a",
+    "execution_canonical_sha256": "fdddb117f36c80b36da81ff4cd7dbe04d4d98b0d49647e474d916cbabd5fd769",
+    "seed_manifest_canonical_sha256": "49386290bf358ac14ae76406115db99492d61761567202db188e8b1b049469b8"
+  },
+  "plan_sha256": "ba056d017797408689eed7a37b3b017f79b8fe189b2a988aef6e92fca31eb52d",
+  "constraints": {
+    "registry_namespace": "published-baselines",
+    "smoke_namespace": "published-baselines-smoke",
+    "signed_candidate_evaluations_immutable": true,
+    "coefficient_campaign_accounting_forbidden": true,
+    "symbolic_unlock_accounting_forbidden": true,
+    "pause_after_report": true
+  }
+}

@@ -1,0 +1,473 @@
+{
+  "early": {
+    "approximate_date_range": "2026-11-04 through 2026-11-07 freeze; public release 2026-11-10",
+    "date_evidence": [
+      "Pasted text(1).txt:393,677",
+      "manuscript/evidence/historical/round6_fit/SELECTION_AMENDMENT.json:2",
+      "git f5f531e"
+    ],
+    "platform": "Codex on macOS. Desktop workflow indicated by local Mac workspace and UI export. Exact client/runner version unavailable.",
+    "model": "unavailable",
+    "reasoning": "unavailable",
+    "historical_system_prompt": "unavailable",
+    "stages": [
+      {
+        "stage": "PNAS and initial explicit-site fitting",
+        "contexts": "Three parallel agents reported",
+        "roles": "Data retrieval, symbolic fitting, independent physics/force review",
+        "source": "Pasted text(1).txt:1,15–27",
+        "exact_per_agent_role_prompts": "unavailable"
+      },
+      {
+        "stage": "Explicit-site pressure/density calibration",
+        "contexts": "Three specialists plus one coordinator reported",
+        "roles": "Paper and data analysis, symbolic fitting and electrostatics, MD calibration",
+        "source": "Pasted text(1).txt:133–169",
+        "exact_per_agent_role_prompts": "unavailable"
+      },
+      {
+        "stage": "Symmetry-invariant explicit-site search",
+        "contexts": "Exact agent/context count unavailable",
+        "roles": "Pressure, density, dipole/dielectric, freezing, boiling, and other-property negotiators with fitting and engine specialists. A role label does not identify a unique model context.",
+        "source": "Pasted text(1).txt:297–340",
+        "exact_per_agent_role_prompts": "unavailable"
+      },
+      {
+        "stage": "v5 electrostatics-free single site",
+        "contexts": "Exact agent/context count unavailable",
+        "roles": "Literature research, fitting, implementation and property checks",
+        "source": "Pasted text(1).txt:401–451",
+        "exact_per_agent_role_prompts": "unavailable"
+      },
+      {
+        "stage": "Single-bead rounds 1–2",
+        "contexts": "Exact agent/context count unavailable",
+        "roles": "Radial/angular implementation, pressure and structure screening, friction calibration, force-cost comparison",
+        "source": "Pasted text(1).txt:1220–1233,1267–1299",
+        "exact_per_agent_role_prompts": "unavailable"
+      },
+      {
+        "stage": "Single-bead round 3",
+        "contexts": "Three specialist agents reported",
+        "roles": "Joint liquid response and first-shell fitting, independent validation. Individual assigned prompts unavailable.",
+        "source": "Pasted text(1).txt:1302–1338",
+        "exact_per_agent_role_prompts": "unavailable"
+      },
+      {
+        "stage": "Single-bead round 4",
+        "contexts": "Exact agent/context count unavailable",
+        "roles": "Extended property checks, comparison with experiment, proposed next-term design",
+        "source": "Pasted text(1).txt:1352–1421",
+        "exact_per_agent_role_prompts": "unavailable"
+      },
+      {
+        "stage": "Single-bead round 5",
+        "contexts": "Four-agent campaign reported",
+        "roles": "Equilibrium response, structure/interfaces, transport, and independent validation were the announced division. The individual role-to-agent mapping and exact prompts are unavailable.",
+        "source": "Pasted text(1).txt:1419,1438–1462",
+        "exact_per_agent_role_prompts": "unavailable"
+      },
+      {
+        "stage": "Single-bead round 6",
+        "contexts": "Exact agent/context count unavailable",
+        "roles": "Agents authored function families, read sampler feedback, proposed further trials and retained an independent validation protocol.",
+        "source": "Pasted text(1).txt:1501–1521; Campaign-source-and-audit.zip!outputs/cg_water/round6_llmsr/run_llmsr.py:1–54",
+        "exact_per_agent_role_prompts": "unavailable"
+      }
+    ],
+    "project_prompts": [
+      "Pasted text(1).txt:1,32,93,133,297,401,1192,1244,1302,1424,1487"
+    ],
+    "search_spec": "Campaign-source-and-audit.zip!outputs/cg_water/round6_llmsr/run_llmsr.py:16–43",
+    "example_buffer_prompt": "manuscript/evidence/historical/round6_llmsr/example_prompt.txt"
+  },
+  "codex": [
+    {
+      "id": "01a1d690-2e34-7752-9c1d-95f879058aa6",
+      "first_utc": "2026-11-13T20:18:55.670Z",
+      "last_task_event_utc": "2026-11-13T20:50:45.317Z",
+      "platform": "codex-tui",
+      "source": "cli",
+      "cli_version": "0.147.0",
+      "model_effort": [
+        {
+          "model": "gpt-5.6-sol",
+          "effort": "medium"
+        }
+      ],
+      "source_location": "~/.codex/sessions/2026/11/13/rollout-2026-11-13T15-18-55-01a1d690-2e34-7752-9c1d-95f879058aa6.jsonl.zst:1",
+      "historical_system_prompt_source": "~/.codex/sessions/2026/11/13/rollout-2026-11-13T15-18-55-01a1d690-2e34-7752-9c1d-95f879058aa6.jsonl.zst:1 payload.base_instructions.text",
+      "historical_system_prompt_sha256": "a91357a1cd2727a0be06d461248d6e3a7274746e38108f548a3adf2cc2430415",
+      "archive_encoding": "zstd"
+    },
+    {
+      "id": "01a1d6af-2e59-72e1-bb54-83a04ead48c0",
+      "first_utc": "2026-11-13T20:52:47.322Z",
+      "last_task_event_utc": "2026-11-14T02:15:48.697Z",
+      "platform": "codex-tui",
+      "source": "cli",
+      "cli_version": "0.147.0",
+      "model_effort": [
+        {
+          "model": "gpt-5.6-sol",
+          "effort": "medium"
+        }
+      ],
+      "source_location": "~/.codex/sessions/2026/11/13/rollout-2026-11-13T15-52-47-01a1d6af-2e59-72e1-bb54-83a04ead48c0.jsonl.zst:1",
+      "historical_system_prompt_source": "~/.codex/sessions/2026/11/13/rollout-2026-11-13T15-52-47-01a1d6af-2e59-72e1-bb54-83a04ead48c0.jsonl.zst:1 payload.base_instructions.text",
+      "historical_system_prompt_sha256": "a91357a1cd2727a0be06d461248d6e3a7274746e38108f548a3adf2cc2430415",
+      "archive_encoding": "zstd"
+    },
+    {
+      "id": "01a1d7dd-425a-75f2-b0b2-35ab2e04b2cb",
+      "first_utc": "2026-11-14T02:22:44.314Z",
+      "last_task_event_utc": "2026-11-14T05:30:21.657Z",
+      "platform": "codex-tui",
+      "source": "cli",
+      "cli_version": "0.147.0",
+      "model_effort": [
+        {
+          "model": "gpt-5.6-sol",
+          "effort": "medium"
+        }
+      ],
+      "source_location": "~/.codex/sessions/2026/11/13/rollout-2026-11-13T21-22-44-01a1d7dd-425a-75f2-b0b2-35ab2e04b2cb.jsonl.zst:1",
+      "historical_system_prompt_source": "~/.codex/sessions/2026/11/13/rollout-2026-11-13T21-22-44-01a1d7dd-425a-75f2-b0b2-35ab2e04b2cb.jsonl.zst:1 payload.base_instructions.text",
+      "historical_system_prompt_sha256": "a91357a1cd2727a0be06d461248d6e3a7274746e38108f548a3adf2cc2430415",
+      "archive_encoding": "zstd"
+    },
+    {
+      "id": "01a1d889-12d4-7f10-9683-8db3f8dcb86f",
+      "first_utc": "2026-11-14T05:30:24.340Z",
+      "last_task_event_utc": "2026-11-15T17:37:03.877Z",
+      "platform": "codex-tui",
+      "source": "cli",
+      "cli_version": "0.147.0",
+      "model_effort": [
+        {
+          "model": "gpt-5.6-sol",
+          "effort": "medium"
+        }
+      ],
+      "source_location": "~/.codex/sessions/2026/11/14/rollout-2026-11-14T00-30-24-01a1d889-12d4-7f10-9683-8db3f8dcb86f.jsonl.zst:1",
+      "historical_system_prompt_source": "~/.codex/sessions/2026/11/14/rollout-2026-11-14T00-30-24-01a1d889-12d4-7f10-9683-8db3f8dcb86f.jsonl.zst:1 payload.base_instructions.text",
+      "historical_system_prompt_sha256": "a91357a1cd2727a0be06d461248d6e3a7274746e38108f548a3adf2cc2430415",
+      "archive_encoding": "zstd"
+    },
+    {
+      "id": "01a1e051-5e56-76f2-a101-286c15fc7b55",
+      "first_utc": "2026-11-15T17:46:31.382Z",
+      "last_task_event_utc": "2026-11-19T20:30:46.237Z",
+      "platform": "codex-tui",
+      "source": "cli",
+      "cli_version": "0.147.0",
+      "model_effort": [
+        {
+          "model": "gpt-5.6-sol",
+          "effort": "high"
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "effort": "medium"
+        }
+      ],
+      "source_location": "~/.codex/sessions/2026/11/15/rollout-2026-11-15T12-46-31-01a1e051-5e56-76f2-a101-286c15fc7b55.jsonl:1",
+      "historical_system_prompt_source": "~/.codex/sessions/2026/11/15/rollout-2026-11-15T12-46-31-01a1e051-5e56-76f2-a101-286c15fc7b55.jsonl:1 payload.base_instructions.text",
+      "historical_system_prompt_sha256": "a91357a1cd2727a0be06d461248d6e3a7274746e38108f548a3adf2cc2430415",
+      "archive_encoding": null
+    },
+    {
+      "id": "01a1f1b5-9d89-7633-b5c0-6bae27d824e5",
+      "first_utc": "2026-11-19T02:49:33.834Z",
+      "last_task_event_utc": "2026-11-19T02:51:12.896Z",
+      "platform": "codex-tui",
+      "source": {
+        "subagent": {
+          "thread_spawn": {
+            "parent_thread_id": "01a1e051-5e56-76f2-a101-286c15fc7b55",
+            "depth": 1,
+            "agent_path": "/root/thermodynamics_review",
+            "agent_nickname": "Harvey",
+            "agent_role": null
+          }
+        }
+      },
+      "cli_version": "0.170.0",
+      "model_effort": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "high"
+        }
+      ],
+      "source_location": "~/.codex/sessions/2026/11/18/rollout-2026-11-18T21-49-33-01a1f1b5-9d89-7633-b5c0-6bae27d824e5.jsonl:1",
+      "historical_system_prompt_source": "~/.codex/sessions/2026/11/18/rollout-2026-11-18T21-49-33-01a1f1b5-9d89-7633-b5c0-6bae27d824e5.jsonl:1 payload.base_instructions.text",
+      "historical_system_prompt_sha256": "a91357a1cd2727a0be06d461248d6e3a7274746e38108f548a3adf2cc2430415",
+      "archive_encoding": null
+    },
+    {
+      "id": "01a1f1b5-ba3b-7061-b0db-9efac162b8cc",
+      "first_utc": "2026-11-19T02:49:41.180Z",
+      "last_task_event_utc": "2026-11-19T02:50:55.607Z",
+      "platform": "codex-tui",
+      "source": {
+        "subagent": {
+          "thread_spawn": {
+            "parent_thread_id": "01a1e051-5e56-76f2-a101-286c15fc7b55",
+            "depth": 1,
+            "agent_path": "/root/structural_review",
+            "agent_nickname": "Beauvoir",
+            "agent_role": null
+          }
+        }
+      },
+      "cli_version": "0.170.0",
+      "model_effort": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "high"
+        }
+      ],
+      "source_location": "~/.codex/sessions/2026/11/18/rollout-2026-11-18T21-49-41-01a1f1b5-ba3b-7061-b0db-9efac162b8cc.jsonl:1",
+      "historical_system_prompt_source": "~/.codex/sessions/2026/11/18/rollout-2026-11-18T21-49-41-01a1f1b5-ba3b-7061-b0db-9efac162b8cc.jsonl:1 payload.base_instructions.text",
+      "historical_system_prompt_sha256": "a91357a1cd2727a0be06d461248d6e3a7274746e38108f548a3adf2cc2430415",
+      "archive_encoding": null
+    },
+    {
+      "id": "01a1f1b5-d6f2-7202-b553-1558fe946c22",
+      "first_utc": "2026-11-19T02:49:48.531Z",
+      "last_task_event_utc": "2026-11-19T02:50:30.480Z",
+      "platform": "codex-tui",
+      "source": {
+        "subagent": {
+          "thread_spawn": {
+            "parent_thread_id": "01a1e051-5e56-76f2-a101-286c15fc7b55",
+            "depth": 1,
+            "agent_path": "/root/numerical_review",
+            "agent_nickname": "Chandrasekhar",
+            "agent_role": null
+          }
+        }
+      },
+      "cli_version": "0.170.0",
+      "model_effort": [
+        {
+          "model": "gpt-6.1-terra",
+          "effort": "high"
+        }
+      ],
+      "source_location": "~/.codex/sessions/2026/11/18/rollout-2026-11-18T21-49-48-01a1f1b5-d6f2-7202-b553-1558fe946c22.jsonl:1",
+      "historical_system_prompt_source": "~/.codex/sessions/2026/11/18/rollout-2026-11-18T21-49-48-01a1f1b5-d6f2-7202-b553-1558fe946c22.jsonl:1 payload.base_instructions.text",
+      "historical_system_prompt_sha256": "a91357a1cd2727a0be06d461248d6e3a7274746e38108f548a3adf2cc2430415",
+      "archive_encoding": null
+    },
+    {
+      "id": "01a1f569-5dda-7663-9022-20d2c687c0f5",
+      "first_utc": "2026-11-19T20:04:45.670Z",
+      "last_task_event_utc": "2026-11-21T15:48:13.438Z",
+      "platform": "codex-tui",
+      "source": "vscode",
+      "cli_version": "0.170.0",
+      "model_effort": [
+        {
+          "model": "gpt-5.6-sol",
+          "effort": "medium"
+        }
+      ],
+      "source_location": "~/.codex/sessions/2026/11/19/rollout-2026-11-19T15-04-45-01a1f569-5dda-7663-9022-20d2c687c0f5.jsonl:1",
+      "historical_system_prompt_source": "~/.codex/sessions/2026/11/19/rollout-2026-11-19T15-04-45-01a1f569-5dda-7663-9022-20d2c687c0f5.jsonl:1 payload.base_instructions.text",
+      "historical_system_prompt_sha256": "a91357a1cd2727a0be06d461248d6e3a7274746e38108f548a3adf2cc2430415",
+      "archive_encoding": null
+    },
+    {
+      "id": "01a1fc5a-8ce8-78d3-bc14-155b370aa5cf",
+      "first_utc": "2026-11-21T04:25:55.184Z",
+      "last_task_event_utc": "2026-11-21T04:28:19.771Z",
+      "platform": "codex-tui",
+      "source": {
+        "subagent": {
+          "thread_spawn": {
+            "parent_thread_id": "01a1f569-5dda-7663-9022-20d2c687c0f5",
+            "depth": 1,
+            "agent_path": "/root/novelty_literature",
+            "agent_nickname": "Goodall",
+            "agent_role": null
+          }
+        }
+      },
+      "cli_version": "0.171.0",
+      "model_effort": [
+        {
+          "model": "gpt-5.6-sol",
+          "effort": "medium"
+        }
+      ],
+      "source_location": "~/.codex/sessions/2026/11/20/rollout-2026-11-20T23-25-55-01a1fc5a-8ce8-78d3-bc14-155b370aa5cf.jsonl:1",
+      "historical_system_prompt_source": "~/.codex/sessions/2026/11/20/rollout-2026-11-20T23-25-55-01a1fc5a-8ce8-78d3-bc14-155b370aa5cf.jsonl:1 payload.base_instructions.text",
+      "historical_system_prompt_sha256": "a91357a1cd2727a0be06d461248d6e3a7274746e38108f548a3adf2cc2430415",
+      "archive_encoding": null
+    },
+    {
+      "id": "01a1fc62-329f-7671-b79e-4ad7b181d1a6",
+      "first_utc": "2026-11-21T04:34:16.358Z",
+      "last_task_event_utc": "2026-11-21T05:11:46.926Z",
+      "platform": "Codex Desktop",
+      "source": "vscode",
+      "cli_version": "0.171.0",
+      "model_effort": [
+        {
+          "model": "gpt-5.6-sol",
+          "effort": "medium"
+        }
+      ],
+      "source_location": "~/.codex/sessions/2026/11/20/rollout-2026-11-20T23-34-16-01a1fc62-329f-7671-b79e-4ad7b181d1a6.jsonl:1",
+      "historical_system_prompt_source": "~/.codex/sessions/2026/11/20/rollout-2026-11-20T23-34-16-01a1fc62-329f-7671-b79e-4ad7b181d1a6.jsonl:1 payload.base_instructions.text",
+      "historical_system_prompt_sha256": "a91357a1cd2727a0be06d461248d6e3a7274746e38108f548a3adf2cc2430415",
+      "archive_encoding": null
+    },
+    {
+      "id": "01a1fece-5c53-71f1-808b-85e9cbe42ead",
+      "first_utc": "2026-11-21T15:51:39.357Z",
+      "last_task_event_utc": "2026-11-22T04:19:09.817Z",
+      "platform": "Codex Desktop",
+      "source": "vscode",
+      "cli_version": "0.171.0",
+      "model_effort": [
+        {
+          "model": "gpt-5.6-sol",
+          "effort": "medium"
+        },
+        {
+          "model": "gpt-6.2-astra",
+          "effort": "xhigh"
+        }
+      ],
+      "source_location": "~/.codex/sessions/2026/11/21/rollout-2026-11-21T10-51-39-01a1fece-5c53-71f1-808b-85e9cbe42ead.jsonl:1",
+      "historical_system_prompt_source": "~/.codex/sessions/2026/11/21/rollout-2026-11-21T10-51-39-01a1fece-5c53-71f1-808b-85e9cbe42ead.jsonl:1 payload.base_instructions.text",
+      "historical_system_prompt_sha256": "a91357a1cd2727a0be06d461248d6e3a7274746e38108f548a3adf2cc2430415",
+      "archive_encoding": null
+    }
+  ],
+  "claude": {
+    "session_id": "537a5224-7ba2-49a4-af8f-7e431b2f069c",
+    "platform": "Claude Code",
+    "version": "2.1.310",
+    "primary_model": "claude-opus-5-5",
+    "reasoning_effort": "unavailable",
+    "session_first_user_utc": "2026-11-22T04:34:25.493Z",
+    "cutoff": "c36 finite-size addendum, 2026-11-23",
+    "primary_metadata_source": "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c.jsonl:34",
+    "continuation_prompt_source": "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c.jsonl:8",
+    "historical_system_prompt": "unavailable",
+    "contexts": 7,
+    "subagents": [
+      {
+        "id": "a0af747a308b10007",
+        "role": "Chan 2019 methods and ML-mW params",
+        "first_utc": "2026-11-22T15:34:41.377Z",
+        "last_utc": "2026-11-22T15:35:53.589Z",
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "reasoning_effort": "unavailable",
+        "source": "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c/subagents/agent-a0af747a308b10007.jsonl:1",
+        "role_prompt": {
+          "source": "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c.jsonl:1837",
+          "prompt": "Read https://pmc.ncbi.nlm.nih.gov/articles/PMC6342926 (Chan et al., \"Machine learning coarse grained models for water\", Nat Commun 10, 379, 2019), including its Methods and, if linked/accessible, the Supplementary Information (try the supplementary PDF link on the page or https://static-content.springer.com for s41467-018-08222-6).\n\nReport precisely:\n1. ML-mW parameters: the full Stillinger-Weber parameter set (epsilon, sigma, a, lambda, gamma, cos theta0, A, B, p, q, and any tol), exactly as printed, with table number/source location and units. If not found, say so; do NOT guess. Also confirm ML-BOP parameters printed (compare to: A=1684.301476 eV, B=473.621419, lambda1=2.750522, lambda2=2.19964, R=3.282761, D=0.270511, c=77638.534354, d=16.148387, h=costheta0=-0.471029, n=0.770018, beta=1e-6, m=1, gamma=1, lambda3=0).\n2. How each property was computed for liquid water: density vs T (ensemble, pressure, system size, run length, equilibration, timestep, thermostat/barostat), thermal expansion (if any), isothermal compressibility (fluctuation vs finite difference?), enthalpy of vaporization/cohesive energy (definition, any RT or PV terms, isolated molecule energy), RDF (temperature, compared to which experimental reference, e.g. Skinner 2013 / Soper), temperature of maximum density, heat capacity, diffusion.\n3. Reported numerical values for mW, ML-mW, ML-BOP at ~298 K (density, Hvap, compressibility, expansion, TMD, RDF peak height) if tabulated.\nQuote short key sentences for methods. Be explicit about what you could not access.",
+          "requested_model": null
+        }
+      },
+      {
+        "id": "a14a164fbd5be287e",
+        "role": "CG water property methods review",
+        "first_utc": "2026-11-22T15:34:41.405Z",
+        "last_utc": "2026-11-22T15:37:28.137Z",
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "reasoning_effort": "unavailable",
+        "source": "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c/subagents/agent-a14a164fbd5be287e.jsonl:1",
+        "role_prompt": {
+          "source": "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c.jsonl:1839",
+          "prompt": "Literature research task (web search/fetch only; do not modify any files). Context: we benchmark single-site coarse-grained water models (our own model, mW, ML-mW, ML-BOP) at ambient conditions. Our protocol: 512 sites, NVT at 9 states (288.15/298.15/308.15 K × 0.98/0.99705/1.015 g/cm3), 3 replicas × 2 ns each after 100 ps equilibration, 1 fs timestep; we fit P = b0 + b1·dρ + b2·dT globally and derive compressibility κ = 1/(ρ0 b1), thermal expansion α = b2·κ, dP/dT = b2, ambient density from the EOS at 1 bar. Cohesion = E_isolated − <PE>/N + RT (ideal vapor proxy, compared to experimental ΔHvap 43.99 kJ/mol). RDF RMSE vs Skinner et al. 2013 experimental O–O g(r) at 295 K. Experimental targets: α 257.29e-6 K⁻¹, κ 45.25e-6 bar⁻¹.\n\nResearch and report, with citations (URLs):\n1. How thermal expansion α and isothermal compressibility κ_T are typically computed for water models in the literature (e.g., Vega & Abascal 2011 \"Simulating water with rigid non-polarizable models: a general perspective\" PCCP; TIP4P/2005 paper; mW and ML-BOP papers; Lobanova/Jackson SAFT-γ Mie CG water 2015; Dhabal/Molinero mW-family papers). NPT volume fluctuation vs finite difference of density vs T vs NVT EOS approaches; typical system sizes and run lengths; known pitfalls (finite size effects on fluctuations, cutoff effects, required sampling for α at 298 K where α is small).\n2. How ΔHvap is evaluated for CG/single-site models (−<U>/N + RT, polarization corrections irrelevant for CG; mW reports ΔHvap). Is our \"isolated bead energy\" term standard?\n3. Which experimental reference values are standard: α(298 K) ≈ 2.57e-4 K⁻¹, κ_T(298 K) ≈ 45.2–45.3e-6 bar⁻¹ (Kell 1975 / IAPWS-95 / Wagner & Pruss), density 0.99705, ΔHvap 43.99 kJ/mol, RDF Skinner 2013 vs Soper 2013. Confirm values.\n4. Whether NVT-EOS-derived α and κ are accepted/equivalent to NPT-derived values (thermodynamic identity α = κ (∂P/∂T)_V), and any literature using that approach.\n5. Any published tabulated 298 K values of α and κ_T for mW, ML-mW, ML-BOP (e.g., Chan 2019, Molinero 2009, Lu/Holten/Anisimov analyses of mW thermodynamics, Limmer & Chandler, Moore & Molinero 2011 Nature). Report numbers with sources.\nKeep the final report under ~700 words, structured by the numbered points, with explicit \"verified from source\" vs \"secondary/uncertain\" flags.",
+          "requested_model": null
+        }
+      },
+      {
+        "id": "a6a484de4f67370e5",
+        "role": "Fetch Chan 2019 TMD/D values",
+        "first_utc": "2026-11-22T23:44:52.215Z",
+        "last_utc": "2026-11-22T23:44:58.412Z",
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "reasoning_effort": "unavailable",
+        "source": "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c/subagents/agent-a6a484de4f67370e5.jsonl:1",
+        "role_prompt": {
+          "source": "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c.jsonl:2853",
+          "prompt": "Read the open-access paper Chan et al., \"Machine learning coarse grained models for water\", Nature Communications 10, 379 (2019): https://www.nature.com/articles/s41467-018-08222-6\n\nI need the values the paper itself tabulates for the mW, ML-mW and ML-BOP models (and ML-BOPdih if it is in the same table), plus the experimental column:\n1. Temperature of maximum density (TMD), in K.\n2. The maximum density, if given.\n3. The self-diffusion coefficient D: its temperature, its units, and the value for each model.\n4. Liquid density at 298 K or 300 K, and the enthalpy of vaporization, to cross-check against values I already have (mW 997.3, ML-mW 997.0, ML-BOP 995.6 kg/m³; ΔHvap 10.66, 10.30, 10.01 kcal/mol).\n\nFor each value, give the table number (or figure, if only plotted) and the row/column label. Copy numbers exactly. If a value appears only in a figure and not in a table, say \"figure only\" rather than reading it off the plot. Also quote any sentence that describes how D or TMD were computed: system size, run length, and method.\n\nDo not fill in anything from memory.",
+          "requested_model": null
+        }
+      },
+      {
+        "id": "aadfc06c483485cbe",
+        "role": "Verify Chan 2019 Table 5 values",
+        "first_utc": "2026-11-23T14:39:35.372Z",
+        "last_utc": "2026-11-23T14:40:03.237Z",
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "reasoning_effort": "unavailable",
+        "source": "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c/subagents/agent-aadfc06c483485cbe.jsonl:1",
+        "role_prompt": {
+          "source": "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c.jsonl:3285",
+          "prompt": "Open https://pmc.ncbi.nlm.nih.gov/articles/PMC6342926/ (Chan et al. 2019, Nature Communications, \"Machine learning coarse grained models for water\"). Find the table comparing mW, ML-mW, ML-BOP (and experiment) on water properties (likely Table 5 or similar). Report verbatim, with the table number and row/column labels and units: (1) the temperature of maximum density (TMD) for mW, ML-mW, ML-BOP and experiment; (2) the self-diffusion coefficient D (and the temperature it is quoted at) for each; (3) density maximum rho_max if listed. Also quote any sentence in the main text giving ML-mW's diffusion coefficient (e.g. \"4.8 ... at 300 K\"). Say clearly if any value cannot be found. Do not guess.",
+          "requested_model": null
+        }
+      },
+      {
+        "id": "ac8a71d08d2756022",
+        "role": "Fetch NIST water densities",
+        "first_utc": "2026-11-22T23:44:20.641Z",
+        "last_utc": "2026-11-22T23:44:30.737Z",
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "reasoning_effort": "unavailable",
+        "source": "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c/subagents/agent-ac8a71d08d2756022.jsonl:1",
+        "role_prompt": {
+          "source": "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c.jsonl:2824",
+          "prompt": "Fetch these NIST Chemistry WebBook fluid-property pages for water (NIST uses the IAPWS-95 formulation) and report the numbers exactly as the tables give them.\n\n1. Isobaric data at 0.1 MPa, 273.15 to 333.15 K in 10 K steps:\nhttps://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7732185&Type=IsoBar&Digits=7&P=0.1&THigh=333.15&TLow=273.15&TInc=10&RefState=DEF&TUnit=K&PUnit=MPa&DUnit=g%2Fml&HUnit=kJ%2Fmol&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm\nFrom the Liquid rows, report for each temperature: T (K), density (g/ml), and Cp if present.\n\n2. Isothermal data at 298.15 K, 0.1 to 100 MPa:\nhttps://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7732185&Type=IsoTherm&Digits=7&PLow=0.1&PHigh=100&PInc=99.9&T=298.15&RefState=DEF&TUnit=K&PUnit=MPa&DUnit=g%2Fml&HUnit=kJ%2Fmol&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm\nReport the density (g/ml) at 0.1 MPa and at 100 MPa.\n\nAlso report the page's stated source or formulation for the water data, if it is shown.\n\nIf a URL fails, try adjusting only the query parameters (for example Digits=6, or a slightly different step) and say what you changed. Return a plain table of the values. Do not estimate or fill in any value from memory.",
+          "requested_model": null
+        }
+      },
+      {
+        "id": "aeef1e5ae426f8845",
+        "role": "mW 2009 paper methods",
+        "first_utc": "2026-11-22T15:34:41.392Z",
+        "last_utc": "2026-11-22T15:35:03.557Z",
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "reasoning_effort": "unavailable",
+        "source": "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c/subagents/agent-aeef1e5ae426f8845.jsonl:1",
+        "role_prompt": {
+          "source": "~/.claude/projects/-home-arz2-Single-site-water-potential/537a5224-7ba2-49a4-af8f-7e431b2f069c.jsonl:1838",
+          "prompt": "Find and read the original mW water paper: Molinero & Moore, \"Water Modeled As an Intermediate Element between Carbon and Silicon\", J. Phys. Chem. B 113, 4008–4016 (2009), DOI 10.1021/jp805227c. Try https://pubs.acs.org/doi/10.1021/jp805227c, arXiv (search arxiv.org for \"Water modeled as an intermediate element between carbon and silicon\", arXiv:0809.2811 likely), or other open copies.\n\nReport precisely:\n1. mW parameters (epsilon, sigma, a, lambda, gamma, theta0, A, B, p, q) as printed. Compare with this LAMMPS sw line: \"MW MW MW 6.189 2.3925 1.8 23.15 1.2 -0.3333333333333333 7.049556277 0.6022245584 4 0 0\" (epsilon kcal/mol, sigma Å, a, lambda, gamma, costheta0, A, B, p, q, tol).\n2. Simulation methods for liquid properties: ensemble (NPT?), pressure, system size (number of molecules), run lengths, timestep, thermostat/barostat, equilibration.\n3. How each property was computed: density vs T and temperature of maximum density; thermal expansion coefficient; isothermal compressibility (volume fluctuations or finite difference?); enthalpy of vaporization (definition: -<U>/N + RT? any correction?); RDF (temperature, experimental reference used); heat capacity; diffusion; surface tension; melting temperature.\n4. Reported values at 298 K for mW vs experiment (density, Hvap, compressibility, expansion coefficient, TMD, RDF first-peak), as tabulated.\nQuote short key method sentences. State clearly what you could not access.",
+          "requested_model": null
+        }
+      }
+    ]
+  },
+  "tools": {
+    "llm_sr_revision": "41c212312df6c16d936c9cb395356a62774c47e3",
+    "historical_lammps": "LAMMPS 22 Jul 2025 Update 4, macOS arm64 (archived trajectory.log headers in Campaign-data-09.zip and Campaign-data-18.zip; CAMPAIGN_REPRODUCTION.txt:42–50).",
+    "benchmark_lammps": "22 Jul 2025 Update 3 serial shared library, 9f06a79b033159c606ca880ee63f0ec82b37dc3a (protocols/execution-c34-v1.json:5–14)",
+    "openmm": "Used in three-site LAMMPS–OpenMM bridge and OPC3 validation. Original OpenMM version unavailable (Pasted text(1).txt:340,1023)."
+  },
+  "scoring": {
+    "round5": "Weighted heuristic with measured MD feedback. Hash and winner survive, exact evaluator weights unavailable.",
+    "round6": "Agent-authored literal proposal, external MD, hash-checked training score, native LLM-SR buffer continuation. Fresh validation excluded. The scientific freeze used same-budget refinement and a pre-holdout density-risk amendment.",
+    "c35": "Deterministic optimizer uses signed tier evidence and worst normalized merit with penalties. Three review agents audited thermodynamics, structure and numerical issues.",
+    "c36": "Claude Code designed the reweighting correction and live evaluation. Subagents reviewed literature during the post-nomination comparison, not K2 coefficient proposal."
+  }
+}

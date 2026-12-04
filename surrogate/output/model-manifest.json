@@ -1,0 +1,35 @@
+{
+  "accepted_for_candidate_advice": false,
+  "advisory_only": true,
+  "config_sha256": "8fda20f682b726e906fe7ab7a67b3293362289a2053c198ec2415739553e14be",
+  "dataset_sha256": "62ac4b6e3c2b2bd583d20e42c6677961f1e994b16c611591a86c5c239960bef1",
+  "implementation_files": {
+    "__init__.py": "e8a833b9048c0020fc7d75f355b897f45bd0d34a32f1b00ad7c9182a22be695a",
+    "config.json": "21d6e4902ac03ea383fb1d5d075b3114d0fddbfe2016053e0dfbcf93369201a9",
+    "dataset.py": "b28876c26306713b8cd40ad46d216479aea7170a22a5e79ba8473c38a5f7a17f",
+    "model.py": "68c310aa19392ca6d91664f57edf1439e7023d629e12094a0254b47771a04564",
+    "predict.py": "9104117abb6cd52d81fc8776b04a4aa0c9532384e2198583b491bfa31b36781f",
+    "requirements.txt": "a2d848eed3ab6907ea595fc6072426ecdb8fc6f3c785eae3425632a7e22d7f7e",
+    "run.py": "500e82b9308df8bf980d07be6dd22d5a3ddd9dabb3a872ee17f299eb093bde65",
+    "validation.py": "f71bff478140cf9c0490df3191ca3988bf5757a36c5b9638ecc37fb6cf104051"
+  },
+  "implementation_sha256": "97f0930d669328d92a6fba9c1fffb9f30a6420ea1fe284cb72568393494c6679",
+  "kind": "c35-tier-a-surrogate-model",
+  "model_path": "tier-a-surrogate.joblib",
+  "model_sha256": "03cdd40a0be6016ca7302cb7e88dc51bfe192de95cdc5ea4bc51cd53b3750244",
+  "permissions": {
+    "access_blind_data": false,
+    "change_gates": false,
+    "register_candidates": false,
+    "registry_access": "read-only",
+    "schedule_md": false
+  },
+  "schema_version": 1,
+  "versions": {
+    "joblib": "1.6.0",
+    "numpy": "2.4.6",
+    "python": "3.13.13",
+    "scikit_learn": "1.9.1",
+    "scipy": "1.18.0"
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "artifacts": {
+    "execution-profile": {
+      "bytes": 2607,
+      "path": "/home/arz2/Single-site_water_potential/.waterpot/namespaces/c35-coordination-response-v1/b5c2204c78e95b1802e532a3188efa69c586c00596fa04e5937d06e82de2cccf/profile.json",
+      "sha256": "e6c409554b5b57817d325dd44bac973dc3763b7e05dec96414eef53beb622459"
+    },
+    "model-json": {
+      "bytes": 13936,
+      "path": "/home/arz2/Single-site_water_potential/.waterpot/namespaces/c35-coordination-response-v1/b5c2204c78e95b1802e532a3188efa69c586c00596fa04e5937d06e82de2cccf/model.json",
+      "sha256": "fa1e5d6beb3f258b3c4424ad1aa399694819bec3357fa5c66e45d1ef529b734a"
+    },
+    "parameter-file": {
+      "bytes": 3550,
+      "path": "/home/arz2/Single-site_water_potential/.waterpot/namespaces/c35-coordination-response-v1/b5c2204c78e95b1802e532a3188efa69c586c00596fa04e5937d06e82de2cccf/model.params",
+      "sha256": "257ab039ca2296844c7b573d8fef185be87853837628c0f70573d3a86ab2825e"
+    }
+  },
+  "candidate_id": "b5c2204c78e95b1802e532a3188efa69c586c00596fa04e5937d06e82de2cccf",
+  "checkpoint_sha256": "297a077ffdc556fc36e05e30addfd91cf3d0dae29becf9f3afa66dc14348e050",
+  "checks": {
+    "cohesion": true,
+    "compressibility": false,
+    "minimum_improvement": true,
+    "pressure": false,
+    "rdf": true,
+    "resolved": false,
+    "runtime_guards": true,
+    "slope": true,
+    "tier_a": false
+  },
+  "control": {
+    "cohesion": 44.28332969696481,
+    "compressibility": 3.621689282246451e-05,
+    "energy": -44.88293176222225,
+    "expansion": -0.00021170632989073388,
+    "pressure": 58.377437199372054,
+    "pressure_temperature_slope": -5.845513333474518,
+    "rdf": 0.12748931082410542,
+    "structural_order": 0.7275439444153031
+  },
+  "control_sha256": "78a723d386e4100e19c0d1f6f8a457845d9cdb664382e5fe221fcb2a19994a5d",
+  "evidence": {
+    "candidate_id": "b5c2204c78e95b1802e532a3188efa69c586c00596fa04e5937d06e82de2cccf",
+    "design": {
+      "amplitude": 0.05,
+      "centers": [
+        2.55
+      ],
+      "width": 0.5
+    },
+    "eos_states": [
+      {
+        "density_g_cm3": 0.98,
+        "pressure_bar": -373.72543459725466,
+        "temperature_K": 296.56870473742583
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "pressure_bar": -96.957986847952,
+        "temperature_K": 296.5945909572889
+      },
+      {
+        "density_g_cm3": 1.015,
+        "pressure_bar": 509.4140158473264,
+        "temperature_K": 297.2146354031197
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "pressure_bar": 23.55454791374228,
+        "temperature_K": 287.48936086685825
+      },
+      {
+        "density_g_cm3": 0.99705,
+        "pressure_bar": 43.424770175023895,
+        "temperature_K": 307.54123282925366
+      }
+    ],
+    "integrated_ps": 155.0,
+    "kind": "c35-sensitivity-evidence",
+    "protocol_sha256": "b9ea09f36cbdab4b04f8c3c6108bf89c1ce2c4c7d38f71521873541c070242c4",
+    "schema_version": 1,
+    "sensitivity": {
+      "cohesion": 44.2187831757497,
+      "compressibility": 3.969232916950502e-05,
+      "energy": -44.84742448121102,
+      "expansion": 4.985216878390236e-05,
+      "pressure": -96.957986847952,
+      "pressure_temperature_slope": 1.2559648130249554,
+      "rdf": 0.12692222052599186,
+      "structural_order": 0.7273329993057727
+    },
+    "status": "rejected",
+    "tier_a": {
+      "candidate_id": "b5c2204c78e95b1802e532a3188efa69c586c00596fa04e5937d06e82de2cccf",
+      "diagnostics": {
+        "cohesion_proxy_kJ_mol": 44.2187831757497,
+        "coordination": 4.65546875,
+        "dangerous_neighbor_builds": [
+          0,
+          0,
+          0
+        ],
+        "mean_pressure_bar": [
+          -373.72543459725466,
+          -96.957986847952,
+          509.4140158473264
+        ],
+        "pressure_screen_rmse_bar": 85.28663190348875,
+        "pressure_targets_bar": [
+          -376.94110214902486,
+          1.0,
+          398.89107235043747
+        ],
+        "rdf_frames": 20,
+        "symbolic_runtime": {
+          "guard_passed": true,
+          "maximum_coordination": 3.592921683562453,
+          "minimum_effective_angular_stiffness_kJ_mol": null,
+          "states": [
+            {
+              "coordination_limit": 16.0,
+              "guard_passed": true,
+              "maximum_coordination": 3.4032718680923986,
+              "minimum_effective_angular_stiffness_kJ_mol": null,
+              "stiffness_floor_kJ_mol": 0.0
+            },
+            {
+              "coordination_limit": 16.0,
+              "guard_passed": true,
+              "maximum_coordination": 3.4856562553211723,
+              "minimum_effective_angular_stiffness_kJ_mol": null,
+              "stiffness_floor_kJ_mol": 0.0
+            },
+            {
+              "coordination_limit": 16.0,
+              "guard_passed": true,
+              "maximum_coordination": 3.592921683562453,
+              "minimum_effective_angular_stiffness_kJ_mol": null,
+              "stiffness_floor_kJ_mol": 0.0
+            }
+          ]
+        }
+      },
+      "failure_classes": [
+        "central_pressure_abs_error_bar",
+        "pressure_screen_relative_to_c34"
+      ],
+      "integrated_ps": 95.0,
+      "kind": "c35-tier-a-evidence",
+      "metrics": {
+        "central_pressure_abs_error_bar": 97.957986847952,
+        "cohesion_relative_error": 0.0052583866079552975,
+        "dangerous_neighbor_build": false,
+        "minimum_pair_distance_A": 2.2671902137440156,
+        "nve_range_kj_mol_bead": 0.00018477591336818477,
+        "pressure_screen_relative_to_c34": 2.249869730508485,
+        "rdf_rmse": 0.12692222052599186,
+        "safety_failure": false,
+        "temperature_K": 296.79264369927813
+      },
+      "physics_model_sha256": "3d5be78a1166efa705116e75e3dbbf762ac1e6ae39e6ed420ff3d08794b96915",
+      "protocol_sha256": "d99813765642a1bc1c144bd6c08ad6bf2a4220341106f46c7505e0d6b615f3e7",
+      "schema_version": 1,
+      "status": "rejected"
+    },
+    "uncertainty_blocks": [
+      {
+        "block": 0,
+        "compressibility_bar_inverse": 5.2671038287760675e-05,
+        "expansion_K_inverse": -0.001918840483390516,
+        "pressure_temperature_slope_bar_K": -36.43065612086866
+      },
+      {
+        "block": 1,
+        "compressibility_bar_inverse": 2.9986566262631123e-05,
+        "expansion_K_inverse": 9.613650201168957e-05,
+        "pressure_temperature_slope_bar_K": 3.205985679377157
+      },
+      {
+        "block": 2,
+        "compressibility_bar_inverse": 3.6030203974059884e-05,
+        "expansion_K_inverse": 0.000707543560807263,
+        "pressure_temperature_slope_bar_K": 19.637511941832532
+      },
+      {
+        "block": 3,
+        "compressibility_bar_inverse": 4.160882293114966e-05,
+        "expansion_K_inverse": -0.0005057490500942326,
+        "pressure_temperature_slope_bar_K": -12.154851170173647
+      },
+      {
+        "block": 4,
+        "compressibility_bar_inverse": 4.229723766314813e-05,
+        "expansion_K_inverse": 0.00014391728466477748,
+        "pressure_temperature_slope_bar_K": 3.4025220703754555
+      },
+      {
+        "block": 5,
+        "compressibility_bar_inverse": 0.0001527572426481612,
+        "expansion_K_inverse": 0.00219458891774947,
+        "pressure_temperature_slope_bar_K": 14.366513035353531
+      },
+      {
+        "block": 6,
+        "compressibility_bar_inverse": 5.635945006335371e-05,
+        "expansion_K_inverse": 0.0019185810157921516,
+        "pressure_temperature_slope_bar_K": 34.041868996866945
+      },
+      {
+        "block": 7,
+        "compressibility_bar_inverse": 3.7765464044479615e-05,
+        "expansion_K_inverse": -0.0004555991807755882,
+        "pressure_temperature_slope_bar_K": -12.063910567575446
+      },
+      {
+        "block": 8,
+        "compressibility_bar_inverse": 4.017673091834109e-05,
+        "expansion_K_inverse": -8.108070575161144e-05,
+        "pressure_temperature_slope_bar_K": -2.0181011221746084
+      },
+      {
+        "block": 9,
+        "compressibility_bar_inverse": 2.5681953350021113e-05,
+        "expansion_K_inverse": -3.808455630784214e-05,
+        "pressure_temperature_slope_bar_K": -1.4829306707626595
+      }
+    ]
+  },
+  "expansion_improvement": 0.00026155849867463626,
+  "heldout_screen": {
+    "alpha_K_inverse": 0.000192951388394352,
+    "expansion_improvement": 1.0962139574920843e-05,
+    "kappa_bar_inverse": 4.9044747476729574e-05,
+    "minimum_ess_fraction": 0.9910287754942191,
+    "pressure_bar": 0.6502283222116185,
+    "slope_bar_K": 3.934190679356689
+  },
+  "new_integrated_ps": 155.0,
+  "paired_half_width_95": 0.0011378172986913828,
+  "screen_sha256": "16e0b36a2c5dfb9b1226b49c11e518f093c357566e99fec0f6feecd4e232a864",
+  "state_hashes": {
+    "central-structure-nve": "1a2f4d2439309331c76d43931c6c50f597f4309d6143aed1a18420f4ac894c8a",
+    "density-minus": "2f369703555b47b60b6bf02a9b05bf6e815e7478d9a06b32d636dabfe9020003",
+    "density-plus": "bf29f5a5d44c8066383f320739e1d5a814273425306ac0a9cf10feef684ee3a5",
+    "temperature-minus": "10470a1d167b0dc6cf08d1cfd1a0c2181e95169873c58cfb80fca14dc6f471cc",
+    "temperature-plus": "801c1a5757cffc508939e41faf849df31537898d3229d17a659fcb91d85234f6"
+  },
+  "status": "tier-a-complete-paused",
+  "survives": false,
+  "tier0_sha256": "7e7475b509ca384fb0df723a15291ab3f6e82b25fb12434dc7251d96dbd5ed44",
+  "tier_b_started": false
+}

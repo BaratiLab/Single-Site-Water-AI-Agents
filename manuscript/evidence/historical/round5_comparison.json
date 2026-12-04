@@ -1,0 +1,141 @@
+{
+  "rows": [
+    {
+      "property": "Density",
+      "unit": "g/cm3",
+      "baseline": 1.002263394529256,
+      "new": 0.9999015841685559,
+      "reference": 0.9970470390176993,
+      "method": "Unrestrained NPT512",
+      "qualification": "old200ps+40eq vsnew150ps+30eq; descriptiveblockSEs inrawreports"
+    },
+    {
+      "property": "Compressibility,fluctuation",
+      "unit": "1/bar",
+      "baseline": 2.8879421597244433e-05,
+      "new": 4.772481670390133e-05,
+      "reference": 4.524632587336496e-05,
+      "method": "NPT512 fluctuation",
+      "qualification": "descriptivefinite-durationresponses"
+    },
+    {
+      "property": "Expansion,fluctuation",
+      "unit": "1/K",
+      "baseline": 0.0006157257172502788,
+      "new": 0.0009185874546272164,
+      "reference": 0.00025728742605942947,
+      "method": "NPT512 fluctuation",
+      "qualification": "descriptivefinite-durationresponses"
+    },
+    {
+      "property": "EffectiveCGCp,fluctuation",
+      "unit": "J/mol/K",
+      "baseline": 26.28590638543589,
+      "new": 28.792163459266256,
+      "reference": 75.32762950900492,
+      "method": "NPT512 fluctuation",
+      "qualification": "EffectiveCGCpnotdirectlyequivalenttomolecularwaterCp"
+    },
+    {
+      "property": "First-shell RDF RMSE",
+      "unit": "dimensionless",
+      "baseline": 0.12492955388048853,
+      "new": 0.10436554723681492,
+      "reference": 0,
+      "method": "NPT512,sharedRDFestimator",
+      "qualification": "RDFtargetOPC3;experimentalfirstpeakonly"
+    },
+    {
+      "property": "Full RDF RMSE",
+      "unit": "dimensionless",
+      "baseline": 0.0721042101141585,
+      "new": 0.087744015749068,
+      "reference": 0,
+      "method": "NPT512,sharedRDFestimator",
+      "qualification": "RDFtargetOPC3;experimentalfirstpeakonly"
+    },
+    {
+      "property": "OOpeak",
+      "unit": "A",
+      "baseline": 2.725,
+      "new": 2.725,
+      "reference": 2.8,
+      "method": "NPT512,sharedRDFestimator",
+      "qualification": "RDFtargetOPC3;experimentalfirstpeakonly"
+    },
+    {
+      "property": "OOpeakheight",
+      "unit": "dimensionless",
+      "baseline": 3.2490574611266982,
+      "new": 2.979865347065443,
+      "reference": 2.57,
+      "method": "NPT512,sharedRDFestimator",
+      "qualification": "RDFtargetOPC3;experimentalfirstpeakonly"
+    },
+    {
+      "property": "Ideal-vapor cohesion proxy",
+      "unit": "kJ/mol",
+      "baseline": 31.62293128963428,
+      "new": 43.95429499111517,
+      "reference": 43.98748,
+      "method": "ExactisolatedbeadenergyminusliquidU+RT\u2212PextV",
+      "qualification": "NotphasecoexistenceHvap;newisolatedenergymeasurednative"
+    },
+    {
+      "property": "EffectiveCGCv,canonical",
+      "unit": "J/mol/K",
+      "baseline": 19.591336414697235,
+      "new": 19.121506388007287,
+      "reference": 74.5394702397575,
+      "method": "N512NVT60ps,COM-correctedkineticplusconfigurational",
+      "qualification": "EffectiveCGCvnotdirectlyequivalenttomolecularwaterCv"
+    },
+    {
+      "property": "Pressure-temperature derivative,canonical",
+      "unit": "bar/K",
+      "baseline": 19.440327755683093,
+      "new": 19.93140581501614,
+      "reference": 5.686371679758559,
+      "method": "N512NVT60ps,canonicalvirial-energycovariance",
+      "qualification": "Sampling-sensitivecrosscheck,notselectedsubstituteforEOS"
+    },
+    {
+      "property": "Compressibility,EOS",
+      "unit": "1/bar",
+      "baseline": 2.934756660479062e-05,
+      "new": 4.833634102359663e-05,
+      "reference": 4.524632587336496e-05,
+      "method": "N5125stateEOSsame60ps+10eq",
+      "qualification": "ActualmeanTregression;nominalTsensitivityandpairedblockbootstrapretained"
+    },
+    {
+      "property": "Expansion,EOS",
+      "unit": "1/K",
+      "baseline": 0.000626547916477863,
+      "new": 0.0009828536894946809,
+      "reference": 0.00025728742605942947,
+      "method": "N5125stateEOSsame60ps+10eq",
+      "qualification": "ActualmeanTregression;nominalTsensitivityandpairedblockbootstrapretained"
+    },
+    {
+      "property": "Pressure at reference density",
+      "unit": "bar",
+      "baseline": -154.71311049914928,
+      "new": -49.76973760330978,
+      "reference": 1,
+      "method": "LocalEOSintercept",
+      "qualification": "NotNPTbarostatpressure"
+    }
+  ],
+  "reference": {
+    "density": 0.9970470390176993,
+    "kappa": 4.524632587336496e-05,
+    "alpha": 0.00025728742605942947,
+    "alpha_window": 0.0002542143465036681,
+    "Cp_molecular": 75.32762950900492,
+    "gamma": 71.97220523,
+    "OOpeak_A": 2.8,
+    "OOpeak_height": 2.57
+  },
+  "qualification": "Independentfrozenmodelcomparison;allfailuresandmethoddifferencesretained,noselectionfromheldoutresults"
+}

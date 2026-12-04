@@ -1,0 +1,460 @@
+{
+  "anchor": {
+    "alpha": 0.00018198924881943115,
+    "cohesion": 44.396591653000065,
+    "kappa": 4.71699333799503e-05,
+    "parent_coefficients": {
+      "K2": -2.7659724054600554,
+      "l0": 599.0125668714313,
+      "radial_tail": -0.002367198325909481
+    },
+    "pressure": -1.7566430785814688,
+    "rdf": 0.1264503421536931,
+    "slope": 3.8581620913797208,
+    "target": 0.00025728743
+  },
+  "archive_sha256": "2d25e37d71308c0832fcd256cd76365fc8b970f00e345583830a3f838bfa152d",
+  "attempts": [
+    {
+      "coefficients": {
+        "K2": -2.693441838548717,
+        "l0": 597.5483540456988,
+        "radial_tail": 0.039688284062243714
+      },
+      "passed": false,
+      "replicas": [
+        {
+          "cohesion_kJ_mol": 44.57207098152872,
+          "free_energy": {
+            "alpha_K_inverse": 0.00022138788873194378,
+            "expansion_improvement": 3.939863991251263e-05,
+            "kappa_bar_inverse": 4.2171101822458234e-05,
+            "minimum_ess_fraction": 0.5708723683500561,
+            "pressure_bar": -0.36515019701802176,
+            "slope_bar_K": 5.249753484364584
+          },
+          "rdf_rmse": 0.1262086394301817,
+          "replica": 0,
+          "virial": {
+            "alpha_K_inverse": 1.1516764222920147e-05,
+            "expansion_improvement": -0.00017047248459651102,
+            "kappa_bar_inverse": 4.9275125845415176e-05,
+            "pressure_bar": -23.266974738435266,
+            "slope_bar_K": 0.23372368969792756
+          }
+        },
+        {
+          "cohesion_kJ_mol": 44.59947972838275,
+          "free_energy": {
+            "alpha_K_inverse": 0.0002580144294387488,
+            "expansion_improvement": 7.457118174182003e-05,
+            "kappa_bar_inverse": 4.854839688974736e-05,
+            "minimum_ess_fraction": 0.5993987814618487,
+            "pressure_bar": -13.443612499242061,
+            "slope_bar_K": 5.314581859926199
+          },
+          "rdf_rmse": 0.12675138446722126,
+          "replica": 1,
+          "virial": {
+            "alpha_K_inverse": 0.00048638336452772344,
+            "expansion_improvement": -0.0001537977533471546,
+            "kappa_bar_inverse": 4.352385431744589e-05,
+            "pressure_bar": 17.10994803573275,
+            "slope_bar_K": 11.175098624773309
+          }
+        },
+        {
+          "cohesion_kJ_mol": 44.57457523445824,
+          "free_energy": {
+            "alpha_K_inverse": 0.00023415095535393545,
+            "expansion_improvement": 5.21617065345043e-05,
+            "kappa_bar_inverse": 5.079030142764517e-05,
+            "minimum_ess_fraction": 0.6279283670909471,
+            "pressure_bar": 8.53883346051548,
+            "slope_bar_K": 4.610150929848332
+          },
+          "rdf_rmse": 0.12763862172398543,
+          "replica": 2,
+          "virial": {
+            "alpha_K_inverse": 0.00010878185997554985,
+            "expansion_improvement": -7.32073888438813e-05,
+            "kappa_bar_inverse": 4.7644284168124605e-05,
+            "pressure_bar": -35.96685442229947,
+            "slope_bar_K": 2.2832090328335344
+          }
+        }
+      ],
+      "residual": [
+        -6.505906924303417e-14,
+        -1.6653345369377348e-14,
+        -3.3881317890172014e-14
+      ],
+      "slope_increase_bar_K": 1.2,
+      "solver_success": true,
+      "start": [
+        0.04355159558110719,
+        -1.4900961966429216,
+        0.06561567998860175
+      ],
+      "step": [
+        0.042055482388153195,
+        -1.4642128257325164,
+        0.07253056691133841
+      ]
+    },
+    {
+      "coefficients": {
+        "K2": -2.7004131426051377,
+        "l0": 597.6734347081288,
+        "radial_tail": 0.036189628353540414
+      },
+      "passed": false,
+      "replicas": [
+        {
+          "cohesion_kJ_mol": 44.55174728758128,
+          "free_energy": {
+            "alpha_K_inverse": 0.00021836305350791775,
+            "expansion_improvement": 3.6373804688486606e-05,
+            "kappa_bar_inverse": 4.263089486823149e-05,
+            "minimum_ess_fraction": 0.6317098373544426,
+            "pressure_bar": -0.43938571986119346,
+            "slope_bar_K": 5.122178508869204
+          },
+          "rdf_rmse": 0.12613773344824358,
+          "replica": 0,
+          "virial": {
+            "alpha_K_inverse": 2.750101070011043e-05,
+            "expansion_improvement": -0.00015448823811932072,
+            "kappa_bar_inverse": 4.899197819356874e-05,
+            "pressure_bar": -22.26149674118976,
+            "slope_bar_K": 0.5613370129994166
+          }
+        },
+        {
+          "cohesion_kJ_mol": 44.57620615548607,
+          "free_energy": {
+            "alpha_K_inverse": 0.0002512583801940285,
+            "expansion_improvement": 6.926913137459738e-05,
+            "kappa_bar_inverse": 4.829992261605698e-05,
+            "minimum_ess_fraction": 0.6490174841730348,
+            "pressure_bar": -12.22910082416329,
+            "slope_bar_K": 5.202045191486485
+          },
+          "rdf_rmse": 0.12666882034340635,
+          "replica": 1,
+          "virial": {
+            "alpha_K_inverse": 0.00045378605114349685,
+            "expansion_improvement": -0.000121200439962928,
+            "kappa_bar_inverse": 4.388176761498867e-05,
+            "pressure_bar": 16.526503095837832,
+            "slope_bar_K": 10.34110692907679
+          }
+        },
+        {
+          "cohesion_kJ_mol": 44.55226179641414,
+          "free_energy": {
+            "alpha_K_inverse": 0.00023014765179764935,
+            "expansion_improvement": 4.81584029782182e-05,
+            "kappa_bar_inverse": 5.0578982655562277e-05,
+            "minimum_ess_fraction": 0.6804638376885538,
+            "pressure_bar": 7.398557308280237,
+            "slope_bar_K": 4.550262573783491
+          },
+          "rdf_rmse": 0.1273419633230808,
+          "replica": 2,
+          "virial": {
+            "alpha_K_inverse": 0.00011671758982243554,
+            "expansion_improvement": -6.527165899699561e-05,
+            "kappa_bar_inverse": 4.7368148884355844e-05,
+            "pressure_bar": -35.53560834070591,
+            "slope_bar_K": 2.464052165251143
+          }
+        }
+      ],
+      "residual": [
+        5.395683899678261e-14,
+        5.995204332975845e-15,
+        -5.421010862427522e-14
+      ],
+      "slope_increase_bar_K": 1.1,
+      "solver_success": true,
+      "start": [
+        0.03992229594934825,
+        -1.3659215135893445,
+        0.06014770665621826
+      ],
+      "step": [
+        0.038556826679449895,
+        -1.3391321633025395,
+        0.06555926285491787
+      ]
+    },
+    {
+      "coefficients": {
+        "K2": -2.7071379707419627,
+        "l0": 597.7971037419368,
+        "radial_tail": 0.03270528858381508
+      },
+      "passed": false,
+      "replicas": [
+        {
+          "cohesion_kJ_mol": 44.53281564618857,
+          "free_energy": {
+            "alpha_K_inverse": 0.00021529143121250857,
+            "expansion_improvement": 3.330218239307742e-05,
+            "kappa_bar_inverse": 4.30811967781037e-05,
+            "minimum_ess_fraction": 0.6907605716898032,
+            "pressure_bar": -0.521643179178022,
+            "slope_bar_K": 4.997341005204661
+          },
+          "rdf_rmse": 0.12608188575862356,
+          "replica": 0,
+          "virial": {
+            "alpha_K_inverse": 4.319482311059203e-05,
+            "expansion_improvement": -0.0001387944257088391,
+            "kappa_bar_inverse": 4.8730373385092975e-05,
+            "pressure_bar": -21.065661726057847,
+            "slope_bar_K": 0.8864045175530233
+          }
+        },
+        {
+          "cohesion_kJ_mol": 44.554502964080086,
+          "free_energy": {
+            "alpha_K_inverse": 0.00024463463880995353,
+            "expansion_improvement": 6.264538999052239e-05,
+            "kappa_bar_inverse": 4.808003097271643e-05,
+            "minimum_ess_fraction": 0.6987311947312562,
+            "pressure_bar": -11.061270415097075,
+            "slope_bar_K": 5.0880715727652985
+          },
+          "rdf_rmse": 0.1265970932557331,
+          "replica": 1,
+          "virial": {
+            "alpha_K_inverse": 0.00042231596401836853,
+            "expansion_improvement": -8.973035283779969e-05,
+            "kappa_bar_inverse": 4.4229409056926386e-05,
+            "pressure_bar": 15.759681108216718,
+            "slope_bar_K": 9.548306726748665
+          }
+        },
+        {
+          "cohesion_kJ_mol": 44.53171343329035,
+          "free_energy": {
+            "alpha_K_inverse": 0.00022601845195126878,
+            "expansion_improvement": 4.402920313183764e-05,
+            "kappa_bar_inverse": 5.0348572389030806e-05,
+            "minimum_ess_fraction": 0.7304160360906714,
+            "pressure_bar": 6.31298435853053,
+            "slope_bar_K": 4.489073696169195
+          },
+          "rdf_rmse": 0.1270853278130093,
+          "replica": 2,
+          "virial": {
+            "alpha_K_inverse": 0.00012433072352410375,
+            "expansion_improvement": -5.76585252953274e-05,
+            "kappa_bar_inverse": 4.714066569859848e-05,
+            "pressure_bar": -34.70656979082667,
+            "slope_bar_K": 2.637440979705982
+          }
+        }
+      ],
+      "residual": [
+        -5.395683899678261e-14,
+        -2.55351295663786e-15,
+        2.0328790734103208e-14
+      ],
+      "slope_increase_bar_K": 1.0,
+      "solver_success": true,
+      "start": [
+        0.0362929963175891,
+        -1.2417468305357604,
+        0.05467973332383446
+      ],
+      "step": [
+        0.03507248690972456,
+        -1.2154631294945886,
+        0.058834434718092514
+      ]
+    },
+    {
+      "coefficients": {
+        "K2": -2.7136449780080096,
+        "l0": 597.9196478463673,
+        "radial_tail": 0.029230747617266427
+      },
+      "passed": false,
+      "replicas": [
+        {
+          "cohesion_kJ_mol": 44.515134451024124,
+          "free_energy": {
+            "alpha_K_inverse": 0.00021217553218958393,
+            "expansion_improvement": 3.018628337015278e-05,
+            "kappa_bar_inverse": 4.3522724032183804e-05,
+            "minimum_ess_fraction": 0.7466572046962455,
+            "pressure_bar": -0.6105911259547636,
+            "slope_bar_K": 4.8750517553240975
+          },
+          "rdf_rmse": 0.12604136913567796,
+          "replica": 0,
+          "virial": {
+            "alpha_K_inverse": 5.8593131406407585e-05,
+            "expansion_improvement": -0.00012339611741302357,
+            "kappa_bar_inverse": 4.848999096696406e-05,
+            "pressure_bar": -19.706111492159174,
+            "slope_bar_K": 1.2083551726443242
+          }
+        },
+        {
+          "cohesion_kJ_mol": 44.534210478404574,
+          "free_energy": {
+            "alpha_K_inverse": 0.00023812296788514902,
+            "expansion_improvement": 5.613371906571787e-05,
+            "kappa_bar_inverse": 4.7887001883838955e-05,
+            "minimum_ess_fraction": 0.7476066710689651,
+            "pressure_bar": -9.9383569971718,
+            "slope_bar_K": 4.972601301346273
+          },
+          "rdf_rmse": 0.12653590574110443,
+          "replica": 1,
+          "virial": {
+            "alpha_K_inverse": 0.00039204557760457267,
+            "expansion_improvement": -5.9459966424003826e-05,
+            "kappa_bar_inverse": 4.456729752073405e-05,
+            "pressure_bar": 14.81221173762173,
+            "slope_bar_K": 8.79670968207532
+          }
+        },
+        {
+          "cohesion_kJ_mol": 44.51277145220904,
+          "free_energy": {
+            "alpha_K_inverse": 0.0002217846727716936,
+            "expansion_improvement": 3.979542395226245e-05,
+            "kappa_bar_inverse": 5.010007422382772e-05,
+            "minimum_ess_fraction": 0.7771690929585616,
+            "pressure_bar": 5.279018887382804,
+            "slope_bar_K": 4.426833217468813
+          },
+          "rdf_rmse": 0.126866847164539,
+          "replica": 2,
+          "virial": {
+            "alpha_K_inverse": 0.00013163315441628006,
+            "expansion_improvement": -5.0356094403151085e-05,
+            "kappa_bar_inverse": 4.695884243803731e-05,
+            "pressure_bar": -33.46469205839823,
+            "slope_bar_K": 2.8031601202685392
+          }
+        }
+      ],
+      "residual": [
+        2.156053113822054e-13,
+        7.549516567451064e-15,
+        -1.3552527156068805e-13
+      ],
+      "slope_increase_bar_K": 0.9,
+      "solver_success": true,
+      "start": [
+        0.032663696685830385,
+        -1.117572147482191,
+        0.04921175999145131
+      ],
+      "step": [
+        0.03159794594317591,
+        -1.0929190250639844,
+        0.052327427452045806
+      ]
+    },
+    {
+      "coefficients": {
+        "K2": -2.719959552800225,
+        "l0": 598.0413298264663,
+        "radial_tail": 0.025761672355026112
+      },
+      "passed": false,
+      "replicas": [
+        {
+          "cohesion_kJ_mol": 44.49858167437709,
+          "free_energy": {
+            "alpha_K_inverse": 0.0002090164528464287,
+            "expansion_improvement": 2.702720402699755e-05,
+            "kappa_bar_inverse": 4.3956068595477935e-05,
+            "minimum_ess_fraction": 0.7982765388738672,
+            "pressure_bar": -0.7054220053814746,
+            "slope_bar_K": 4.7551216367865
+          },
+          "rdf_rmse": 0.12601654227869397,
+          "replica": 0,
+          "virial": {
+            "alpha_K_inverse": 7.368844765006844e-05,
+            "expansion_improvement": -0.00010830080116936271,
+            "kappa_bar_inverse": 4.8270362252888816e-05,
+            "pressure_bar": -18.203310331702518,
+            "slope_bar_K": 1.5265774734404118
+          }
+        },
+        {
+          "cohesion_kJ_mol": 44.515189504422985,
+          "free_energy": {
+            "alpha_K_inverse": 0.0002317052232100504,
+            "expansion_improvement": 4.971597439061925e-05,
+            "kappa_bar_inverse": 4.77193469437121e-05,
+            "minimum_ess_fraction": 0.7946378612388355,
+            "pressure_bar": -8.85906922556974,
+            "slope_bar_K": 4.855582442973517
+          },
+          "rdf_rmse": 0.12648504444334938,
+          "replica": 1,
+          "virial": {
+            "alpha_K_inverse": 0.000363039980955452,
+            "expansion_improvement": -3.0454369774883175e-05,
+            "kappa_bar_inverse": 4.489577863199398e-05,
+            "pressure_bar": 13.686160952505965,
+            "slope_bar_K": 8.08628321008202
+          }
+        },
+        {
+          "cohesion_kJ_mol": 44.49529826220323,
+          "free_energy": {
+            "alpha_K_inverse": 0.00021746640018820702,
+            "expansion_improvement": 3.547715136877587e-05,
+            "kappa_bar_inverse": 4.98343846006608e-05,
+            "minimum_ess_fraction": 0.8202655391535528,
+            "pressure_bar": 4.294561995207028,
+            "slope_bar_K": 4.363782194379168
+          },
+          "rdf_rmse": 0.12668498487047497,
+          "replica": 2,
+          "virial": {
+            "alpha_K_inverse": 0.0001386299130729216,
+            "expansion_improvement": -4.3359335746509536e-05,
+            "kappa_bar_inverse": 4.682036245608687e-05,
+            "pressure_bar": -31.795985334708227,
+            "slope_bar_K": 2.9608893609686073
+          }
+        }
+      ],
+      "residual": [
+        7.283063041541027e-14,
+        7.882583474838611e-15,
+        -2.0328790734103208e-14
+      ],
+      "slope_increase_bar_K": 0.8,
+      "solver_success": true,
+      "start": [
+        0.02903439705407145,
+        -0.9933974644286141,
+        0.04374378665906783
+      ],
+      "step": [
+        0.028128870680935593,
+        -0.9712370449650182,
+        0.046012852659830385
+      ]
+    }
+  ],
+  "design_sha256": "90eb92afdc02c17a4a76bd2531788bec3e2fb38329797031c1867dbcbe9e872a",
+  "nominee": null,
+  "parent_report_sha256": "338f72b83f47261e433e9491e99d30d8ce5421dfd521b9367e44ccaacae79484",
+  "protocol_sha256": "846706af31ff49642868e2c2394bd7be47832acb3df8bfa106a6e68ada10d9f7",
+  "status": "no-nominee",
+  "validation_sha256": "7827a31d4b918369b8a2e42b6406f0c018bff45c43bc18addb26613fde35c855"
+}

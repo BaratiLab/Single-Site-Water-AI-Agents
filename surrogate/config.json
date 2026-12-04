@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "c35-tier-a-surrogate-configuration",
+  "random_seed": 35135,
+  "validation": {
+    "group_folds": 5,
+    "locked_test_groups": [
+      "generation-9",
+      "generation-10"
+    ]
+  },
+  "model": {
+    "algorithm": "extra-trees-regressor",
+    "n_estimators": 384,
+    "min_samples_leaf": 2,
+    "max_features": 1.0,
+    "bootstrap": true,
+    "max_samples": 0.85,
+    "n_jobs": 1
+  },
+  "baselines": {
+    "nearest_neighbors": 12,
+    "quadratic_ridge_alpha": 0.01
+  },
+  "uncertainty": {
+    "nominal_coverage": 0.9,
+    "standard_deviation_floor": 0.05
+  },
+  "acceptance": {
+    "maximum_primary_to_best_baseline_mean_mae_ratio": 0.95,
+    "minimum_worst_gate_spearman": 0.8,
+    "minimum_locked_test_interval_coverage": 0.85,
+    "maximum_locked_test_interval_coverage": 0.97
+  },
+  "permissions": {
+    "registry_access": "read-only",
+    "register_candidates": false,
+    "schedule_md": false,
+    "change_gates": false,
+    "access_blind_data": false
+  }
+}

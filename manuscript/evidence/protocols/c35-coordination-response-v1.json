@@ -1,0 +1,18 @@
+{
+  "name": "c35-coordination-response-v1",
+  "parent_id": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac",
+  "fit_replicas": [0, 1],
+  "holdout_replica": 2,
+  "centers": [2.1, 2.55, 3.0],
+  "widths": [0.25, 0.5],
+  "shapes": "single Gaussian and equal-weight difference of two centers at the same width, offset at isolated site",
+  "amplitudes_kJ_mol": [-1.0, -0.5, -0.25, -0.1, -0.05, 0.05, 0.1, 0.25, 0.5, 1.0],
+  "minimum_state_weight_ess_fraction": 0.35,
+  "screen_estimator": "NVT exponential free-energy perturbation, quadratic in volume at each temperature, centered temperature difference at central density",
+  "ranking": "Require training pressure and compressibility within protected intervals and sufficient overlap. Maximize worst training-replica improvement in absolute expansion error, using locked parent properties as anchor. Freeze one candidate before assessing replica 2.",
+  "uncertainty": "1000 stratified moving-block bootstrap draws of four consecutive 25 ps snapshots per block",
+  "live_test": "The frozen nominee with adequate held-out overlap receives Tier 0 and one five-state Tier A diagnostic including if the held-out sign is uncertain. Retain promotion criteria from bounded v2.",
+  "tier_a_new_md_cap_ps": 155,
+  "control": "reuse matched five-state zero correction from bounded v2",
+  "pause_after_tier_a": true
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "kind": "c35-tier-b-protocol",
+  "name": "c35-tier-b-v2",
+  "status": "proposed",
+  "activation_requires_explicit_approval": true,
+  "supersedes": "c35-tier-b-v1",
+  "change_reason": "Remove the contradictory generic pressure half-width gate; pressure precision is governed only by the explicit standard-error limits.",
+  "sites": 512,
+  "initial_configuration": "frozen_start512.data",
+  "timestep_fs": 1.0,
+  "equilibration_ps": 100.0,
+  "initial_production_ps": 200.0,
+  "extension_ps": 200.0,
+  "maximum_production_ps": 2000.0,
+  "replicas": 3,
+  "central_replicas": 5,
+  "seed_base": 35200000,
+  "eos": {
+    "ensemble": "nvt",
+    "temperatures_K": [288.15, 298.15, 308.15],
+    "densities_g_cm3": [0.98, 0.99705, 1.015],
+    "central_state": {"temperature_K": 298.15, "density_g_cm3": 0.99705}
+  },
+  "density": {
+    "ensemble": "npt",
+    "temperatures_K": [288.15, 298.15, 308.15],
+    "pressure_bar": 1.0
+  },
+  "structure": {
+    "ensemble": "nvt",
+    "temperature_K": 295.15,
+    "density_g_cm3": 0.99705,
+    "rdf_minimum_radius_A": 2.4,
+    "rdf_maximum_radius_A": 5.8,
+    "rdf_bin_width_A": 0.05,
+    "coordination_cutoff_A": 3.4
+  },
+  "precision": {
+    "minimum_effective_samples": 100,
+    "replica_compatibility_z": 3.0,
+    "pressure_precision_policy": "standard-error-only",
+    "pressure_standard_error_bar": 15.0,
+    "finalist_pressure_standard_error_bar": 10.0,
+    "confidence_multiplier": 1.96,
+    "scalar_tolerances": {
+      "density": 0.003,
+      "rdf_rmse": 0.15,
+      "cohesion": 2.0,
+      "energy": 2.0,
+      "coordination": 0.5,
+      "tetrahedral_order": 0.1
+    }
+  },
+  "mandatory_properties": {
+    "pressure": {"target": 1.0, "absolute_tolerance": 50.0},
+    "compressibility": {"target": 0.000045246326, "relative_tolerance": 0.10},
+    "expansion": {"target": 0.00025728743, "relative_tolerance": 0.15},
+    "pressure_temperature_slope": {"target": 5.6863717, "relative_tolerance": 0.50},
+    "ambient_density": {"target": 0.99705, "relative_tolerance": 0.003},
+    "cohesion": {"target": 43.98748, "absolute_tolerance": 2.0},
+    "rdf_rmse": {"target": 0.0, "absolute_tolerance": 0.15}
+  }
+}

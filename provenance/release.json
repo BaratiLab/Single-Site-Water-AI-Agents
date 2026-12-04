@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/BaratiLab/Single-Site-Water-AI-Agents",
+  "baseline": "round6-reproduction",
+  "tag_commit": "f5f531efcf6964d3b662868c0fe80cc81bb2b398",
+  "main_at_audit_start": "ba2bca01d03c401bb7b802e08c8f1e2455f69c18",
+  "coordinate_count_attributed": 6681600,
+  "files": {
+    "frozen-c34.json": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+    "frozen_model.params": "0cb50d1276ed4212c3d8e04acf2a2e905c9ec49375db82a97461f48d7de24b0d",
+    "cg_moment.cpp": "0a4e37a084b03f54835aa4bdc9622c31653193d06e28ca54d77f79063f27e734",
+    "radial_coefficients.csv": "bce7c1f249214f1eb72ad0eca1aeeeef64ebdf14560e7779984a7afdf3684dd0",
+    "frozen_start512.data": "b81053ebf22244febe05d9a57cc8b358eff4cc362d8a1668d3bc99e274d51cc5",
+    "Campaign-source-and-audit.zip": "184abf1b15992054258a8b20addb0530775cdf841fdf88f7bb7d21cb23c045df",
+    "Overleaf-project.zip": "7b944dc3b2ae3d69a7aa135a3b9d94011db1cb9724b7a37c376681d102b1004b",
+    "Single_Site_Water_Potential_Project_Description.md": "b5794f521bb856f2d66149ebcd6ef1ae29abe08f2ac11f5f7950e67aab359792",
+    "potentials/mW.sw": "cfc95a5407b1358a3100e3eaf38f59a4a88a4f844f252675866612b70570fa6c"
+  }
+}

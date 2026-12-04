@@ -1,0 +1,6 @@
+Verification platform: AMD Ryzen Threadripper PRO 5975WX (x86_64), Linux, glibc 2.35
+C++ compiler: GNU C++ 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04.3)
+LAMMPS: 22 July 2025 Update 3, stable_22Jul2025_update3
+LAMMPS source commit: 9f06a79b033159c606ca880ee63f0ec82b37dc3a
+Engine build: Release, MPI OFF, OpenMP OFF, shared library ON, PLUGIN and MANYBODY enabled
+Plugin build flags: -O3 -std=c++17 -fPIC -shared, linked against the matching engine

@@ -1,0 +1,184 @@
+{
+  "kind": "c35-published-baselines-smoke",
+  "plan_sha256": "e735c8cc30c703c1ef48521f5315af7cdf02685c60c9354e8962e28583dd0a78",
+  "report_sha256": "43b1c79112cbd4f6aff3b0be816b2c9ed5ca85f20025488b9f3c44902010cc52",
+  "results": [
+    {
+      "density_g_cm3": 0.98,
+      "model_label": "mW",
+      "purpose": "eos",
+      "speed": 0.9816131103461728,
+      "temperature_K": 288.15,
+      "value": -765.4684594589133
+    },
+    {
+      "density_g_cm3": 0.99705,
+      "model_label": "mW",
+      "purpose": "eos",
+      "speed": 0.9301184347706546,
+      "temperature_K": 288.15,
+      "value": -399.3629086242289
+    },
+    {
+      "density_g_cm3": 1.015,
+      "model_label": "mW",
+      "purpose": "eos",
+      "speed": 0.8836191023781856,
+      "temperature_K": 288.15,
+      "value": 741.310776067991
+    },
+    {
+      "density_g_cm3": 0.98,
+      "model_label": "mW",
+      "purpose": "eos",
+      "speed": 0.9803282913578816,
+      "temperature_K": 298.15,
+      "value": -825.457618186883
+    },
+    {
+      "density_g_cm3": 0.99705,
+      "model_label": "mW",
+      "purpose": "eos",
+      "speed": 0.9293442779111128,
+      "temperature_K": 298.15,
+      "value": 94.9320919859283
+    },
+    {
+      "density_g_cm3": 1.015,
+      "model_label": "mW",
+      "purpose": "eos",
+      "speed": 0.8871259527677287,
+      "temperature_K": 298.15,
+      "value": 1110.5627433582574
+    },
+    {
+      "density_g_cm3": 0.98,
+      "model_label": "mW",
+      "purpose": "eos",
+      "speed": 0.9660998462258875,
+      "temperature_K": 308.15,
+      "value": -738.0321238123986
+    },
+    {
+      "density_g_cm3": 0.99705,
+      "model_label": "mW",
+      "purpose": "eos",
+      "speed": 0.9213903817716549,
+      "temperature_K": 308.15,
+      "value": -116.9872399282827
+    },
+    {
+      "density_g_cm3": 1.015,
+      "model_label": "mW",
+      "purpose": "eos",
+      "speed": 0.8789424634595052,
+      "temperature_K": 308.15,
+      "value": 1128.6106593468064
+    },
+    {
+      "density_g_cm3": 0.98,
+      "model_label": "ML-mW",
+      "purpose": "eos",
+      "speed": 1.605831867476477,
+      "temperature_K": 288.15,
+      "value": -532.6944766729666
+    },
+    {
+      "density_g_cm3": 0.99705,
+      "model_label": "ML-mW",
+      "purpose": "eos",
+      "speed": 1.5005225569804685,
+      "temperature_K": 288.15,
+      "value": -205.83687862225577
+    },
+    {
+      "density_g_cm3": 1.015,
+      "model_label": "ML-mW",
+      "purpose": "eos",
+      "speed": 1.399975626424344,
+      "temperature_K": 288.15,
+      "value": 837.3789085686828
+    },
+    {
+      "density_g_cm3": 0.98,
+      "model_label": "ML-mW",
+      "purpose": "eos",
+      "speed": 1.5613201055171353,
+      "temperature_K": 298.15,
+      "value": -553.7623663587401
+    },
+    {
+      "density_g_cm3": 0.99705,
+      "model_label": "ML-mW",
+      "purpose": "eos",
+      "speed": 1.4750891009132794,
+      "temperature_K": 298.15,
+      "value": 86.75474969525858
+    },
+    {
+      "density_g_cm3": 1.015,
+      "model_label": "ML-mW",
+      "purpose": "eos",
+      "speed": 1.3962606603628755,
+      "temperature_K": 298.15,
+      "value": 482.0882149749644
+    },
+    {
+      "density_g_cm3": 0.98,
+      "model_label": "ML-mW",
+      "purpose": "eos",
+      "speed": 1.54763209194668,
+      "temperature_K": 308.15,
+      "value": -474.25220206245467
+    },
+    {
+      "density_g_cm3": 0.99705,
+      "model_label": "ML-mW",
+      "purpose": "eos",
+      "speed": 1.5311136064860422,
+      "temperature_K": 308.15,
+      "value": -19.10768879154828
+    },
+    {
+      "density_g_cm3": 1.015,
+      "model_label": "ML-mW",
+      "purpose": "eos",
+      "speed": 1.464435881725129,
+      "temperature_K": 308.15,
+      "value": 859.1973285517557
+    },
+    {
+      "density_g_cm3": null,
+      "model_label": "mW",
+      "purpose": "density",
+      "speed": 0.9656201565096462,
+      "temperature_K": 298.15,
+      "value": 0.9992230318793759
+    },
+    {
+      "density_g_cm3": null,
+      "model_label": "ML-mW",
+      "purpose": "density",
+      "speed": 1.5432164256869918,
+      "temperature_K": 298.15,
+      "value": 0.9991647862088977
+    },
+    {
+      "density_g_cm3": null,
+      "model_label": "886c4b43",
+      "purpose": "density",
+      "speed": 0.7126527468719087,
+      "temperature_K": 298.15,
+      "value": 0.995952374103057
+    }
+  ],
+  "verdict": {
+    "completed": 21,
+    "median_speed_ps_per_s": {
+      "886c4b43": 0.7126527468719087,
+      "ML-mW": 1.5158180817332554,
+      "mW": 0.9297313563408838
+    },
+    "passed": true
+  }
+}

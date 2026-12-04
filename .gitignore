@@ -1,0 +1,18 @@
+build/
+dist/
+*.egg-info/
+*.so
+*.dylib
+__pycache__/
+.pytest_cache/
+.coverage
+.waterpot/
+artifacts/
+runs/
+restored/
+Campaign-data-*.zip
+/Pasted text(1).txt
+/archive/manuscript-2026-11-24-draft/
+/docs/manuscript-revision-plan.md
+/docs/paper-plan.md
+/reports/human-input-log-*

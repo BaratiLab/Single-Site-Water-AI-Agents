@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "kind": "c35-mlbop-candidate-comparison",
+  "generated_at": "2026-11-20T01:26:57-05:00",
+  "source_commit": "4bbb9e84edec730fcccde0614aa6c06b636d77b1",
+  "report_sha256": "dbe104031b7101df9b9741a4a290645ed28d6c4be5405bf3c02c6bdf3733cbcb",
+  "scope": {
+    "comparison_policy": "common-c35-tier-b-v2-uncertainty-gates",
+    "candidate_records_modified": false,
+    "candidate_rescore_kind": "diagnostic-counterfactual",
+    "ranking_status": "provisional-until-mlbop-sampling-gates-pass"
+  },
+  "sources": {
+    "mlbop_extension_plan_sha256": "79f84daa795a0c27a11155fb80fc3e5dec5685498117b5b8da27ea1b8a7d76a5",
+    "mlbop_extension_analysis_manifest_sha256": "872cb3388569862a3600d8772ab64eccc78b7744db2c7cf00949f84ab60565ab",
+    "mlbop_extension_result_snapshot_raw_sha256": "17296f6e495bfe866132634ee5f0cd9208b153b4fea1be6459da754e6798cf08",
+    "candidate_counterfactual_report_path": "reports/c35-tier-b-v2-counterfactual-rescore-v1.json",
+    "candidate_counterfactual_report_sha256": "79e9d99f5f40093ad0d958b982ff3f0807dc64a34c108a83541d5f05b74da27f"
+  },
+  "mlbop_round1_execution": {
+    "extension_jobs": 39,
+    "extension_attempts": 39,
+    "extension_jobs_complete": 39,
+    "extension_jobs_analyzed": 39,
+    "additional_production_ps": 7800.0,
+    "additional_equilibration_ps": 0.0,
+    "cumulative_benchmark_integrated_ps": 19500.0,
+    "dangerous_neighbor_builds": 0,
+    "artifact_usage_bytes": 317519837
+  },
+  "common_uncertainty_policy": {
+    "confidence_multiplier": 1.96,
+    "minimum_effective_samples": 100,
+    "maximum_replica_compatibility_z": 3.0,
+    "pressure_standard_error_bar": 15.0,
+    "scalar_half_width_limit": "one-half of the property-specific scalar tolerance",
+    "exact_numeric_uncertainty_required_to_match": false,
+    "same_acceptance_gates_required": true
+  },
+  "sampling_readiness": {
+    "786c9e00": {
+      "adaptive_replica_gates": "pass-under-v2-diagnostic-rescore",
+      "aggregate_precision_failure": "expansion:uncertainty",
+      "expansion_half_width": 0.000024108555392238002
+    },
+    "0eed4e87": {
+      "adaptive_replica_gates": "pass-under-v2-diagnostic-rescore",
+      "aggregate_precision_failure": "expansion:uncertainty",
+      "expansion_half_width": 0.000020820101417643127
+    },
+    "67306bca": {
+      "adaptive_replica_gates": "pass-under-v2-diagnostic-rescore",
+      "aggregate_precision_failure": "expansion:uncertainty",
+      "expansion_half_width": 0.00002399051443780854
+    },
+    "mlbop": {
+      "adaptive_replica_gates": "fail",
+      "next_disposition": "extend",
+      "unresolved_replicas": 36,
+      "unresolved_eos_replicas": 27,
+      "pressure_standard_error_range_bar": [19.49042500192666, 33.640214280346164],
+      "unresolved_density_replicas": 9,
+      "density_effective_sample_size_range": [59.84970059458293, 91.76277532044666],
+      "density_half_width_range_g_cm3": [0.0020365521206411304, 0.002712313111613469],
+      "structure_replicas_passing": 3,
+      "aggregate_expansion_half_width": 0.00005713089678580325,
+      "requested_next_production_ps": 7200.0
+    },
+    "aggregate_expansion_half_width_limit": 0.00001929655725,
+    "fair_comparison_ready": false
+  },
+  "properties": {
+    "pressure_bar": {
+      "target": 1.0, "tolerance": 50.0,
+      "786c9e00": {"mean": 0.5764414710680361, "standard_error": 2.080482588737264},
+      "0eed4e87": {"mean": 50.69804401665958, "standard_error": 1.9370200409637786},
+      "67306bca": {"mean": 52.4234597982537, "standard_error": 1.9831784409935158},
+      "mlbop": {"mean": 39.555614760281394, "standard_error": 4.865265115803004}
+    },
+    "compressibility_bar_inverse": {
+      "target": 0.000045246326, "tolerance": 0.0000045246326,
+      "786c9e00": {"mean": 0.00004687943687941887, "standard_error": 0.00000032374231826471866},
+      "0eed4e87": {"mean": 0.00004760254829841241, "standard_error": 0.00000030223943797806996},
+      "67306bca": {"mean": 0.00004813602101481739, "standard_error": 0.000000330009044594215},
+      "mlbop": {"mean": 0.00005290107903753814, "standard_error": 0.000000914550241059998}
+    },
+    "expansion_K_inverse": {
+      "target": 0.00025728743, "tolerance": 0.0000385931145,
+      "786c9e00": {"mean": 0.00017528584161544242, "standard_error": 0.000012300283363386736},
+      "0eed4e87": {"mean": 0.00021909589484813305, "standard_error": 0.00001062250072328731},
+      "67306bca": {"mean": 0.0001929179662381527, "standard_error": 0.00001224005838663701},
+      "mlbop": {"mean": 0.00017459708234634995, "standard_error": 0.000029148416727450636}
+    },
+    "pressure_temperature_slope_bar_K": {
+      "target": 5.6863717, "tolerance": 2.84318585,
+      "786c9e00": {"mean": 3.7390773713068395, "standard_error": 0.25740913367280455},
+      "0eed4e87": {"mean": 4.602608530002586, "standard_error": 0.22149364544773711},
+      "67306bca": {"mean": 4.00776720158835, "standard_error": 0.2585542616218507},
+      "mlbop": {"mean": 3.3004446321871317, "standard_error": 0.5526651784929348}
+    },
+    "ambient_density_g_cm3": {
+      "target": 0.99705, "tolerance": 0.00299115,
+      "786c9e00": {"mean": 0.9974135388042976, "standard_error": 0.0006024199996338096},
+      "0eed4e87": {"mean": 0.9956235962524951, "standard_error": 0.0007212760614261283},
+      "67306bca": {"mean": 0.9954805102891667, "standard_error": 0.0005087146642455823},
+      "mlbop": {"mean": 0.9960486865992292, "standard_error": 0.0010951715992056701}
+    },
+    "cohesion_kJ_mol": {
+      "target": 43.98748, "tolerance": 2.0,
+      "786c9e00": {"mean": 44.396591653000065, "standard_error": 0.004779431658404736},
+      "0eed4e87": {"mean": 44.040013137260075, "standard_error": 0.004576445932115592},
+      "67306bca": {"mean": 44.0408948887524, "standard_error": 0.0048298597913172285},
+      "mlbop": {"mean": 37.91885500214039, "standard_error": 0.006043280676193287}
+    },
+    "rdf_rmse": {
+      "target": 0.0, "tolerance": 0.15,
+      "786c9e00": {"mean": 0.1264503421536931, "standard_error": 0.0004979551606980723},
+      "0eed4e87": {"mean": 0.12786449441956324, "standard_error": 0.000500585097949966},
+      "67306bca": {"mean": 0.12636084759604294, "standard_error": 0.0008297749771669697},
+      "mlbop": {"mean": 0.27894414983091714, "standard_error": 0.0005757984297206014}
+    }
+  },
+  "mlbop_additional_structural_diagnostics": {
+    "energy_kJ_mol_bead": {"mean": -35.464627752141176, "standard_error": 0.006026595717440031},
+    "coordination": {"mean": 4.912109375, "standard_error": 0.001980726674367801},
+    "tetrahedral_order": {"mean": 0.6723372663261488, "standard_error": 0.0004453532363725124}
+  },
+  "provisional_tradeoff_ranking": {
+    "normalization": "absolute target error divided by mandatory tolerance; lower is better",
+    "overall_mean_normalized_error": [
+      {"rank": 1, "model": "0eed4e87", "score": 0.6058657407509999},
+      {"rank": 2, "model": "786c9e00", "score": 0.6211680596153505},
+      {"rank": 3, "model": "67306bca", "score": 0.7598925360454991},
+      {"rank": 4, "model": "mlbop", "score": 1.5247713728108832}
+    ],
+    "thermodynamic_mean_normalized_error": [
+      {"rank": 1, "model": "0eed4e87", "score": 0.5647717037433186},
+      {"rank": 2, "model": "786c9e00", "score": 0.5841956893804721},
+      {"rank": 3, "model": "67306bca", "score": 0.7461403502797013},
+      {"rank": 4, "model": "mlbop", "score": 1.4689619906894553}
+    ],
+    "best_pressure_compressibility_density_balance": "786c9e00",
+    "best_expansion_slope_cohesion_balance": "0eed4e87",
+    "best_rdf_rmse": "67306bca",
+    "rdf_candidate_differences_are_small": true,
+    "mlbop_is_pareto_dominated_by": "786c9e00",
+    "interpretation": "ML-BOP is competitive only on central pressure relative to 0eed4e87 and 67306bca; it is worse than 786c9e00 on every mandatory point-error dimension. Its cohesion and RDF errors are the largest gaps."
+  },
+  "next_steps": [
+    "Do not extend the three ML-BOP structure replicas; their common sampling gates pass.",
+    "If explicitly authorized, extend the 27 EOS and 9 density replicas from 400 ps to 600 ps, adding 7200 ps production.",
+    "Repeat bounded 200 ps rounds only for unresolved groups until the common gates pass or the 2000 ps ceiling is reached.",
+    "Once sampling-ready, recompute the uncertainty-aware ranking and Pareto frontier without modifying signed candidate evaluations.",
+    "If the ordering remains stable, nominate 0eed4e87 as the overall accuracy leader and 786c9e00 as the pressure-density leader for fresh-seed confirmation; retain 67306bca only if the marginal RDF advantage is scientifically important."
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "candidate_id": "b5c2204c78e95b1802e532a3188efa69c586c00596fa04e5937d06e82de2cccf",
+  "checks": {
+    "cluster_scan": true,
+    "content_identity": true,
+    "coordination_scan": true,
+    "cutoff_continuity": true,
+    "cutoff_limit": true,
+    "force_finite_difference": true,
+    "invariance": true,
+    "lower_bounded_embedding": true,
+    "normal_configuration": true,
+    "operation_limit": true,
+    "pair_scan": true,
+    "schema_units_bounds": true,
+    "six_component_virial": true,
+    "stressed_configuration": true,
+    "volume_scan": true
+  },
+  "diagnostics": {
+    "content_identity": {
+      "candidate_id": true,
+      "execution-profile": true,
+      "model-json": true,
+      "model_content": true,
+      "parameter-file": true,
+      "plugin": true,
+      "plugin_source": true,
+      "profile_content": true,
+      "profile_model_hash": true,
+      "profile_parameter_hash": true
+    },
+    "cutoff": {
+      "angular_derivative": 0.0,
+      "angular_weight": 0.0,
+      "radial_energy_kj_mol": -1.0842021724855044e-19,
+      "radial_force_kj_mol_A": 4.119968255444917e-18
+    },
+    "mechanics": {
+      "force_max_abs_error_kj_mol_A": 1.8253346212304677e-07,
+      "invariance_max_energy_error_kj_mol": 6.108962224971037e-10,
+      "net_force_kj_mol_A": 5.7614050176587034e-15,
+      "symbolic_runtime": {
+        "coordination_limit": 16.0,
+        "guard_passed": true,
+        "maximum_coordination": 1.6184865562623207,
+        "minimum_effective_angular_stiffness_kJ_mol": null,
+        "stiffness_floor_kJ_mol": 0.0
+      },
+      "virial_max_abs_error_kj_mol": 0.0002570640784824718
+    },
+    "normal_configuration": {
+      "energy_kj_mol": -22994.269588524377,
+      "finite": true,
+      "maximum_force_kj_mol_A": 101.34843597387253,
+      "net_force_kj_mol_A": 7.458108187924179e-13,
+      "pressure_tensor_bar": [
+        -1872.9851593898027,
+        -1303.2600402681555,
+        -1654.2470374491024,
+        -794.2299216519766,
+        682.9685962177642,
+        985.7438616512167
+      ],
+      "symbolic_runtime": {
+        "coordination_limit": 16.0,
+        "guard_passed": true,
+        "maximum_coordination": 3.2699702422460324,
+        "minimum_effective_angular_stiffness_kJ_mol": null,
+        "stiffness_floor_kJ_mol": 0.0
+      }
+    },
+    "scans": {
+      "categories": {
+        "cluster": {
+          "finite": true,
+          "maximum_absolute_energy_kj_mol": 904.0184392009872,
+          "maximum_absolute_force_kj_mol_A": 897.2399679250158
+        },
+        "coordination": {
+          "finite": true,
+          "maximum_absolute_energy_kj_mol": 200.83909894447143,
+          "maximum_absolute_force_kj_mol_A": 210.8733129213001
+        },
+        "pair": {
+          "finite": true,
+          "maximum_absolute_energy_kj_mol": 225.40928942110952,
+          "maximum_absolute_force_kj_mol_A": 1399.7734362384185
+        }
+      },
+      "finite": true,
+      "maximum_absolute_energy_kj_mol": 904.0184392009872,
+      "maximum_absolute_force_kj_mol_A": 1399.7734362384185
+    },
+    "stressed_configuration": {
+      "energy_kj_mol": -21312.431344724293,
+      "finite": true,
+      "maximum_force_kj_mol_A": 152.0756775382912,
+      "net_force_kj_mol_A": 1.1242228895936534e-12,
+      "pressure_tensor_bar": [
+        32212.703768818697,
+        32293.658374347928,
+        32439.71719576167,
+        -701.8296572727617,
+        726.2642632913634,
+        365.6370667160587
+      ],
+      "symbolic_runtime": {
+        "coordination_limit": 16.0,
+        "guard_passed": true,
+        "maximum_coordination": 3.903679489548055,
+        "minimum_effective_angular_stiffness_kJ_mol": null,
+        "stiffness_floor_kJ_mol": 0.0
+      }
+    },
+    "volume_states": [
+      {
+        "energy_kj_mol": -21312.431344724293,
+        "finite": true,
+        "maximum_force_kj_mol_A": 152.0756775382912,
+        "net_force_kj_mol_A": 1.1242228895936534e-12,
+        "pressure_tensor_bar": [
+          32212.703768818697,
+          32293.658374347928,
+          32439.71719576167,
+          -701.8296572727617,
+          726.2642632913634,
+          365.6370667160587
+        ],
+        "symbolic_runtime": {
+          "coordination_limit": 16.0,
+          "guard_passed": true,
+          "maximum_coordination": 3.903679489548055,
+          "minimum_effective_angular_stiffness_kJ_mol": null,
+          "stiffness_floor_kJ_mol": 0.0
+        }
+      },
+      {
+        "energy_kj_mol": -22994.269588524377,
+        "finite": true,
+        "maximum_force_kj_mol_A": 101.34843597387253,
+        "net_force_kj_mol_A": 7.458108187924179e-13,
+        "pressure_tensor_bar": [
+          -1872.9851593898027,
+          -1303.2600402681555,
+          -1654.2470374491024,
+          -794.2299216519766,
+          682.9685962177642,
+          985.7438616512167
+        ],
+        "symbolic_runtime": {
+          "coordination_limit": 16.0,
+          "guard_passed": true,
+          "maximum_coordination": 3.2699702422460324,
+          "minimum_effective_angular_stiffness_kJ_mol": null,
+          "stiffness_floor_kJ_mol": 0.0
+        }
+      },
+      {
+        "energy_kj_mol": -21561.659611725794,
+        "finite": true,
+        "maximum_force_kj_mol_A": 76.13242993336539,
+        "net_force_kj_mol_A": 4.0641490710279124e-13,
+        "pressure_tensor_bar": [
+          -15675.809761197926,
+          -15595.326347334127,
+          -15339.180949212136,
+          -534.6349223482315,
+          400.85806805191646,
+          847.5443095932145
+        ],
+        "symbolic_runtime": {
+          "coordination_limit": 16.0,
+          "guard_passed": true,
+          "maximum_coordination": 2.731377547239247,
+          "minimum_effective_angular_stiffness_kJ_mol": null,
+          "stiffness_floor_kJ_mol": 0.0
+        }
+      }
+    ]
+  },
+  "failure_classes": [],
+  "kind": "c35-tier0-evidence",
+  "protocol_sha256": "1b968784032a37a2b359cc05468a73d37f5e30db52293a199b8248d4f3b041bf",
+  "schema_version": 1,
+  "status": "passed"
+}

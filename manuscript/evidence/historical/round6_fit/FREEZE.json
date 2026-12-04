@@ -1,0 +1,66 @@
+{
+  "state": "FROZEN_FOR_FRESH_INDEPENDENT_VALIDATION",
+  "qualified_model": false,
+  "independent_density_gate_not_evaluated": true,
+  "all_fitted_training_gates_passed": true,
+  "selection_rule": "PRE-HOLDOUT amendment selects c34 among two same-budget mean-feasible near-tied models for lower EOS-predicted density risk; original strict minmax winner c33 preserved. See SELECTION_AMENDMENT.json. No heldout selection.",
+  "strict_original_minimax_winner": "r6_N512_c33",
+  "selection_amendment_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/SELECTION_AMENDMENT.json",
+  "winner": "r6_N512_c34",
+  "model_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_fit/selected_candidate.json",
+  "model_sha256": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+  "engine_path": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_engine/native.py",
+  "training_candidates": [
+    {
+      "trial_id": "r6_N512_c33",
+      "objective": 0.9352910358472803,
+      "hash": "67730de3d5c31abf8a2d84bd6f6dd3b995e81cf0fde6532be530b6d89affb206",
+      "feasible": true
+    },
+    {
+      "trial_id": "r6_N512_c34",
+      "objective": 0.9729969872223823,
+      "hash": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c",
+      "feasible": true
+    },
+    {
+      "trial_id": "r6_N512_c32",
+      "objective": 1.805302170403452,
+      "hash": "a0722541c21cf66d8199f7c18cedafc9d2ba287e26f5e1735c6a206a21c45193",
+      "feasible": false
+    },
+    {
+      "trial_id": "r6_N512_c16",
+      "objective": 1.8225926845771911,
+      "hash": "1fa5fda76ed524ac36badfad227a5f8f5dac27557b09e44a0744802d5fb66a93",
+      "feasible": false
+    },
+    {
+      "trial_id": "r6_N512_c30",
+      "objective": 2.052168053973308,
+      "hash": "5c00c79cc2d0eb85ed0bd84a0efd3a584440da3fe27d44c442f5d696386f422c",
+      "feasible": false
+    },
+    {
+      "trial_id": "r6_N512_c28",
+      "objective": 2.056343134054871,
+      "hash": "35109c96bcbb66de75d994144be0d0efa89572970affa7801655a23596636393",
+      "feasible": false
+    },
+    {
+      "trial_id": "r6_N512_c23",
+      "objective": 2.244937495064629,
+      "hash": "5ede3529a78412dddc2a072e83495117a37e93d54f1922adf83710fb1735c2db",
+      "feasible": false
+    },
+    {
+      "trial_id": "r6_N512_c31",
+      "objective": 8.857989086572825,
+      "hash": "0c9d1ea34723532113954328bc6bd7d736d898603616f5ba3a616b3519ca9fa0",
+      "feasible": false
+    }
+  ],
+  "current_fit_provenance": "Round6 joint radial/generalL/embedding/coordination function trials with actualnativeLLM-SRfeedback.32actualN64screens; alllegacyround5metadata insidefrozenJSONishistory,notcurrentvalidationclaims.",
+  "historical_metadata_policy": "FrozenJSONpreservedbyteexact; inheritedsource/calibration_round3/angularinitializationfieldsdonotdescribecurrentfit. Thismanifest+TRIALS+REPORTprovidecurrentprovenance.",
+  "independent_validation_status": "Notusedforselection; mustbefreshseedsandmechanicscheckedbeforeproduction."
+}

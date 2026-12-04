@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "c35-tier-b-analysis-protocol",
+  "name": "c35-tier-b-analysis-v1",
+  "analysis_revision": "c35-tier-b-analysis-v1",
+  "confidence_multiplier": 1.96,
+  "thermo_block_samples": 10,
+  "structure_block_frames": 2,
+  "kcal_to_kJ": 4.184,
+  "gas_constant_kJ_mol_K": 0.008314462618,
+  "avogadro_mol_inverse": 6.02214076e23,
+  "rdf_reference": {
+    "archive": "Campaign-source-and-audit.zip",
+    "archive_sha256": "184abf1b15992054258a8b20addb0530775cdf841fdf88f7bb7d21cb23c045df",
+    "member": "outputs/cg_water/round6_fit/N512_RDF_34.npz",
+    "radius_field": "r_A",
+    "target_field": "target"
+  }
+}

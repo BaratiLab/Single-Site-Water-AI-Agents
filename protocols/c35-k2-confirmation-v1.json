@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "kind": "c35-k2-eos-confirmation-protocol",
+  "name": "c35-k2-confirmation-v1",
+  "status": "active",
+  "activation_basis": "User approved the nine-state confirmation plan with 16 workers on 2026-11-22.",
+  "decision_record": "reports/c35-tail-restoring-k2-decisions-v1.md",
+  "campaign_namespace": "k2-confirmation",
+  "counts_toward_coefficient_tier_b": false,
+  "counts_toward_symbolic_unlock": false,
+  "may_modify_signed_evaluations": false,
+  "sites": 512,
+  "initial_configuration": "frozen_start512.data",
+  "timestep_fs": 1.0,
+  "equilibration_ps": 100.0,
+  "initial_production_ps": 2000.0,
+  "extension_ps": 0.0,
+  "maximum_production_ps": 2000.0,
+  "replicas": 3,
+  "adaptive_extension_authorized": false,
+  "additional_replica_batches_authorized": false,
+  "seed_manifest": {
+    "path": "protocols/c35-k2-confirmation-seeds-v1.json",
+    "canonical_sha256": "554d3c7b50270a34a800160b59fc521127077ac39f29c4daff7d81a72f04e5da"
+  },
+  "model": {
+    "label": "886c4b43",
+    "candidate_id": "886c4b43eb31cc522eb48dfd15c793edd2fbfd49d0272d8d9dd776c6afd5b2f1",
+    "parent_id": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac",
+    "frozen_in_commit": "9f8920c",
+    "coefficients": {
+      "radial_tail": 0.039688,
+      "l0": 597.548354,
+      "K2": -2.693442
+    },
+    "execution_profile_path": ".waterpot/namespaces/c35-tail-restoring-k2-v1/886c4b43eb31cc522eb48dfd15c793edd2fbfd49d0272d8d9dd776c6afd5b2f1/profile.json",
+    "execution_profile_sha256": "11d16105e7073e92ffbf201e427e1d490e1037d19319458d8aa0a9c23f080734",
+    "model_name": "c35-886c4b43eb31cc522eb48dfd15c793edd2fbfd49d0272d8d9dd776c6afd5b2f1",
+    "model_sha256": "cab87d2d24975bf2875e3bcc7e86882f18da6415e3cd510c5bc000d649eeaa6c",
+    "parameter_sha256": "0f7e83da1ab0175d59b7d2b484d25074a83d6b1d969979b4842d7b509caefe10"
+  },
+  "eos": {
+    "ensemble": "nvt",
+    "temperatures_K": [
+      288.15,
+      298.15,
+      308.15
+    ],
+    "densities_g_cm3": [
+      0.98,
+      0.99705,
+      1.015
+    ],
+    "central_state": {
+      "temperature_K": 298.15,
+      "density_g_cm3": 0.99705
+    }
+  },
+  "precision": {
+    "minimum_effective_samples": 100,
+    "replica_compatibility_z": 3.0,
+    "pressure_precision_policy": "standard-error-only",
+    "pressure_standard_error_bar": 15.0,
+    "confidence_multiplier": 1.96,
+    "scalar_tolerances": {},
+    "aggregate_expansion_half_width_K_inverse": 1.929655725e-05,
+    "note": "replica-level and aggregate precision are reported; none triggers an extension"
+  },
+  "mandatory_properties": {
+    "pressure": {
+      "target": 1.0,
+      "absolute_tolerance": 50.0
+    },
+    "compressibility": {
+      "target": 4.5246326e-05,
+      "relative_tolerance": 0.1
+    },
+    "expansion": {
+      "target": 0.00025728743,
+      "relative_tolerance": 0.15
+    },
+    "pressure_temperature_slope": {
+      "target": 5.6863717,
+      "relative_tolerance": 0.5
+    },
+    "ambient_density": {
+      "target": 0.99705,
+      "relative_tolerance": 0.003,
+      "estimator": "EOS-derived: density where the global-linear fit gives 1 bar at 298.15 K, rho0 + (1 - intercept)/(d P/d rho); same estimator for both arms"
+    },
+    "cohesion": {
+      "target": 43.98748,
+      "absolute_tolerance": 2.0
+    },
+    "rdf_rmse": {
+      "maximum": 0.15
+    }
+  },
+  "parent_arm": {
+    "label": "786c9e00",
+    "source": "reports/c35-track1-terminal-comparison-v1.json",
+    "raw_sha256": "a4a8c56e5bd69afddb878ab2e974ac712d2709e1fb6b9335c88e1d35da0145cd",
+    "report_sha256": "338f72b83f47261e433e9491e99d30d8ce5421dfd521b9367e44ccaacae79484",
+    "eos_properties": "mandatory_properties.{pressure_bar, compressibility_bar_inverse, expansion_K_inverse, pressure_temperature_slope_bar_K}.786c9e00",
+    "parity_check": "the same estimator applied to the parent's stored Track 1 analyses must reproduce the report means (relative 1e-6)",
+    "not_rerun": true
+  },
+  "analysis": {
+    "candidate_estimator": "track1_confirmation.model_assessment (tier_b._eos_estimates on the nine replica-combined state pressures)",
+    "difference": "candidate minus parent; standard error sqrt(SE_c^2 + SE_p^2); 95% interval = difference +/- 1.96 SE",
+    "structure_and_cohesion": {
+      "frames": "production checkpoints (every 25 ps, 80 per replica) of the three central-state (298.15 K, 0.99705 g/cm3) replicas",
+      "method": "LAMMPS run 0 on each restart with the arm's own model; cohesion = E_isolated - <PE>/512 + R*298.15 (tier_a formula); RDF RMSE of the frame-averaged histogram against the Tier A reference (tail_restoring.rdf_rmse)",
+      "uncertainty": "standard error across the three replica means",
+      "applied_to": "candidate and parent archives with the same code",
+      "parent_offset_check": "parent values are reported next to the frozen benchmark values (cohesion 44.397, RDF 0.1265) as an offset check, not a gate"
+    }
+  },
+  "classification": {
+    "rule": "point estimates for accuracy gates, as in Track 1; first matching outcome in order regression, confirmed, improved-not-confirmed, unresolved",
+    "expansion_band_K_inverse": [
+      0.0002186943155,
+      0.0002958805445
+    ],
+    "regression": "a protected property (pressure, compressibility, ambient density, cohesion, RDF) that passes for the parent fails for the candidate, or any replica safety/consistency rejection",
+    "confirmed": "candidate expansion inside the band, expansion-difference 95% lower bound > 0, and pressure, compressibility, dP/dT, ambient density, cohesion and RDF inside their gates",
+    "improved_not_confirmed": "expansion-difference 95% lower bound > 0, but expansion below the band or a non-regression gate fails",
+    "unresolved": "expansion-difference 95% interval includes 0 with no protected failure; the next option (extend the six outer-temperature states to 4 ns) requires a new decision",
+    "otherwise": "unresolved",
+    "band_note": "expansion target +/- 15% (mandatory_properties.expansion)"
+  },
+  "resource_boundary": {
+    "jobs": 27,
+    "integrated_ps": 56700.0,
+    "maximum_integrated_ps": 56700.0,
+    "extension_requires_new_approval": true
+  },
+  "handoff": {
+    "pause_after_report": true,
+    "promotion_authorized": false,
+    "benchmark_authorized": false
+  }
+}

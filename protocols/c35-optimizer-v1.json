@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "kind": "c35-numerical-optimizer-protocol",
+  "name": "c35-optimizer-v1",
+  "sensitivity": {
+    "perturbation_fraction_of_bound_width": 0.05,
+    "seeds": [351001],
+    "maximum_active_directions": 8,
+    "negligible_standardized_norm": 1e-12,
+    "property_scales": {
+      "pressure": 50.0,
+      "compressibility": 0.0000045246326,
+      "expansion": 0.0000385931145,
+      "pressure_temperature_slope": 2.84318585,
+      "cohesion": 2.0,
+      "rdf": 0.15,
+      "energy": 2.0,
+      "structural_order": 0.1
+    }
+  },
+  "differential_evolution": {
+    "seeds": [351101, 351102, 351103],
+    "population_per_dimension": 8,
+    "maximum_generations": 10,
+    "strategy": "rand-1-binomial",
+    "mutation_scale": 0.7,
+    "crossover_probability": 0.9,
+    "initialization": "stratified-latin-hypercube-with-baseline",
+    "boundary_handling": "repeated-reflection"
+  },
+  "nelder_mead": {
+    "maximum_iterations": 50,
+    "initial_step_fraction": 0.05,
+    "reflection": 1.0,
+    "expansion": 2.0,
+    "contraction": 0.5,
+    "shrink": 0.5,
+    "coordinate_tolerance_fraction": 0.0001,
+    "fitness_tolerance": 0.0001
+  },
+  "execution": {
+    "maximum_concurrent_candidates": 4,
+    "sentinel_interval_generations": 5,
+    "hard_gate_penalty": 1000000.0,
+    "tier0_penalty": 1000000000.0
+  },
+  "sentinel_drift_limits": {
+    "central_pressure_abs_error_bar": 10.0,
+    "pressure_screen_relative_to_c34": 0.10,
+    "cohesion_relative_error": 0.005,
+    "rdf_rmse": 0.01,
+    "nve_range_kj_mol_bead": 0.0005,
+    "minimum_pair_distance_A": 0.10,
+    "temperature_K": 5.0
+  }
+}

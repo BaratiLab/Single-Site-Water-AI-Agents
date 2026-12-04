@@ -1,0 +1,1135 @@
+{
+  "models": {
+    "previous_round5": {
+      "source": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round5_validation",
+      "model_SHA256": "ee2b690057c727e25226d09ef03a7dbc1c2841fb2e7f6eb61d190865cb8f5a97"
+    },
+    "native_mW": {
+      "source": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_mw_comparison",
+      "model_SHA256": "580745b7c87bd5bea4b4ce79637b047bd3798c164f5c670618faaa0f7063edf2"
+    },
+    "new_candidate": {
+      "source": "/Users/amirbaratifarimani/Documents/Codex/2026-11-04/https-www-pnas-org-doi-epdf/outputs/cg_water/round6_validation",
+      "model_SHA256": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c"
+    }
+  },
+  "rows": [
+    {
+      "property": "Density",
+      "unit": "g/cm3",
+      "previous_round5": 0.9999015841685559,
+      "native_mW": 0.9967196571914607,
+      "new_candidate": 0.9954243771119262,
+      "reference": 0.997047039,
+      "method": "Unrestrained NPT,298.15K,1bar,512beads",
+      "qualification": "Same30ps equilibration+150ps production for allthree models; descriptive ten15psblocks"
+    },
+    {
+      "property": "Pressure at reference density",
+      "unit": "bar",
+      "previous_round5": -49.76973760330978,
+      "native_mW": -16.581852187493084,
+      "new_candidate": 66.44728629035369,
+      "reference": 1,
+      "method": "512beads,five-stateNVTcross,10ps equilibration+60ps production/state;EOSat298.15K/rho.99705",
+      "qualification": "Primarycentralresearchestimator;actualmeanTregression,nominalTsensitivityretained;blockbootstrapnotcoveragecertified"
+    },
+    {
+      "property": "Compressibility,EOS",
+      "unit": "1/bar",
+      "previous_round5": 4.833634102359663e-05,
+      "native_mW": 1.880335965356425e-05,
+      "new_candidate": 4.4351761120792514e-05,
+      "reference": 4.524632587e-05,
+      "method": "512beads,five-stateNVTcross,10ps equilibration+60ps production/state;EOSat298.15K/rho.99705",
+      "qualification": "Primarycentralresearchestimator;actualmeanTregression,nominalTsensitivityretained;blockbootstrapnotcoveragecertified"
+    },
+    {
+      "property": "Expansion,EOS",
+      "unit": "1/K",
+      "previous_round5": 0.0009828536894946809,
+      "native_mW": 0.00025674728821869797,
+      "new_candidate": 0.00013660312956934948,
+      "reference": 0.000257287426,
+      "method": "512beads,five-stateNVTcross,10ps equilibration+60ps production/state;EOSat298.15K/rho.99705",
+      "qualification": "Primarycentralresearchestimator;actualmeanTregression,nominalTsensitivityretained;blockbootstrapnotcoveragecertified"
+    },
+    {
+      "property": "Pressure-temperature coefficient,EOS",
+      "unit": "bar/K",
+      "previous_round5": 20.333638597403876,
+      "native_mW": 13.654330553105734,
+      "new_candidate": 3.079993355783761,
+      "reference": 5.6863717,
+      "method": "512beads,five-stateNVTcross,10ps equilibration+60ps production/state;EOSat298.15K/rho.99705",
+      "qualification": "Primarycentralresearchestimator;actualmeanTregression,nominalTsensitivityretained;blockbootstrapnotcoveragecertified"
+    },
+    {
+      "property": "Pressure,central anchored at reference T",
+      "unit": "bar",
+      "previous_round5": -57.370304784695406,
+      "native_mW": -48.324879599936146,
+      "new_candidate": 180.17482778647087,
+      "reference": 1,
+      "method": "Plane anchored at observed central NVT state; temperature-corrected to298.15K",
+      "qualification": "Sensitivity diagnostic; not replacement for locked global gate; substantial disagreement prevents pressure qualification"
+    },
+    {
+      "property": "Pressure,unrestrained NPT mean",
+      "unit": "bar",
+      "previous_round5": -27.422988798876943,
+      "native_mW": 12.570955573141395,
+      "new_candidate": 18.976632322597894,
+      "reference": 1,
+      "method": "298.15K,1bar target,NPT512,150psproduction",
+      "qualification": "Barostat-targeted mean is not independent reference-density pressure validation"
+    },
+    {
+      "property": "Compressibility,NPTfluctuation",
+      "unit": "1/bar",
+      "previous_round5": 4.772481670390133e-05,
+      "native_mW": 1.8409683473623515e-05,
+      "new_candidate": 4.111118123956067e-05,
+      "reference": 4.524632587e-05,
+      "method": "298.15K,512beadNPT,150psproduction",
+      "qualification": "Independentconsistencycheck,notselectedinsteadEOS"
+    },
+    {
+      "property": "Expansion,NPTfluctuation",
+      "unit": "1/K",
+      "previous_round5": 0.0009185874546272164,
+      "native_mW": 0.00021698525902162787,
+      "new_candidate": 0.00010218967503510033,
+      "reference": 0.000257287426,
+      "method": "298.15K,512beadNPT,150psproduction",
+      "qualification": "Independentconsistencycheck,notselectedinsteadEOS"
+    },
+    {
+      "property": "EffectiveCGCp,NPTfluctuation",
+      "unit": "J/mol/K",
+      "previous_round5": 28.792163459266256,
+      "native_mW": 31.26235224811396,
+      "new_candidate": 36.01941346622452,
+      "reference": 75.3276295,
+      "method": "298.15K,512beadNPT,150psproduction",
+      "qualification": "Independentconsistencycheck,notselectedinsteadEOS;CGCpnotdirectlyequivalenttomolecularwaterCp"
+    },
+    {
+      "property": "EffectiveCGCv,canonical",
+      "unit": "J/mol/K",
+      "previous_round5": 19.121506388007287,
+      "native_mW": 32.46391399844035,
+      "new_candidate": 35.03497999863799,
+      "reference": 74.5394702,
+      "method": "298.15K,rho.99705,512beadNVT60ps;COM-correctedkineticplusconfigurationalresponse",
+      "qualification": "Sampling-sensitivecovariancecheck;CGCvnotdirectlyequivalenttomolecularwaterCv"
+    },
+    {
+      "property": "Pressure-temperature coefficient,canonical",
+      "unit": "bar/K",
+      "previous_round5": 19.93140581501614,
+      "native_mW": 6.5832728302899675,
+      "new_candidate": 7.809224411126236,
+      "reference": 5.6863717,
+      "method": "298.15K,rho.99705,512beadNVT60ps;COM-correctedkineticplusconfigurationalresponse",
+      "qualification": "Sampling-sensitivecovariancecheck,notselectedinsteadEOS"
+    },
+    {
+      "property": "Ideal-vapor cohesion proxy",
+      "unit": "kJ/mol",
+      "previous_round5": 43.95429499111517,
+      "native_mW": 44.6465443709769,
+      "new_candidate": 43.967905201449625,
+      "reference": 43.98748,
+      "method": "298.15K,exactisolatedbeadenergyminusliquidU+RT\u2212PextV/N",
+      "qualification": "Notactualphasecoexistenceenthalpyofvaporization"
+    },
+    {
+      "property": "Experimental RDF RMS,full",
+      "unit": "dimensionless",
+      "previous_round5": null,
+      "native_mW": 0.1318197563434363,
+      "new_candidate": 0.12370728578222939,
+      "reference": 0,
+      "method": "295.15K,rho.997772886443,512beadNVT60ps;sharedexactr\u00b2shellaverageSkinnercurve,0.05Abins",
+      "qualification": "Previousround5matched295Knotcomputed;old298KOPC3diagnosticnotrelabeledexperimental;authorestimatederrorsnotindependentGaussians"
+    },
+    {
+      "property": "Experimental RDF RMS,firstshell",
+      "unit": "dimensionless",
+      "previous_round5": null,
+      "native_mW": 0.2384527190147831,
+      "new_candidate": 0.209376863901418,
+      "reference": 0,
+      "method": "295.15K,rho.997772886443,512beadNVT60ps;sharedexactr\u00b2shellaverageSkinnercurve,0.05Abins",
+      "qualification": "Previousround5matched295Knotcomputed;old298KOPC3diagnosticnotrelabeledexperimental;authorestimatederrorsnotindependentGaussians"
+    },
+    {
+      "property": "OOpeak position,matched295",
+      "unit": "A",
+      "previous_round5": null,
+      "native_mW": 2.825,
+      "new_candidate": 2.875,
+      "reference": 2.8,
+      "method": "295.15KmatchedNVT;geometry/peakmetrics computed before referencecomparison",
+      "qualification": "0.05Ahistogramresolution;oldmatchedstateuncomputed;qdoesnotcertifyphase"
+    },
+    {
+      "property": "OOpeak height,matched295",
+      "unit": "dimensionless",
+      "previous_round5": null,
+      "native_mW": 2.0809578112268485,
+      "new_candidate": 2.7668737504700216,
+      "reference": 2.57,
+      "method": "295.15KmatchedNVT;geometry/peakmetrics computed before referencecomparison",
+      "qualification": "0.05Ahistogramresolution;oldmatchedstateuncomputed;qdoesnotcertifyphase"
+    },
+    {
+      "property": "Nearest-four tetrahedral q,matched295",
+      "unit": "dimensionless",
+      "previous_round5": null,
+      "native_mW": 0.706382075170204,
+      "new_candidate": 0.7273292600491837,
+      "reference": null,
+      "method": "295.15KmatchedNVT;geometry/peakmetrics computed before referencecomparison",
+      "qualification": "0.05Ahistogramresolution;oldmatchedstateuncomputed;qdoesnotcertifyphase"
+    }
+  ],
+  "uncertainties": {
+    "Density": {
+      "previous_round5": {
+        "SE": 0.0006087437378860012,
+        "half_means": [
+          1.0008907216980534,
+          0.9989124466390582
+        ]
+      },
+      "native_mW": {
+        "SE": 0.0004239374239165325,
+        "half_means": [
+          0.9961197483662122,
+          0.9973195660167095
+        ]
+      },
+      "new_candidate": {
+        "SE": 0.0009407683405216426,
+        "half_means": [
+          0.9946280736271468,
+          0.9962206805967055
+        ]
+      }
+    },
+    "Pressure at reference density": {
+      "previous_round5": {
+        "CI95_descriptive": [
+          -64.44395884136144,
+          -33.998603341091396
+        ]
+      },
+      "native_mW": {
+        "CI95_descriptive": [
+          -56.51850396292917,
+          22.368900293452164
+        ]
+      },
+      "new_candidate": {
+        "CI95_descriptive": [
+          8.757757492485196,
+          124.48094907218697
+        ]
+      }
+    },
+    "Compressibility,EOS": {
+      "previous_round5": {
+        "CI95_descriptive": [
+          4.526418796700949e-05,
+          5.17024188686647e-05
+        ]
+      },
+      "native_mW": {
+        "CI95_descriptive": [
+          1.75557074776113e-05,
+          2.0282052653565037e-05
+        ]
+      },
+      "new_candidate": {
+        "CI95_descriptive": [
+          3.653084880366661e-05,
+          5.4997889159694897e-05
+        ]
+      }
+    },
+    "Expansion,EOS": {
+      "previous_round5": {
+        "CI95_descriptive": [
+          0.0008592950962189902,
+          0.001129059979091762
+        ]
+      },
+      "native_mW": {
+        "CI95_descriptive": [
+          0.0001452594277461139,
+          0.0003639441596662828
+        ]
+      },
+      "new_candidate": {
+        "CI95_descriptive": [
+          -0.00033328385168254396,
+          0.0005817456173657542
+        ]
+      }
+    },
+    "Pressure-temperature coefficient,EOS": {
+      "previous_round5": {
+        "CI95_descriptive": [
+          18.155904321090276,
+          22.902088999274007
+        ]
+      },
+      "native_mW": {
+        "CI95_descriptive": [
+          7.74259377219849,
+          19.13348926939989
+        ]
+      },
+      "new_candidate": {
+        "CI95_descriptive": [
+          -7.110709016707055,
+          12.950345525988258
+        ]
+      }
+    },
+    "Pressure,unrestrained NPT mean": {
+      "previous_round5": {
+        "SE": 23.102349936736694
+      },
+      "native_mW": {
+        "SE": 11.142682466368287
+      },
+      "new_candidate": {
+        "SE": 7.624718251756224
+      }
+    },
+    "Compressibility,NPTfluctuation": {
+      "previous_round5": {
+        "SE": 4.209645870302682e-06
+      },
+      "native_mW": {
+        "SE": 1.2417056421241194e-06
+      },
+      "new_candidate": {
+        "SE": 4.092332384757076e-06
+      }
+    },
+    "Expansion,NPTfluctuation": {
+      "previous_round5": {
+        "SE": 9.770969779211804e-05
+      },
+      "native_mW": {
+        "SE": 3.319948971272093e-05
+      },
+      "new_candidate": {
+        "SE": 7.303905438200315e-05
+      }
+    },
+    "EffectiveCGCp,NPTfluctuation": {
+      "previous_round5": {
+        "SE": 1.0661614063880722
+      },
+      "native_mW": {
+        "SE": 1.145271152137411
+      },
+      "new_candidate": {
+        "SE": 1.9938014699003155
+      }
+    },
+    "EffectiveCGCv,canonical": {
+      "previous_round5": {
+        "SE": 0.6057232117768523
+      },
+      "native_mW": {
+        "SE": 2.4212797016619545
+      },
+      "new_candidate": {
+        "SE": 1.292542396434481
+      }
+    },
+    "Pressure-temperature coefficient,canonical": {
+      "previous_round5": {
+        "SE": 1.5818515918149456
+      },
+      "native_mW": {
+        "SE": 5.964901099709179
+      },
+      "new_candidate": {
+        "SE": 4.907105589100889
+      }
+    },
+    "Ideal-vapor cohesion proxy": {
+      "previous_round5": {
+        "SE": 0.00989230670864376
+      },
+      "native_mW": {
+        "SE": 0.011178245732612219
+      },
+      "new_candidate": {
+        "SE": 0.0055865913279859476
+      }
+    },
+    "Experimental RDF RMS,full": {
+      "previous_round5": {
+        "not_computed": true
+      },
+      "native_mW": {
+        "SE_MD_only_descriptive": 0.0030034576769917935
+      },
+      "new_candidate": {
+        "SE_MD_only_descriptive": 0.0015869392415143405
+      }
+    },
+    "Experimental RDF RMS,firstshell": {
+      "previous_round5": {
+        "not_computed": true
+      },
+      "native_mW": {
+        "SE_MD_only_descriptive": 0.005670957690646279
+      },
+      "new_candidate": {
+        "SE_MD_only_descriptive": 0.004202038322309396
+      }
+    }
+  },
+  "new_candidate_gates": {
+    "locked_constraints_SHA256": "376d25cf6af5510af667782a6651ce8bb8619adf04ccf8a60cb6412f8fd91bec",
+    "primary_estimator_lock": "EOScentral kappa/alpha/P_T;NPTfluctuationandcanonicalcovarianceconsistencychecks,notcherry-selectedalternatives",
+    "gates": [
+      {
+        "property": "density",
+        "value": 0.9954243771119262,
+        "target": 0.997047039,
+        "absolute_tolerance": 0.004985235195,
+        "normalized_violation": 0.3254935473658844,
+        "central_research_gate_pass": true,
+        "scope": "UnrestrainedNPT298.15K"
+      },
+      {
+        "property": "pressure",
+        "value": 66.44728629035369,
+        "target": 1,
+        "absolute_tolerance": 150,
+        "normalized_violation": 0.43631524193569127,
+        "central_research_gate_pass": true,
+        "scope": "Reference-densityEOSintercept,notbarostatpressure"
+      },
+      {
+        "property": "kappa",
+        "value": 4.4351761120792514e-05,
+        "target": 4.524632587e-05,
+        "absolute_tolerance": 1.13115814675e-05,
+        "normalized_violation": 0.0790839682123771,
+        "central_research_gate_pass": true,
+        "scope": "EOScentralprimary,NPTindependentconsistencycheck"
+      },
+      {
+        "property": "alpha",
+        "value": 0.00013660312956934948,
+        "target": 0.000257287426,
+        "absolute_tolerance": 0.000128643713,
+        "normalized_violation": 0.9381282117583976,
+        "central_research_gate_pass": true,
+        "scope": "EOScentralprimary,NPTindependentconsistencycheck"
+      },
+      {
+        "property": "P_T",
+        "value": 3.079993355783761,
+        "target": 5.6863717,
+        "absolute_tolerance": 2.84318585,
+        "normalized_violation": 0.9167105077623535,
+        "central_research_gate_pass": true,
+        "scope": "EOScentralprimary,canonicalcovariancereported"
+      },
+      {
+        "property": "cohesion_proxy",
+        "value": 43.967905201449625,
+        "target": 43.98748,
+        "absolute_tolerance": 2,
+        "normalized_violation": 0.00978739927518646,
+        "central_research_gate_pass": true,
+        "scope": "Ideal-vaporproxy,notcoexistenceHvap"
+      },
+      {
+        "property": "peak_height",
+        "value": 2.7668737504700216,
+        "target": 2.57,
+        "absolute_tolerance": 0.771,
+        "normalized_violation": 0.2553485738910788,
+        "central_research_gate_pass": true,
+        "scope": "295.15Kmatchedcurve,experimentalpublishedpointbounds"
+      },
+      {
+        "property": "peak_position",
+        "value": 2.875,
+        "target": 2.8,
+        "absolute_tolerance": 0.1,
+        "normalized_violation": 0.7500000000000018,
+        "central_research_gate_pass": true,
+        "scope": "295.15Kmatchedcurve,0.05Abinresolution"
+      },
+      {
+        "property": "experimental_RDF_RMSE",
+        "value": 0.12370728578222939,
+        "target": 0,
+        "absolute_tolerance": 0.15,
+        "normalized_violation": 0.824715238548196,
+        "central_research_gate_pass": true,
+        "scope": "Sharedexactr\u00b2shellaverageexperimentalcurve,notchi-square"
+      }
+    ],
+    "positive_EOS_slope": true,
+    "all_mean_research_gates_pass": true,
+    "worst_normalized_violation": 0.9381282117583976,
+    "failed_mean_research_gates": [],
+    "experimental_accuracy_certified": false,
+    "qualification": "Meanresearchgatepassaloneisnotcertifiedaccuracy. Finite-durationblockuncertainty/drift/phaseconstraintsallretained. No rawCGCp/Cv ortransport/dielectric/phaseclaimfromthese gates."
+  },
+  "eos_sensitivity": {
+    "previous_round5": {
+      "kappa_bar_inverse": 4.889686273977982e-05,
+      "alpha_K_inverse": 0.0010104690394579902
+    },
+    "native_mW": {
+      "kappa_bar_inverse": 1.8910043102708702e-05,
+      "alpha_K_inverse": 0.0002560595839621112
+    },
+    "new_candidate": {
+      "kappa_bar_inverse": 4.4526751054172386e-05,
+      "alpha_K_inverse": 0.00013063271845227585
+    }
+  },
+  "eos_model_diagnostics": {
+    "previous_round5": {
+      "actual_mean_temperature": {
+        "global_linear": {
+          "intercept_bar": -49.76973760330978,
+          "dP_drho_bar_per_g_cm3": 20749.579033272552,
+          "dP_dT_bar_per_K": 20.333638597403876,
+          "kappa_bar_inverse": 4.833634102359663e-05,
+          "alpha_K_inverse": 0.0009828536894946809,
+          "rho_root_1bar_linearized": 0.9994967839815881,
+          "residuals_bar": [
+            20.58193609966088,
+            -7.6151897751972015,
+            19.549972729760327,
+            -15.820316034850691,
+            -16.696403019409075
+          ],
+          "state_pressure_SE_bar": [
+            20.39688633853807,
+            25.452753858494514,
+            11.657878771964299,
+            19.62359847587855,
+            26.34618345779136
+          ],
+          "residual_over_SE": [
+            1.0090724514541798,
+            -0.29918922791357344,
+            1.6769751266221349,
+            -0.8061883275025793,
+            -0.6337313731287879
+          ],
+          "max_abs_residual_bar": 20.58193609966088,
+          "max_abs_residual_over_SE": 1.6769751266221349
+        },
+        "central_observed": {
+          "state_index": 1,
+          "pressure_bar": -63.35300047415955,
+          "pressure_SE_bar": 25.452753858494514,
+          "temperature_K": 297.8564926148331,
+          "rho_g_cm3": 0.99705,
+          "global_intercept_minus_observed_bar": 13.583262870849772
+        },
+        "central_anchored_linear": {
+          "intercept_bar": -57.370304784695406,
+          "dP_drho_bar_per_g_cm3": 20761.324184118752,
+          "dP_dT_bar_per_K": 20.383458787799636,
+          "kappa_bar_inverse": 4.830899606179936e-05,
+          "alpha_K_inverse": 0.000984704430305662,
+          "rho_root_1bar_linearized": 0.9998614923820391,
+          "residuals_bar": [
+            28.365957149647613,
+            0.0,
+            26.943708601754224,
+            -7.71033394775543,
+            -9.601224290598452
+          ]
+        },
+        "quadratic_cross_interpolation": {
+          "intercept_bar": -57.3923528561771,
+          "dP_drho_bar_per_g_cm3": 20637.747907097502,
+          "dP_dT_bar_per_K": 20.283898422136417,
+          "kappa_bar_inverse": 4.859826434372747e-05,
+          "alpha_K_inverse": 0.000985762257440302,
+          "rho_root_1bar_linearized": 0.9998793955871074,
+          "d2P_drho2": 181106.6282340079,
+          "d2P_dT2": -0.16654475851901498,
+          "coefficients_order_P0_rho_T_rho2_T2": [
+            -57.3923528561771,
+            20637.747907097502,
+            20.283898422136417,
+            90553.31411700395,
+            -0.08327237925950749
+          ],
+          "condition_number": 5.206102837653023,
+          "rank": 5,
+          "residual_degrees_of_freedom": 0,
+          "quadratic_density_roots_g_cm3": [
+            0.7663477326656984,
+            0.9998451155272294
+          ],
+          "density_roots_inside_sampled_interval": [
+            0.9998451155272294
+          ]
+        }
+      },
+      "nominal_temperature": {
+        "global_linear": {
+          "intercept_bar": -50.2038140051188,
+          "dP_drho_bar_per_g_cm3": 20511.719403878647,
+          "dP_dT_bar_per_K": 20.665314354328252,
+          "kappa_bar_inverse": 4.889686273977982e-05,
+          "alpha_K_inverse": 0.0010104690394579902,
+          "rho_root_1bar_linearized": 0.9995463199328593,
+          "residuals_bar": [
+            23.817655709135522,
+            -13.14918646904075,
+            22.62345570143549,
+            -16.645962470760935,
+            -16.645962470760878
+          ],
+          "state_pressure_SE_bar": [
+            20.39688633853807,
+            25.452753858494514,
+            11.657878771964299,
+            19.62359847587855,
+            26.34618345779136
+          ],
+          "residual_over_SE": [
+            1.1677103707801821,
+            -0.5166115439666811,
+            1.9406151105158165,
+            -0.8482624882088908,
+            -0.6318168435071064
+          ],
+          "max_abs_residual_bar": 23.817655709135522,
+          "max_abs_residual_over_SE": 1.9406151105158165
+        },
+        "central_observed": {
+          "state_index": 1,
+          "pressure_bar": -63.35300047415955,
+          "pressure_SE_bar": 25.452753858494514,
+          "temperature_K": 298.15,
+          "rho_g_cm3": 0.99705,
+          "global_intercept_minus_observed_bar": 13.14918646904075
+        },
+        "central_anchored_linear": {
+          "intercept_bar": -63.35300047415955,
+          "dP_drho_bar_per_g_cm3": 20531.027890221794,
+          "dP_dT_bar_per_K": 20.665314354328256,
+          "kappa_bar_inverse": 4.885087749191586e-05,
+          "alpha_K_inverse": 0.0010095187398552199,
+          "rho_root_1bar_linearized": 1.0001844266258002,
+          "residuals_bar": [
+            37.29605187032695,
+            0.0,
+            35.42605484061676,
+            -3.49677600172015,
+            -3.49677600172015
+          ]
+        },
+        "quadratic_cross_interpolation": {
+          "intercept_bar": -63.35300047415964,
+          "dP_drho_bar_per_g_cm3": 20370.601024135925,
+          "dP_dT_bar_per_K": 20.66531435432826,
+          "kappa_bar_inverse": 4.923559825554415e-05,
+          "alpha_K_inverse": 0.0010174691153742358,
+          "rho_root_1bar_linearized": 1.0002091115253748,
+          "d2P_drho2": 237774.17671717936,
+          "d2P_dT2": -0.06993552003440086,
+          "coefficients_order_P0_rho_T_rho2_T2": [
+            -63.35300047415964,
+            20370.601024135925,
+            20.66531435432826,
+            118887.08835858968,
+            -0.03496776001720043
+          ],
+          "condition_number": 5.218095985306121,
+          "rank": 5,
+          "residual_degrees_of_freedom": 0,
+          "quadratic_density_roots_g_cm3": [
+            0.822602981260535,
+            1.000152919852177
+          ],
+          "density_roots_inside_sampled_interval": [
+            1.000152919852177
+          ]
+        }
+      },
+      "qualification": "Primary locked global linear EOS is unchanged. Anchored and exactly identified five-parameter quadratic cross interpolation are sensitivity diagnostics, not independent validation. No rho-temperature cross derivative is identifiable from this design; zero quadratic residual does not establish model adequacy. Residual/SE omits temperature predictor uncertainty. Bootstrap intervals describe finite-block sampling only.",
+      "paired_block_bootstrap95_sensitivity": {
+        "central_anchored_linear": {
+          "intercept_bar": [
+            -89.1672450445951,
+            -25.998497836184963
+          ],
+          "kappa_bar_inverse": [
+            4.540042291815894e-05,
+            5.1932830305397486e-05
+          ],
+          "alpha_K_inverse": [
+            0.0008685668596153658,
+            0.0011434160928016587
+          ],
+          "dP_dT_bar_per_K": [
+            18.12084529129153,
+            23.238353217023757
+          ]
+        },
+        "quadratic_cross_interpolation": {
+          "intercept_bar": [
+            -90.71458857307898,
+            -25.72886019995867
+          ],
+          "kappa_bar_inverse": [
+            4.5605178552652645e-05,
+            5.239075562041643e-05
+          ],
+          "alpha_K_inverse": [
+            0.0008607170495784333,
+            0.0011447767151007622
+          ],
+          "dP_dT_bar_per_K": [
+            17.900940476262242,
+            23.09861340055559
+          ]
+        }
+      }
+    },
+    "native_mW": {
+      "actual_mean_temperature": {
+        "global_linear": {
+          "intercept_bar": -16.581852187493084,
+          "dP_drho_bar_per_g_cm3": 53339.33651895117,
+          "dP_dT_bar_per_K": 13.654330553105734,
+          "kappa_bar_inverse": 1.880335965356425e-05,
+          "alpha_K_inverse": 0.00025674728821869797,
+          "rho_root_1bar_linearized": 0.9973796226262815,
+          "residuals_bar": [
+            42.16056231486823,
+            -31.785934831868616,
+            40.04666225450933,
+            -26.557857504072786,
+            -23.86343223352273
+          ],
+          "state_pressure_SE_bar": [
+            47.88581982914692,
+            51.15653413602151,
+            56.843976902663165,
+            51.16165243818529,
+            36.124636459466366
+          ],
+          "residual_over_SE": [
+            0.8804393965748945,
+            -0.6213465272559733,
+            0.7045014166247247,
+            -0.5190969454350719,
+            -0.660586086736089
+          ],
+          "max_abs_residual_bar": 42.16056231486823,
+          "max_abs_residual_over_SE": 0.8804393965748945
+        },
+        "central_observed": {
+          "state_index": 1,
+          "pressure_bar": -49.75659487183347,
+          "pressure_SE_bar": 51.15653413602151,
+          "temperature_K": 298.04828810375795,
+          "rho_g_cm3": 0.99705,
+          "global_intercept_minus_observed_bar": 33.17474268434039
+        },
+        "central_anchored_linear": {
+          "intercept_bar": -48.324879599936146,
+          "dP_drho_bar_per_g_cm3": 53394.98783991056,
+          "dP_dT_bar_per_K": 14.076183069978086,
+          "kappa_bar_inverse": 1.878376171290486e-05,
+          "alpha_K_inverse": 0.000264403668613694,
+          "rho_root_1bar_linearized": 0.9979737735899074,
+          "residuals_bar": [
+            74.61583358037024,
+            0.0,
+            70.8746497239731,
+            8.947446075000414,
+            3.358135738342284
+          ]
+        },
+        "quadratic_cross_interpolation": {
+          "intercept_bar": -48.36688177988893,
+          "dP_drho_bar_per_g_cm3": 53065.43157381385,
+          "dP_dT_bar_per_K": 13.670094712519983,
+          "kappa_bar_inverse": 1.8900415929967895e-05,
+          "alpha_K_inverse": 0.00025837047586868263,
+          "rho_root_1bar_linearized": 0.997980302087739,
+          "d2P_drho2": 476400.7195106543,
+          "d2P_dT2": 0.13497190221549185,
+          "coefficients_order_P0_rho_T_rho2_T2": [
+            -48.36688177988893,
+            53065.43157381385,
+            13.670094712519983,
+            238200.35975532714,
+            0.06748595110774593
+          ],
+          "condition_number": 5.330592583984419,
+          "rank": 5,
+          "residual_degrees_of_freedom": 0,
+          "quadratic_density_roots_g_cm3": [
+            0.7733470963296805,
+            0.9979764493092883
+          ],
+          "density_roots_inside_sampled_interval": [
+            0.9979764493092883
+          ]
+        }
+      },
+      "nominal_temperature": {
+        "global_linear": {
+          "intercept_bar": -10.902299247796757,
+          "dP_drho_bar_per_g_cm3": 53038.41576673442,
+          "dP_dT_bar_per_K": 13.540930740947537,
+          "kappa_bar_inverse": 1.8910043102708702e-05,
+          "alpha_K_inverse": 0.0002560595839621112,
+          "rho_root_1bar_linearized": 0.9972744090264714,
+          "residuals_bar": [
+            39.008833348585426,
+            -38.854295624036716,
+            37.052958696010364,
+            -18.60374821026852,
+            -18.60374821026852
+          ],
+          "state_pressure_SE_bar": [
+            47.88581982914692,
+            51.15653413602151,
+            56.843976902663165,
+            51.16165243818529,
+            36.124636459466366
+          ],
+          "residual_over_SE": [
+            0.8146218126319247,
+            -0.7595177484214619,
+            0.6518361436860414,
+            -0.3636268049149899,
+            -0.5149878319507201
+          ],
+          "max_abs_residual_bar": 39.008833348585426,
+          "max_abs_residual_over_SE": 0.8146218126319247
+        },
+        "central_observed": {
+          "state_index": 1,
+          "pressure_bar": -49.75659487183347,
+          "pressure_SE_bar": 51.15653413602151,
+          "temperature_K": 298.15,
+          "rho_g_cm3": 0.99705,
+          "global_intercept_minus_observed_bar": 38.854295624036716
+        },
+        "central_anchored_linear": {
+          "intercept_bar": -49.75659487183347,
+          "dP_drho_bar_per_g_cm3": 53095.47006725675,
+          "dP_dT_bar_per_K": 13.540930740947537,
+          "kappa_bar_inverse": 1.8889723115321726e-05,
+          "alpha_K_inverse": 0.00025578443242024724,
+          "rho_root_1bar_linearized": 0.9980059496282364,
+          "residuals_bar": [
+            78.83590479652787,
+            0.0,
+            74.88312962567124,
+            20.250547413768174,
+            20.25054741376819
+          ]
+        },
+        "quadratic_cross_interpolation": {
+          "intercept_bar": -49.75659487183375,
+          "dP_drho_bar_per_g_cm3": 52756.361863913335,
+          "dP_dT_bar_per_K": 13.540930740947534,
+          "kappa_bar_inverse": 1.9011142785688968e-05,
+          "alpha_K_inverse": 0.0002574285677672787,
+          "rho_root_1bar_linearized": 0.9980120942968501,
+          "d2P_drho2": 502603.93308982684,
+          "d2P_dT2": 0.405010948275366,
+          "coefficients_order_P0_rho_T_rho2_T2": [
+            -49.75659487183375,
+            52756.361863913335,
+            13.540930740947534,
+            251301.96654491342,
+            0.202505474137683
+          ],
+          "condition_number": 5.218095985306121,
+          "rank": 5,
+          "residual_degrees_of_freedom": 0,
+          "quadratic_density_roots_g_cm3": [
+            0.7861601259944375,
+            0.9980077250882775
+          ],
+          "density_roots_inside_sampled_interval": [
+            0.9980077250882775
+          ]
+        }
+      },
+      "qualification": "Primary locked global linear EOS is unchanged. Anchored and exactly identified five-parameter quadratic cross interpolation are sensitivity diagnostics, not independent validation. No rho-temperature cross derivative is identifiable from this design; zero quadratic residual does not establish model adequacy. Residual/SE omits temperature predictor uncertainty. Bootstrap intervals describe finite-block sampling only.",
+      "paired_block_bootstrap95_sensitivity": {
+        "central_anchored_linear": {
+          "intercept_bar": [
+            -129.72799670775527,
+            58.25355666356249
+          ],
+          "kappa_bar_inverse": [
+            1.7496912998891645e-05,
+            2.021456384704026e-05
+          ],
+          "alpha_K_inverse": [
+            0.00014765981646279176,
+            0.00036982258878458566
+          ],
+          "dP_dT_bar_per_K": [
+            7.808627991470684,
+            19.75471597745331
+          ]
+        },
+        "quadratic_cross_interpolation": {
+          "intercept_bar": [
+            -130.72024782153963,
+            59.555625637994794
+          ],
+          "kappa_bar_inverse": [
+            1.7619692369303663e-05,
+            2.035335207870179e-05
+          ],
+          "alpha_K_inverse": [
+            0.00013188803301556666,
+            0.00038241534795105706
+          ],
+          "dP_dT_bar_per_K": [
+            6.962077583548344,
+            20.206419764091763
+          ]
+        }
+      }
+    },
+    "new_candidate": {
+      "actual_mean_temperature": {
+        "global_linear": {
+          "intercept_bar": 66.44728629035369,
+          "dP_drho_bar_per_g_cm3": 22613.729486790016,
+          "dP_dT_bar_per_K": 3.079993355783761,
+          "kappa_bar_inverse": 4.4351761120792514e-05,
+          "alpha_K_inverse": 0.00013660312956934948,
+          "rho_root_1bar_linearized": 0.9941558605645484,
+          "residuals_bar": [
+            -42.207811258213894,
+            114.28640354094718,
+            -40.09154217006238,
+            -13.972208856521952,
+            -18.014841256189698
+          ],
+          "state_pressure_SE_bar": [
+            70.345736461904,
+            59.63009013162594,
+            55.65611110106224,
+            90.08550464867126,
+            66.90545438896426
+          ],
+          "residual_over_SE": [
+            -0.6000052509375845,
+            1.9165894817310234,
+            -0.7203439366660529,
+            -0.155099412619298,
+            -0.2692581856100683
+          ],
+          "max_abs_residual_bar": 114.28640354094718,
+          "max_abs_residual_over_SE": 1.9165894817310234
+        },
+        "central_observed": {
+          "state_index": 1,
+          "pressure_bar": 182.64523271492257,
+          "pressure_SE_bar": 59.63009013162594,
+          "temperature_K": 298.77063214520643,
+          "rho_g_cm3": 0.99705,
+          "global_intercept_minus_observed_bar": -116.19794642456888
+        },
+        "central_anchored_linear": {
+          "intercept_bar": 180.17482778647087,
+          "dP_drho_bar_per_g_cm3": 22472.32577153381,
+          "dP_dT_bar_per_K": 3.9804656389976376,
+          "kappa_bar_inverse": 4.4630837877884565e-05,
+          "alpha_K_inverse": 0.00017765151661259374,
+          "rho_root_1bar_linearized": 0.9890768676412018,
+          "residuals_bar": [
+            -159.08152599971095,
+            0.0,
+            -151.10529349833365,
+            -118.61942828163194,
+            -140.9986084218057
+          ]
+        },
+        "quadratic_cross_interpolation": {
+          "intercept_bar": 181.1897538510673,
+          "dP_drho_bar_per_g_cm3": 23110.14965989756,
+          "dP_dT_bar_per_K": 3.1278107548297447,
+          "kappa_bar_inverse": 4.3399058119850284e-05,
+          "alpha_K_inverse": 0.0001357440407367489,
+          "rho_root_1bar_linearized": 0.989253003593536,
+          "d2P_drho2": -1016053.4120808573,
+          "d2P_dT2": -2.5221229711660973,
+          "coefficients_order_P0_rho_T_rho2_T2": [
+            181.1897538510673,
+            23110.14965989756,
+            3.1278107548297447,
+            -508026.70604042866,
+            -1.2610614855830486
+          ],
+          "condition_number": 5.216345980879833,
+          "rank": 5,
+          "residual_degrees_of_freedom": 0,
+          "quadratic_density_roots_g_cm3": [
+            1.0493250210263756,
+            0.9902650081101211
+          ],
+          "density_roots_inside_sampled_interval": [
+            0.9902650081101211
+          ]
+        }
+      },
+      "nominal_temperature": {
+        "global_linear": {
+          "intercept_bar": 67.34876979253825,
+          "dP_drho_bar_per_g_cm3": 22524.857630598453,
+          "dP_dT_bar_per_K": 2.93380305904971,
+          "kappa_bar_inverse": 4.4526751054172386e-05,
+          "alpha_K_inverse": 0.00013063271845227585,
+          "rho_root_1bar_linearized": 0.9941044200154052,
+          "residuals_bar": [
+            -42.10973069058963,
+            115.29646292238432,
+            -39.998379291062065,
+            -16.594176470361624,
+            -16.594176470361617
+          ],
+          "state_pressure_SE_bar": [
+            70.345736461904,
+            59.63009013162594,
+            55.65611110106224,
+            90.08550464867126,
+            66.90545438896426
+          ],
+          "residual_over_SE": [
+            -0.5986109863729171,
+            1.9335282349545648,
+            -0.7186700346064723,
+            -0.1842047345472287,
+            -0.24802426979852854
+          ],
+          "max_abs_residual_bar": 115.29646292238432,
+          "max_abs_residual_over_SE": 1.9335282349545648
+        },
+        "central_observed": {
+          "state_index": 1,
+          "pressure_bar": 182.64523271492257,
+          "pressure_SE_bar": 59.63009013162594,
+          "temperature_K": 298.15,
+          "rho_g_cm3": 0.99705,
+          "global_intercept_minus_observed_bar": -115.29646292238432
+        },
+        "central_anchored_linear": {
+          "intercept_bar": 182.64523271492257,
+          "dP_drho_bar_per_g_cm3": 22355.554367237677,
+          "dP_dT_bar_per_K": 2.9338030590497093,
+          "kappa_bar_inverse": 4.48639614018331e-05,
+          "alpha_K_inverse": 0.00013162202720178604,
+          "rho_root_1bar_linearized": 0.9889247157985432,
+          "residuals_bar": [
+            -160.29281425327517,
+            0.0,
+            -152.25584863612045,
+            -131.89063939274595,
+            -131.89063939274592
+          ]
+        },
+        "quadratic_cross_interpolation": {
+          "intercept_bar": 182.64523271492237,
+          "dP_drho_bar_per_g_cm3": 23045.044877818895,
+          "dP_dT_bar_per_K": 2.933803059049714,
+          "kappa_bar_inverse": 4.3521665224166746e-05,
+          "alpha_K_inverse": 0.00012768399456959797,
+          "rho_root_1bar_linearized": 0.9891678182260882,
+          "d2P_drho2": -1021917.6033770965,
+          "d2P_dT2": -2.6378127878549162,
+          "coefficients_order_P0_rho_T_rho2_T2": [
+            182.64523271492237,
+            23045.044877818895,
+            2.933803059049714,
+            -510958.80168854824,
+            -1.3189063939274581
+          ],
+          "condition_number": 5.218095985306121,
+          "rank": 5,
+          "residual_degrees_of_freedom": 0,
+          "quadratic_density_roots_g_cm3": [
+            1.0489952872244142,
+            0.9902062841775515
+          ],
+          "density_roots_inside_sampled_interval": [
+            0.9902062841775515
+          ]
+        }
+      },
+      "qualification": "Primary locked global linear EOS is unchanged. Anchored and exactly identified five-parameter quadratic cross interpolation are sensitivity diagnostics, not independent validation. No rho-temperature cross derivative is identifiable from this design; zero quadratic residual does not establish model adequacy. Residual/SE omits temperature predictor uncertainty. Bootstrap intervals describe finite-block sampling only.",
+      "paired_block_bootstrap95_sensitivity": {
+        "central_anchored_linear": {
+          "intercept_bar": [
+            74.61838159744234,
+            292.8194983428403
+          ],
+          "kappa_bar_inverse": [
+            3.685940479589317e-05,
+            5.5980681756878154e-05
+          ],
+          "alpha_K_inverse": [
+            -0.0003522097468207033,
+            0.0006585844256274919
+          ],
+          "dP_dT_bar_per_K": [
+            -7.48832267132296,
+            14.48655435055327
+          ]
+        },
+        "quadratic_cross_interpolation": {
+          "intercept_bar": [
+            76.04269933872276,
+            297.0322831119461
+          ],
+          "kappa_bar_inverse": [
+            3.575228261381482e-05,
+            5.4466722075454025e-05
+          ],
+          "alpha_K_inverse": [
+            -0.00030826472218630825,
+            0.0005682226569846778
+          ],
+          "dP_dT_bar_per_K": [
+            -6.810883635804144,
+            12.723741390206628
+          ]
+        }
+      }
+    }
+  },
+  "sampling_scope": "AllthreeNPTmodels150psproduction+30eq;allthreeEOS512five-state60psproduction+10eq. Matched295experimentalcurveavailableonlynativeMW/newcandidate;previousnotcomputed.",
+  "overall_qualification": "NOT QUALIFIED: mean research gates pass, but expansion/PT confidence intervals include zero and pressure intercept/root are estimator-sensitive. No transport progression.",
+  "qualification": "No borrowedoldfriction/diffusion/caloric/phasevalues;centralresearchgatepassnotexperimentalaccuracycertification."
+}

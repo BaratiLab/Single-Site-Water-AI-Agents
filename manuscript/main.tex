@@ -1,0 +1,334 @@
+\documentclass[aip,jcp,reprint,amsmath,amssymb,floatfix,superscriptaddress,nofootinbib,nobibnotes]{revtex4-2}
+\usepackage{graphicx,booktabs,xcolor}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\input{placeholders.tex}
+\newcommand{\pos}[1]{[ #1 ]_+}
+\newcommand{\pt}{(\partial P/\partial T)_\rho}
+\newcommand{\fig}[1]{\includegraphics[width=\linewidth]{figures/#1.pdf}}
+\newcommand{\llm}{LLM-mW}
+\newcommand{\rowsep}{\noalign{{\color{black!20}\hrule height 0.3pt}\vskip-0.3pt}}
+\newcommand{\twoline}[2]{\begin{tabular}[t]{@{}l@{}}#1\\#2\end{tabular}}
+
+\begin{document}
+\title{LLM agents refine a single-site water model}
+
+\author{Alexander Zhao}
+\affiliation{Department of Materials Science and Engineering,
+Carnegie Mellon University, Pittsburgh, Pennsylvania 15213, USA}
+
+\author{Achuth Chandrasekhar}
+\affiliation{Department of Mechanical Engineering,
+Carnegie Mellon University, Pittsburgh, Pennsylvania 15213, USA}
+
+\author{Dariush M. Heiranian}
+\affiliation{Department of Mechanical and Aerospace Engineering,
+North Carolina State University, Raleigh, North Carolina 27606, USA}
+
+\author{Amir Barati Farimani}
+\email[Corresponding author: ]{barati@cmu.edu}
+\affiliation{Department of Mechanical Engineering,
+Carnegie Mellon University, Pittsburgh, Pennsylvania 15213, USA}
+
+\begin{abstract}
+Automated fitting can tune the parameters of an interatomic potential, but changing its functional form requires diagnosing why a model fails. We report a proof of concept in which large language model (LLM) agents refine the single-site mW water potential through repeated cycles of proposal, molecular dynamics testing, diagnosis and model freezing, with humans approving each launch. Starting from a polynomial representation of mW, the agents added a coordination embedding and flexible radial terms, then pursued a remaining thermal-response error through coefficient optimization, independent agent reviews and falsification tests. The resulting model, \llm, retains the accuracy of mW for ambient structure and energetics, with the density at 298~K within 0.1\% of water, the enthalpy of vaporization within 1.2\% and a slightly lower radial distribution function error. It gives an isothermal compressibility of $46.4\times10^{-6}$~bar$^{-1}$ at 298~K, against 45.3 for water and 19.5 for mW. Among properties never used in fitting, it places the density maximum at 278.5~K, against 277~K for water and below 253~K for mW, predicts the density at 1000~bar within 0.3\%, and gives an ice~I$_h$ density of 0.916~g\,cm$^{-3}$, against 0.917 for ice and 0.979 for mW. The agents traced the remaining expansion error to the thermal-pressure coefficient, which is 4.3~bar\,K$^{-1}$ in \llm\ and 5.7~bar\,K$^{-1}$ in water. A targeted change to three coefficients did not remove this deficit. \llm\ overestimates the melting temperature by about 20~K, with an entropy of melting 17\% below experiment, and has a self-diffusion coefficient 2.2 times that of water. We document the agents' decisions, their errors, the human interventions and the computational cost.
+\end{abstract}
+\maketitle
+
+%% ------------------------------------------------------------------
+\section{Introduction}
+A single neutral site per molecule makes water simulations far cheaper than atomistic models with electrostatics. The best-known example is mW, which combines the two-body and three-body terms of the Stillinger--Weber potential so that the tetrahedral order of water emerges from short-range interactions alone \cite{molinero2009,stillinger1985}. mW reproduces the melting point and the structure of ice and has become a standard model for ice nucleation and growth. Its description of the liquid is less accurate. It is more than twice as stiff as water, and its density maximum lies far below 277~K. Chan \textit{et al.} refitted the mW parameters with machine learning to give ML-mW and fitted a bond-order potential, ML-BOP, to the same targets \cite{chan2019}. Both are parameter fits within a fixed functional form, and they show the trade-offs such fits face. In their benchmarks, ML-mW brings the density maximum close to experiment but melts 16~K too warm, while ML-BOP, a different form, gets both right.
+
+Deciding which term a potential is missing is a different task from tuning the terms it has. It requires diagnosing a model failure, forming a hypothesis about its physical cause and designing a test that could refute it. This judgment has so far come from human experts. Large language model (LLM) agents can now plan experiments, write code, run simulations and propose functional forms \cite{boiko2023,bran2024,shojaee2025}. Whether their judgment holds up when every claim is checked by independent molecular dynamics (MD) is an open question.
+
+Single-site water is a useful test case because its limits are physical as well as numerical. An exact coarse-grained potential is a many-body potential of mean force, a free energy that changes with the thermodynamic state, so a single temperature-independent form cannot in general reproduce structure, compressibility and thermal response at once \cite{louis2002,wagner2016,dunn2015}. A useful agent should improve the model where the form allows it and recognize where it does not.
+
+This paper reports such a campaign. Agents started from a polynomial representation of mW and produced a model we denote \llm. We make three contributions. First, we describe a workflow in which every accepted candidate is frozen and validated by independent MD under a protocol committed before the runs. Second, we follow the agents' path from mW to \llm, including the hypotheses they abandoned and the errors they made. Third, we benchmark \llm\ against mW, ML-mW and ML-BOP under a common protocol that includes liquid and ice properties held out from fitting.
+
+%% ------------------------------------------------------------------
+\section{Agentic workflow}
+\label{sec:workflow}
+
+The campaign ran in four stages (Table~\ref{tab:stages}). It began by fitting polynomial water potentials to \textit{ab initio} data \cite{cheng2019}. Three- and four-site models with electrostatics fitted forces well but failed to give a stable ambient density, and the human supervisor redirected the search first to an electrostatics-free potential and then to a single coarse-grained bead. Six single-bead rounds followed. Each round was run by a small team of specialist agents responsible for fitting, implementation, property checks and independent validation. In round six, the agents used LLM-SR \cite{shojaee2025}, which prompts an LLM with the best-scoring candidates found so far. The functions it proposed were scored by MD. This stage produced checkpoint~2.
+
+\begin{table*}[t]
+\caption{Stages of the campaign. The human-message column counts every recorded message from the human, with the number that set goals or made scientific suggestions in parentheses. MD time is the aggregate production trajectory time of each stage, rounded separately, and 2,032~ns in total.}
+\label{tab:stages}
+\footnotesize
+\begin{tabular}{p{0.30\linewidth}p{0.10\linewidth}p{0.30\linewidth}rr}
+\toprule
+Stage & Output & Agents and LLMs & Human messages & MD time (ns)\\
+\midrule
+1. Single-bead search & Checkpoint~2 & Codex, \tbd{PI: model}, with the LLM-SR search method in round six & 46 (17) & 17\\
+2. Audit and coefficient optimization & Checkpoint~3 & Codex gpt-5.6-sol, reviewers gpt-6.2-sol and gpt-6.1-terra & 246 (19) & 774\\
+3--4. Form tests and coefficient change & \llm & Codex gpt-5.6-sol and gpt-6.2-astra, Claude Code claude-opus-5-5 & 32 (9) & 87\\
+Benchmark & & Claude Code claude-opus-5-5, Codex gpt-6.2-sol & 48 (16) & 1,153\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The second stage audited checkpoint~2 and refined its coefficients. A Codex agent built a deterministic pipeline of sensitivity screening, differential evolution and Nelder--Mead optimization \cite{storn1997,nelder1965} that evaluated 2,253 coefficient sets with short MD. Three independent reviewer agents assessed the leading candidate, and their findings were reconciled before any further step. This stage produced checkpoint~3. In the third stage the agents tested whether changes to the functional form could repair the thermal response of checkpoint~3. In the fourth stage, a Claude Code agent designed and confirmed a three-coefficient change, giving \llm, and ran the liquid benchmark. Codex agents ran the lineage and ice benchmarks.
+
+Every candidate entered the loop of Fig.~\ref{fig:workflow}. Implementation tests compared analytic forces and virials with finite differences and tested energy conservation. Short MD screens then estimated the properties used for selection. Candidates that passed were frozen, and a separate protocol fixed the states, seeds, run lengths and acceptance rules before confirmation with fresh seeds and three replicas per state. Each protocol and result was committed to version control, so every number in this paper can be traced to a frozen model and a recorded decision.
+
+\begin{figure*}[t]
+\fig{workflow}
+\caption{Development loop used in every stage. In the first stage, a sampler proposed functions in batches, and only the selected model went on to a reserved validation.}
+\label{fig:workflow}
+\end{figure*}
+
+Humans set goals and approved launches. Across the campaign, the log contains 372 human messages. Of these, to the nearest percent, 46\% asked for status or presentation, 32\% approved a proposed step, 11\% set a goal or changed direction, 6\% corrected the agent and 6\% made a specific scientific suggestion. Nine of the 21 scientific suggestions came during the explicit-site stage. The six single-bead rounds that produced checkpoint~2 received ten human messages, none of which made a scientific suggestion. The two changes of direction, to an electrostatics-free model and then to a single bead, came from the human. Apart from the decisions marked as human in Table~\ref{tab:episodes}, the choice of terms, protocols and acceptance rules came from the agents. Three human interventions changed the course of the work, and we identify them in Sec.~\ref{sec:iteration}.
+
+%% ------------------------------------------------------------------
+\section{Simulation and analysis}
+\label{sec:methods}
+Unless stated otherwise, simulations used LAMMPS \cite{thompson2022} with 512 beads, a 1~fs time step and three independent replicas per state, each with 100~ps of equilibration. The isothermal compressibility $\kappa_T$ and the thermal-pressure coefficient $\pt$ came from 2~ns NVT runs at nine states, combining 288.15, 298.15 and 308.15~K with 0.980, 0.99705 and 1.015~g\,cm$^{-3}$. A linear fit $P=P_0+b(\rho-\rho_0)+c(T-T_0)$ about the central state gives $\kappa_T=(\rho_0b)^{-1}$ and $\pt=c$, and their product gives the expansion coefficient $\alpha_P$. These response functions therefore refer to the common state $T_0=298.15$~K and $\rho_0=0.99705$~g\,cm$^{-3}$ rather than to the 1~bar density of each model. Following the convention for mW and the ML models \cite{molinero2009,chan2019}, we judge the ambient state by the density at 1~bar. Densities at 1~bar came from 2~ns NPT runs at 11 temperatures between 253.15 and 333.15~K, with 4~ns below 273~K, and a quartic fit gives the temperature of maximum density (TMD). Separate 1.2~ns NPT runs at 298.15~K give $\rho_{298}$ and $\Delta H_\mathrm{vap}$ at 1~bar and $\rho_{1000}$ at 1000~bar. The enthalpy of vaporization is $\Delta H_\mathrm{vap}\approx RT-u_\mathrm{liq}$, where $u_\mathrm{liq}$ is the mean potential energy of the liquid per mole relative to isolated beads, treating the vapor as ideal and neglecting the liquid $PV$ term. The radial distribution function (RDF) at 298.15~K is compared with the X-ray diffraction benchmark for ambient water at 295.15~K \cite{skinner2013}. Self-diffusion coefficients were extrapolated to infinite system size from 512- and 4096-bead systems \cite{yeh2004}.
+
+Ice was studied by direct coexistence of ice~I$_h$ and liquid slabs at 1~bar, with local crystalline environments identified by CHILL+ \cite{nguyen2015}. $T_m$ is bracketed by the highest temperature at which ice grows and the lowest at which it melts. The protocol was first validated on mW, whose melting point is known. Bulk ice and liquid simulations at the published $T_m$ for mW and at the bracket midpoint for \llm\ give the enthalpy, entropy and volume of melting and the slope of the melting line.
+
+The supplementary material gives the states, run lengths, estimators and their cross-checks.
+
+Checkpoint~2, checkpoint~3 and \llm\ were fitted to the pressure, compressibility, expansion coefficient and thermal-pressure coefficient near 298~K, the 298~K density, the enthalpy of vaporization and the RDF, which we call held-in properties. The density curve and TMD, the 1000~bar density, diffusion, the ice density and the melting behavior were not used to fit or select these three models, and we call them held out. Checkpoint~1 reproduces mW, which was parametrized on the density, the enthalpy of vaporization and the melting point \cite{molinero2009}.
+
+%% ------------------------------------------------------------------
+\section{Model development}
+\label{sec:iteration}
+
+\subsection{The iteration path}
+The six single-bead rounds explored two families. One began from a cubic spline with an mW-like angular term and gained a coordination energy in round three. Its best model came close to the experimental compressibility but had an expansion coefficient four times that of water, because its thermal-pressure coefficient was 3.6 times that of water. The other was a polynomial fit to mW, checkpoint~1, which the agents introduced in round five as a control. It had a realistic expansion coefficient but less than half the compressibility of water. In round six the agents seeded the search with both models and selected checkpoint~2, a descendant of checkpoint~1 with an added coordination embedding and undercoordination penalty (Sec.~\ref{sec:model}). The spline family was then abandoned, and its last model is reported only in the supplementary material.
+
+Figure~\ref{fig:lineage} follows the errors along the lineage. Checkpoint~1 agrees with mW within statistical uncertainty in every ambient property, so the later gains come from the added terms and not from the change of representation. The largest gain came in one step. Adding the embedding and penalty raised $\kappa_T$ from 19.5 to $47.2\times10^{-6}$~bar$^{-1}$ while $\alpha_P$ stayed near $200\times10^{-6}$~K$^{-1}$. The density maximum appeared at the same step, at 281.4~K. Later stages changed $\kappa_T$ by less than 2\% and moved the density maximum 2.9~K closer to experiment.
+
+\begin{figure*}[t]
+\fig{lineage}
+\caption{Error of each frozen model on the accepted path from mW to \llm, evaluated against experiment under the common protocol. Shading is the absolute error divided by a tolerance at which we judge the property no longer useful, capped at 1. A missing density maximum is shaded at 1. The tolerances were set after the benchmark and only set the shading (supplementary material). Percentages are relative errors, RDF RMSE uses $g_\mathrm{OO}$, $\rho$ RMSE is in mg\,cm$^{-3}$ over 273 to 333~K, TMD is the difference in K, and $D_\infty$ is the ratio to water, shaded by $|\ln(D_\infty/D_\mathrm{water})|$.}
+\label{fig:lineage}
+\end{figure*}
+
+Coefficient optimization from checkpoint~2 to checkpoint~3 moved the ambient density from 0.9950 to 0.9974~g\,cm$^{-3}$ at fixed form, but the expansion coefficient remained about 30\% below experiment. The agents traced this error to the thermal-pressure coefficient, since $\alpha_P=\kappa_T\pt$. Checkpoint~2 has a slope of 4.20~bar\,K$^{-1}$ against 5.69 for water, and every later model inherited it within error.
+
+The agents then ran five tests of new terms on checkpoint~3. They made the angular stiffness linear in coordination, at large and then small amplitude, and then varied it with coordination through a basis chosen to keep the ambient pressure fixed. They also added a local Gaussian coordination energy and terms sensitive to beads in the gap between the first and second shells. None raised the thermal-pressure slope without an equal loss elsewhere. In the last test the agents found that all shell variants moved the model along nearly the same direction in the plane of ambient pressure and thermal-pressure slope, losing about 90 to 280~bar of ambient pressure per bar\,K$^{-1}$ gained. They concluded that these terms acted as pair-like corrections and abandoned this line of investigation.
+
+The final refinement targeted $\pt$ with coefficients alone. Reweighting archived checkpoint~3 trajectories, the agents found that raising the radial tail while lowering the angular prefactor $\ell_0$ of Eq.~(\ref{eq:U}) left the ambient pressure unchanged and raised $\pt$, and they added $K_2$ as a third adjustable coefficient to hold $\kappa_T$ fixed. The radial-tail amplitude changed from $-0.0024$ to $+0.0397$~kJ\,mol$^{-1}$, which turns the weak attraction beyond 4~\AA\ into a weak repulsion of at most 0.02~kJ\,mol$^{-1}$, $\ell_0$ from 599.01 to 597.55~kJ\,mol$^{-1}$, and $K_2$ from $-2.766$ to $-2.693$~kJ\,mol$^{-1}$. The design aimed to raise the slope by 1.2~bar\,K$^{-1}$. Fresh simulations measured a rise of 0.43~bar\,K$^{-1}$, and $\alpha_P$ rose by $17\times10^{-6}$~K$^{-1}$ with a 95\% interval of $-19$ to $+53\times10^{-6}$~K$^{-1}$. The interval includes zero, so the gain in $\alpha_P$ was not statistically resolved, and the reweighting had predicted about three times the measured change in both $\pt$ and $\alpha_P$ (supplementary material). All protected properties stayed within their tolerances under the revised acceptance rule of Sec.~\ref{sec:judgment}, and the change was kept as \llm. The deficit remained.
+
+\subsection{Agent judgment}
+\label{sec:judgment}
+Table~\ref{tab:episodes} lists the decisions that shaped the model. Three kinds stand out. The first is diagnosis. While developing checkpoint~2 the agents recognized that their own weighted score let good compressibility and vaporization enthalpy hide poor expansion, and they replaced it with a requirement that each essential property meet its own tolerance. During the checkpoint~3 review, the three reviewer agents disagreed on whether to proceed. Their reconciliation noted that the EOS expansion coefficient and thermal-pressure slope are the same measurement viewed through the compressibility, not two pieces of evidence, and it required an independent NPT check before any change of form.
+
+\begin{table*}[t]
+\caption{Decisions that shaped \llm, in order. The stage is named
+by the model it produced (Table~\ref{tab:stages}). ``Agent'' in
+the last column means the agent proposed and the human approved
+without changing the proposal.}
+\label{tab:episodes}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{tabular}{@{}
+    p{0.12\textwidth}
+    p{0.31\textwidth}
+    p{0.40\textwidth}
+    p{0.10\textwidth}
+@{}}
+\toprule
+Stage & Evidence & Decision and outcome & Decided by\\
+\midrule
+
+Checkpoint~2 &
+Excess expansion and no density maximum in the spline family after the coordination fit &
+Add an undercoordination penalty and independent coordination and angular controls &
+Agent\\
+
+Checkpoint~2 &
+A weighted score let compressibility and vaporization enthalpy offset poor expansion &
+Require every essential property to meet its tolerance and compare with mW under identical protocols &
+Agent\\
+
+Checkpoint~2 &
+The best-scoring candidate had a larger predicted density error than a near-tied alternative &
+Select the near-tied checkpoint~2 before the reserved validation &
+Human\\
+
+Checkpoint~3 &
+Direct central pressure 182.65~bar in 60~ps against $20.7\pm6.5$~bar in longer nine-state runs &
+Report direct pressure separately from the EOS intercept and lengthen all confirmations to 2~ns &
+Agent\\
+
+Checkpoint~3 &
+Three reviewer agents disagreed on proceeding &
+Reconcile conservatively, treat $\alpha_P$ and $\pt$ as one response and require an NPT cross-check &
+Agent\\
+
+\llm &
+Five form changes failed their stated conditions &
+Abandon each and stop testing shell-dependent terms after the pressure--slope analysis &
+Agent\\
+
+\llm &
+Archive reweighting found a pressure-neutral direction that raised $\pt$, but the held-out replica failed on $\kappa_T$ &
+Add $K_2$ as a third control &
+Agent\\
+
+\llm &
+Per-replica $\kappa_T$ thresholds were smaller than the estimator noise &
+Apply the threshold to the replica mean, a change made after seeing the data &
+Human\\
+
+\llm &
+Screening compared the candidate with a checkpoint~2 baseline run from a different seed &
+Fix the comparison and re-score the stored states &
+Human\\
+
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The second kind is falsification. The agents designed each form change as a test with a stated failure condition and abandoned all five when the condition was met. Both the shell-gap result and the pressure-neutral radial direction that led to \llm\ came from analyzing failed tests rather than from new proposals.
+
+The third kind concerns errors that independent checks caught. A screening stage compared a candidate with a checkpoint~2 baseline run from a different seed, and an analysis step looked up simulations by position rather than by identifier. A human caught the first, and code checks caught the second. The agents also set acceptance thresholds tighter than the statistical noise of their own estimators, so acceptance under the original \llm\ criteria depended on sampling noise. After seeing that result, a human approved a documented change from a per-replica to a replica-mean compressibility criterion. We report this as a post hoc decision.
+
+%% ------------------------------------------------------------------
+\section{The \llm\ potential}
+\label{sec:model}
+One bead of mass 18.015~u represents one water molecule. The potential energy is
+\begin{align}
+U &= \sum_{i<j}\phi(r_{ij})+\sum_i\Bigl[\ell_0 A_i
+  +K_1 d_i+K_2 d_i^2+h_4 d_i^4 \notag\\
+  &\qquad +A_4\pos{1-n_i/n_*}^{4}\Bigr],
+  \label{eq:U}\\
+A_i &= \sum_{\substack{j<k\\ j,k\ne i}} w(r_{ij})\,w(r_{ik})\,
+       (\cos\theta_{jik}+1/3)^2,\\
+n_i &= \sum_{j\ne i}\pos{1-r_{ij}^2/r_d^2}^{3},\qquad d_i=n_i-n_0,
+\end{align}
+with $\pos{x}=\max(0,x)$. The pair and angular terms keep the structure of mW. The angular term penalizes departures from the tetrahedral angle, as in mW, with the same cutoff $r_c=4.3065$~\AA, but the mW exponential weight is replaced by $w(r)=t^3Q(t)^2$ with $t=\pos{1-r^2/r_c^2}$ and $Q$ a polynomial. The mW two-body term is replaced by a cubic spline $\phi(r)$ with a steep repulsive continuation at short range and a smooth tail to 6.0~\AA. Checkpoint~1 is mW written in this form, with $\phi$ and $w$ fitted to the mW functions and no embedding or undercoordination terms.
+
+The embedding and undercoordination terms are new. They depend on the smooth coordination number $n_i$, counted out to $r_d=5.4987$~\AA, and act as a local-density embedding energy \cite{sanyal2016,delyser2017}. Figure~\ref{fig:terms} shows what the new terms add. \llm\ keeps the mW pair and angular terms almost unchanged, with a pair minimum 4\% deeper and shifted outward by 0.07~\AA, and a scaled angular weight $\tilde w$ within 0.13\% of mW between 2.2 and 3.8~\AA. The principal change is the embedding. Because $K_2<0$ and $K_1$ is small, the embedding energy has a local maximum at $n_0-0.03$, close to the median coordination of the liquid. Over the coordination range sampled by bulk liquid and ice (Fig.~\ref{fig:terms}b), the energy falls away from this maximum on both sides, so fluctuations about the mean coordination lower the average energy, and the energy reaches its high-coordination minimum only at $d_i\approx2.6$. The embedding therefore lowers the energy of small coordination fluctuations relative to mW, and $\kappa_T$ rose to that of water at the step that introduced it (Sec.~\ref{sec:iteration}). The undercoordination penalty acts only below $n_*=0.5$, far below the sampled range, and keeps isolated beads from falling into the low-coordination well of the quartic. The angular sum can be evaluated in time linear in the number of neighbors from scalar, vector and tensor moments of each bead's neighbors. We implemented analytic energies, forces and virials as a LAMMPS plugin \cite{thompson2022}. The supplementary material gives the scalar parameters and the moment reduction, and the repository given under Data Availability holds the full coefficients.
+
+\begin{figure*}[t]
+\fig{terms}
+\caption{Terms of the \llm\ potential compared with mW. (a) Pair energy $\phi(r)$. The dotted line marks the mW cutoff, and the inset shows the weak tail between 4 and 6~\AA, in kJ\,mol$^{-1}$. (b) Embedding energy per bead against the smooth coordination number $n_i$. mW has no such term. The dashed line omits the undercoordination penalty, and shading marks the 5th--95th percentile range of $n_i$ in ice at 273~K and in the liquid at 295 to 300~K. (c) Angular weight $\tilde w=w\sqrt{\ell_0/\lambda\epsilon}$, where $\lambda\epsilon$ is the mW angular prefactor, so that $\lambda\epsilon\,\tilde w(r_{ij})\tilde w(r_{ik})$ is the angular prefactor in kJ\,mol$^{-1}$ for both models. For mW $\tilde w$ is the exponential weight of the Stillinger--Weber form. The inset gives $\tilde w/\tilde w_\mathrm{mW}-1$.}
+\label{fig:terms}
+\end{figure*}
+
+%% ------------------------------------------------------------------
+\section{Results}
+\label{sec:benchmark}
+
+\subsection{Fitted properties}
+\llm\ keeps the ambient density of mW, brings the enthalpy of vaporization slightly closer to experiment and is the only one of the four benchmarked models with a compressibility within 5\% of water (Table~\ref{tab:ambient}). Its RDF error is the lowest of the four, but the models deviate from experiment in different places (Fig.~\ref{fig:rdf}). \llm\ overshoots the first peak and its first minimum is too low. mW has a first peak that is far too low but reproduces the first minimum and the second shell best. ML-mW places the first shell too far out, and ML-BOP is the most overstructured. Our ML-BOP $\Delta H_\mathrm{vap}$ is 4.0~kJ\,mol$^{-1}$ below the published value \cite{chan2019}, whose definition is not stated, although an isolated bead has zero energy and our ML-BOP densities are close to the published ones and its diffusion coefficient agrees. Its vapor--liquid equilibrium and its behavior up to 400~MPa have since been studied by Kumar and Dhabal \cite{mlbopvle2025} and Dhabal \textit{et al.} \cite{dhabal2022}.
+
+\begin{table}[!htbp]
+\caption{Liquid properties. $\Delta H_\mathrm{vap}$ and all densities except $\rho_{1000}$ are at 1~bar. $\kappa_T$, $\alpha_P$, $\pt$ and the RDF are at 298.15~K and 0.99705~g\,cm$^{-3}$ for every model. Parentheses give one SE in the last digit(s). \dag\ marks a property used in fitting or selecting that model, following Chan \textit{et al.} for ML-mW and ML-BOP, and bold marks the value closest to experiment. Experimental values are from IAPWS-95 and the NIST Chemistry WebBook \cite{iapws95,nistwater}, and diffusion from Holz \textit{et al.} \cite{holz2000}.}
+\label{tab:ambient}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & Expt. & mW & ML-mW & ML-BOP & \llm\\
+\midrule
+\multicolumn{6}{l}{\textit{Fitted for \llm}}\\
+$\rho_{298}$ (g\,cm$^{-3}$) & 0.99705 & 0.9978(1)\dag & \textbf{0.9969(2)}\dag & 0.9951(4)\dag & 0.9979(7)\dag\\\rowsep
+\twoline{$\Delta H_\mathrm{vap}$}{(kJ\,mol$^{-1}$)} & 43.99 & 44.654(6)\dag & 43.28(2) & 37.880(3) & \textbf{44.489(2)}\dag\\\rowsep
+\twoline{$\kappa_T$}{($10^{-6}$\,bar$^{-1}$)} & 45.25 & 19.51(5) & 27.0(1) & 53.2(4) & \textbf{46.4(3)}\dag\\\rowsep
+\twoline{$\alpha_P$}{($10^{-6}$\,K$^{-1}$)} & 257.3 & \textbf{214(5)} & 114(7) & 181(15) & 199(12)\dag\\\rowsep
+\twoline{$\pt$}{(bar\,K$^{-1}$)} & 5.69 & 10.95(24) & 4.22(28) & 3.40(28) & \textbf{4.29(26)}\dag\\\rowsep
+RDF RMSE & & 0.131(2) & 0.193(1) & 0.278(2) & \textbf{0.122(2)}\dag\\
+\midrule
+\multicolumn{6}{l}{\textit{Held out for \llm}}\\
+$\rho_\mathrm{max}$ (g\,cm$^{-3}$) & 0.99997 & $>1.0035$ & 0.9983(1)\dag & 0.9974(1)\dag & \textbf{1.0002(1)}\\\rowsep
+TMD (K) & 277.1 & $<253$ & 280.1(5)\dag & 280.5(8)\dag & \textbf{278.5(6)}\\\rowsep
+\twoline{$\rho$ RMSE}{(mg\,cm$^{-3}$)} & & 2.9 & 3.2 & \textbf{1.8} & 2.0\\\rowsep
+$\rho_{1000}$ (g\,cm$^{-3}$) & 1.0379 & 1.0155(1) & 1.0215(1) & 1.0425(1) & \textbf{1.0355(1)}\\\rowsep
+\twoline{$D_\infty$}{($10^{-5}$\,cm$^2$\,s$^{-1}$)} & 2.30 & 7.0(3) & 4.7(3) & \textbf{3.0(3)} & 5.0(3)\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+\fig{rdf}
+\caption{Oxygen--oxygen radial distribution function at 298.15~K and 0.99705~g\,cm$^{-3}$. (a) $g_\mathrm{OO}(r)$ compared with X-ray diffraction data for water at 295.15~K \cite{skinner2013}. (b) Difference from experiment, with one-SE bands. Shading marks the 2.4 to 5.8~\AA\ range of the RMSE in Table~\ref{tab:ambient}.}
+\label{fig:rdf}
+\end{figure}
+
+The expansion coefficient factorizes as $\alpha_P=\kappa_T\pt$, and Fig.~\ref{fig:diagnosis} shows how the models combine the two factors. \llm\ has the compressibility of water but a thermal-pressure coefficient 25\% too low, so it underestimates $\alpha_P$ by 23\%. mW reaches a similar $\alpha_P$ by the opposite route, with a liquid 2.3 times too stiff and a slope of 10.95~bar\,K$^{-1}$. ML-mW and ML-BOP have slopes of 3.4 to 4.2~bar\,K$^{-1}$. No single-site model we tested has both the compressibility and the thermal-pressure coefficient of water.
+
+\begin{figure}[!htbp]
+\fig{diagnosis}
+\caption{Expansion coefficient against compressibility near 298~K from the nine-state EOS. The line marks the $\pt$ of water, so a model below it has a lower $\pt$ than water. Error bars are one SE.}
+\label{fig:diagnosis}
+\end{figure}
+
+\subsection{Held-out liquid properties}
+\llm\ places the density maximum at 278.5~K, 1.4~K above experiment (Fig.~\ref{fig:density}). ML-mW and ML-BOP overestimate it by about 3~K although both were trained on it \cite{chan2019}, and mW has no maximum above 253~K. Our ML-BOP value is 4.5~K above the published 276~K, but the flat curve near the maximum makes it sensitive to the fitted range, which moves it by about 3~K. ML-BOP has the most accurate 1~bar curve overall. Above the density maximum, the \llm\ curve is too flat, which is the expansion deficit seen at 298~K. At 1000~bar \llm\ is the closest of the four models to water (Table~\ref{tab:ambient}).
+
+\begin{figure}[!htbp]
+\fig{density}
+\caption{Liquid density at 1~bar. (a) Density with weighted quartic fits, against NIST data for water \cite{nistwater}. (b) Deviation from water. Error bars are one SE and are mostly smaller than the symbols. The inset gives the TMD of each model with one SE, and the vertical line marks water. mW has no maximum above 253~K.}
+\label{fig:density}
+\end{figure}
+
+Diffusion was not fitted for any of the four models. \llm\ has a self-diffusion coefficient 2.2 times that of water, between ML-BOP at 1.3 and mW at 3.0 (Table~\ref{tab:ambient}). Faster dynamics are common in coarse-grained models, because removing degrees of freedom, including the rotational motion that a single bead cannot represent, removes their friction and smooths the energy landscape \cite{rudzinski2019,jin2023,jin2023c}.
+
+\subsection{Held-out ice properties}
+The coexistence protocol brackets the mW melting point between 274 and 282~K, which contains the published 274.6~K, after one documented amendment that added mW replicas at 282~K. \llm\ has a melting-temperature bracket of 292.5 to 295~K, about 20~K above experiment (Table~\ref{tab:ice}, with the outcome of every coexistence run in the supplementary material). Slabs that grew below $T_m$ formed stacking-disordered ice with cubic layers in both models, as reported for mW \cite{moore2011}.
+
+\begin{table}[!htbp]
+\caption{Ice I$_h$ and melting at 1~bar. Parentheses give one SE in the last digit. \dag\ marks a property used in fitting that model, and bold marks the value closest to experiment. Chan \textit{et al.} prioritized $T_m$ in fitting but do not mark it as a target.}
+\label{tab:ice}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & Expt.\footnote{Feistel and Wagner \cite{feistel2006} for ice and IAPWS-95 \cite{iapws95} for the liquid.} & mW\footnote{Bulk simulations at the published $T_m$ \cite{molinero2009}.} & ML-mW\footnote{Chan \textit{et al.} \cite{chan2019}, except the TMD in TMD$-T_m$, which is from our simulations.} & ML-BOP\footnotemark[3] & \llm\\
+\midrule
+$T_m$ (K) & 273.15 & 274.6\dag & 289 & \textbf{273} & 292.5--295\footnote{Bracket from direct coexistence. The other \llm\ values are from bulk simulations at the midpoint, 293.75~K, and their SEs exclude the uncertainty in $T_m$.}\\\rowsep
+TMD$-T_m$ (K) & 4.0 & $<-21$ & $-8.9$ & \textbf{7.5} & $-15$\\\rowsep
+\twoline{$\Delta H_m$}{(kJ\,mol$^{-1}$)} & 6.01 & 5.279(2) & \textbf{5.86}\dag & 5.15\dag & 5.355(4)\\\rowsep
+\twoline{$\Delta S_m$\footnote{$\Delta S_m=\Delta H_m/T_m$.}}{(J\,mol$^{-1}$\,K$^{-1}$)} & 22.0 & 19.22(1) & \textbf{20.3} & 18.9 & 18.23(1)\\\rowsep
+\twoline{$\rho_\mathrm{liq}(T_m)$}{(g\,cm$^{-3}$)} & 0.9998 & 1.0016(1) & \textbf{0.9985}\dag & 0.9980\dag & 0.9981(7)\\\rowsep
+\twoline{$\rho_\mathrm{ice}(T_m)$}{(g\,cm$^{-3}$)} & 0.9167 & 0.9788(1) & 0.928\dag & 0.929\dag & \textbf{0.9163(1)}\\\rowsep
+\twoline{$\Delta V_m$}{(cm$^3$\,mol$^{-1}$)} & $-1.63$ & $-0.420(2)$ & $-1.38$ & $-1.35$ & $\mathbf{-1.61(1)}$\\\rowsep
+\twoline{$(dP/dT)_m$\footnote{From the Clapeyron equation.}}{(bar\,K$^{-1}$)} & $-135$ & $-458(2)$ & $-146$ & $\mathbf{-141}$ & $-113(1)$\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The ice density is the clearest held-out result. \llm\ gives 0.9158~g\,cm$^{-3}$ at 273.15~K against 0.9167 for ice~I$_h$. mW gives 0.9789, and ML-mW and ML-BOP give 0.9288 and 0.9294 although both were fitted to the ice density at their melting points. Checkpoint~3 gives 0.9168~g\,cm$^{-3}$. At its own melting point, \llm\ reproduces the volume of melting within 2\%. Its enthalpy and entropy of melting are 11\% and 17\% below experiment, respectively. With $T_m=\Delta H_m/\Delta S_m$, the high melting point corresponds to a relative entropy deficit that exceeds the relative enthalpy deficit. The embedding contributes to the enthalpy difference between the phases, since it favors the lower coordination of ice (Fig.~\ref{fig:terms}b). Its contribution to the energy is 0.25~kJ\,mol$^{-1}$ lower in bulk ice than in the liquid at 293.75~K. At fixed $\Delta S_m$ and with the other contributions unchanged, this difference would correspond to about 14~K of $T_m$, an estimate rather than a measured effect. With an accurate volume change and too little entropy, the magnitude of the Clapeyron slope is 16\% too small.
+
+%% ------------------------------------------------------------------
+\section{Discussion}
+\label{sec:discussion}
+
+The agents contributed beyond coefficient optimization. They changed the functional form, adding terms that mW lacks. They diagnosed failures in physical terms, as when they reduced the expansion error to a thermal-pressure deficit. They framed proposals as tests that could fail and abandoned lines of investigation when the tests failed. Some of the physics was known. Local-density embeddings are established in coarse-graining \cite{sanyal2016,delyser2017}, and ML-mW shows that refitting the mW parameters alone trades the density maximum against the melting point \cite{chan2019}. The agents introduced the embedding in a stage that received no scientific suggestion from the human.
+
+The agents were less reliable in three respects. Their quantitative predictions from archived data were optimistic, as the threefold overestimate in Sec.~\ref{sec:iteration} shows. They set acceptance thresholds without first checking the noise of their own estimators. They also made implementation errors, which code checks and human review caught. The main lesson for the workflow is that agent judgment was reliable when independent simulations tested its proposals.
+
+Finding the form of checkpoint~2 took 17~ns of aggregate MD and about ten hours of agent time. Refining it to \llm\ took 861~ns and 64~hours. Sampling thermodynamic derivatives, not agent time, set the cost of the later stages. The whole campaign used 2,032~ns. On one pinned thread of an AMD Ryzen Threadripper PRO 5975WX, the MD throughput of \llm\ is 26\% below that of mW, 67 against 91~ns per day for 512 beads.
+
+The thermal-pressure deficit has a thermodynamic interpretation. From a Maxwell relation $\pt=(\partial S/\partial V)_T$, so a low coefficient means the entropy of the model liquid rises too slowly as it expands. The coefficient splits into an ideal translational part, $\rho R/M=4.6$~bar\,K$^{-1}$ at the common density with $M$ the molar mass, for every model and for molecular water, and a configurational part. The configurational part is $+1.1$~bar\,K$^{-1}$ for water and $+6.4$ for mW, but between $-1.2$ and $-0.3$ for ML-mW, ML-BOP and \llm. The three models that come closer to the compressibility of water thus have a configurational thermal pressure near zero or negative. A single-site potential averages out orientational and vibrational degrees of freedom, so its configurational sampling omits their contributions. The melting results point the same way. \llm\ underestimates the entropy of melting by 17\% despite an accurate volume of melting, and mW, ML-mW and ML-BOP fall 8 to 14\% short, which in mW is hidden by a fitted $T_m$. The many-body potential of mean force has an entropic, temperature-dependent part that a fixed potential cannot represent \cite{foley2015,lebold2019a,lebold2019,pretti2021}. This evidence is suggestive rather than conclusive. Five form changes and one coefficient change did not remove the deficit, and ML-mW and ML-BOP share it, but mW shows that a single-site form can exceed the thermal-pressure coefficient of water when its compressibility is wrong. A temperature-dependent or dual potential is the natural next hypothesis.
+
+This study has limitations. It is a single campaign without a controlled comparison against conventional search, so it shows what the agents did rather than what they did better. The search started from mW, and the earliest rounds left no archived models that could be re-run. Because the bead is neutral, the model has no dielectric response, and we have not yet tested interfaces, liquid--vapor coexistence or transport beyond self-diffusion.
+
+%% ------------------------------------------------------------------
+\section{Conclusions}
+LLM agents extended the mW water model with a coordination embedding and flexible radial and angular terms. The resulting \llm\ potential improves most of the fitted properties of mW, raising the compressibility from 43\% of the experimental value to within 3\% and lowering the RDF error. Its expansion coefficient is 23\% low, against 17\% for mW. It also places the density maximum within 1.5~K of experiment and predicts the density at 1000~bar and the density of ice more accurately than mW, ML-mW and ML-BOP, although none of these was used in fitting. The agents also identified a persistent deficit of about 25\% in the thermal-pressure coefficient, which survived five form changes and a targeted coefficient change. \llm\ overestimates the melting temperature by about 20~K, with an entropy of melting that is low relative to its enthalpy, and overestimates self-diffusion. The campaign shows that agent judgment can advance a physical model when its claims are checked by independent simulation, and that the same process can identify the limits of the explored model family.
+
+\section*{Supplementary Material}
+The supplementary material gives the protocols, scalar parameters, implementation checks, per-state data and campaign records.
+
+\begin{acknowledgments}
+This work received no specific external funding.
+\end{acknowledgments}
+
+\section*{Author Declarations}
+\paragraph*{Conflict of interest.} The authors have no conflicts to disclose.
+\paragraph*{Use of AI.} LLM agents proposed functional forms and coefficients, wrote simulation and analysis code, ran simulations and drafted reports (Sec.~\ref{sec:workflow}). Table~\ref{tab:stages} lists the tools and models of each stage. The authors approved every simulation campaign, verified the results reported here and take responsibility for the content.
+\paragraph*{Author contributions.} Alexander Zhao: Conceptualization, Methodology, Software, Investigation, Formal analysis, Visualization, Writing -- original draft. Achuth Chandrasekhar and Dariush M. Heiranian: Methodology, Validation, Writing -- review \& editing. Amir Barati Farimani: Conceptualization, Supervision, Funding acquisition, Writing -- review \& editing.
+
+\section*{Data Availability}
+The potential with all coefficients, the LAMMPS implementation, the simulation protocols, the analysis code and the numerical results behind every table and figure are openly available at \url{https://github.com/BaratiLab/Single-Site-Water-AI-Agents}. Raw trajectories are available from the corresponding author upon reasonable request.
+
+\bibliography{references}
+\end{document}

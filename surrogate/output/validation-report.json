@@ -1,0 +1,172 @@
+{
+  "acceptance_checks": {
+    "interval_coverage": true,
+    "mae_improvement": false,
+    "worst_gate_ranking": false
+  },
+  "accepted_for_candidate_advice": false,
+  "baselines": {
+    "mean": {
+      "mean_mae": 0.49133185398764784,
+      "mean_rmse": 0.7521442655913391,
+      "per_target": {
+        "central_pressure_abs_error_bar": {
+          "mae": 0.8359282572183241,
+          "rmse": 1.0565852918636633
+        },
+        "cohesion_relative_error": {
+          "mae": 0.8357728735550009,
+          "rmse": 1.0857665043199325
+        },
+        "minimum_pair_distance_A": {
+          "mae": 0.01931817183868829,
+          "rmse": 0.024360710449544094
+        },
+        "nve_range_kj_mol_bead": {
+          "mae": 0.10876396416530605,
+          "rmse": 0.13622090204227522
+        },
+        "pressure_screen_relative_to_c34": {
+          "mae": 0.7631814647793403,
+          "rmse": 0.9319381324762198
+        },
+        "rdf_rmse": {
+          "mae": 0.3850263923692275,
+          "rmse": 0.45978944698174457
+        }
+      },
+      "worst_gate_spearman": 0.0
+    },
+    "nearest_neighbor": {
+      "mean_mae": 0.357046618805701,
+      "mean_rmse": 0.6088285528459327,
+      "per_target": {
+        "central_pressure_abs_error_bar": {
+          "mae": 0.7195855696663008,
+          "rmse": 0.9393699955461403
+        },
+        "cohesion_relative_error": {
+          "mae": 0.4848984042920581,
+          "rmse": 0.7900641038421475
+        },
+        "minimum_pair_distance_A": {
+          "mae": 0.0131492492682916,
+          "rmse": 0.01696274573930868
+        },
+        "nve_range_kj_mol_bead": {
+          "mae": 0.09151909100477251,
+          "rmse": 0.1143416081830876
+        },
+        "pressure_screen_relative_to_c34": {
+          "mae": 0.6392003653385726,
+          "rmse": 0.8042247347166178
+        },
+        "rdf_rmse": {
+          "mae": 0.19392703326421012,
+          "rmse": 0.23932572326363022
+        }
+      },
+      "worst_gate_spearman": 0.5312970482520092
+    },
+    "quadratic_ridge": {
+      "mean_mae": 0.4033956103552848,
+      "mean_rmse": 0.6554588118973332,
+      "per_target": {
+        "central_pressure_abs_error_bar": {
+          "mae": 0.7959773610106217,
+          "rmse": 1.0089602887532025
+        },
+        "cohesion_relative_error": {
+          "mae": 0.6159625305470406,
+          "rmse": 0.8652187804129176
+        },
+        "minimum_pair_distance_A": {
+          "mae": 0.01267884997133141,
+          "rmse": 0.015999994116259058
+        },
+        "nve_range_kj_mol_bead": {
+          "mae": 0.08753189523725617,
+          "rmse": 0.10960132691162747
+        },
+        "pressure_screen_relative_to_c34": {
+          "mae": 0.6951649528782836,
+          "rmse": 0.8506994177325405
+        },
+        "rdf_rmse": {
+          "mae": 0.21305807248717534,
+          "rmse": 0.27421738146956653
+        }
+      },
+      "worst_gate_spearman": 0.4729190685293818
+    }
+  },
+  "config_sha256": "8fda20f682b726e906fe7ab7a67b3293362289a2053c198ec2415739553e14be",
+  "dataset_sha256": "62ac4b6e3c2b2bd583d20e42c6677961f1e994b16c611591a86c5c239960bef1",
+  "kind": "c35-tier-a-surrogate-validation",
+  "partitions": {
+    "development_groups": [
+      "generation-0",
+      "generation-1",
+      "generation-2",
+      "generation-3",
+      "generation-4",
+      "generation-5",
+      "generation-6",
+      "generation-7",
+      "generation-8",
+      "repeated-sentinel"
+    ],
+    "development_rows": 1869,
+    "locked_test_groups": [
+      "generation-10",
+      "generation-9"
+    ],
+    "locked_test_rows": 384
+  },
+  "primary": {
+    "mean_mae": 0.35435229238659716,
+    "mean_rmse": 0.5939116876410975,
+    "per_target": {
+      "central_pressure_abs_error_bar": {
+        "mae": 0.6854402049929105,
+        "rmse": 0.9126625626670305
+      },
+      "cohesion_relative_error": {
+        "mae": 0.45040735360043377,
+        "rmse": 0.746298113206966
+      },
+      "minimum_pair_distance_A": {
+        "mae": 0.013638833090377207,
+        "rmse": 0.017488720825149746
+      },
+      "nve_range_kj_mol_bead": {
+        "mae": 0.09442896745539997,
+        "rmse": 0.11848687392512244
+      },
+      "pressure_screen_relative_to_c34": {
+        "mae": 0.6203778944863813,
+        "rmse": 0.7848265335854121
+      },
+      "rdf_rmse": {
+        "mae": 0.2618205006940801,
+        "rmse": 0.31012101954173954
+      }
+    },
+    "worst_gate_spearman": 0.6336130090536095
+  },
+  "primary_to_best_baseline_mean_mae_ratio": 0.992453852586208,
+  "schema_version": 1,
+  "scope": "Tier A feasibility only; no thermal-expansion prediction",
+  "uncertainty": {
+    "conformal_multipliers": {
+      "central_pressure_abs_error_bar": 2.6395112027653918,
+      "cohesion_relative_error": 2.251368758248863,
+      "minimum_pair_distance_A": 0.5574316491914533,
+      "nve_range_kj_mol_bead": 2.1211473978573614,
+      "pressure_screen_relative_to_c34": 2.5604567212691656,
+      "rdf_rmse": 1.6641045876063014
+    },
+    "locked_test_coverage": 0.9431423611111112,
+    "nominal_coverage": 0.9
+  }
+}

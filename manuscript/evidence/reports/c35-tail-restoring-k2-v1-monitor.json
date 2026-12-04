@@ -1,0 +1,12 @@
+{
+  "candidate_id": "886c4b43eb31cc522eb48dfd15c793edd2fbfd49d0272d8d9dd776c6afd5b2f1",
+  "completed_states": [
+    "central-structure-nve",
+    "density-minus",
+    "density-plus",
+    "temperature-minus",
+    "temperature-plus"
+  ],
+  "status": "tier-a-complete-paused",
+  "total_states": 5
+}

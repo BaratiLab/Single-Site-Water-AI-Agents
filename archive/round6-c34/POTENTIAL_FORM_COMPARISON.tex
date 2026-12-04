@@ -1,0 +1,412 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\angstrom}{\text{\normalfont\AA}}
+\newcommand{\mw}{\mathrm{mW}}
+\newcommand{\mlbop}{\mathrm{ML\mbox{-}BOP}}
+
+\title{Equation-Level Comparison of the c34/c35, mW, and ML-BOP Water Potentials}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+All three models represent each water molecule as one neutral bead. They differ
+in how radial attraction, local coordination, and tetrahedral structure enter
+the potential energy.
+
+\section{Our c34/c35 potential family}
+
+The three candidates \texttt{786c9e\ldots}, \texttt{0eed4e\ldots}, and
+\texttt{67306b\ldots} have the same functional form. They differ in coefficient
+values, not in equation topology. The energy is
+\begin{equation}
+ U = \sum_{i<j}\phi(r_{ij})
+     + \sum_i \left[F(n_i)+G(n_i)+L(n_i)A_i\right].
+\end{equation}
+
+The smooth coordination number and its displacement from the reference value
+are
+\begin{align}
+ n_i &= \sum_{j\ne i}
+ \left[\max\!\left(0,1-\frac{r_{ij}^2}{r_d^2}\right)\right]^3,\\
+ d_i &= n_i-n_0.
+\end{align}
+The coordination embedding is
+\begin{equation}
+ F(n_i)=K_1d_i+K_2d_i^2+h_3d_i^3+h_4d_i^4.
+\end{equation}
+
+The undercoordination variable and correction are
+\begin{align}
+ s_i &= \max\!\left(0,1-\frac{n_i}{n_\star}\right),\\
+ G(n_i) &= A_3s_i^3+A_4s_i^4.
+\end{align}
+
+The tetrahedral angular invariant is
+\begin{equation}
+ A_i = \sum_{j<k}
+ w(r_{ij})w(r_{ik})
+ \left(\cos\theta_{jik}+\frac{1}{3}\right)^2,
+\end{equation}
+with the learned radial weight
+\begin{align}
+ w(r)&=t^3Q(t)^2,\\
+ t&=\max\!\left(0,1-\frac{r^2}{r_c^2}\right),\\
+ Q(t)&=\sum_{m=0}^{14}q_mt^m.
+\end{align}
+
+For the current candidates, the angular stiffness is constant:
+\begin{equation}
+ L(n_i)=l_0.
+\end{equation}
+The proposed symbolic extension is
+\begin{equation}
+ L(n_i)=l_0+l_1(n_i-n_{\mathrm{ref}})
+              +l_2(n_i-n_{\mathrm{ref}})^2.
+\end{equation}
+
+On spline interval $[a_\ell,a_{\ell+1})$, the pair interaction is
+\begin{equation}
+ \phi(r)=c_{3,\ell}(r-a_\ell)^3+c_{2,\ell}(r-a_\ell)^2
+        +c_{1,\ell}(r-a_\ell)+c_{0,\ell}.
+\end{equation}
+The pair and angular cutoff is $4.3065\,\angstrom$, while the smooth
+coordination range is $r_d=5.5\,\angstrom$.
+
+\subsection{Meaning of each c34/c35 term}
+
+\begin{description}
+ \item[$\sum_{i<j}\phi(r_{ij})$:] The isotropic radial baseline. It assigns an
+ energy to each bead pair once and controls the preferred nearest-neighbor
+ separations, short-range repulsion, and radial cohesion before many-body
+ corrections are added. Because $\phi$ is a spline, its individual
+ coefficients are local shape parameters rather than independently meaningful
+ physical constants.
+
+ \item[$n_i$:] A continuous, differentiable coordination number. Nearby beads
+ contribute values close to one, distant beads contribute progressively less,
+ and beads beyond $r_d$ contribute zero. It is a local-density descriptor, not
+ an integer count of hydrogen bonds.
+
+ \item[$d_i=n_i-n_0$:] The displacement of the local coordination from the
+ reference value $n_0$. Writing the embedding polynomial in $d_i$ centers its
+ coefficients on the liquid-like environment selected during fitting.
+
+ \item[$K_1d_i$:] The local slope of the coordination energy at $n_0$. It can
+ bias the energy toward slightly higher or lower coordination.
+
+ \item[$K_2d_i^2$:] The leading curvature of the embedding energy. Its sign and
+ magnitude determine whether the reference coordination is locally favored or
+ disfavored when considered together with the higher-order terms.
+
+ \item[$h_3d_i^3$:] An asymmetric coordination correction. A nonzero cubic
+ term distinguishes equal-sized increases and decreases in coordination. It is
+ zero in the frozen baseline.
+
+ \item[$h_4d_i^4$:] A large-deviation stabilizer. A positive quartic term makes
+ strongly over- or undercoordinated environments increasingly costly and
+ bounds the embedding polynomial from below at large finite $|d_i|$.
+
+ \item[$s_i$:] A one-sided undercoordination switch. It is positive only when
+ $n_i<n_\star$ and vanishes continuously once the threshold is reached.
+
+ \item[$A_3s_i^3+A_4s_i^4$:] An explicit penalty or correction for very
+ undercoordinated beads, such as isolated molecules or low-coordination local
+ environments. This term is separate from the general embedding polynomial so
+ that the dilute/undercoordinated limit can be adjusted without changing all
+ liquid-like coordinations.
+
+ \item[$(\cos\theta_{jik}+1/3)^2$:] The tetrahedral angular mismatch. It is zero
+ at $\cos\theta=-1/3$, corresponding to $109.47^\circ$, and positive for
+ deviations in either angular direction.
+
+ \item[$w(r_{ij})w(r_{ik})$:] The radial importance assigned to a neighbor
+ pair in the angular energy. Both neighbors must lie in the angular
+ neighborhood, and closer or otherwise selected separations can be weighted
+ more strongly.
+
+ \item[$t^3$:] A smooth cutoff envelope. It drives the angular radial weight
+ toward zero at $r_c$ without an abrupt energy discontinuity.
+
+ \item[$Q(t)^2$:] A flexible learned radial shape. Squaring the degree-14
+ polynomial guarantees a nonnegative contribution to $w(r)$ even when $Q(t)$
+ changes sign. The $q_m$ values collectively define a radial function; they
+ should not be interpreted one by one as physical observables.
+
+ \item[$A_i$:] The total tetrahedral mismatch around center bead $i$. Although
+ written as a sum over neighbor pairs, the implementation evaluates the
+ invariant using vector/tensor moments rather than an explicit triplet loop.
+
+ \item[$L(n_i)$:] The energy scale of the angular invariant. In the current
+ candidates, $L=l_0$ gives every coordination the same angular stiffness. In
+ the proposed symbolic form, $l_1$ provides a linear coupling between
+ coordination and angular stiffness, while $l_2$ permits symmetric curvature
+ or a minimum/maximum stiffness near $n_{\mathrm{ref}}$.
+\end{description}
+
+The decomposition above is an effective coarse-grained decomposition. For
+example, $\phi$, $F$, and $L A_i$ can compensate for one another during fitting;
+they are not uniquely separable experimental pair, density, and hydrogen-bond
+energies.
+
+\section{mW: Stillinger--Weber water}
+
+The mW energy is an additive sum of two-body and three-body terms:
+\begin{equation}
+ U_{\mw}=\sum_{i<j}\phi_2(r_{ij})
+ +\sum_i\sum_{j<k}\phi_3(r_{ij},r_{ik},\theta_{jik}).
+\end{equation}
+
+For $r<a\sigma$, the pair term is
+\begin{equation}
+ \phi_2(r)=A\epsilon
+ \left[B\left(\frac{\sigma}{r}\right)^p
+       -\left(\frac{\sigma}{r}\right)^q\right]
+ \exp\!\left(\frac{\sigma}{r-a\sigma}\right).
+\end{equation}
+
+The three-body term is
+\begin{align}
+ \phi_3={}&\lambda\epsilon
+ \left(\cos\theta_{jik}+\frac{1}{3}\right)^2
+ \exp\!\left(\frac{\gamma\sigma}{r_{ij}-a\sigma}\right)
+ \exp\!\left(\frac{\gamma\sigma}{r_{ik}-a\sigma}\right).
+\end{align}
+
+The principal mW parameters are
+\begin{align*}
+ A&=7.049556277, & B&=0.6022245584, & p&=4, & q&=0,\\
+ \lambda&=23.15, & \gamma&=1.2, & \sigma&=2.3925\,\angstrom,
+ & a&=1.8,\\
+ \epsilon&=6.189\ \mathrm{kcal\,mol^{-1}},
+ & a\sigma&=4.3065\,\angstrom.
+\end{align*}
+The preferred angle satisfies
+\begin{equation}
+ \cos\theta_0=-\frac{1}{3},\qquad \theta_0=109.47^\circ.
+\end{equation}
+
+mW therefore uses a fixed analytic pair interaction and an additive three-body
+penalty for deviations from tetrahedral geometry. It does not contain a
+separate coordination embedding $F(n)$.
+
+\subsection{Meaning of each mW term}
+
+\begin{description}
+ \item[$\sum_{i<j}\phi_2(r_{ij})$:] The isotropic two-body energy, counted once
+ per bead pair. It establishes radial repulsion, attraction, and liquid
+ cohesion.
+
+ \item[$A\epsilon$:] The overall pair-energy prefactor. Here $\epsilon$ sets
+ the energy scale and $A$ is a dimensionless normalization/shape factor.
+
+ \item[$B(\sigma/r)^p$:] The short-range repulsive component. With $p=4$, it
+ grows rapidly as two beads approach. $B$ controls its relative magnitude.
+
+ \item[$-(\sigma/r)^q$:] The attractive component. For mW, $q=0$, so the
+ quantity inside the brackets contains a constant attractive contribution
+ multiplied by the cutoff envelope.
+
+ \item[$\sigma$:] The radial length scale. It appears in both the inverse-power
+ terms and the cutoff and therefore helps set the position of the pair-energy
+ minimum.
+
+ \item[$a\sigma$:] The finite interaction cutoff. Both two- and three-body
+ interactions vanish for a relevant distance at or beyond this value.
+
+ \item[$\exp[\sigma/(r-a\sigma)]$:] A smooth finite-range envelope. As
+ $r\rightarrow(a\sigma)^-$, the denominator approaches zero from below and the
+ exponential approaches zero, avoiding a hard truncation of the energy.
+
+ \item[$\sum_i\sum_{j<k}\phi_3$:] The explicit three-body energy. Each unordered
+ neighbor pair $j,k$ around center $i$ contributes one angular penalty.
+
+ \item[$\lambda\epsilon$:] The angular-energy scale. Increasing $\lambda$
+ strengthens tetrahedral order relative to the radial pair interaction.
+
+ \item[$(\cos\theta+1/3)^2$:] The nonnegative tetrahedral mismatch. It vanishes
+ at $109.47^\circ$ and penalizes both smaller and larger angles.
+
+ \item[$\gamma$:] The radial range/decay parameter for the angular term. It
+ controls how rapidly a neighbor loses angular influence as it approaches the
+ cutoff.
+
+ \item[Product of the two angular envelopes:] Both $j$ and $k$ must be within
+ range of center $i$. The three-body penalty smoothly vanishes if either
+ center--neighbor separation reaches the cutoff.
+\end{description}
+
+The angular term is always nonnegative, but the total mW energy need not be:
+the negative part of $\phi_2$ supplies cohesion. The model has no charges,
+dipoles, or long-ranged electrostatic term; its tetrahedral network is produced
+by the short-ranged three-body interaction.
+
+\section{ML-BOP: Tersoff bond-order water}
+
+The present benchmark uses plain ML-BOP without the optional dihedral
+extension. Its energy is
+\begin{equation}
+ U_{\mlbop}=\frac{1}{2}\sum_i\sum_{j\ne i}
+ f_C(r_{ij})\left[f_R(r_{ij})+b_{ij}f_A(r_{ij})\right].
+\end{equation}
+
+The repulsive and attractive radial functions are
+\begin{align}
+ f_R(r)&=A\exp(-\lambda_1r),\\
+ f_A(r)&=-B\exp(-\lambda_2r).
+\end{align}
+
+The environment-dependent bond order is
+\begin{equation}
+ b_{ij}=\left(1+\beta^n\xi_{ij}^{\,n}\right)^{-1/(2n)},
+\end{equation}
+where the environment of directed bond $i$--$j$ is
+\begin{equation}
+ \xi_{ij}=\sum_{k\ne i,j}f_C(r_{ik})g(\theta_{ijk}),
+\end{equation}
+and
+\begin{equation}
+ g(\theta)=1+\frac{c^2}{d^2}
+ -\frac{c^2}{d^2+(\cos\theta-\cos\theta_0)^2}.
+\end{equation}
+
+The parameters in the local ML-BOP file are
+\begin{align*}
+ A&=1684.301476\ \mathrm{eV}, &
+ B&=473.621419\ \mathrm{eV},\\
+ \lambda_1&=2.750522\,\angstrom^{-1}, &
+ \lambda_2&=2.19964\,\angstrom^{-1},\\
+ \beta&=10^{-6}, & n&=0.770018,\\
+ c&=77638.534354, & d&=16.148387,\\
+ \cos\theta_0&=-0.471029, & \theta_0&\simeq118.1^\circ.
+\end{align*}
+The cutoff parameters are
+\begin{align}
+ R&=3.282761\,\angstrom, & D&=0.270511\,\angstrom,\\
+ R-D&=3.012250\,\angstrom, & R+D&=3.553272\,\angstrom.
+\end{align}
+
+ML-BOP does not add a separate angular penalty. Instead, the angles and local
+coordination modify the strength of each attractive bond through $b_{ij}$.
+
+\subsection{Meaning of each ML-BOP term}
+
+\begin{description}
+ \item[$\tfrac{1}{2}\sum_i\sum_{j\ne i}$:] A directed neighbor sum. The factor
+ $1/2$ compensates for visiting a pair from both endpoints. Because $b_{ij}$
+ depends on the environment around $i$, the directed contributions need not be
+ individually identical even though the total energy is well defined.
+
+ \item[$f_C(r)$:] The smooth cutoff or switching function. It equals one in the
+ inner region, decreases continuously between $R-D$ and $R+D$, and is zero
+ beyond $R+D$.
+
+ \item[$f_R(r)=A\exp(-\lambda_1r)$:] The positive repulsive radial interaction.
+ $A$ sets its amplitude and $\lambda_1$ sets its decay rate.
+
+ \item[$f_A(r)=-B\exp(-\lambda_2r)$:] The negative attractive radial
+ interaction. $B$ sets its magnitude and $\lambda_2$ sets its decay rate.
+
+ \item[$b_{ij}$:] The bond-order multiplier applied to the attraction. It is
+ positive and generally decreases as the environmental measure $\xi_{ij}$
+ grows, thereby screening or weakening an attractive bond in crowded or
+ angularly unfavorable environments.
+
+ \item[$\xi_{ij}$:] The environment surrounding the directed bond $i$--$j$.
+ It sums over third beads $k$ around endpoint $i$, excluding $i$ and $j$.
+ Thus the nominal pair attraction becomes a many-body interaction.
+
+ \item[$g(\theta_{ijk})$:] The angular contribution of neighbor $k$ to the
+ environment of bond $i$--$j$. It is smallest at $\theta_0$ and grows as the
+ angle departs from the learned preferred value. Because larger $g$ increases
+ $\xi$ and normally decreases $b$, angular mismatch weakens attraction rather
+ than adding a separate positive angular energy.
+
+ \item[$\cos\theta_0$:] The learned angular minimum of $g$. Its value
+ $-0.471029$ corresponds to approximately $118.1^\circ$. This should not be
+ interpreted as requiring every liquid angle to equal $118.1^\circ$ because
+ the observable structure follows from the coupled radial and bond-order
+ terms.
+
+ \item[$c$ and $d$:] Shape parameters for $g(\theta)$. Their combination
+ controls the strength and sharpness with which angular deviations increase
+ the environmental measure.
+
+ \item[$\beta$:] The scale connecting $\xi_{ij}$ to the bond-order response.
+ Even though $\beta$ is numerically small, it multiplies an angular function
+ containing large fitted shape parameters, so its value should not be judged
+ in isolation.
+
+ \item[$n$:] The nonlinearity of the bond-order response. It determines both
+ how $\xi$ is raised inside the bracket and the outer screening exponent.
+
+ \item[$R$ and $D$:] The center and half-width of the cutoff transition. Full
+ interactions apply below $R-D$, switching occurs over a width $2D$, and the
+ interaction ends at $R+D$.
+\end{description}
+
+ML-BOP is therefore many-body even though its energy is written as a sum over
+directed bonds: changing bead $k$ changes $\xi_{ij}$, then $b_{ij}$, and hence
+the attraction between $i$ and $j$. The tested plain variant has no explicit
+four-body dihedral term.
+
+\section{Side-by-side comparison}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.21\textwidth}
+                  >{\raggedright\arraybackslash}p{0.25\textwidth}
+                  >{\raggedright\arraybackslash}p{0.20\textwidth}
+                  >{\raggedright\arraybackslash}p{0.23\textwidth}}
+\toprule
+Feature & Our potential & mW & ML-BOP\\
+\midrule
+Representation & One neutral bead & One neutral bead & One neutral bead\\
+Radial form & Piecewise cubic spline & Stillinger--Weber analytic form & Repulsive and attractive exponentials\\
+Angular mechanism & Additive angular invariant & Additive three-body penalty & Angular environment changes bond attraction\\
+Coordination energy & Explicit $F(n)+G(n)$ & No separate term & Indirect through $b_{ij}$\\
+Preferred angle & $109.47^\circ$ & $109.47^\circ$ & Approximately $118.1^\circ$\\
+Angular stiffness & Constant in current candidates & Constant & Environment-dependent\\
+Main cutoff & $4.3065\,\angstrom$ & $4.3065\,\angstrom$ & $3.5533\,\angstrom$\\
+Separate coordination range & $5.5\,\angstrom$ & None & None\\
+Explicit dihedrals & None & None & None in tested variant\\
+\bottomrule
+\end{longtable}
+
+\section{Conceptual interpretation}
+
+\begin{description}
+ \item[mW:] Penalize every neighbor triplet that departs from tetrahedral
+ geometry.
+ \item[ML-BOP:] Modify each attractive bond according to the surrounding
+ angles and coordination.
+ \item[Our potential:] Combine a flexible pair spline, an explicit
+ coordination energy, an undercoordination correction, and a separately
+ interpretable tetrahedral invariant.
+\end{description}
+
+The proposed coordination-dependent $L(n)$ would allow open and compact local
+environments to have different angular stiffness. ML-BOP contains a related
+environmental coupling indirectly through its bond-order function, whereas the
+current coefficient-only c34/c35 candidates do not.
+
+\section{References}
+
+\begin{enumerate}
+ \item V. Molinero and E. B. Moore, ``Water Modeled as an Intermediate
+ Element between Carbon and Silicon,'' \emph{J. Phys. Chem. B} 113,
+ 4008--4016 (2009). DOI:
+ \href{https://doi.org/10.1021/jp805227c}{10.1021/jp805227c}.
+ \item H. Chan et al., ``Machine learning coarse grained models for water,''
+ \emph{Nature Communications} 10, 379 (2019). DOI:
+ \href{https://doi.org/10.1038/s41467-018-08222-6}{10.1038/s41467-018-08222-6}.
+ \item Local frozen model definition: \texttt{SYMBOLIC\_MODEL.md}.
+\end{enumerate}
+
+\end{document}

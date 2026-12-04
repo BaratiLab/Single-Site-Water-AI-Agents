@@ -1,0 +1,108 @@
+{
+  "activation_decision": {
+    "activation_performed": false,
+    "decision": "recommend-activate-v2-for-future-tier-b-only",
+    "reason": "The v1 adaptive pressure gate is contradictory, v2 removes only that contradiction, all simulation-design fields are unchanged, the implementation is regression-tested, and there are no queued Tier B evaluations requiring migration.",
+    "required_boundary": "Activation must be a separately committed protocol boundary. Existing v1 signed evaluations remain immutable; counterfactual v2 results remain diagnostic and must not replace them.",
+    "requires_explicit_permission": true
+  },
+  "campaign_snapshot": {
+    "approvals": 0,
+    "coefficient_md_consumed_ps": 420325.0,
+    "coefficient_md_limit_ps": 1750000.0,
+    "coefficient_md_uncommitted_ps": 1329675.0,
+    "eligible_terminal_tier_b": 3,
+    "global_registry_charged_ps": 424045.0,
+    "global_registry_uncommitted_ps": 4575955.0,
+    "off_registry_recovery_benchmark_ps": 4800.0,
+    "queued_tier_b": 0,
+    "sensitivity_md_consumed_ps": 3720.0,
+    "signed_tier_b_statuses": {
+      "inconclusive": 3
+    },
+    "workflow_reconciliation": {
+      "optimizer_campaign_status": "complete",
+      "optimization_workflow_handoff": "pause",
+      "optimization_workflow_status": "coefficients-running",
+      "status": "stale-bookkeeping"
+    }
+  },
+  "evidence": [
+    {
+      "path": "reports/c35-tier-b-pressure-precision-audit-v1.json",
+      "report_sha256": "0ede6a803b2d03ffe44a729d11e47a724f2114042bbe4cca89a8c3f856073557",
+      "raw_file_sha256": "a7ac735fceac8da98fcb70958b86909e63a77643fccae6713d55613fce4526d0"
+    },
+    {
+      "path": "reports/c35-tier-b-v2-counterfactual-rescore-v1.json",
+      "report_sha256": "79e9d99f5f40093ad0d958b982ff3f0807dc64a34c108a83541d5f05b74da27f",
+      "raw_file_sha256": "74884d468e55c31e91e516d106ad21837b2b80d859d4a4de7c7b4da4fdb61fc3"
+    },
+    {
+      "path": "protocols/c35-tier-b-v2.json",
+      "canonical_sha256": "cbdee34a7bc03996c9e86ba2fe7d9c2449c58b4ec7b23ff0d48816dce905339a",
+      "raw_file_sha256": "cb4b49d3965074681cb3179c07a10592be478cced5ad2c3779ab3bdab294bd38"
+    },
+    {
+      "path": "protocols/c35-tier-b-execution-v2.json",
+      "canonical_sha256": "b581a14b78dcca14b87d5f4bd54c18f199497f29527d662976c665318b3cd4e4",
+      "raw_file_sha256": "f6986a3b43fa56442fd6ea403f49ca256a6e67985828db670250631190643951"
+    }
+  ],
+  "generated_at": "2026-11-19T15:29:25-05:00",
+  "kind": "c35-tier-b-v2-activation-decision",
+  "protocol_compatibility": {
+    "counterfactual_adaptive_complete": 3,
+    "counterfactual_inconclusive": 3,
+    "counterfactual_passed": 0,
+    "future_execution_protocol": "c35-tier-b-execution-v2",
+    "proposed_scientific_protocol": "c35-tier-b-v2",
+    "simulation_design_changed": false,
+    "v1_signed_records_modified": false
+  },
+  "report_sha256": "ae24312bb8e4a8a90e02eee30fa5cc8d8b43be5a54b846a00e1f80eb5a4d73be",
+  "schema_version": 1,
+  "source_commit": "b14762587678c9c1cfa1aff9a1f3caa0a8f272b4",
+  "symbolic_unlock": {
+    "eligible": false,
+    "gates": [
+      {
+        "name": "tier_b_count_or_coefficient_budget_exhaustion",
+        "observed": "3 eligible terminal Tier B evaluations and 420325 ps coefficient MD consumed",
+        "required": "at least 30 eligible Tier B evaluations or exhaustion of 1750000 ps",
+        "status": "fail"
+      },
+      {
+        "name": "twenty_candidate_stagnation",
+        "observed": "not established by eligible Tier B candidates",
+        "required": "20 consecutive eligible candidates without Pareto expansion",
+        "status": "fail"
+      },
+      {
+        "name": "unresolved_coefficient_family_conflict",
+        "observed": "three Tier B evaluations do not establish a conflict across the complete coefficient bounds",
+        "required": "documented property conflict that cannot be resolved inside the coefficient bounds",
+        "status": "fail"
+      },
+      {
+        "name": "independent_reviews",
+        "observed": "thermodynamic, structural, and numerical reviews recorded",
+        "required": "all three independent reviews",
+        "status": "pass"
+      },
+      {
+        "name": "human_barrier_report_approval",
+        "observed": "no symbolic-unlock approval recorded",
+        "required": "human approval of an eligible coefficient-barrier report SHA-256",
+        "status": "fail"
+      }
+    ],
+    "protocol_activation_effect": "Activating Tier B v2 would correct future precision decisions but would not satisfy, waive, or reset any symbolic-unlock gate."
+  },
+  "verification": {
+    "full_test_suite": "174 passed",
+    "md_run": false,
+    "registry_mutated": false,
+    "signed_evaluations_modified": false
+  }
+}

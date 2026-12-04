@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "c35-bounded-symbolic-sensitivity-protocol",
+  "name": "c35-bounded-symbolic-v2",
+  "status": "active",
+  "campaign_namespace": "bounded-symbolic-v2",
+  "parent": {
+    "candidate_id": "24426b7adf8aac74c1873f014146c0021ebccebba2bbd40beb4b02f19124c8ac",
+    "evaluation_id": "786c9e00912738370b5cdc5a77334bb5b3f2ff91dbc364765624dc20a2d91f0f"
+  },
+  "symbolic_parameter": "angular_coordination_coupling",
+  "amplitudes_kJ_mol_per_coordination": [-5.0, 0.0, 5.0],
+  "prohibited_optimization_bound": [-40.0, 40.0],
+  "coordination_domain": [0.0, 16.0],
+  "tier_a": {
+    "protocol": "c35-sensitivity-v1",
+    "matched_seed": 351001,
+    "production_budget_ps_per_amplitude": 155.0,
+    "aggregate_budget_ps": 465.0,
+    "extensions_authorized": false,
+    "paired_uncertainty_blocks": 10,
+    "confidence_multiplier": 1.96
+  },
+  "selection": {
+    "expansion_target_K_inverse": 0.00025728743,
+    "minimum_expansion_improvement_K_inverse": 0.000009648,
+    "pressure_temperature_slope_direction": "increase",
+    "regression_gates": {
+      "pressure": {"target": 1.0, "absolute_tolerance": 50.0},
+      "compressibility": {"target": 0.000045246326, "relative_tolerance": 0.10},
+      "cohesion": {"target": 43.98748, "absolute_tolerance": 2.0},
+      "rdf": {"target": 0.0, "absolute_tolerance": 0.15}
+    },
+    "tie_break": "smallest-maximum-normalized-regression"
+  },
+  "handoff": {
+    "terminal_status": "tier-a-complete-paused",
+    "requires_explicit_continue": true,
+    "coefficient_recalibration_authorized": false,
+    "tier_b_authorized": false
+  },
+  "future_ambient_baselines": {
+    "models": ["mW", "mW_UQ", "ML-mW", "ML-BOP"],
+    "matched_comparison_only": true,
+    "published_reproduction_lane": false
+  }
+}

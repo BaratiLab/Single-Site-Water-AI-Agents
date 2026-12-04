@@ -1,0 +1,31 @@
+{
+  "amended_at_utc": "2026-11-07T22:24:25Z",
+  "amendment_scope": "PRE-HOLDOUT primary selection; no new functional grammar or fitting MD.",
+  "independent_round6_candidate_holdout_started": false,
+  "parent_confirmed_no_candidate_holdout_data_used": true,
+  "training_snapshot_sha256": "f081c92a976fe3b8eb4f0ca714ddfb63f6452cfd2b83a24c821759781f0e22e0",
+  "original_rule": "Minimum maximum normalized mean discrepancy among same-budget eight N512 refinements.",
+  "strict_original_winner": "r6_N512_c33",
+  "strict_original_winner_score": 0.9352910358472803,
+  "amended_primary": "r6_N512_c34",
+  "primary_score": 0.9729969872223823,
+  "amended_rule": "Among the two same-budget mean-feasible near-tied candidates, choose c34 because both global-plane and central-anchored EOS predicted density errors are within0.5%, whereas c33 predictions exceed0.5%. Userpressure/densitycalibrationpriority. EOSpredictionsarenotdensityvalidation.",
+  "reason": "The original150barpressuregatecanpermitdensityerror>0.5%atwaterbulkmodulus. Thistraining-onlyamendmentmakesdensityriskexplicitanddoesnotclaimstrictminimaxselectedc34. Samplinguncertaintyislarge; noaccuracyconfidenceclaim.",
+  "comparators": [
+    {
+      "trial_id": "r6_N512_c33",
+      "score": 0.9352910358472803,
+      "EOS_root_density_g_cm3": 1.004017754780076,
+      "central_anchored_EOS_root_density_g_cm3": 1.0027115938705722,
+      "hash": "67730de3d5c31abf8a2d84bd6f6dd3b995e81cf0fde6532be530b6d89affb206"
+    },
+    {
+      "trial_id": "r6_N512_c34",
+      "score": 0.9729969872223823,
+      "EOS_root_density_g_cm3": 0.9932168814800825,
+      "central_anchored_EOS_root_density_g_cm3": 0.9936465618134925,
+      "hash": "b465820825ebda1337ac11ada2ac3942e1ed5ab287aed7c439a6d7cc3c29070c"
+    }
+  ],
+  "post_holdout_policy": "ValidatePRIMARYc34withfreshNPT/EOS/RDF. Ifitfails,reportfailure; do notretrospectivelyswapprimarytoc33basedonheldoutresults. Optionalc33diagnosticisnotaselectionopportunity."
+}

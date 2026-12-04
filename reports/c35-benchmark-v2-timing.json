@@ -1,0 +1,528 @@
+{
+  "core": 4,
+  "idle_check": {
+    "cpu_utilization_percent": 1.71875,
+    "forced": false,
+    "load_average_1m": 0.7470703125,
+    "passed": true
+  },
+  "kind": "c35-benchmark-v2-timing",
+  "measured_steps": {
+    "512": 5000,
+    "4096": 1000
+  },
+  "preparation_steps": 2000,
+  "profiles_sha256": {
+    "786c9e00": "32be47013dea15cf4eee954052d747c1d83ba7bacefb33adb7ae72f808c1ba73",
+    "886c4b43": "11d16105e7073e92ffbf201e427e1d490e1037d19319458d8aa0a9c23f080734",
+    "ML-mW": "6d9c1994b943f7d9891275eec256014a108ff69e5ace6b8d616b8d885f912f6c",
+    "mW": "17eb6255e372e58016540f73357cb70d7648a42f1005cfa5bfaddb52cbd22eb7",
+    "mlbop": "ed42cdabd38878cada0bde4af5ebe2f08d08be365f8d05b5526519fdd9ff7e3a"
+  },
+  "repetitions": 7,
+  "report_sha256": "db5778f03ea0ce0346af886e8f0750e9ffcc8be3a9e42acd3bfa1abb4638af84",
+  "samples": {
+    "786c9e00/N4096": [
+      {
+        "ns_per_day": 8.03246107903415,
+        "steps": 1000,
+        "temperature_K": 291.770270738211,
+        "wall_seconds": 10.756354640237987
+      },
+      {
+        "ns_per_day": 8.04983573430292,
+        "steps": 1000,
+        "temperature_K": 291.770270738211,
+        "wall_seconds": 10.733138271607459
+      },
+      {
+        "ns_per_day": 8.070905600141575,
+        "steps": 1000,
+        "temperature_K": 291.770270738211,
+        "wall_seconds": 10.705118394456804
+      },
+      {
+        "ns_per_day": 8.05163193489535,
+        "steps": 1000,
+        "temperature_K": 291.770270738211,
+        "wall_seconds": 10.730743866413832
+      },
+      {
+        "ns_per_day": 8.063763903411283,
+        "steps": 1000,
+        "temperature_K": 291.770270738211,
+        "wall_seconds": 10.714599414728582
+      },
+      {
+        "ns_per_day": 8.056979537111214,
+        "steps": 1000,
+        "temperature_K": 291.770270738211,
+        "wall_seconds": 10.723621625453234
+      },
+      {
+        "ns_per_day": 8.054881804567364,
+        "steps": 1000,
+        "temperature_K": 291.770270738211,
+        "wall_seconds": 10.72641437780112
+      }
+    ],
+    "786c9e00/N512": [
+      {
+        "ns_per_day": 67.58520049389885,
+        "steps": 5000,
+        "temperature_K": 292.59935158342086,
+        "wall_seconds": 6.39193191472441
+      },
+      {
+        "ns_per_day": 67.60555138352376,
+        "steps": 5000,
+        "temperature_K": 292.59935158342086,
+        "wall_seconds": 6.3900077901780605
+      },
+      {
+        "ns_per_day": 66.9440622465403,
+        "steps": 5000,
+        "temperature_K": 292.59935158342086,
+        "wall_seconds": 6.453148875385523
+      },
+      {
+        "ns_per_day": 67.26403517112689,
+        "steps": 5000,
+        "temperature_K": 292.59935158342086,
+        "wall_seconds": 6.422451446764171
+      },
+      {
+        "ns_per_day": 66.70029117341869,
+        "steps": 5000,
+        "temperature_K": 292.59935158342086,
+        "wall_seconds": 6.476733345538378
+      },
+      {
+        "ns_per_day": 67.23104504411266,
+        "steps": 5000,
+        "temperature_K": 292.59935158342086,
+        "wall_seconds": 6.425602929666638
+      },
+      {
+        "ns_per_day": 67.41937686414585,
+        "steps": 5000,
+        "temperature_K": 292.59935158342086,
+        "wall_seconds": 6.4076534090563655
+      }
+    ],
+    "886c4b43/N4096": [
+      {
+        "ns_per_day": 8.065064291939521,
+        "steps": 1000,
+        "temperature_K": 296.61449656774215,
+        "wall_seconds": 10.712871822528541
+      },
+      {
+        "ns_per_day": 8.061576314105093,
+        "steps": 1000,
+        "temperature_K": 296.61449656774215,
+        "wall_seconds": 10.717506928369403
+      },
+      {
+        "ns_per_day": 8.046268615932297,
+        "steps": 1000,
+        "temperature_K": 296.61449656774215,
+        "wall_seconds": 10.737896548584104
+      },
+      {
+        "ns_per_day": 8.074653344659815,
+        "steps": 1000,
+        "temperature_K": 296.61449656774215,
+        "wall_seconds": 10.700149754062295
+      },
+      {
+        "ns_per_day": 8.042721371446538,
+        "steps": 1000,
+        "temperature_K": 296.61449656774215,
+        "wall_seconds": 10.742632500827312
+      },
+      {
+        "ns_per_day": 8.021551683370834,
+        "steps": 1000,
+        "temperature_K": 296.61449656774215,
+        "wall_seconds": 10.77098339702934
+      },
+      {
+        "ns_per_day": 8.055331973378511,
+        "steps": 1000,
+        "temperature_K": 296.61449656774215,
+        "wall_seconds": 10.725814936682582
+      }
+    ],
+    "886c4b43/N512": [
+      {
+        "ns_per_day": 66.99881327307538,
+        "steps": 5000,
+        "temperature_K": 292.4060060017118,
+        "wall_seconds": 6.447875401005149
+      },
+      {
+        "ns_per_day": 67.6345127202933,
+        "steps": 5000,
+        "temperature_K": 292.4060060017118,
+        "wall_seconds": 6.387271566316485
+      },
+      {
+        "ns_per_day": 67.6783917565045,
+        "steps": 5000,
+        "temperature_K": 292.4060060017118,
+        "wall_seconds": 6.383130402304232
+      },
+      {
+        "ns_per_day": 67.19296796621289,
+        "steps": 5000,
+        "temperature_K": 292.4060060017118,
+        "wall_seconds": 6.429244206286967
+      },
+      {
+        "ns_per_day": 67.02872158227534,
+        "steps": 5000,
+        "temperature_K": 292.4060060017118,
+        "wall_seconds": 6.444998349994421
+      },
+      {
+        "ns_per_day": 67.29397985672973,
+        "steps": 5000,
+        "temperature_K": 292.4060060017118,
+        "wall_seconds": 6.419593564234674
+      },
+      {
+        "ns_per_day": 67.39835780068815,
+        "steps": 5000,
+        "temperature_K": 292.4060060017118,
+        "wall_seconds": 6.409651719965041
+      }
+    ],
+    "ML-mW/N4096": [
+      {
+        "ns_per_day": 17.617895922308875,
+        "steps": 1000,
+        "temperature_K": 293.7804997778192,
+        "wall_seconds": 4.904104348272085
+      },
+      {
+        "ns_per_day": 17.459142638966437,
+        "steps": 1000,
+        "temperature_K": 293.7804997778192,
+        "wall_seconds": 4.9486966105178
+      },
+      {
+        "ns_per_day": 17.608443068957254,
+        "steps": 1000,
+        "temperature_K": 293.7804997778192,
+        "wall_seconds": 4.906737050041556
+      },
+      {
+        "ns_per_day": 17.547093980453155,
+        "steps": 1000,
+        "temperature_K": 293.7804997778192,
+        "wall_seconds": 4.923892246559262
+      },
+      {
+        "ns_per_day": 17.57470052817672,
+        "steps": 1000,
+        "temperature_K": 293.7804997778192,
+        "wall_seconds": 4.916157738305628
+      },
+      {
+        "ns_per_day": 17.54711041576068,
+        "steps": 1000,
+        "temperature_K": 293.7804997778192,
+        "wall_seconds": 4.923887634649873
+      },
+      {
+        "ns_per_day": 17.442000506999566,
+        "steps": 1000,
+        "temperature_K": 293.7804997778192,
+        "wall_seconds": 4.9535602275282145
+      }
+    ],
+    "ML-mW/N512": [
+      {
+        "ns_per_day": 150.64618689656277,
+        "steps": 5000,
+        "temperature_K": 293.57622881616317,
+        "wall_seconds": 2.8676464296877384
+      },
+      {
+        "ns_per_day": 148.8047611711416,
+        "steps": 5000,
+        "temperature_K": 293.57622881616317,
+        "wall_seconds": 2.9031329145655036
+      },
+      {
+        "ns_per_day": 146.5752991321645,
+        "steps": 5000,
+        "temperature_K": 293.57622881616317,
+        "wall_seconds": 2.9472905909642577
+      },
+      {
+        "ns_per_day": 148.6360897873011,
+        "steps": 5000,
+        "temperature_K": 293.57622881616317,
+        "wall_seconds": 2.9064273731783032
+      },
+      {
+        "ns_per_day": 146.9600716120788,
+        "steps": 5000,
+        "temperature_K": 293.57622881616317,
+        "wall_seconds": 2.939573962241411
+      },
+      {
+        "ns_per_day": 148.83607723268165,
+        "steps": 5000,
+        "temperature_K": 293.57622881616317,
+        "wall_seconds": 2.9025220768526196
+      },
+      {
+        "ns_per_day": 147.8802336674047,
+        "steps": 5000,
+        "temperature_K": 293.57622881616317,
+        "wall_seconds": 2.921282914467156
+      }
+    ],
+    "mW/N4096": [
+      {
+        "ns_per_day": 10.91292445583355,
+        "steps": 1000,
+        "temperature_K": 304.3355053066994,
+        "wall_seconds": 7.917217822745442
+      },
+      {
+        "ns_per_day": 10.854567491344964,
+        "steps": 1000,
+        "temperature_K": 304.3355053066994,
+        "wall_seconds": 7.959782835096121
+      },
+      {
+        "ns_per_day": 10.808154383001757,
+        "steps": 1000,
+        "temperature_K": 304.3355053066994,
+        "wall_seconds": 7.993964273482561
+      },
+      {
+        "ns_per_day": 10.904227684834304,
+        "steps": 1000,
+        "temperature_K": 304.3355053066994,
+        "wall_seconds": 7.923532275483012
+      },
+      {
+        "ns_per_day": 10.924874903653857,
+        "steps": 1000,
+        "temperature_K": 304.3355053066994,
+        "wall_seconds": 7.908557375892997
+      },
+      {
+        "ns_per_day": 10.934683135833609,
+        "steps": 1000,
+        "temperature_K": 304.3355053066994,
+        "wall_seconds": 7.901463529095054
+      },
+      {
+        "ns_per_day": 10.946431452067783,
+        "steps": 1000,
+        "temperature_K": 304.3355053066994,
+        "wall_seconds": 7.892983241006732
+      }
+    ],
+    "mW/N512": [
+      {
+        "ns_per_day": 89.36196396896058,
+        "steps": 5000,
+        "temperature_K": 287.64572824210336,
+        "wall_seconds": 4.834271549247205
+      },
+      {
+        "ns_per_day": 90.93580243554226,
+        "steps": 5000,
+        "temperature_K": 287.64572824210336,
+        "wall_seconds": 4.750604145228863
+      },
+      {
+        "ns_per_day": 90.65607125463073,
+        "steps": 5000,
+        "temperature_K": 287.64572824210336,
+        "wall_seconds": 4.765262756496668
+      },
+      {
+        "ns_per_day": 90.88977676280378,
+        "steps": 5000,
+        "temperature_K": 287.64572824210336,
+        "wall_seconds": 4.753009803593159
+      },
+      {
+        "ns_per_day": 90.64473879754578,
+        "steps": 5000,
+        "temperature_K": 287.64572824210336,
+        "wall_seconds": 4.7658585123717785
+      },
+      {
+        "ns_per_day": 90.88339099818943,
+        "steps": 5000,
+        "temperature_K": 287.64572824210336,
+        "wall_seconds": 4.7533437656238675
+      },
+      {
+        "ns_per_day": 91.19396121942493,
+        "steps": 5000,
+        "temperature_K": 287.64572824210336,
+        "wall_seconds": 4.737155774608254
+      }
+    ],
+    "mlbop/N4096": [
+      {
+        "ns_per_day": 8.46600727964394,
+        "steps": 1000,
+        "temperature_K": 291.4493872386135,
+        "wall_seconds": 10.205519218929112
+      },
+      {
+        "ns_per_day": 8.510256474971262,
+        "steps": 1000,
+        "temperature_K": 291.4493872386135,
+        "wall_seconds": 10.1524554817006
+      },
+      {
+        "ns_per_day": 8.417476061896352,
+        "steps": 1000,
+        "temperature_K": 291.4493872386135,
+        "wall_seconds": 10.264359454624355
+      },
+      {
+        "ns_per_day": 8.528622184968558,
+        "steps": 1000,
+        "temperature_K": 291.4493872386135,
+        "wall_seconds": 10.130592975765467
+      },
+      {
+        "ns_per_day": 8.497811935684558,
+        "steps": 1000,
+        "temperature_K": 291.4493872386135,
+        "wall_seconds": 10.16732314787805
+      },
+      {
+        "ns_per_day": 8.228462811122965,
+        "steps": 1000,
+        "temperature_K": 291.4493872386135,
+        "wall_seconds": 10.500138602219522
+      },
+      {
+        "ns_per_day": 8.486750933579785,
+        "steps": 1000,
+        "temperature_K": 291.4493872386135,
+        "wall_seconds": 10.18057448323816
+      }
+    ],
+    "mlbop/N512": [
+      {
+        "ns_per_day": 69.62825553633046,
+        "steps": 5000,
+        "temperature_K": 310.3584496723193,
+        "wall_seconds": 6.204377758316696
+      },
+      {
+        "ns_per_day": 69.78845170907795,
+        "steps": 5000,
+        "temperature_K": 310.3584496723193,
+        "wall_seconds": 6.1901358952745795
+      },
+      {
+        "ns_per_day": 69.53166239441744,
+        "steps": 5000,
+        "temperature_K": 310.3584496723193,
+        "wall_seconds": 6.212996858172119
+      },
+      {
+        "ns_per_day": 69.18826385753928,
+        "steps": 5000,
+        "temperature_K": 310.3584496723193,
+        "wall_seconds": 6.243833504617214
+      },
+      {
+        "ns_per_day": 69.48420617704664,
+        "steps": 5000,
+        "temperature_K": 310.3584496723193,
+        "wall_seconds": 6.217240201309323
+      },
+      {
+        "ns_per_day": 68.82672804978542,
+        "steps": 5000,
+        "temperature_K": 310.3584496723193,
+        "wall_seconds": 6.27663136459887
+      },
+      {
+        "ns_per_day": 69.71978422187443,
+        "steps": 5000,
+        "temperature_K": 310.3584496723193,
+        "wall_seconds": 6.1962326020002365
+      }
+    ]
+  },
+  "summary": {
+    "786c9e00/N4096": {
+      "max_ns_per_day": 8.070905600141575,
+      "median_ns_per_day": 8.054881804567364,
+      "min_ns_per_day": 8.03246107903415,
+      "relative_to_mW": 0.7381047891577397
+    },
+    "786c9e00/N512": {
+      "max_ns_per_day": 67.60555138352376,
+      "median_ns_per_day": 67.26403517112689,
+      "min_ns_per_day": 66.70029117341869,
+      "relative_to_mW": 0.7401136162763439
+    },
+    "886c4b43/N4096": {
+      "max_ns_per_day": 8.074653344659815,
+      "median_ns_per_day": 8.055331973378511,
+      "min_ns_per_day": 8.021551683370834,
+      "relative_to_mW": 0.7381460401361524
+    },
+    "886c4b43/N512": {
+      "max_ns_per_day": 67.6783917565045,
+      "median_ns_per_day": 67.29397985672973,
+      "min_ns_per_day": 66.99881327307538,
+      "relative_to_mW": 0.740443100962973
+    },
+    "ML-mW/N4096": {
+      "max_ns_per_day": 17.617895922308875,
+      "median_ns_per_day": 17.54711041576068,
+      "min_ns_per_day": 17.442000506999566,
+      "relative_to_mW": 1.6079200847377622
+    },
+    "ML-mW/N512": {
+      "max_ns_per_day": 150.64618689656277,
+      "median_ns_per_day": 148.6360897873011,
+      "min_ns_per_day": 146.5752991321645,
+      "relative_to_mW": 1.6354593304101321
+    },
+    "mW/N4096": {
+      "max_ns_per_day": 10.946431452067783,
+      "median_ns_per_day": 10.91292445583355,
+      "min_ns_per_day": 10.808154383001757,
+      "relative_to_mW": 1.0
+    },
+    "mW/N512": {
+      "max_ns_per_day": 91.19396121942493,
+      "median_ns_per_day": 90.88339099818943,
+      "min_ns_per_day": 89.36196396896058,
+      "relative_to_mW": 1.0
+    },
+    "mlbop/N4096": {
+      "max_ns_per_day": 8.528622184968558,
+      "median_ns_per_day": 8.486750933579785,
+      "min_ns_per_day": 8.228462811122965,
+      "relative_to_mW": 0.7776788859784652
+    },
+    "mlbop/N512": {
+      "max_ns_per_day": 69.78845170907795,
+      "median_ns_per_day": 69.53166239441744,
+      "min_ns_per_day": 68.82672804978542,
+      "relative_to_mW": 0.7650645693425177
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "c35-tier-a-local-trust-surrogate-v3-experiment",
+  "random_seed": 35335,
+  "reference_candidate_id": "9f17706bacfc8b179ddc9ce676655a6b0d014ddc6ad89fb11a982dd739046c48",
+  "training_region": {
+    "maximum_worst_gate_factor": 2.0,
+    "maximum_normalized_distance_from_reference": 0.075
+  },
+  "validation": {
+    "outer": "leave-one-iteration-bin-out",
+    "inner_group_folds": 3
+  },
+  "learners": {
+    "linear_ridge": {"alpha": 0.1},
+    "quadratic_ridge": {"alpha": 0.1},
+    "gaussian_process": {
+      "matern_nu": 2.5,
+      "length_scale": 1.0,
+      "alpha": 0.0001
+    },
+    "nearest_neighbor": {"neighbors": 5}
+  },
+  "exploratory_bars": {
+    "maximum_selected_to_neighbor_gate_mae_ratio": 0.90,
+    "minimum_worst_gate_spearman": 0.50,
+    "minimum_passing_rows_in_top_10": 2
+  },
+  "prospective_batch": {
+    "size": 32,
+    "sobol_power": 8,
+    "box_expansion_fraction": 0.10,
+    "minimum_dimension_width": 0.002,
+    "minimum_distance_from_existing": 0.00001,
+    "tier_a_ps_per_candidate": 95.0
+  },
+  "authorization": {
+    "candidate_advice": false,
+    "register_batch": false,
+    "launch_batch": false
+  }
+}
